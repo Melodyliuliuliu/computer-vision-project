@@ -7,9 +7,9 @@
     "Instability_Series/simple_platform_collapse": "A heavy plank tips over onto a pillar, causing it to fall."
   },
   "P2": {
-    "Domino_Series/l_turn_domino_obstacle_course": "Colorful dominoes stand upright along an L-shaped path that turns a corner on a tabletop, with small obstacles placed nearby. The camera is stationary.",
-    "Domino_Series/straight_domino_line": "Teal, wooden and purple dominoes stand upright in a straight line on a tiled tabletop, with a few tall vases nearby. The camera is stationary.",
-    "Instability_Series/ball_drop_stack_collapse": "A blue ball is held in the air above a stack of wooden blocks on a tiled floor. The camera is stationary.",
-    "Instability_Series/simple_platform_collapse": "A long dark plank rests on a red support, with a separate green pillar standing nearby on the floor. The camera is stationary."
+    "Domino_Series/l_turn_domino_obstacle_course": "Colorful dominoes stand upright along an L-shaped path that turns a corner on a tabletop, with small obstacles placed nearby.",
+    "Domino_Series/straight_domino_line": "Teal, wooden and purple dominoes stand upright in a straight line on a tiled tabletop, with a few tall vases nearby.",
+    "Instability_Series/ball_drop_stack_collapse": "A blue ball is held in the air above a stack of wooden blocks on a tiled floor.",
+    "Instability_Series/simple_platform_collapse": "A long dark plank rests on a red support, with a separate green pillar standing nearby on the floor."
   }
 }
