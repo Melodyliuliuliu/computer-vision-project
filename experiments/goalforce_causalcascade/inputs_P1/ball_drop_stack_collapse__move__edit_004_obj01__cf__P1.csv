@@ -1,0 +1,2 @@
+image,projectile_force_angle,projectile_force_magnitude,projectile_coordx,projectile_coordy,projectile_mass,target_indirect_force_angle,target_indirect_force_magnitude,target_coordx,target_coordy,target_mass,width,height,caption
+ball_drop_stack_collapse__move__edit_004_obj01__cf__P1.png,-103.9,30.0,533,383,-1,-1.0,-1.0,0,0,-1,832,480,"A ball falls onto a stack of blocks, causing it to collapse."

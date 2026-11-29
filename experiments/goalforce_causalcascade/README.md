@@ -51,6 +51,21 @@ python experiments/goalforce_causalcascade/object_timing.py --manifest experimen
 Regenerate with `make_goalforce_csvs.py --force 100` and
 `preview_inputs.py --inputs inputs_f100`.
 
+## Prompt ablation
+
+`inputs_P1/` and `inputs_P2/` are copies of `inputs/` (force 30) with only the caption
+changed. Prompts live in `prompt_ablation.json`. Factual and counterfactual share the
+same prompt. Prompts contain no counts and no outcomes.
+
+- P0 (`inputs/`): official CausalCascade Level 1 prompt
+- P1: Goal Force training-caption style. Domino scenes use the training caption
+  verbatim.
+- P2: scene description only, with no motion and no causality
+
+Rebuild with `make_prompt_ablation.py [--src inputs_f100]`. Each folder has
+`pilot_csvs.txt`, which lists the straight-domino factual, `delete edit_001` and the
+`mass edit_022_obj3` pair.
+
 ## Evaluate (CausalCascade RQ2 Effect / Preserve IoU)
 
 ```bash
