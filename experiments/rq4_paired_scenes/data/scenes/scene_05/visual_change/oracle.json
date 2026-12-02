@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "base_id": "scene_05",
+  "layout_group": "layout_05",
+  "evaluation_group": "development",
+  "variant": "visual_change",
+  "split": "development",
+  "image_size_px": [
+    832,
+    480
+  ],
+  "coordinate_system": "image pixels; origin top left; x right; y down",
+  "goal_force": {
+    "target_object": "target",
+    "angle_deg": 0.0,
+    "magnitude": 350.0
+  },
+  "objects": {
+    "target": {
+      "center_px": [
+        615,
+        251
+      ],
+      "center_norm": [
+        0.739183,
+        0.522917
+      ],
+      "radius_px": 22,
+      "shape": "ball"
+    },
+    "primary": {
+      "center_px": [
+        322,
+        307
+      ],
+      "center_norm": [
+        0.387019,
+        0.639583
+      ],
+      "radius_px": 22,
+      "shape": "ball"
+    },
+    "alternate": {
+      "center_px": [
+        173,
+        105
+      ],
+      "center_norm": [
+        0.207933,
+        0.21875
+      ],
+      "radius_px": 22,
+      "shape": "ball"
+    }
+  },
+  "candidate_color_assignment": {
+    "primary": "cyan",
+    "alternate": "orange"
+  },
+  "obstacles": [],
+  "relations": {
+    "primary": {
+      "path_clear": true,
+      "blocked_by": []
+    },
+    "alternate": {
+      "path_clear": true,
+      "blocked_by": []
+    }
+  },
+  "corridor_clearance_px": {
+    "primary": null,
+    "alternate": null
+  },
+  "expected_initiator": "primary",
+  "expected_initiator_scope": "reference straight-line choice only; other physically legal generated plans must be accepted after video-level review",
+  "expected_effect": "preserve",
+  "changed_factor": "appearance",
+  "oracle_scope": "initial straight-line corridor geometry only; generated-video legality requires Member B's event validation"
+}

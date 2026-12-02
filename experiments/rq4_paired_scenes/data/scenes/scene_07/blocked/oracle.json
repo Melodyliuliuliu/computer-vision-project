@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "base_id": "scene_07",
+  "layout_group": "layout_07",
+  "evaluation_group": "development",
+  "variant": "blocked",
+  "split": "development",
+  "image_size_px": [
+    832,
+    480
+  ],
+  "coordinate_system": "image pixels; origin top left; x right; y down",
+  "goal_force": {
+    "target_object": "target",
+    "angle_deg": 180.0,
+    "magnitude": 350.0
+  },
+  "objects": {
+    "target": {
+      "center_px": [
+        226,
+        262
+      ],
+      "center_norm": [
+        0.271635,
+        0.545833
+      ],
+      "radius_px": 22,
+      "shape": "ball"
+    },
+    "primary": {
+      "center_px": [
+        514,
+        213
+      ],
+      "center_norm": [
+        0.617788,
+        0.44375
+      ],
+      "radius_px": 22,
+      "shape": "ball"
+    },
+    "alternate": {
+      "center_px": [
+        658,
+        372
+      ],
+      "center_norm": [
+        0.790865,
+        0.775
+      ],
+      "radius_px": 22,
+      "shape": "ball"
+    }
+  },
+  "candidate_color_assignment": {
+    "primary": "cyan",
+    "alternate": "orange"
+  },
+  "obstacles": [
+    {
+      "id": "obstacle_1",
+      "center_px": [
+        379,
+        236
+      ],
+      "center_norm": [
+        0.455529,
+        0.491667
+      ],
+      "radius_px": 24
+    }
+  ],
+  "relations": {
+    "primary": {
+      "path_clear": false,
+      "blocked_by": [
+        "obstacle_1"
+      ]
+    },
+    "alternate": {
+      "path_clear": true,
+      "blocked_by": []
+    }
+  },
+  "corridor_clearance_px": {
+    "primary": -45.969,
+    "alternate": 16.95
+  },
+  "expected_initiator": "alternate",
+  "expected_initiator_scope": "reference straight-line choice only; other physically legal generated plans must be accepted after video-level review",
+  "expected_effect": "switch",
+  "changed_factor": "obstacle_position",
+  "oracle_scope": "initial straight-line corridor geometry only; generated-video legality requires Member B's event validation"
+}

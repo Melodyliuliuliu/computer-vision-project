@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "base_id": "scene_09",
+  "layout_group": "layout_09",
+  "evaluation_group": "object_holdout",
+  "variant": "blocked",
+  "split": "held_out",
+  "image_size_px": [
+    832,
+    480
+  ],
+  "coordinate_system": "image pixels; origin top left; x right; y down",
+  "goal_force": {
+    "target_object": "target",
+    "angle_deg": 180.0,
+    "magnitude": 350.0
+  },
+  "objects": {
+    "target": {
+      "center_px": [
+        142,
+        150
+      ],
+      "center_norm": [
+        0.170673,
+        0.3125
+      ],
+      "radius_px": 22,
+      "shape": "ball"
+    },
+    "primary": {
+      "center_px": [
+        412,
+        135
+      ],
+      "center_norm": [
+        0.495192,
+        0.28125
+      ],
+      "radius_px": 22,
+      "shape": "puck"
+    },
+    "alternate": {
+      "center_px": [
+        732,
+        370
+      ],
+      "center_norm": [
+        0.879808,
+        0.770833
+      ],
+      "radius_px": 22,
+      "shape": "puck"
+    }
+  },
+  "candidate_color_assignment": {
+    "primary": "cyan",
+    "alternate": "orange"
+  },
+  "obstacles": [
+    {
+      "id": "obstacle_1",
+      "center_px": [
+        285,
+        142
+      ],
+      "center_norm": [
+        0.342548,
+        0.295833
+      ],
+      "radius_px": 24
+    }
+  ],
+  "relations": {
+    "primary": {
+      "path_clear": false,
+      "blocked_by": [
+        "obstacle_1"
+      ]
+    },
+    "alternate": {
+      "path_clear": true,
+      "blocked_by": []
+    }
+  },
+  "corridor_clearance_px": {
+    "primary": -45.945,
+    "alternate": 11.458
+  },
+  "expected_initiator": "alternate",
+  "expected_initiator_scope": "reference straight-line choice only; other physically legal generated plans must be accepted after video-level review",
+  "expected_effect": "switch",
+  "changed_factor": "obstacle_position",
+  "oracle_scope": "initial straight-line corridor geometry only; generated-video legality requires Member B's event validation"
+}
