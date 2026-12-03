@@ -1,0 +1,1528 @@
+{
+ "l_turn_domino_obstacle_course__factual": {
+  "original_scene": {
+   "Domino_1": {
+    "max_disp_m": 0.7365,
+    "final_rot_deg": 60.01,
+    "moved": true
+   },
+   "Domino_2": {
+    "max_disp_m": 1.0747,
+    "final_rot_deg": 79.7,
+    "moved": true
+   },
+   "Domino_3": {
+    "max_disp_m": 1.2209,
+    "final_rot_deg": 78.04,
+    "moved": true
+   },
+   "Domino_4_Corner": {
+    "max_disp_m": 1.3081,
+    "final_rot_deg": 94.48,
+    "moved": true
+   },
+   "Domino_5": {
+    "max_disp_m": 1.0005,
+    "final_rot_deg": 77.16,
+    "moved": true
+   },
+   "Domino_6": {
+    "max_disp_m": 1.1104,
+    "final_rot_deg": 77.15,
+    "moved": true
+   },
+   "Domino_7": {
+    "max_disp_m": 1.0199,
+    "final_rot_deg": 90.02,
+    "moved": true
+   },
+   "Final_Target_Sphere": {
+    "max_disp_m": 1.923,
+    "final_rot_deg": 142.21,
+    "moved": true
+   }
+  },
+  "rebuilt_no_force": {
+   "Domino_1": {
+    "max_disp_m": 0.0003,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_2": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_3": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_4_Corner": {
+    "max_disp_m": 0.0003,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_5": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_6": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_7": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Final_Target_Sphere": {
+    "max_disp_m": 0.0,
+    "final_rot_deg": 0.0,
+    "moved": false
+   }
+  },
+  "rebuilt_pushed": {
+   "Domino_1": {
+    "max_disp_m": 1.0817,
+    "final_rot_deg": 79.13,
+    "moved": true
+   },
+   "Domino_2": {
+    "max_disp_m": 1.1607,
+    "final_rot_deg": 78.42,
+    "moved": true
+   },
+   "Domino_3": {
+    "max_disp_m": 1.1554,
+    "final_rot_deg": 79.42,
+    "moved": true
+   },
+   "Domino_4_Corner": {
+    "max_disp_m": 1.3485,
+    "final_rot_deg": 96.05,
+    "moved": true
+   },
+   "Domino_5": {
+    "max_disp_m": 0.9935,
+    "final_rot_deg": 78.52,
+    "moved": true
+   },
+   "Domino_6": {
+    "max_disp_m": 1.1634,
+    "final_rot_deg": 78.52,
+    "moved": true
+   },
+   "Domino_7": {
+    "max_disp_m": 1.1229,
+    "final_rot_deg": 90.0,
+    "moved": true
+   },
+   "Final_Target_Sphere": {
+    "max_disp_m": 2.7324,
+    "final_rot_deg": 50.0,
+    "moved": true
+   }
+  }
+ },
+ "l_turn_domino_obstacle_course__delete__edit_091__cf": {
+  "original_scene": {
+   "Domino_1": {
+    "max_disp_m": 0.7354,
+    "final_rot_deg": 60.01,
+    "moved": true
+   },
+   "Domino_2": {
+    "max_disp_m": 1.2448,
+    "final_rot_deg": 90.51,
+    "moved": true
+   },
+   "Domino_4_Corner": {
+    "max_disp_m": 1.3631,
+    "final_rot_deg": 99.05,
+    "moved": true
+   },
+   "Domino_5": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_6": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_7": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Final_Target_Sphere": {
+    "max_disp_m": 0.0886,
+    "final_rot_deg": 9.11,
+    "moved": true
+   }
+  },
+  "rebuilt_no_force": {
+   "Domino_1": {
+    "max_disp_m": 0.0003,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_2": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_4_Corner": {
+    "max_disp_m": 0.0003,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_5": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_6": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_7": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Final_Target_Sphere": {
+    "max_disp_m": 0.0,
+    "final_rot_deg": 0.0,
+    "moved": false
+   }
+  },
+  "rebuilt_pushed": {
+   "Domino_1": {
+    "max_disp_m": 1.1599,
+    "final_rot_deg": 78.22,
+    "moved": true
+   },
+   "Domino_2": {
+    "max_disp_m": 1.2383,
+    "final_rot_deg": 90.11,
+    "moved": true
+   },
+   "Domino_4_Corner": {
+    "max_disp_m": 1.5538,
+    "final_rot_deg": 94.14,
+    "moved": true
+   },
+   "Domino_5": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_6": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_7": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Final_Target_Sphere": {
+    "max_disp_m": 0.0,
+    "final_rot_deg": 0.0,
+    "moved": false
+   }
+  }
+ },
+ "l_turn_domino_obstacle_course__move__edit_018_obj04__cf": {
+  "original_scene": {
+   "Domino_1": {
+    "max_disp_m": 0.7354,
+    "final_rot_deg": 60.01,
+    "moved": true
+   },
+   "Domino_2": {
+    "max_disp_m": 1.0486,
+    "final_rot_deg": 78.04,
+    "moved": true
+   },
+   "Domino_3": {
+    "max_disp_m": 1.1463,
+    "final_rot_deg": 90.0,
+    "moved": true
+   },
+   "Domino_4_Corner": {
+    "max_disp_m": 2.1347,
+    "final_rot_deg": 129.15,
+    "moved": true
+   },
+   "Domino_5": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_6": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_7": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Final_Target_Sphere": {
+    "max_disp_m": 0.0886,
+    "final_rot_deg": 9.11,
+    "moved": true
+   }
+  },
+  "rebuilt_no_force": {
+   "Domino_1": {
+    "max_disp_m": 0.0003,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_2": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_3": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_4_Corner": {
+    "max_disp_m": 0.0003,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_5": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_6": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_7": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Final_Target_Sphere": {
+    "max_disp_m": 0.0,
+    "final_rot_deg": 0.0,
+    "moved": false
+   }
+  },
+  "rebuilt_pushed": {
+   "Domino_1": {
+    "max_disp_m": 1.1059,
+    "final_rot_deg": 77.85,
+    "moved": true
+   },
+   "Domino_2": {
+    "max_disp_m": 1.14,
+    "final_rot_deg": 77.79,
+    "moved": true
+   },
+   "Domino_3": {
+    "max_disp_m": 1.152,
+    "final_rot_deg": 90.0,
+    "moved": true
+   },
+   "Domino_4_Corner": {
+    "max_disp_m": 1.6834,
+    "final_rot_deg": 119.76,
+    "moved": true
+   },
+   "Domino_5": {
+    "max_disp_m": 0.0288,
+    "final_rot_deg": 0.79,
+    "moved": false
+   },
+   "Domino_6": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_7": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Final_Target_Sphere": {
+    "max_disp_m": 0.0,
+    "final_rot_deg": 0.0,
+    "moved": false
+   }
+  }
+ },
+ "l_turn_domino_obstacle_course__scale__edit_0020_obj003__cf": {
+  "original_scene": {
+   "Domino_1": {
+    "max_disp_m": 0.7365,
+    "final_rot_deg": 60.01,
+    "moved": true
+   },
+   "Domino_2": {
+    "max_disp_m": 1.0554,
+    "final_rot_deg": 79.36,
+    "moved": true
+   },
+   "Domino_3": {
+    "max_disp_m": 0.8682,
+    "final_rot_deg": 81.72,
+    "moved": true
+   },
+   "Domino_4_Corner": {
+    "max_disp_m": 1.5338,
+    "final_rot_deg": 100.64,
+    "moved": true
+   },
+   "Domino_5": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_6": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_7": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Final_Target_Sphere": {
+    "max_disp_m": 0.0886,
+    "final_rot_deg": 9.11,
+    "moved": true
+   }
+  },
+  "rebuilt_no_force": {
+   "Domino_1": {
+    "max_disp_m": 0.0003,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_2": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_3": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_4_Corner": {
+    "max_disp_m": 0.0003,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_5": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_6": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_7": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Final_Target_Sphere": {
+    "max_disp_m": 0.0,
+    "final_rot_deg": 0.0,
+    "moved": false
+   }
+  },
+  "rebuilt_pushed": {
+   "Domino_1": {
+    "max_disp_m": 1.0613,
+    "final_rot_deg": 79.02,
+    "moved": true
+   },
+   "Domino_2": {
+    "max_disp_m": 1.1249,
+    "final_rot_deg": 78.61,
+    "moved": true
+   },
+   "Domino_3": {
+    "max_disp_m": 0.9879,
+    "final_rot_deg": 90.03,
+    "moved": true
+   },
+   "Domino_4_Corner": {
+    "max_disp_m": 2.3819,
+    "final_rot_deg": 97.42,
+    "moved": true
+   },
+   "Domino_5": {
+    "max_disp_m": 0.0284,
+    "final_rot_deg": 0.4,
+    "moved": false
+   },
+   "Domino_6": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_7": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Final_Target_Sphere": {
+    "max_disp_m": 0.0,
+    "final_rot_deg": 0.0,
+    "moved": false
+   }
+  }
+ },
+ "l_turn_domino_obstacle_course__scale__edit_0024_obj004__cf": {
+  "original_scene": {
+   "Domino_1": {
+    "max_disp_m": 0.7354,
+    "final_rot_deg": 60.01,
+    "moved": true
+   },
+   "Domino_2": {
+    "max_disp_m": 1.0746,
+    "final_rot_deg": 80.28,
+    "moved": true
+   },
+   "Domino_3": {
+    "max_disp_m": 1.1944,
+    "final_rot_deg": 81.0,
+    "moved": true
+   },
+   "Domino_4_Corner": {
+    "max_disp_m": 1.5179,
+    "final_rot_deg": 97.02,
+    "moved": true
+   },
+   "Domino_5": {
+    "max_disp_m": 0.0101,
+    "final_rot_deg": 0.24,
+    "moved": false
+   },
+   "Domino_6": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_7": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Final_Target_Sphere": {
+    "max_disp_m": 0.0886,
+    "final_rot_deg": 9.11,
+    "moved": true
+   }
+  },
+  "rebuilt_no_force": {
+   "Domino_1": {
+    "max_disp_m": 0.0003,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_2": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_3": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_4_Corner": {
+    "max_disp_m": 0.0003,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_5": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_6": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_7": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Final_Target_Sphere": {
+    "max_disp_m": 0.0,
+    "final_rot_deg": 0.0,
+    "moved": false
+   }
+  },
+  "rebuilt_pushed": {
+   "Domino_1": {
+    "max_disp_m": 1.092,
+    "final_rot_deg": 78.73,
+    "moved": true
+   },
+   "Domino_2": {
+    "max_disp_m": 1.1596,
+    "final_rot_deg": 78.33,
+    "moved": true
+   },
+   "Domino_3": {
+    "max_disp_m": 1.1806,
+    "final_rot_deg": 82.46,
+    "moved": true
+   },
+   "Domino_4_Corner": {
+    "max_disp_m": 1.697,
+    "final_rot_deg": 99.22,
+    "moved": true
+   },
+   "Domino_5": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_6": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_7": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Final_Target_Sphere": {
+    "max_disp_m": 0.0,
+    "final_rot_deg": 0.0,
+    "moved": false
+   }
+  }
+ },
+ "straight_domino_line__factual": {
+  "original_scene": {
+   "Domino_Teal": {
+    "max_disp_m": 0.7684,
+    "final_rot_deg": 60.03,
+    "moved": true
+   },
+   "Domino_Wood1": {
+    "max_disp_m": 1.0843,
+    "final_rot_deg": 83.0,
+    "moved": true
+   },
+   "Domino_Wood2": {
+    "max_disp_m": 1.1937,
+    "final_rot_deg": 82.28,
+    "moved": true
+   },
+   "Domino_Purple": {
+    "max_disp_m": 1.2931,
+    "final_rot_deg": 90.0,
+    "moved": true
+   },
+   "Vase_Back1": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Back2": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Right": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Purple.001": {
+    "max_disp_m": 1.7105,
+    "final_rot_deg": 90.05,
+    "moved": true
+   }
+  },
+  "rebuilt_no_force": {
+   "Domino_Teal": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Wood1": {
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Wood2": {
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Purple": {
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Back1": {
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Back2": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Right": {
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Purple.001": {
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0,
+    "moved": false
+   }
+  },
+  "rebuilt_pushed": {
+   "Domino_Teal": {
+    "max_disp_m": 1.0011,
+    "final_rot_deg": 90.0,
+    "moved": true
+   },
+   "Domino_Wood1": {
+    "max_disp_m": 1.1911,
+    "final_rot_deg": 82.38,
+    "moved": true
+   },
+   "Domino_Wood2": {
+    "max_disp_m": 1.1968,
+    "final_rot_deg": 82.46,
+    "moved": true
+   },
+   "Domino_Purple": {
+    "max_disp_m": 1.2953,
+    "final_rot_deg": 90.0,
+    "moved": true
+   },
+   "Vase_Back1": {
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Back2": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Right": {
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Purple.001": {
+    "max_disp_m": 1.7914,
+    "final_rot_deg": 90.01,
+    "moved": true
+   }
+  }
+ },
+ "straight_domino_line__delete__edit_001__cf": {
+  "original_scene": {
+   "Domino_Teal": {
+    "max_disp_m": 0.7686,
+    "final_rot_deg": 60.01,
+    "moved": true
+   },
+   "Domino_Wood1": {
+    "max_disp_m": 1.17,
+    "final_rot_deg": 90.0,
+    "moved": true
+   },
+   "Domino_Wood2": {
+    "max_disp_m": 1.6,
+    "final_rot_deg": 90.18,
+    "moved": true
+   },
+   "Vase_Back1": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Back2": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Right": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Purple.001": {
+    "max_disp_m": 0.0101,
+    "final_rot_deg": 0.0,
+    "moved": false
+   }
+  },
+  "rebuilt_no_force": {
+   "Domino_Teal": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Wood1": {
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Wood2": {
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Back1": {
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Back2": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Right": {
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Purple.001": {
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0,
+    "moved": false
+   }
+  },
+  "rebuilt_pushed": {
+   "Domino_Teal": {
+    "max_disp_m": 1.0011,
+    "final_rot_deg": 90.0,
+    "moved": true
+   },
+   "Domino_Wood1": {
+    "max_disp_m": 1.233,
+    "final_rot_deg": 83.59,
+    "moved": true
+   },
+   "Domino_Wood2": {
+    "max_disp_m": 1.5516,
+    "final_rot_deg": 90.01,
+    "moved": true
+   },
+   "Vase_Back1": {
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Back2": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Right": {
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Purple.001": {
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0,
+    "moved": false
+   }
+  }
+ },
+ "straight_domino_line__move__edit_012_obj03__cf": {
+  "original_scene": {
+   "Domino_Teal": {
+    "max_disp_m": 0.7684,
+    "final_rot_deg": 60.04,
+    "moved": true
+   },
+   "Domino_Wood1": {
+    "max_disp_m": 1.4029,
+    "final_rot_deg": 90.11,
+    "moved": true
+   },
+   "Domino_Wood2": {
+    "max_disp_m": 0.0103,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Purple": {
+    "max_disp_m": 0.0101,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Back1": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Back2": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Right": {
+    "max_disp_m": 0.01,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Purple.001": {
+    "max_disp_m": 0.0101,
+    "final_rot_deg": 0.0,
+    "moved": false
+   }
+  },
+  "rebuilt_no_force": {
+   "Domino_Teal": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Wood1": {
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Wood2": {
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Purple": {
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Back1": {
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Back2": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Right": {
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Purple.001": {
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0,
+    "moved": false
+   }
+  },
+  "rebuilt_pushed": {
+   "Domino_Teal": {
+    "max_disp_m": 1.0342,
+    "final_rot_deg": 90.0,
+    "moved": true
+   },
+   "Domino_Wood1": {
+    "max_disp_m": 1.7255,
+    "final_rot_deg": 90.0,
+    "moved": true
+   },
+   "Domino_Wood2": {
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Purple": {
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Back1": {
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Back2": {
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Vase_Right": {
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Domino_Purple.001": {
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0,
+    "moved": false
+   }
+  }
+ },
+ "ball_drop_stack_collapse__factual": {
+  "original_scene": {
+   "Ball": {
+    "max_disp_m": 5.262,
+    "final_rot_deg": 142.47,
+    "moved": true
+   },
+   "Block_0_0": {
+    "max_disp_m": 0.0598,
+    "final_rot_deg": 0.24,
+    "moved": true
+   },
+   "Block_0_1": {
+    "max_disp_m": 0.0353,
+    "final_rot_deg": 1.09,
+    "moved": false
+   },
+   "Block_1_0": {
+    "max_disp_m": 0.1532,
+    "final_rot_deg": 0.24,
+    "moved": true
+   },
+   "Block_1_1": {
+    "max_disp_m": 0.1551,
+    "final_rot_deg": 0.41,
+    "moved": true
+   },
+   "Block_2_0": {
+    "max_disp_m": 0.2444,
+    "final_rot_deg": 0.5,
+    "moved": true
+   },
+   "Block_2_1": {
+    "max_disp_m": 0.269,
+    "final_rot_deg": 0.67,
+    "moved": true
+   },
+   "Block_3_0": {
+    "max_disp_m": 0.443,
+    "final_rot_deg": 3.09,
+    "moved": true
+   },
+   "Block_3_1": {
+    "max_disp_m": 0.5088,
+    "final_rot_deg": 2.97,
+    "moved": true
+   },
+   "Block_4_0": {
+    "max_disp_m": 3.3706,
+    "final_rot_deg": 90.36,
+    "moved": true
+   },
+   "Block_4_1": {
+    "max_disp_m": 1.7709,
+    "final_rot_deg": 19.53,
+    "moved": true
+   },
+   "Block_5_0": {
+    "max_disp_m": 5.3243,
+    "final_rot_deg": 180.0,
+    "moved": true
+   },
+   "Block_5_1": {
+    "max_disp_m": 9.7013,
+    "final_rot_deg": 82.42,
+    "moved": true
+   }
+  },
+  "rebuilt_no_force": {
+   "Ball": {
+    "max_disp_m": 5.459,
+    "final_rot_deg": 175.4,
+    "moved": true
+   },
+   "Block_0_0": {
+    "max_disp_m": 0.0534,
+    "final_rot_deg": 0.22,
+    "moved": true
+   },
+   "Block_0_1": {
+    "max_disp_m": 0.0175,
+    "final_rot_deg": 0.12,
+    "moved": false
+   },
+   "Block_1_0": {
+    "max_disp_m": 0.1479,
+    "final_rot_deg": 1.04,
+    "moved": true
+   },
+   "Block_1_1": {
+    "max_disp_m": 0.1263,
+    "final_rot_deg": 1.18,
+    "moved": true
+   },
+   "Block_2_0": {
+    "max_disp_m": 0.2309,
+    "final_rot_deg": 0.54,
+    "moved": true
+   },
+   "Block_2_1": {
+    "max_disp_m": 0.2617,
+    "final_rot_deg": 0.49,
+    "moved": true
+   },
+   "Block_3_0": {
+    "max_disp_m": 0.3685,
+    "final_rot_deg": 1.23,
+    "moved": true
+   },
+   "Block_3_1": {
+    "max_disp_m": 0.5377,
+    "final_rot_deg": 2.25,
+    "moved": true
+   },
+   "Block_4_0": {
+    "max_disp_m": 4.6923,
+    "final_rot_deg": 90.28,
+    "moved": true
+   },
+   "Block_4_1": {
+    "max_disp_m": 4.6761,
+    "final_rot_deg": 180.0,
+    "moved": true
+   },
+   "Block_5_0": {
+    "max_disp_m": 7.3851,
+    "final_rot_deg": 92.62,
+    "moved": true
+   },
+   "Block_5_1": {
+    "max_disp_m": 10.6932,
+    "final_rot_deg": 180.0,
+    "moved": true
+   }
+  }
+ },
+ "ball_drop_stack_collapse__delete__edit_007__cf": {
+  "original_scene": {
+   "Ball": {
+    "max_disp_m": 9.6737,
+    "final_rot_deg": 66.57,
+    "moved": true
+   },
+   "Block_0_0": {
+    "max_disp_m": 0.1644,
+    "final_rot_deg": 1.25,
+    "moved": true
+   },
+   "Block_0_1": {
+    "max_disp_m": 0.1099,
+    "final_rot_deg": 0.39,
+    "moved": true
+   },
+   "Block_1_0": {
+    "max_disp_m": 1.3593,
+    "final_rot_deg": 16.37,
+    "moved": true
+   },
+   "Block_1_1": {
+    "max_disp_m": 1.8853,
+    "final_rot_deg": 5.04,
+    "moved": true
+   },
+   "Block_2_0": {
+    "max_disp_m": 3.4951,
+    "final_rot_deg": 26.11,
+    "moved": true
+   },
+   "Block_3_0": {
+    "max_disp_m": 6.4151,
+    "final_rot_deg": 7.87,
+    "moved": true
+   },
+   "Block_3_1": {
+    "max_disp_m": 8.1137,
+    "final_rot_deg": 14.1,
+    "moved": true
+   },
+   "Block_4_0": {
+    "max_disp_m": 2.775,
+    "final_rot_deg": 17.63,
+    "moved": true
+   },
+   "Block_4_1": {
+    "max_disp_m": 1.2724,
+    "final_rot_deg": 14.68,
+    "moved": true
+   },
+   "Block_5_0": {
+    "max_disp_m": 3.2378,
+    "final_rot_deg": 149.94,
+    "moved": true
+   },
+   "Block_5_1": {
+    "max_disp_m": 3.6853,
+    "final_rot_deg": 180.0,
+    "moved": true
+   }
+  },
+  "rebuilt_no_force": {
+   "Ball": {
+    "max_disp_m": 9.8054,
+    "final_rot_deg": 111.62,
+    "moved": true
+   },
+   "Block_0_0": {
+    "max_disp_m": 0.0505,
+    "final_rot_deg": 0.33,
+    "moved": true
+   },
+   "Block_0_1": {
+    "max_disp_m": 0.0999,
+    "final_rot_deg": 0.32,
+    "moved": true
+   },
+   "Block_1_0": {
+    "max_disp_m": 1.3822,
+    "final_rot_deg": 14.42,
+    "moved": true
+   },
+   "Block_1_1": {
+    "max_disp_m": 1.1001,
+    "final_rot_deg": 16.8,
+    "moved": true
+   },
+   "Block_2_0": {
+    "max_disp_m": 3.6359,
+    "final_rot_deg": 10.01,
+    "moved": true
+   },
+   "Block_3_0": {
+    "max_disp_m": 6.3885,
+    "final_rot_deg": 15.79,
+    "moved": true
+   },
+   "Block_3_1": {
+    "max_disp_m": 7.0397,
+    "final_rot_deg": 15.12,
+    "moved": true
+   },
+   "Block_4_0": {
+    "max_disp_m": 3.1965,
+    "final_rot_deg": 1.22,
+    "moved": true
+   },
+   "Block_4_1": {
+    "max_disp_m": 3.4649,
+    "final_rot_deg": 91.53,
+    "moved": true
+   },
+   "Block_5_0": {
+    "max_disp_m": 2.7103,
+    "final_rot_deg": 183.45,
+    "moved": true
+   },
+   "Block_5_1": {
+    "max_disp_m": 2.7817,
+    "final_rot_deg": 179.25,
+    "moved": true
+   }
+  }
+ },
+ "ball_drop_stack_collapse__move__edit_004_obj01__cf": {
+  "original_scene": {
+   "Ball": {
+    "max_disp_m": 5.3459,
+    "final_rot_deg": 69.71,
+    "moved": true
+   },
+   "Block_0_0": {
+    "max_disp_m": 0.0115,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Block_0_1": {
+    "max_disp_m": 0.0109,
+    "final_rot_deg": 0.04,
+    "moved": false
+   },
+   "Block_1_0": {
+    "max_disp_m": 0.029,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Block_1_1": {
+    "max_disp_m": 0.0379,
+    "final_rot_deg": 2.19,
+    "moved": false
+   },
+   "Block_2_0": {
+    "max_disp_m": 0.072,
+    "final_rot_deg": 3.23,
+    "moved": true
+   },
+   "Block_2_1": {
+    "max_disp_m": 0.0882,
+    "final_rot_deg": 4.7,
+    "moved": true
+   },
+   "Block_3_0": {
+    "max_disp_m": 0.0898,
+    "final_rot_deg": 3.29,
+    "moved": true
+   },
+   "Block_3_1": {
+    "max_disp_m": 0.1502,
+    "final_rot_deg": 3.92,
+    "moved": true
+   },
+   "Block_4_0": {
+    "max_disp_m": 0.2835,
+    "final_rot_deg": 22.79,
+    "moved": true
+   },
+   "Block_4_1": {
+    "max_disp_m": 0.2777,
+    "final_rot_deg": 22.39,
+    "moved": true
+   },
+   "Block_5_0": {
+    "max_disp_m": 0.4272,
+    "final_rot_deg": 41.34,
+    "moved": true
+   },
+   "Block_5_1": {
+    "max_disp_m": 0.2522,
+    "final_rot_deg": 42.21,
+    "moved": true
+   }
+  },
+  "rebuilt_no_force": {
+   "Ball": {
+    "max_disp_m": 5.409,
+    "final_rot_deg": 54.62,
+    "moved": true
+   },
+   "Block_0_0": {
+    "max_disp_m": 0.0135,
+    "final_rot_deg": 0.04,
+    "moved": false
+   },
+   "Block_0_1": {
+    "max_disp_m": 0.0237,
+    "final_rot_deg": 1.23,
+    "moved": false
+   },
+   "Block_1_0": {
+    "max_disp_m": 0.0322,
+    "final_rot_deg": 0.0,
+    "moved": false
+   },
+   "Block_1_1": {
+    "max_disp_m": 0.04,
+    "final_rot_deg": 2.13,
+    "moved": false
+   },
+   "Block_2_0": {
+    "max_disp_m": 0.0812,
+    "final_rot_deg": 4.38,
+    "moved": true
+   },
+   "Block_2_1": {
+    "max_disp_m": 0.0867,
+    "final_rot_deg": 5.22,
+    "moved": true
+   },
+   "Block_3_0": {
+    "max_disp_m": 0.0886,
+    "final_rot_deg": 4.96,
+    "moved": true
+   },
+   "Block_3_1": {
+    "max_disp_m": 0.1524,
+    "final_rot_deg": 3.94,
+    "moved": true
+   },
+   "Block_4_0": {
+    "max_disp_m": 0.3125,
+    "final_rot_deg": 27.24,
+    "moved": true
+   },
+   "Block_4_1": {
+    "max_disp_m": 0.265,
+    "final_rot_deg": 26.04,
+    "moved": true
+   },
+   "Block_5_0": {
+    "max_disp_m": 0.4741,
+    "final_rot_deg": 48.48,
+    "moved": true
+   },
+   "Block_5_1": {
+    "max_disp_m": 0.2601,
+    "final_rot_deg": 45.18,
+    "moved": true
+   }
+  }
+ },
+ "simple_platform_collapse__factual": {
+  "original_scene": {
+   "Tower_Base": {
+    "max_disp_m": 3.2109,
+    "final_rot_deg": 92.21,
+    "moved": true
+   },
+   "Heavy_Top_Block": {
+    "max_disp_m": 4.0461,
+    "final_rot_deg": 31.3,
+    "moved": true
+   },
+   "Target_Pillar": {
+    "max_disp_m": 2.4257,
+    "final_rot_deg": 93.39,
+    "moved": true
+   }
+  },
+  "rebuilt_no_force": {
+   "Tower_Base": {
+    "max_disp_m": 0.0746,
+    "final_rot_deg": 5.95,
+    "moved": true
+   },
+   "Heavy_Top_Block": {
+    "max_disp_m": 0.5061,
+    "final_rot_deg": 13.32,
+    "moved": true
+   },
+   "Target_Pillar": {
+    "max_disp_m": 0.1455,
+    "final_rot_deg": 16.14,
+    "moved": true
+   }
+  }
+ },
+ "simple_platform_collapse__delete__edit_002__cf": {
+  "original_scene": {
+   "Tower_Base": {
+    "max_disp_m": 2.9793,
+    "final_rot_deg": 106.33,
+    "moved": true
+   },
+   "Heavy_Top_Block": {
+    "max_disp_m": 5.6629,
+    "final_rot_deg": 180.0,
+    "moved": true
+   }
+  },
+  "rebuilt_no_force": {
+   "Tower_Base": {
+    "max_disp_m": 2.6319,
+    "final_rot_deg": 91.3,
+    "moved": true
+   },
+   "Heavy_Top_Block": {
+    "max_disp_m": 5.5792,
+    "final_rot_deg": 180.0,
+    "moved": true
+   }
+  }
+ },
+ "simple_platform_collapse__scale__edit_0003_obj001__cf": {
+  "original_scene": {
+   "Tower_Base": {
+    "max_disp_m": 0.2343,
+    "final_rot_deg": 13.75,
+    "moved": true
+   },
+   "Heavy_Top_Block": {
+    "max_disp_m": 0.6924,
+    "final_rot_deg": 13.55,
+    "moved": true
+   },
+   "Target_Pillar": {
+    "max_disp_m": 0.0878,
+    "final_rot_deg": 2.56,
+    "moved": true
+   }
+  },
+  "rebuilt_no_force": {
+   "Tower_Base": {
+    "max_disp_m": 0.0933,
+    "final_rot_deg": 5.93,
+    "moved": true
+   },
+   "Heavy_Top_Block": {
+    "max_disp_m": 0.6783,
+    "final_rot_deg": 13.27,
+    "moved": true
+   },
+   "Target_Pillar": {
+    "max_disp_m": 0.1056,
+    "final_rot_deg": 1.71,
+    "moved": true
+   }
+  }
+ },
+ "simple_platform_collapse__scale__edit_0012_obj002__cf": {
+  "original_scene": {
+   "Tower_Base": {
+    "max_disp_m": 0.1107,
+    "final_rot_deg": 22.93,
+    "moved": true
+   },
+   "Heavy_Top_Block": {
+    "max_disp_m": 1.1109,
+    "final_rot_deg": 3.29,
+    "moved": true
+   },
+   "Target_Pillar": {
+    "max_disp_m": 0.0976,
+    "final_rot_deg": 2.11,
+    "moved": true
+   }
+  },
+  "rebuilt_no_force": {
+   "Tower_Base": {
+    "max_disp_m": 0.1332,
+    "final_rot_deg": 27.36,
+    "moved": true
+   },
+   "Heavy_Top_Block": {
+    "max_disp_m": 1.1098,
+    "final_rot_deg": 3.42,
+    "moved": true
+   },
+   "Target_Pillar": {
+    "max_disp_m": 0.0698,
+    "final_rot_deg": 4.36,
+    "moved": true
+   }
+  }
+ }
+}

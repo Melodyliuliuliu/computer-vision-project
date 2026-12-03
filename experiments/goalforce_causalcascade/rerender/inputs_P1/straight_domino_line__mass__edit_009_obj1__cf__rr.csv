@@ -1,0 +1,2 @@
+image,projectile_force_angle,projectile_force_magnitude,projectile_coordx,projectile_coordy,projectile_mass,target_indirect_force_angle,target_indirect_force_magnitude,target_coordx,target_coordy,target_mass,width,height,caption
+straight_domino_line__mass__edit_009_obj1__cf__rr.png,2.9,30.0,194,165,-1,-1.0,-1.0,547,182,4.0,832,480,"A domino collides with another domino, causing a chain reaction."
