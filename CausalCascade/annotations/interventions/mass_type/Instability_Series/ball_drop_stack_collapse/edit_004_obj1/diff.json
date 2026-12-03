@@ -1,7 +1,0 @@
-[
-  {
-    "op": "replace",
-    "path": "/objects/Ball/rigid_body/mass",
-    "value": 1.113446666183
-  }
-]

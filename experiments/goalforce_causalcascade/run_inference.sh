@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run Goal Force on all 35 CausalCascade inputs.
+# Run Goal Force on the 35 re-rendered CausalCascade inputs (rerender/inputs_P1).
 # Run from the goal-force/ directory (same place as its own inference_goal_force.sh):
 #   cd goal-force
 #   bash ../experiments/goalforce_causalcascade/run_inference.sh
@@ -13,8 +13,8 @@ DEVICE_ID=${DEVICE_ID:-0}
 WORLD_SIZE=${WORLD_SIZE:-1}
 SEED=${SEED:-5}
 MODEL_CKPT_PATH=${MODEL_CKPT_PATH:-"checkpoints/goal_force/step-3000.safetensors"}
-# Another force setting: INPUTS=inputs_f100 bash ../experiments/goalforce_causalcascade/run_inference.sh
-INPUTS=${INPUTS:-inputs}
+# Subset: LIST=../experiments/goalforce_causalcascade/rerender/inputs_P1/batch1_csvs.txt bash ...
+INPUTS=${INPUTS:-rerender/inputs_P1}
 LIST=${LIST:-"../experiments/goalforce_causalcascade/${INPUTS}/all_csvs.txt"}
 
 mapfile -t EXAMPLE_PATHS < <(grep -v '^$' "$LIST")

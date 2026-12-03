@@ -1,4 +1,0 @@
-../experiments/goalforce_causalcascade/inputs_P1/straight_domino_line__factual__P1.csv
-../experiments/goalforce_causalcascade/inputs_P1/straight_domino_line__delete__edit_001__cf__P1.csv
-../experiments/goalforce_causalcascade/inputs_P1/straight_domino_line__mass__edit_022_obj3__factual__P1.csv
-../experiments/goalforce_causalcascade/inputs_P1/straight_domino_line__mass__edit_022_obj3__cf__P1.csv
