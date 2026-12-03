@@ -1,0 +1,12 @@
+{
+ "var": "grid_velocity",
+ "task": "reg",
+ "validated": false,
+ "recommended": false,
+ "reason": "no candidate site beats L0, shuffled labels and geometry-only by 0.05 while beating L0 in >= n_scenes-1 held-out scenes",
+ "best_candidate": "hi.L32@s15",
+ "best_mean_fold_r2": 0.09523959147441306,
+ "geometry_only_r2": -0.10085877855023637,
+ "best_gain_over_controls": 0.0938752548329582,
+ "loso_selected_r2": -0.3074195846602328
+}

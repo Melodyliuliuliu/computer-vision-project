@@ -1,0 +1,61 @@
+{
+ "var": "grid_speed",
+ "task": "reg",
+ "label_columns": [
+  "log_speed"
+ ],
+ "key": "hi.L32@s20",
+ "expert": "hi",
+ "site": "L32",
+ "layer": 32,
+ "step": 20,
+ "timestep": 884.0,
+ "pooling": "grid",
+ "rank": 1,
+ "hparam": 10000.0,
+ "pooled_r2": 0.8196744258960602,
+ "shuffled_pooled_r2": -0.009588125642808384,
+ "mean_fold_r2": 0.7872347456314808,
+ "margin_over_L0": 0.7258005336142413,
+ "ranked_by": "margin",
+ "candidate_experts": [
+  "hi"
+ ],
+ "validated": true,
+ "controls": {
+  "geometry_only": -0.08058744069350185,
+  "shuffled_fold_mean": -0.04147083412298278,
+  "L0_same_step_clipped": 0.06143421201723942
+ },
+ "gain_over_controls": 0.7258005336142413,
+ "scenes_beating_L0": "4/4",
+ "best_margin_key": "hi.L36@s20",
+ "best_margin": 0.7411182029349184,
+ "fold_scores": {
+  "Domino_Series/l_turn_domino_obstacle_course": 0.840257903838181,
+  "Domino_Series/straight_domino_line": 0.8462497874863351,
+  "Instability_Series/ball_drop_stack_collapse": 0.6990008847141065,
+  "Instability_Series/simple_platform_collapse": 0.7634304064873003
+ },
+ "loso_selected_r2": 0.7827556014710492,
+ "loso_selected_margin": 0.7213213894538099,
+ "loso_picks": {
+  "Domino_Series/l_turn_domino_obstacle_course": "hi.L36@s20",
+  "Domino_Series/straight_domino_line": "hi.L36@s20",
+  "Instability_Series/ball_drop_stack_collapse": "hi.L32@s20",
+  "Instability_Series/simple_platform_collapse": "hi.L36@s20"
+ },
+ "hook": "forward PRE-hook on pipe.dit.blocks[32] (residual stream entering the block, after the ControlNet residual of the previous block)",
+ "patch": "h_patched = h_orig + (h_cf - h_orig) @ U @ U.T, per token, at the same tokens and denoising step; random control: replace U by random_U[i]",
+ "n_samples": 15000,
+ "pair_check": {
+  "n_pairs": 21,
+  "corr_heldout": 0.9461588617195971,
+  "sign_agree_heldout": 1.0,
+  "corr_insample": 0.9708317055668221,
+  "median_U_frac": 1.0000000271471374,
+  "median_rand_frac": 0.0003784039642249813
+ },
+ "recommended": true,
+ "recommend_rule": "validated, >= 10 aligned factual/cf pairs and corr(d_label, held-out d_readout) >= 0.5"
+}

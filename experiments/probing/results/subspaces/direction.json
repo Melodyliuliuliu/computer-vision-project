@@ -1,0 +1,62 @@
+{
+ "var": "direction",
+ "task": "dir",
+ "label_columns": [
+  "dir_cos",
+  "dir_sin"
+ ],
+ "key": "hi.L12@s20",
+ "expert": "hi",
+ "site": "L12",
+ "layer": 12,
+ "step": 20,
+ "timestep": 884.0,
+ "pooling": "obj",
+ "rank": 2,
+ "hparam": 10000.0,
+ "pooled_cos_sim": 0.6492287600046216,
+ "shuffled_pooled_cos_sim": 0.602658993700738,
+ "mean_fold_cos_sim": 0.6863602525669082,
+ "margin_over_L0": 0.09066864898400417,
+ "ranked_by": "margin",
+ "candidate_experts": [
+  "hi"
+ ],
+ "validated": true,
+ "controls": {
+  "geometry_only": 0.6139781709344118,
+  "shuffled_fold_mean": 0.56031279864409,
+  "L0_same_step_clipped": 0.5956916035829041
+ },
+ "gain_over_controls": 0.07238208163249649,
+ "scenes_beating_L0": "4/4",
+ "best_margin_key": "hi.L32@s20",
+ "best_margin": 0.11619259724734843,
+ "fold_scores": {
+  "Domino_Series/l_turn_domino_obstacle_course": 0.555197942361792,
+  "Domino_Series/straight_domino_line": 0.78086623355904,
+  "Instability_Series/ball_drop_stack_collapse": 0.6871188958480487,
+  "Instability_Series/simple_platform_collapse": 0.7222579384987521
+ },
+ "loso_selected_cos_sim": 0.6955740985431654,
+ "loso_selected_margin": 0.09988249496026144,
+ "loso_picks": {
+  "Domino_Series/l_turn_domino_obstacle_course": "hi.L36@s20",
+  "Domino_Series/straight_domino_line": "hi.L32@s20",
+  "Instability_Series/ball_drop_stack_collapse": "hi.L32@s20",
+  "Instability_Series/simple_platform_collapse": "hi.L36@s20"
+ },
+ "hook": "forward PRE-hook on pipe.dit.blocks[12] (residual stream entering the block, after the ControlNet residual of the previous block)",
+ "patch": "h_patched = h_orig + (h_cf - h_orig) @ U @ U.T, per token, at the same tokens and denoising step; random control: replace U by random_U[i]",
+ "n_samples": 809,
+ "pair_check": {
+  "n_pairs": 18,
+  "corr_heldout": 0.09833333245248338,
+  "sign_agree_heldout": 0.6666666666666666,
+  "corr_insample": 0.8193647837431953,
+  "median_U_frac": 0.9999999974221419,
+  "median_rand_frac": -0.0008909224454338525
+ },
+ "recommended": false,
+ "recommend_rule": "validated, >= 10 aligned factual/cf pairs and corr(d_label, held-out d_readout) >= 0.5"
+}

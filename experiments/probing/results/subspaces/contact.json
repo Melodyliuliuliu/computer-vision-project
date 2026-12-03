@@ -1,0 +1,59 @@
+{
+ "var": "contact",
+ "task": "clf",
+ "label_columns": [
+  "contact_k"
+ ],
+ "key": "hi.L28@s10",
+ "expert": "hi",
+ "site": "L28",
+ "layer": 28,
+ "step": 10,
+ "timestep": 952.0,
+ "pooling": "obj",
+ "rank": 1,
+ "hparam": 0.001,
+ "pooled_auc": 0.9168326868709867,
+ "shuffled_pooled_auc": 0.6818610164683007,
+ "mean_fold_auc": 0.9299471387041572,
+ "margin_over_L0": 0.29412024513136725,
+ "ranked_by": "margin",
+ "candidate_experts": [
+  "hi"
+ ],
+ "validated": true,
+ "controls": {
+  "geometry_only": 0.7062417744596998,
+  "shuffled_fold_mean": 0.7744651696999325,
+  "L0_same_step_clipped": 0.63582689357279
+ },
+ "gain_over_controls": 0.15548196900422473,
+ "scenes_beating_L0": "3/3",
+ "best_margin_key": "hi.L36@s5",
+ "best_margin": 0.3021421742233716,
+ "fold_scores": {
+  "Domino_Series/l_turn_domino_obstacle_course": 0.8954379232191771,
+  "Domino_Series/straight_domino_line": 0.9385389221556886,
+  "Instability_Series/ball_drop_stack_collapse": 0.9558645707376058
+ },
+ "loso_selected_auc": 0.8986882485398736,
+ "loso_selected_margin": 0.26836988647319676,
+ "loso_picks": {
+  "Domino_Series/l_turn_domino_obstacle_course": "hi.L36@s5",
+  "Domino_Series/straight_domino_line": "hi.L28@s10",
+  "Instability_Series/ball_drop_stack_collapse": "hi.L32@s5"
+ },
+ "hook": "forward PRE-hook on pipe.dit.blocks[28] (residual stream entering the block, after the ControlNet residual of the previous block)",
+ "patch": "h_patched = h_orig + (h_cf - h_orig) @ U @ U.T, per token, at the same tokens and denoising step; random control: replace U by random_U[i]",
+ "n_samples": 4060,
+ "pair_check": {
+  "n_pairs": 21,
+  "corr_heldout": 0.21498828759751237,
+  "sign_agree_heldout": 0.23809523809523808,
+  "corr_insample": 0.32025379682082433,
+  "median_U_frac": 1.0000000135770652,
+  "median_rand_frac": -0.000973718600269786
+ },
+ "recommended": false,
+ "recommend_rule": "validated, >= 10 aligned factual/cf pairs and corr(d_label, held-out d_readout) >= 0.5"
+}
