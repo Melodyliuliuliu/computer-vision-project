@@ -126,6 +126,10 @@ LIST=../experiments/goalforce_causalcascade/rerender/inputs_P1/all_csvs.txt \
   bash ../experiments/goalforce_causalcascade/run_inference.sh
 ```
 
+`inputs_P1/batch1_csvs.txt` lists the 15 non-mass generations (4 factual + 11
+delete/move/scale counterfactuals), with the straight-domino factual first as a pilot.
+`batch2_csvs.txt` lists the 20 mass-pair generations.
+
 ## Caveats
 
 - The reference videos in `manifest.csv` are still CausalCascade's. They start from the
