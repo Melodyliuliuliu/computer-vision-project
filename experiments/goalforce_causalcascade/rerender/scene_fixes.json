@@ -1,0 +1,997 @@
+{
+ "l_turn_domino_obstacle_course__factual": [
+  {
+   "object": "Domino_1",
+   "change": "stood upright",
+   "before_loc_rot": [
+    [
+     -2.86,
+     0.0,
+     0.85
+    ],
+    [
+     0.0,
+     0.5236,
+     0.0
+    ]
+   ]
+  },
+  {
+   "object": "Domino_5",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Domino_6",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Domino_7",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Final_Target_Sphere",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Final_Target_Sphere",
+   "change": "sphere collider"
+  },
+  {
+   "object": "Domino_1",
+   "change": "snapped to floor",
+   "gap_m": -0.05
+  },
+  {
+   "object": "Domino_2",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_3",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_4_Corner",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_5",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_6",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_7",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Final_Target_Sphere",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Detail_Cylinder_1",
+   "change": "snapped to floor",
+   "gap_m": -0.01
+  },
+  {
+   "object": "Detail_Cone_1",
+   "change": "snapped to floor",
+   "gap_m": 0.03
+  },
+  {
+   "key_light": {
+    "dir_to_light": [
+     -0.642,
+     0.582,
+     0.5
+    ],
+    "strength": 3.0,
+    "angle_deg": 6.0,
+    "backlight_score": -0.04,
+    "relative_energy": 0.4,
+    "hdri_top0.1pct_energy_share": 0.073
+   }
+  }
+ ],
+ "l_turn_domino_obstacle_course__delete__edit_091__cf": [
+  {
+   "object": "Domino_1",
+   "change": "stood upright",
+   "before_loc_rot": [
+    [
+     -2.86,
+     0.0,
+     0.85
+    ],
+    [
+     0.0,
+     0.5236,
+     0.0
+    ]
+   ]
+  },
+  {
+   "object": "Domino_5",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Domino_6",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Domino_7",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Final_Target_Sphere",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Final_Target_Sphere",
+   "change": "sphere collider"
+  },
+  {
+   "object": "Domino_1",
+   "change": "snapped to floor",
+   "gap_m": -0.05
+  },
+  {
+   "object": "Domino_2",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_4_Corner",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_5",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_6",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_7",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Final_Target_Sphere",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Detail_Cylinder_1",
+   "change": "snapped to floor",
+   "gap_m": -0.01
+  },
+  {
+   "object": "Detail_Cone_1",
+   "change": "snapped to floor",
+   "gap_m": 0.03
+  },
+  {
+   "key_light": {
+    "dir_to_light": [
+     -0.642,
+     0.582,
+     0.5
+    ],
+    "strength": 3.0,
+    "angle_deg": 6.0,
+    "backlight_score": -0.04,
+    "relative_energy": 0.4,
+    "hdri_top0.1pct_energy_share": 0.073
+   }
+  }
+ ],
+ "l_turn_domino_obstacle_course__move__edit_018_obj04__cf": [
+  {
+   "object": "Domino_1",
+   "change": "stood upright",
+   "before_loc_rot": [
+    [
+     -2.86,
+     0.0,
+     0.85
+    ],
+    [
+     0.0,
+     0.5236,
+     0.0
+    ]
+   ]
+  },
+  {
+   "object": "Domino_5",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Domino_6",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Domino_7",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Final_Target_Sphere",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Final_Target_Sphere",
+   "change": "sphere collider"
+  },
+  {
+   "object": "Domino_1",
+   "change": "snapped to floor",
+   "gap_m": -0.05
+  },
+  {
+   "object": "Domino_2",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_3",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_4_Corner",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_5",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_6",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_7",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Final_Target_Sphere",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Detail_Cylinder_1",
+   "change": "snapped to floor",
+   "gap_m": -0.01
+  },
+  {
+   "object": "Detail_Cone_1",
+   "change": "snapped to floor",
+   "gap_m": 0.03
+  },
+  {
+   "key_light": {
+    "dir_to_light": [
+     -0.642,
+     0.582,
+     0.5
+    ],
+    "strength": 3.0,
+    "angle_deg": 6.0,
+    "backlight_score": -0.04,
+    "relative_energy": 0.4,
+    "hdri_top0.1pct_energy_share": 0.073
+   }
+  }
+ ],
+ "l_turn_domino_obstacle_course__scale__edit_0020_obj003__cf": [
+  {
+   "object": "Domino_1",
+   "change": "stood upright",
+   "before_loc_rot": [
+    [
+     -2.86,
+     0.0,
+     0.85
+    ],
+    [
+     0.0,
+     0.5236,
+     0.0
+    ]
+   ]
+  },
+  {
+   "object": "Domino_5",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Domino_6",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Domino_7",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Final_Target_Sphere",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Final_Target_Sphere",
+   "change": "sphere collider"
+  },
+  {
+   "object": "Domino_1",
+   "change": "snapped to floor",
+   "gap_m": -0.05
+  },
+  {
+   "object": "Domino_2",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_3",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_4_Corner",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_5",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_6",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_7",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Final_Target_Sphere",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Detail_Cylinder_1",
+   "change": "snapped to floor",
+   "gap_m": -0.01
+  },
+  {
+   "object": "Detail_Cone_1",
+   "change": "snapped to floor",
+   "gap_m": 0.03
+  },
+  {
+   "key_light": {
+    "dir_to_light": [
+     -0.642,
+     0.582,
+     0.5
+    ],
+    "strength": 3.0,
+    "angle_deg": 6.0,
+    "backlight_score": -0.04,
+    "relative_energy": 0.4,
+    "hdri_top0.1pct_energy_share": 0.073
+   }
+  }
+ ],
+ "l_turn_domino_obstacle_course__scale__edit_0024_obj004__cf": [
+  {
+   "object": "Domino_1",
+   "change": "stood upright",
+   "before_loc_rot": [
+    [
+     -2.86,
+     0.0,
+     0.85
+    ],
+    [
+     0.0,
+     0.5236,
+     0.0
+    ]
+   ]
+  },
+  {
+   "object": "Domino_5",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Domino_6",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Domino_7",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Final_Target_Sphere",
+   "change": "moved",
+   "delta_m": [
+    0.0,
+    -0.1,
+    0.0
+   ]
+  },
+  {
+   "object": "Final_Target_Sphere",
+   "change": "sphere collider"
+  },
+  {
+   "object": "Domino_1",
+   "change": "snapped to floor",
+   "gap_m": -0.05
+  },
+  {
+   "object": "Domino_2",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_3",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_4_Corner",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_5",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_6",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_7",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Final_Target_Sphere",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Detail_Cylinder_1",
+   "change": "snapped to floor",
+   "gap_m": -0.01
+  },
+  {
+   "object": "Detail_Cone_1",
+   "change": "snapped to floor",
+   "gap_m": 0.03
+  },
+  {
+   "key_light": {
+    "dir_to_light": [
+     -0.642,
+     0.582,
+     0.5
+    ],
+    "strength": 3.0,
+    "angle_deg": 6.0,
+    "backlight_score": -0.04,
+    "relative_energy": 0.4,
+    "hdri_top0.1pct_energy_share": 0.073
+   }
+  }
+ ],
+ "straight_domino_line__factual": [
+  {
+   "object": "Domino_Teal",
+   "change": "stood upright",
+   "before_loc_rot": [
+    [
+     -2.5,
+     0.0,
+     0.9079
+    ],
+    [
+     0.0,
+     0.5236,
+     0.0
+    ]
+   ]
+  },
+  {
+   "object": "Domino_Teal",
+   "change": "snapped to floor",
+   "gap_m": 0.0079
+  },
+  {
+   "object": "Domino_Wood1",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_Wood2",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_Purple",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Vase_Back1",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Vase_Back2",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Vase_Right",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_Purple.001",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "key_light": {
+    "dir_to_light": [
+     0.561,
+     0.201,
+     0.803
+    ],
+    "strength": 3.0,
+    "angle_deg": 6.0,
+    "backlight_score": 0.56,
+    "relative_energy": 0.34,
+    "hdri_top0.1pct_energy_share": 0.096
+   }
+  }
+ ],
+ "straight_domino_line__delete__edit_001__cf": [
+  {
+   "object": "Domino_Teal",
+   "change": "stood upright",
+   "before_loc_rot": [
+    [
+     -2.5,
+     0.0,
+     0.9079
+    ],
+    [
+     0.0,
+     0.5236,
+     0.0
+    ]
+   ]
+  },
+  {
+   "object": "Domino_Teal",
+   "change": "snapped to floor",
+   "gap_m": 0.0079
+  },
+  {
+   "object": "Domino_Wood1",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_Wood2",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Vase_Back1",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Vase_Back2",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Vase_Right",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_Purple.001",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "key_light": {
+    "dir_to_light": [
+     0.561,
+     0.201,
+     0.803
+    ],
+    "strength": 3.0,
+    "angle_deg": 6.0,
+    "backlight_score": 0.56,
+    "relative_energy": 0.34,
+    "hdri_top0.1pct_energy_share": 0.096
+   }
+  }
+ ],
+ "straight_domino_line__move__edit_012_obj03__cf": [
+  {
+   "object": "Domino_Teal",
+   "change": "stood upright",
+   "before_loc_rot": [
+    [
+     -2.5,
+     0.0,
+     0.9079
+    ],
+    [
+     0.0,
+     0.5236,
+     0.0
+    ]
+   ]
+  },
+  {
+   "object": "Domino_Teal",
+   "change": "snapped to floor",
+   "gap_m": 0.0079
+  },
+  {
+   "object": "Domino_Wood1",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_Wood2",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_Purple",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Vase_Back1",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Vase_Back2",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Vase_Right",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "object": "Domino_Purple.001",
+   "change": "snapped to floor",
+   "gap_m": 0.05
+  },
+  {
+   "key_light": {
+    "dir_to_light": [
+     0.561,
+     0.201,
+     0.803
+    ],
+    "strength": 3.0,
+    "angle_deg": 6.0,
+    "backlight_score": 0.56,
+    "relative_energy": 0.34,
+    "hdri_top0.1pct_energy_share": 0.096
+   }
+  }
+ ],
+ "ball_drop_stack_collapse__factual": [
+  {
+   "key_light": "skipped (scene has its own lights)"
+  }
+ ],
+ "ball_drop_stack_collapse__delete__edit_007__cf": [
+  {
+   "key_light": "skipped (scene has its own lights)"
+  }
+ ],
+ "ball_drop_stack_collapse__move__edit_004_obj01__cf": [
+  {
+   "key_light": "skipped (scene has its own lights)"
+  }
+ ],
+ "simple_platform_collapse__factual": [
+  {
+   "object": "Detail_Decor_0",
+   "change": "snapped to floor",
+   "gap_m": 0.1
+  },
+  {
+   "object": "Detail_Decor_1",
+   "change": "snapped to floor",
+   "gap_m": 0.02
+  },
+  {
+   "object": "Detail_Decor_2",
+   "change": "snapped to floor",
+   "gap_m": 0.06
+  },
+  {
+   "object": "Detail_Decor_3",
+   "change": "snapped to floor",
+   "gap_m": 0.02
+  },
+  {
+   "object": "Detail_Decor_4",
+   "change": "snapped to floor",
+   "gap_m": -0.01
+  },
+  {
+   "key_light": {
+    "dir_to_light": [
+     -0.539,
+     0.595,
+     0.596
+    ],
+    "strength": 3.0,
+    "angle_deg": 6.0,
+    "backlight_score": 0.98,
+    "relative_energy": 0.42,
+    "hdri_top0.1pct_energy_share": 0.096
+   }
+  }
+ ],
+ "simple_platform_collapse__delete__edit_002__cf": [
+  {
+   "object": "Detail_Decor_0",
+   "change": "snapped to floor",
+   "gap_m": 0.1
+  },
+  {
+   "object": "Detail_Decor_1",
+   "change": "snapped to floor",
+   "gap_m": 0.02
+  },
+  {
+   "object": "Detail_Decor_2",
+   "change": "snapped to floor",
+   "gap_m": 0.06
+  },
+  {
+   "object": "Detail_Decor_3",
+   "change": "snapped to floor",
+   "gap_m": 0.02
+  },
+  {
+   "object": "Detail_Decor_4",
+   "change": "snapped to floor",
+   "gap_m": -0.01
+  },
+  {
+   "key_light": {
+    "dir_to_light": [
+     -0.539,
+     0.595,
+     0.596
+    ],
+    "strength": 3.0,
+    "angle_deg": 6.0,
+    "backlight_score": 0.98,
+    "relative_energy": 0.42,
+    "hdri_top0.1pct_energy_share": 0.096
+   }
+  }
+ ],
+ "simple_platform_collapse__scale__edit_0003_obj001__cf": [
+  {
+   "object": "Detail_Decor_0",
+   "change": "snapped to floor",
+   "gap_m": 0.1
+  },
+  {
+   "object": "Detail_Decor_1",
+   "change": "snapped to floor",
+   "gap_m": 0.02
+  },
+  {
+   "object": "Detail_Decor_2",
+   "change": "snapped to floor",
+   "gap_m": 0.06
+  },
+  {
+   "object": "Detail_Decor_3",
+   "change": "snapped to floor",
+   "gap_m": 0.02
+  },
+  {
+   "object": "Detail_Decor_4",
+   "change": "snapped to floor",
+   "gap_m": -0.01
+  },
+  {
+   "key_light": {
+    "dir_to_light": [
+     -0.539,
+     0.595,
+     0.596
+    ],
+    "strength": 3.0,
+    "angle_deg": 6.0,
+    "backlight_score": 0.98,
+    "relative_energy": 0.42,
+    "hdri_top0.1pct_energy_share": 0.096
+   }
+  }
+ ],
+ "simple_platform_collapse__scale__edit_0012_obj002__cf": [
+  {
+   "object": "Detail_Decor_0",
+   "change": "snapped to floor",
+   "gap_m": 0.1
+  },
+  {
+   "object": "Detail_Decor_1",
+   "change": "snapped to floor",
+   "gap_m": 0.02
+  },
+  {
+   "object": "Detail_Decor_2",
+   "change": "snapped to floor",
+   "gap_m": 0.06
+  },
+  {
+   "object": "Detail_Decor_3",
+   "change": "snapped to floor",
+   "gap_m": 0.02
+  },
+  {
+   "object": "Detail_Decor_4",
+   "change": "snapped to floor",
+   "gap_m": -0.01
+  },
+  {
+   "key_light": {
+    "dir_to_light": [
+     -0.539,
+     0.595,
+     0.596
+    ],
+    "strength": 3.0,
+    "angle_deg": 6.0,
+    "backlight_score": 0.98,
+    "relative_energy": 0.42,
+    "hdri_top0.1pct_energy_share": 0.096
+   }
+  }
+ ]
+}
