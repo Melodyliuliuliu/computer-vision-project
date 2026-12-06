@@ -1,0 +1,2958 @@
+{
+ "scene": "straight_domino_line",
+ "camera": {
+  "source": "exact, from straight_domino_line.blend",
+  "C": [
+   -3.742,
+   -13.847,
+   3.679
+  ],
+  "yaw_deg": 14.15,
+  "pitch_deg": 7.913,
+  "roll_deg": -0.0,
+  "f_px": 1155.56,
+  "hfov_deg": 39.598,
+  "check_vs_blender_max_px": 0.0017
+ },
+ "sizes": {
+  "domino": {
+   "shape": "box",
+   "size": [
+    0.2,
+    0.8,
+    1.8
+   ],
+   "source": "mesh vertices from the .blend",
+   "n_verts": 8
+  },
+  "vase": {
+   "shape": "cyl",
+   "size": [
+    0.5,
+    0.5,
+    1.5
+   ],
+   "source": "mesh vertices from the .blend",
+   "n_verts": 64
+  }
+ },
+ "k2_poke_px_832": 34.3,
+ "layouts": [
+  {
+   "a_x": -3.0,
+   "B": "domino",
+   "cell": "S0",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -2.713,
+     0.0,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.0,
+   "same_depth_gap_m": 0.087,
+   "k2_reach_m": 0.411,
+   "B_depth_vs_A_m": 0.07,
+   "gap_px": -0.0,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 1.0,
+   "B_width_px": 25.0,
+   "earlier_B_x": -2.714,
+   "earlier_gap_px_here": -0.1,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -3.0,
+   "B": "domino",
+   "cell": "B15",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -2.624,
+     1.5,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.7,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.411,
+   "B_depth_vs_A_m": 1.53,
+   "gap_px": -0.0,
+   "band_overlap": 0.9,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.91,
+   "B_width_px": 22.6,
+   "earlier_B_x": -2.626,
+   "earlier_gap_px_here": -0.2,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -3.0,
+   "B": "domino",
+   "cell": "B40",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -2.475,
+     4.0,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 3.2,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.411,
+   "B_depth_vs_A_m": 3.97,
+   "gap_px": -0.0,
+   "band_overlap": 0.73,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.74,
+   "B_width_px": 19.4,
+   "earlier_B_x": -2.478,
+   "earlier_gap_px_here": -0.2,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -3.0,
+   "B": "domino",
+   "cell": "F15",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -2.803,
+     -1.5,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.7,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.411,
+   "B_depth_vs_A_m": -1.39,
+   "gap_px": -0.1,
+   "band_overlap": 0.79,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.8,
+   "B_width_px": 28.1,
+   "earlier_B_x": -2.803,
+   "earlier_gap_px_here": -0.1,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -3.0,
+   "B": "domino",
+   "cell": "F25",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -2.862,
+     -2.5,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 1.7,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.411,
+   "B_depth_vs_A_m": -2.37,
+   "gap_px": -0.0,
+   "band_overlap": 0.65,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.66,
+   "B_width_px": 30.6,
+   "earlier_B_x": -2.862,
+   "earlier_gap_px_here": -0.0,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -3.0,
+   "B": "domino",
+   "cell": "T0",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -2.79,
+     0.0,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.0,
+   "same_depth_gap_m": 0.01,
+   "k2_reach_m": 0.411,
+   "B_depth_vs_A_m": 0.05,
+   "gap_px": -6.3,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.18,
+   "k2_sweep_frac_of_B": 1.0,
+   "B_width_px": 24.6,
+   "earlier_B_x": -2.792,
+   "earlier_gap_px_here": -6.5,
+   "earlier_overlap_here": 0.18
+  },
+  {
+   "a_x": -3.0,
+   "B": "domino",
+   "cell": "O40",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -2.964,
+     4.0,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 3.2,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.411,
+   "B_depth_vs_A_m": 3.85,
+   "gap_px": -31.5,
+   "band_overlap": 0.73,
+   "overlap_frac_of_B": 0.29,
+   "k2_sweep_frac_of_B": 0.29,
+   "B_width_px": 17.8,
+   "earlier_B_x": -2.976,
+   "earlier_gap_px_here": -32.3,
+   "earlier_overlap_here": 0.26
+  },
+  {
+   "a_x": -3.0,
+   "B": "domino",
+   "cell": "CH",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.8,
+     0.0,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.0,
+   "same_depth_gap_m": 1.0,
+   "k2_reach_m": 0.411,
+   "B_depth_vs_A_m": 0.29,
+   "gap_px": 73.1,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.0,
+   "B_width_px": 29.8,
+   "earlier_B_x": -1.8,
+   "earlier_gap_px_here": 73.1,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -3.0,
+   "B": "domino",
+   "cell": "FAR",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -4.568,
+     4.0,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 3.48,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.411,
+   "B_depth_vs_A_m": 3.46,
+   "gap_px": -140.8,
+   "band_overlap": 0.71,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.0,
+   "B_width_px": 17.3,
+   "earlier_B_x": -4.568,
+   "earlier_gap_px_here": -140.8,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -3.0,
+   "B": "vase",
+   "cell": "S0",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     -2.587,
+     0.0,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.0,
+   "same_depth_gap_m": 0.063,
+   "k2_reach_m": 0.411,
+   "B_depth_vs_A_m": 0.12,
+   "gap_px": -0.0,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.84,
+   "B_width_px": 41.5,
+   "earlier_B_x": -2.605,
+   "earlier_gap_px_here": -1.5,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -3.0,
+   "B": "vase",
+   "cell": "B15",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     -2.498,
+     1.5,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.85,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.411,
+   "B_depth_vs_A_m": 1.58,
+   "gap_px": -0.1,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.94,
+   "B_width_px": 37.6,
+   "earlier_B_x": -2.516,
+   "earlier_gap_px_here": -1.4,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -3.0,
+   "B": "vase",
+   "cell": "B40",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     -2.349,
+     4.0,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 3.35,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.411,
+   "B_depth_vs_A_m": 4.02,
+   "gap_px": -0.0,
+   "band_overlap": 0.89,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.94,
+   "B_width_px": 32.5,
+   "earlier_B_x": -2.369,
+   "earlier_gap_px_here": -1.4,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -3.0,
+   "B": "vase",
+   "cell": "F15",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     -2.677,
+     -1.5,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.85,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.411,
+   "B_depth_vs_A_m": -1.34,
+   "gap_px": -0.1,
+   "band_overlap": 0.77,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.51,
+   "B_width_px": 46.2,
+   "earlier_B_x": -2.693,
+   "earlier_gap_px_here": -1.6,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -3.0,
+   "B": "vase",
+   "cell": "F25",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     -2.736,
+     -2.5,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 1.85,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.411,
+   "B_depth_vs_A_m": -2.32,
+   "gap_px": -0.0,
+   "band_overlap": 0.6,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.32,
+   "B_width_px": 50.1,
+   "earlier_B_x": -2.752,
+   "earlier_gap_px_here": -1.7,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -3.0,
+   "B": "vase",
+   "cell": "T0",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     -2.64,
+     0.0,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.0,
+   "same_depth_gap_m": 0.01,
+   "k2_reach_m": 0.411,
+   "B_depth_vs_A_m": 0.11,
+   "gap_px": -4.5,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.01,
+   "k2_sweep_frac_of_B": 0.95,
+   "B_width_px": 41.5,
+   "earlier_B_x": -2.658,
+   "earlier_gap_px_here": -6.0,
+   "earlier_overlap_here": 0.02
+  },
+  {
+   "a_x": -3.0,
+   "B": "vase",
+   "cell": "O40",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     -3.012,
+     4.0,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 3.35,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.411,
+   "B_depth_vs_A_m": 3.86,
+   "gap_px": -43.8,
+   "band_overlap": 0.88,
+   "overlap_frac_of_B": 0.29,
+   "k2_sweep_frac_of_B": 0.29,
+   "B_width_px": 33.1,
+   "earlier_B_x": -3.028,
+   "earlier_gap_px_here": -44.9,
+   "earlier_overlap_here": 0.24
+  },
+  {
+   "a_x": -3.0,
+   "B": "vase",
+   "cell": "CH",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     -1.8,
+     0.0,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.0,
+   "same_depth_gap_m": 0.85,
+   "k2_reach_m": 0.411,
+   "B_depth_vs_A_m": 0.31,
+   "gap_px": 64.8,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.0,
+   "B_width_px": 40.6,
+   "earlier_B_x": -1.8,
+   "earlier_gap_px_here": 64.8,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -3.0,
+   "B": "vase",
+   "cell": "FAR",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     -4.689,
+     4.0,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 3.608,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.411,
+   "B_depth_vs_A_m": 3.45,
+   "gap_px": -158.1,
+   "band_overlap": 0.86,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.0,
+   "B_width_px": 34.6,
+   "earlier_B_x": -4.683,
+   "earlier_gap_px_here": -157.7,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -1.0,
+   "B": "domino",
+   "cell": "S0",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -0.558,
+     0.0,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.0,
+   "same_depth_gap_m": 0.242,
+   "k2_reach_m": 0.44,
+   "B_depth_vs_A_m": 0.11,
+   "gap_px": -0.0,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.95,
+   "B_width_px": 35.8,
+   "earlier_B_x": -0.557,
+   "earlier_gap_px_here": 0.1,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -1.0,
+   "B": "domino",
+   "cell": "B15",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -0.25,
+     1.5,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.7,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.44,
+   "B_depth_vs_A_m": 1.62,
+   "gap_px": -0.0,
+   "band_overlap": 0.9,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.91,
+   "B_width_px": 32.3,
+   "earlier_B_x": -0.249,
+   "earlier_gap_px_here": 0.1,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -1.0,
+   "B": "domino",
+   "cell": "B40",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     0.263,
+     4.0,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 3.2,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.44,
+   "B_depth_vs_A_m": 4.15,
+   "gap_px": -0.0,
+   "band_overlap": 0.73,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.73,
+   "B_width_px": 27.8,
+   "earlier_B_x": 0.263,
+   "earlier_gap_px_here": -0.0,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -1.0,
+   "B": "domino",
+   "cell": "F15",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -0.866,
+     -1.5,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.7,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.44,
+   "B_depth_vs_A_m": -1.41,
+   "gap_px": -0.0,
+   "band_overlap": 0.79,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.66,
+   "B_width_px": 40.2,
+   "earlier_B_x": -0.864,
+   "earlier_gap_px_here": 0.1,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -1.0,
+   "B": "domino",
+   "cell": "F25",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.072,
+     -2.5,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 1.7,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.44,
+   "B_depth_vs_A_m": -2.42,
+   "gap_px": -0.1,
+   "band_overlap": 0.65,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.49,
+   "B_width_px": 43.7,
+   "earlier_B_x": -1.069,
+   "earlier_gap_px_here": 0.2,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -1.0,
+   "B": "domino",
+   "cell": "T0",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -0.79,
+     0.0,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.0,
+   "same_depth_gap_m": 0.01,
+   "k2_reach_m": 0.44,
+   "B_depth_vs_A_m": 0.05,
+   "gap_px": -17.7,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.42,
+   "k2_sweep_frac_of_B": 1.0,
+   "B_width_px": 34.7,
+   "earlier_B_x": -0.792,
+   "earlier_gap_px_here": -17.8,
+   "earlier_overlap_here": 0.42
+  },
+  {
+   "a_x": -1.0,
+   "B": "domino",
+   "cell": "O40",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -0.484,
+     4.0,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 3.2,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.44,
+   "B_depth_vs_A_m": 3.97,
+   "gap_px": -45.0,
+   "band_overlap": 0.73,
+   "overlap_frac_of_B": 0.31,
+   "k2_sweep_frac_of_B": 0.31,
+   "B_width_px": 25.6,
+   "earlier_B_x": -0.485,
+   "earlier_gap_px_here": -45.1,
+   "earlier_overlap_here": 0.29
+  },
+  {
+   "a_x": -1.0,
+   "B": "domino",
+   "cell": "CH",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     0.2,
+     0.0,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.0,
+   "same_depth_gap_m": 1.0,
+   "k2_reach_m": 0.44,
+   "B_depth_vs_A_m": 0.29,
+   "gap_px": 56.7,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.0,
+   "B_width_px": 39.2,
+   "earlier_B_x": 0.2,
+   "earlier_gap_px_here": 56.7,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -1.0,
+   "B": "domino",
+   "cell": "FAR",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -2.236,
+     4.0,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 3.364,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.44,
+   "B_depth_vs_A_m": 3.54,
+   "gap_px": -154.0,
+   "band_overlap": 0.71,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.0,
+   "B_width_px": 20.2,
+   "earlier_B_x": -2.237,
+   "earlier_gap_px_here": -154.0,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -1.0,
+   "B": "vase",
+   "cell": "S0",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     -0.485,
+     0.0,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.0,
+   "same_depth_gap_m": 0.165,
+   "k2_reach_m": 0.44,
+   "B_depth_vs_A_m": 0.15,
+   "gap_px": -0.0,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.79,
+   "B_width_px": 39.5,
+   "earlier_B_x": -0.501,
+   "earlier_gap_px_here": -1.3,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -1.0,
+   "B": "vase",
+   "cell": "B15",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     -0.177,
+     1.5,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.85,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.44,
+   "B_depth_vs_A_m": 1.66,
+   "gap_px": -0.0,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.91,
+   "B_width_px": 35.8,
+   "earlier_B_x": -0.194,
+   "earlier_gap_px_here": -1.2,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -1.0,
+   "B": "vase",
+   "cell": "B40",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     0.336,
+     4.0,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 3.35,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.44,
+   "B_depth_vs_A_m": 4.19,
+   "gap_px": -0.0,
+   "band_overlap": 0.89,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.93,
+   "B_width_px": 31.0,
+   "earlier_B_x": 0.318,
+   "earlier_gap_px_here": -1.1,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -1.0,
+   "B": "vase",
+   "cell": "F15",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     -0.793,
+     -1.5,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.85,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.44,
+   "B_depth_vs_A_m": -1.37,
+   "gap_px": -0.0,
+   "band_overlap": 0.77,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.46,
+   "B_width_px": 44.1,
+   "earlier_B_x": -0.809,
+   "earlier_gap_px_here": -1.4,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -1.0,
+   "B": "vase",
+   "cell": "F25",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     -0.998,
+     -2.5,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 1.85,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.44,
+   "B_depth_vs_A_m": -2.38,
+   "gap_px": -0.0,
+   "band_overlap": 0.6,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.28,
+   "B_width_px": 47.8,
+   "earlier_B_x": -1.014,
+   "earlier_gap_px_here": -1.5,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -1.0,
+   "B": "vase",
+   "cell": "T0",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     -0.64,
+     0.0,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.0,
+   "same_depth_gap_m": 0.01,
+   "k2_reach_m": 0.44,
+   "B_depth_vs_A_m": 0.11,
+   "gap_px": -12.1,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.07,
+   "k2_sweep_frac_of_B": 1.0,
+   "B_width_px": 39.7,
+   "earlier_B_x": -0.658,
+   "earlier_gap_px_here": -13.5,
+   "earlier_overlap_here": 0.1
+  },
+  {
+   "a_x": -1.0,
+   "B": "vase",
+   "cell": "O40",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     -0.512,
+     4.0,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 3.35,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.44,
+   "B_depth_vs_A_m": 3.98,
+   "gap_px": -52.1,
+   "band_overlap": 0.88,
+   "overlap_frac_of_B": 0.31,
+   "k2_sweep_frac_of_B": 0.31,
+   "B_width_px": 31.4,
+   "earlier_B_x": -0.527,
+   "earlier_gap_px_here": -53.1,
+   "earlier_overlap_here": 0.27
+  },
+  {
+   "a_x": -1.0,
+   "B": "vase",
+   "cell": "CH",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     0.2,
+     0.0,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.0,
+   "same_depth_gap_m": 0.85,
+   "k2_reach_m": 0.44,
+   "B_depth_vs_A_m": 0.31,
+   "gap_px": 52.5,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.0,
+   "B_width_px": 39.0,
+   "earlier_B_x": 0.2,
+   "earlier_gap_px_here": 52.5,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": -1.0,
+   "B": "vase",
+   "cell": "FAR",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     -2.303,
+     4.0,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 3.483,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.44,
+   "B_depth_vs_A_m": 3.55,
+   "gap_px": -166.2,
+   "band_overlap": 0.86,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.0,
+   "B_width_px": 32.5,
+   "earlier_B_x": -2.327,
+   "earlier_gap_px_here": -167.8,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": 1.0,
+   "B": "domino",
+   "cell": "S0",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.597,
+     0.0,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.0,
+   "same_depth_gap_m": 0.397,
+   "k2_reach_m": 0.47,
+   "B_depth_vs_A_m": 0.14,
+   "gap_px": -0.0,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.7,
+   "B_width_px": 45.1,
+   "earlier_B_x": 1.601,
+   "earlier_gap_px_here": 0.3,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": 1.0,
+   "B": "domino",
+   "cell": "B15",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     2.123,
+     1.5,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.7,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.47,
+   "B_depth_vs_A_m": 1.71,
+   "gap_px": -0.1,
+   "band_overlap": 0.9,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.74,
+   "B_width_px": 40.7,
+   "earlier_B_x": 2.127,
+   "earlier_gap_px_here": 0.2,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": 1.0,
+   "B": "domino",
+   "cell": "B40",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     3.001,
+     4.0,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 3.2,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.47,
+   "B_depth_vs_A_m": 4.33,
+   "gap_px": -0.0,
+   "band_overlap": 0.73,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.72,
+   "B_width_px": 35.0,
+   "earlier_B_x": 3.004,
+   "earlier_gap_px_here": 0.1,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": 1.0,
+   "B": "domino",
+   "cell": "F15",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.07,
+     -1.5,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.7,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.47,
+   "B_depth_vs_A_m": -1.42,
+   "gap_px": -0.1,
+   "band_overlap": 0.79,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.49,
+   "B_width_px": 50.5,
+   "earlier_B_x": 1.075,
+   "earlier_gap_px_here": 0.3,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": 1.0,
+   "B": "domino",
+   "cell": "F25",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     0.719,
+     -2.5,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 1.702,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.47,
+   "B_depth_vs_A_m": -2.47,
+   "gap_px": -0.1,
+   "band_overlap": 0.66,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.35,
+   "B_width_px": 55.0,
+   "earlier_B_x": 0.724,
+   "earlier_gap_px_here": 0.4,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": 1.0,
+   "B": "domino",
+   "cell": "T0",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.21,
+     0.0,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.0,
+   "same_depth_gap_m": 0.01,
+   "k2_reach_m": 0.47,
+   "B_depth_vs_A_m": 0.05,
+   "gap_px": -27.6,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.54,
+   "k2_sweep_frac_of_B": 1.0,
+   "B_width_px": 43.5,
+   "earlier_B_x": 1.208,
+   "earlier_gap_px_here": -27.7,
+   "earlier_overlap_here": 0.54
+  },
+  {
+   "a_x": 1.0,
+   "B": "domino",
+   "cell": "O40",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     2.009,
+     4.0,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 3.2,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.47,
+   "B_depth_vs_A_m": 4.09,
+   "gap_px": -56.0,
+   "band_overlap": 0.73,
+   "overlap_frac_of_B": 0.29,
+   "k2_sweep_frac_of_B": 0.29,
+   "B_width_px": 32.5,
+   "earlier_B_x": 2.009,
+   "earlier_gap_px_here": -56.0,
+   "earlier_overlap_here": 0.29
+  },
+  {
+   "a_x": 1.0,
+   "B": "domino",
+   "cell": "CH",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     2.2,
+     0.0,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.0,
+   "same_depth_gap_m": 1.0,
+   "k2_reach_m": 0.47,
+   "B_depth_vs_A_m": 0.29,
+   "gap_px": 42.2,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.0,
+   "B_width_px": 47.4,
+   "earlier_B_x": 2.2,
+   "earlier_gap_px_here": 42.2,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": 1.0,
+   "B": "domino",
+   "cell": "FAR",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     0.061,
+     4.0,
+     0.9
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 3.284,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.47,
+   "B_depth_vs_A_m": 3.61,
+   "gap_px": -169.9,
+   "band_overlap": 0.71,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.0,
+   "B_width_px": 27.2,
+   "earlier_B_x": 0.057,
+   "earlier_gap_px_here": -170.1,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": 1.0,
+   "B": "vase",
+   "cell": "S0",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     1.621,
+     0.0,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.0,
+   "same_depth_gap_m": 0.271,
+   "k2_reach_m": 0.47,
+   "B_depth_vs_A_m": 0.17,
+   "gap_px": -0.0,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.73,
+   "B_width_px": 38.4,
+   "earlier_B_x": 1.607,
+   "earlier_gap_px_here": -1.0,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": 1.0,
+   "B": "vase",
+   "cell": "B15",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     2.147,
+     1.5,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.85,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.47,
+   "B_depth_vs_A_m": 1.74,
+   "gap_px": -0.1,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.88,
+   "B_width_px": 34.8,
+   "earlier_B_x": 2.133,
+   "earlier_gap_px_here": -1.0,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": 1.0,
+   "B": "vase",
+   "cell": "B40",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     3.025,
+     4.0,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 3.35,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.47,
+   "B_depth_vs_A_m": 4.35,
+   "gap_px": -0.0,
+   "band_overlap": 0.89,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.91,
+   "B_width_px": 30.1,
+   "earlier_B_x": 3.01,
+   "earlier_gap_px_here": -0.9,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": 1.0,
+   "B": "vase",
+   "cell": "F15",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     1.094,
+     -1.5,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.85,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.47,
+   "B_depth_vs_A_m": -1.4,
+   "gap_px": -0.1,
+   "band_overlap": 0.77,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.41,
+   "B_width_px": 42.9,
+   "earlier_B_x": 1.081,
+   "earlier_gap_px_here": -1.1,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": 1.0,
+   "B": "vase",
+   "cell": "F25",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     0.743,
+     -2.5,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 1.85,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.47,
+   "B_depth_vs_A_m": -2.44,
+   "gap_px": -0.1,
+   "band_overlap": 0.6,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.23,
+   "B_width_px": 46.5,
+   "earlier_B_x": 0.73,
+   "earlier_gap_px_here": -1.2,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": 1.0,
+   "B": "vase",
+   "cell": "T0",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     1.36,
+     0.0,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.0,
+   "same_depth_gap_m": 0.01,
+   "k2_reach_m": 0.47,
+   "B_depth_vs_A_m": 0.11,
+   "gap_px": -19.0,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.19,
+   "k2_sweep_frac_of_B": 1.0,
+   "B_width_px": 38.5,
+   "earlier_B_x": 1.342,
+   "earlier_gap_px_here": -20.3,
+   "earlier_overlap_here": 0.25
+  },
+  {
+   "a_x": 1.0,
+   "B": "vase",
+   "cell": "O40",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     1.991,
+     4.0,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 3.35,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.47,
+   "B_depth_vs_A_m": 4.1,
+   "gap_px": -59.4,
+   "band_overlap": 0.88,
+   "overlap_frac_of_B": 0.29,
+   "k2_sweep_frac_of_B": 0.29,
+   "B_width_px": 30.3,
+   "earlier_B_x": 1.987,
+   "earlier_gap_px_here": -59.6,
+   "earlier_overlap_here": 0.28
+  },
+  {
+   "a_x": 1.0,
+   "B": "vase",
+   "cell": "CH",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     2.2,
+     0.0,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 0.0,
+   "same_depth_gap_m": 0.85,
+   "k2_reach_m": 0.47,
+   "B_depth_vs_A_m": 0.31,
+   "gap_px": 41.4,
+   "band_overlap": 1.0,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.0,
+   "B_width_px": 38.2,
+   "earlier_B_x": 2.2,
+   "earlier_gap_px_here": 41.4,
+   "earlier_overlap_here": 0.0
+  },
+  {
+   "a_x": 1.0,
+   "B": "vase",
+   "cell": "FAR",
+   "feasible": true,
+   "A": {
+    "shape": "box",
+    "size": [
+     0.2,
+     0.8,
+     1.8
+    ],
+    "loc": [
+     1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "B_obj": {
+    "shape": "cyl",
+    "size": [
+     0.5,
+     0.5,
+     1.5
+    ],
+    "loc": [
+     0.075,
+     4.0,
+     0.75
+    ]
+   },
+   "push_world": [
+    1,
+    0,
+    0
+   ],
+   "push_dir_2d": [
+    0.999,
+    -0.048
+   ],
+   "in_image": true,
+   "gap_3d_m": 3.399,
+   "same_depth_gap_m": null,
+   "k2_reach_m": 0.47,
+   "B_depth_vs_A_m": 3.64,
+   "gap_px": -173.7,
+   "band_overlap": 0.86,
+   "overlap_frac_of_B": 0.0,
+   "k2_sweep_frac_of_B": 0.0,
+   "B_width_px": 31.1,
+   "earlier_B_x": 0.021,
+   "earlier_gap_px_here": -177.0,
+   "earlier_overlap_here": 0.0
+  }
+ ]
+}

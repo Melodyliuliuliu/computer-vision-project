@@ -1,0 +1,3120 @@
+{
+ "l_turn_domino_obstacle_course__factual": {
+  "scene_id": "Domino_Series/l_turn_domino_obstacle_course",
+  "image": "l_turn_domino_obstacle_course__factual.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "objects": {
+   "Art_Golden_Monkey": {
+    "center_xy": [
+     238.4,
+     188.1
+    ],
+    "bbox_xyxy": [
+     207.0,
+     157.2,
+     265.4,
+     218.1
+    ],
+    "dynamic": false,
+    "mass_kg": null,
+    "location": [
+     -1.5,
+     5.0,
+     0.5
+    ]
+   },
+   "Domino_1": {
+    "center_xy": [
+     367.7,
+     113.3
+    ],
+    "bbox_xyxy": [
+     341.4,
+     38.5,
+     393.9,
+     187.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_2": {
+    "center_xy": [
+     420.5,
+     131.6
+    ],
+    "bbox_xyxy": [
+     395.4,
+     60.1,
+     446.4,
+     202.1
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     -2.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_3": {
+    "center_xy": [
+     469.1,
+     148.4
+    ],
+    "bbox_xyxy": [
+     444.3,
+     79.9,
+     495.2,
+     216.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_4_Corner": {
+    "center_xy": [
+     513.9,
+     163.9
+    ],
+    "bbox_xyxy": [
+     486.3,
+     104.4,
+     542.5,
+     224.3
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_5": {
+    "center_xy": [
+     501.1,
+     181.1
+    ],
+    "bbox_xyxy": [
+     478.7,
+     118.5,
+     523.5,
+     243.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     0.7,
+     0.9
+    ]
+   },
+   "Domino_6": {
+    "center_xy": [
+     455.5,
+     194.4
+    ],
+    "bbox_xyxy": [
+     434.0,
+     134.2,
+     477.1,
+     254.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     1.7,
+     0.9
+    ]
+   },
+   "Domino_7": {
+    "center_xy": [
+     413.1,
+     206.8
+    ],
+    "bbox_xyxy": [
+     391.8,
+     148.8,
+     433.9,
+     264.2
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     2.7,
+     0.9
+    ]
+   },
+   "Final_Target_Sphere": {
+    "center_xy": [
+     366.2,
+     198.5
+    ],
+    "bbox_xyxy": [
+     338.3,
+     169.9,
+     394.1,
+     227.1
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     3.9,
+     0.5
+    ]
+   },
+   "Detail_Monkey_1": {
+    "center_xy": [
+     229.4,
+     103.0
+    ],
+    "bbox_xyxy": [
+     200.0,
+     79.8,
+     250.5,
+     124.3
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -3.5,
+     2.5,
+     0.2
+    ]
+   },
+   "Detail_Cylinder_1": {
+    "center_xy": [
+     661.8,
+     160.5
+    ],
+    "bbox_xyxy": [
+     628.9,
+     119.5,
+     695.4,
+     200.0
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     2.5,
+     -1.0,
+     0.5
+    ]
+   },
+   "Detail_Cone_1": {
+    "center_xy": [
+     500.4,
+     74.0
+    ],
+    "bbox_xyxy": [
+     462.2,
+     21.5,
+     537.2,
+     110.5
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -2.0,
+     -1.5,
+     0.5
+    ]
+   }
+  }
+ },
+ "l_turn_domino_obstacle_course__delete__edit_091__cf": {
+  "scene_id": "Domino_Series/l_turn_domino_obstacle_course",
+  "image": "l_turn_domino_obstacle_course__delete__edit_091__cf.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "objects": {
+   "Art_Golden_Monkey": {
+    "center_xy": [
+     238.4,
+     188.1
+    ],
+    "bbox_xyxy": [
+     207.0,
+     157.2,
+     265.4,
+     218.1
+    ],
+    "dynamic": false,
+    "mass_kg": null,
+    "location": [
+     -1.5,
+     5.0,
+     0.5
+    ]
+   },
+   "Domino_1": {
+    "center_xy": [
+     367.7,
+     113.3
+    ],
+    "bbox_xyxy": [
+     341.4,
+     38.5,
+     393.9,
+     187.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_2": {
+    "center_xy": [
+     420.5,
+     131.6
+    ],
+    "bbox_xyxy": [
+     395.4,
+     60.1,
+     446.4,
+     202.1
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     -2.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_4_Corner": {
+    "center_xy": [
+     513.9,
+     163.9
+    ],
+    "bbox_xyxy": [
+     486.3,
+     104.4,
+     542.5,
+     224.3
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_5": {
+    "center_xy": [
+     501.1,
+     181.1
+    ],
+    "bbox_xyxy": [
+     478.7,
+     118.5,
+     523.5,
+     243.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     0.7,
+     0.9
+    ]
+   },
+   "Domino_6": {
+    "center_xy": [
+     455.5,
+     194.4
+    ],
+    "bbox_xyxy": [
+     434.0,
+     134.2,
+     477.1,
+     254.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     1.7,
+     0.9
+    ]
+   },
+   "Domino_7": {
+    "center_xy": [
+     413.1,
+     206.8
+    ],
+    "bbox_xyxy": [
+     391.8,
+     148.8,
+     433.9,
+     264.2
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     2.7,
+     0.9
+    ]
+   },
+   "Final_Target_Sphere": {
+    "center_xy": [
+     366.2,
+     198.5
+    ],
+    "bbox_xyxy": [
+     338.3,
+     169.9,
+     394.1,
+     227.1
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     3.9,
+     0.5
+    ]
+   },
+   "Detail_Monkey_1": {
+    "center_xy": [
+     229.4,
+     103.0
+    ],
+    "bbox_xyxy": [
+     200.0,
+     79.8,
+     250.5,
+     124.3
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -3.5,
+     2.5,
+     0.2
+    ]
+   },
+   "Detail_Cylinder_1": {
+    "center_xy": [
+     661.8,
+     160.5
+    ],
+    "bbox_xyxy": [
+     628.9,
+     119.5,
+     695.4,
+     200.0
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     2.5,
+     -1.0,
+     0.5
+    ]
+   },
+   "Detail_Cone_1": {
+    "center_xy": [
+     500.4,
+     74.0
+    ],
+    "bbox_xyxy": [
+     462.2,
+     21.5,
+     537.2,
+     110.5
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -2.0,
+     -1.5,
+     0.5
+    ]
+   }
+  }
+ },
+ "l_turn_domino_obstacle_course__move__edit_018_obj04__cf": {
+  "scene_id": "Domino_Series/l_turn_domino_obstacle_course",
+  "image": "l_turn_domino_obstacle_course__move__edit_018_obj04__cf.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "objects": {
+   "Art_Golden_Monkey": {
+    "center_xy": [
+     238.4,
+     188.1
+    ],
+    "bbox_xyxy": [
+     207.0,
+     157.2,
+     265.4,
+     218.1
+    ],
+    "dynamic": false,
+    "mass_kg": null,
+    "location": [
+     -1.5,
+     5.0,
+     0.5
+    ]
+   },
+   "Domino_1": {
+    "center_xy": [
+     367.7,
+     113.3
+    ],
+    "bbox_xyxy": [
+     341.4,
+     38.5,
+     393.9,
+     187.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_2": {
+    "center_xy": [
+     420.5,
+     131.6
+    ],
+    "bbox_xyxy": [
+     395.4,
+     60.1,
+     446.4,
+     202.1
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     -2.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_3": {
+    "center_xy": [
+     469.1,
+     148.4
+    ],
+    "bbox_xyxy": [
+     444.3,
+     79.9,
+     495.2,
+     216.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_4_Corner": {
+    "center_xy": [
+     560.8,
+     167.3
+    ],
+    "bbox_xyxy": [
+     532.6,
+     108.3,
+     590.0,
+     227.2
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.636,
+     -0.3975,
+     0.9
+    ]
+   },
+   "Domino_5": {
+    "center_xy": [
+     501.1,
+     181.1
+    ],
+    "bbox_xyxy": [
+     478.7,
+     118.5,
+     523.5,
+     243.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     0.7,
+     0.9
+    ]
+   },
+   "Domino_6": {
+    "center_xy": [
+     455.5,
+     194.4
+    ],
+    "bbox_xyxy": [
+     434.0,
+     134.2,
+     477.1,
+     254.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     1.7,
+     0.9
+    ]
+   },
+   "Domino_7": {
+    "center_xy": [
+     413.1,
+     206.8
+    ],
+    "bbox_xyxy": [
+     391.8,
+     148.8,
+     433.9,
+     264.2
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     2.7,
+     0.9
+    ]
+   },
+   "Final_Target_Sphere": {
+    "center_xy": [
+     366.2,
+     198.5
+    ],
+    "bbox_xyxy": [
+     338.3,
+     169.9,
+     394.1,
+     227.1
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     3.9,
+     0.5
+    ]
+   },
+   "Detail_Monkey_1": {
+    "center_xy": [
+     229.4,
+     103.0
+    ],
+    "bbox_xyxy": [
+     200.0,
+     79.8,
+     250.5,
+     124.3
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -3.5,
+     2.5,
+     0.2
+    ]
+   },
+   "Detail_Cylinder_1": {
+    "center_xy": [
+     661.8,
+     160.5
+    ],
+    "bbox_xyxy": [
+     628.9,
+     119.5,
+     695.4,
+     200.0
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     2.5,
+     -1.0,
+     0.5
+    ]
+   },
+   "Detail_Cone_1": {
+    "center_xy": [
+     500.4,
+     74.0
+    ],
+    "bbox_xyxy": [
+     462.2,
+     21.5,
+     537.2,
+     110.5
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -2.0,
+     -1.5,
+     0.5
+    ]
+   }
+  }
+ },
+ "l_turn_domino_obstacle_course__scale__edit_0020_obj003__cf": {
+  "scene_id": "Domino_Series/l_turn_domino_obstacle_course",
+  "image": "l_turn_domino_obstacle_course__scale__edit_0020_obj003__cf.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "objects": {
+   "Art_Golden_Monkey": {
+    "center_xy": [
+     238.4,
+     188.1
+    ],
+    "bbox_xyxy": [
+     207.0,
+     157.2,
+     265.4,
+     218.1
+    ],
+    "dynamic": false,
+    "mass_kg": null,
+    "location": [
+     -1.5,
+     5.0,
+     0.5
+    ]
+   },
+   "Domino_1": {
+    "center_xy": [
+     367.7,
+     113.3
+    ],
+    "bbox_xyxy": [
+     341.4,
+     38.5,
+     393.9,
+     187.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_2": {
+    "center_xy": [
+     420.5,
+     131.6
+    ],
+    "bbox_xyxy": [
+     395.4,
+     60.1,
+     446.4,
+     202.1
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     -2.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_3": {
+    "center_xy": [
+     468.9,
+     136.4
+    ],
+    "bbox_xyxy": [
+     444.3,
+     79.9,
+     494.8,
+     192.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     -1.0,
+     0.0,
+     0.72
+    ]
+   },
+   "Domino_4_Corner": {
+    "center_xy": [
+     513.9,
+     163.9
+    ],
+    "bbox_xyxy": [
+     486.3,
+     104.4,
+     542.5,
+     224.3
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_5": {
+    "center_xy": [
+     501.1,
+     181.1
+    ],
+    "bbox_xyxy": [
+     478.7,
+     118.5,
+     523.5,
+     243.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     0.7,
+     0.9
+    ]
+   },
+   "Domino_6": {
+    "center_xy": [
+     455.5,
+     194.4
+    ],
+    "bbox_xyxy": [
+     434.0,
+     134.2,
+     477.1,
+     254.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     1.7,
+     0.9
+    ]
+   },
+   "Domino_7": {
+    "center_xy": [
+     413.1,
+     206.8
+    ],
+    "bbox_xyxy": [
+     391.8,
+     148.8,
+     433.9,
+     264.2
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     2.7,
+     0.9
+    ]
+   },
+   "Final_Target_Sphere": {
+    "center_xy": [
+     366.2,
+     198.5
+    ],
+    "bbox_xyxy": [
+     338.3,
+     169.9,
+     394.1,
+     227.1
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     3.9,
+     0.5
+    ]
+   },
+   "Detail_Monkey_1": {
+    "center_xy": [
+     229.4,
+     103.0
+    ],
+    "bbox_xyxy": [
+     200.0,
+     79.8,
+     250.5,
+     124.3
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -3.5,
+     2.5,
+     0.2
+    ]
+   },
+   "Detail_Cylinder_1": {
+    "center_xy": [
+     661.8,
+     160.5
+    ],
+    "bbox_xyxy": [
+     628.9,
+     119.5,
+     695.4,
+     200.0
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     2.5,
+     -1.0,
+     0.5
+    ]
+   },
+   "Detail_Cone_1": {
+    "center_xy": [
+     500.4,
+     74.0
+    ],
+    "bbox_xyxy": [
+     462.2,
+     21.5,
+     537.2,
+     110.5
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -2.0,
+     -1.5,
+     0.5
+    ]
+   }
+  }
+ },
+ "l_turn_domino_obstacle_course__scale__edit_0024_obj004__cf": {
+  "scene_id": "Domino_Series/l_turn_domino_obstacle_course",
+  "image": "l_turn_domino_obstacle_course__scale__edit_0024_obj004__cf.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "objects": {
+   "Art_Golden_Monkey": {
+    "center_xy": [
+     238.4,
+     188.1
+    ],
+    "bbox_xyxy": [
+     207.0,
+     157.2,
+     265.4,
+     218.1
+    ],
+    "dynamic": false,
+    "mass_kg": null,
+    "location": [
+     -1.5,
+     5.0,
+     0.5
+    ]
+   },
+   "Domino_1": {
+    "center_xy": [
+     367.7,
+     113.3
+    ],
+    "bbox_xyxy": [
+     341.4,
+     38.5,
+     393.9,
+     187.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_2": {
+    "center_xy": [
+     420.5,
+     131.6
+    ],
+    "bbox_xyxy": [
+     395.4,
+     60.1,
+     446.4,
+     202.1
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     -2.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_3": {
+    "center_xy": [
+     469.1,
+     148.4
+    ],
+    "bbox_xyxy": [
+     444.3,
+     79.9,
+     495.2,
+     216.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     -1.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_4_Corner": {
+    "center_xy": [
+     513.9,
+     163.9
+    ],
+    "bbox_xyxy": [
+     495.4,
+     104.4,
+     533.1,
+     224.3
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_5": {
+    "center_xy": [
+     501.1,
+     181.1
+    ],
+    "bbox_xyxy": [
+     478.7,
+     118.5,
+     523.5,
+     243.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     0.7,
+     0.9
+    ]
+   },
+   "Domino_6": {
+    "center_xy": [
+     455.5,
+     194.4
+    ],
+    "bbox_xyxy": [
+     434.0,
+     134.2,
+     477.1,
+     254.0
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     1.7,
+     0.9
+    ]
+   },
+   "Domino_7": {
+    "center_xy": [
+     413.1,
+     206.8
+    ],
+    "bbox_xyxy": [
+     391.8,
+     148.8,
+     433.9,
+     264.2
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     2.7,
+     0.9
+    ]
+   },
+   "Final_Target_Sphere": {
+    "center_xy": [
+     366.2,
+     198.5
+    ],
+    "bbox_xyxy": [
+     338.3,
+     169.9,
+     394.1,
+     227.1
+    ],
+    "dynamic": true,
+    "mass_kg": 1.0,
+    "location": [
+     0.5,
+     3.9,
+     0.5
+    ]
+   },
+   "Detail_Monkey_1": {
+    "center_xy": [
+     229.4,
+     103.0
+    ],
+    "bbox_xyxy": [
+     200.0,
+     79.8,
+     250.5,
+     124.3
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -3.5,
+     2.5,
+     0.2
+    ]
+   },
+   "Detail_Cylinder_1": {
+    "center_xy": [
+     661.8,
+     160.5
+    ],
+    "bbox_xyxy": [
+     628.9,
+     119.5,
+     695.4,
+     200.0
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     2.5,
+     -1.0,
+     0.5
+    ]
+   },
+   "Detail_Cone_1": {
+    "center_xy": [
+     500.4,
+     74.0
+    ],
+    "bbox_xyxy": [
+     462.2,
+     21.5,
+     537.2,
+     110.5
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -2.0,
+     -1.5,
+     0.5
+    ]
+   }
+  }
+ },
+ "straight_domino_line__factual": {
+  "scene_id": "Domino_Series/straight_domino_line",
+  "image": "straight_domino_line__factual.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "objects": {
+   "Domino_Teal": {
+    "center_xy": [
+     193.8,
+     164.8
+    ],
+    "bbox_xyxy": [
+     181.6,
+     80.5,
+     206.5,
+     245.8
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Wood1": {
+    "center_xy": [
+     317.6,
+     171.0
+    ],
+    "bbox_xyxy": [
+     303.7,
+     88.9,
+     332.1,
+     249.8
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -1.5,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Wood2": {
+    "center_xy": [
+     435.3,
+     176.8
+    ],
+    "bbox_xyxy": [
+     419.7,
+     97.0,
+     451.9,
+     253.6
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -0.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Purple": {
+    "center_xy": [
+     547.2,
+     182.3
+    ],
+    "bbox_xyxy": [
+     528.5,
+     104.6,
+     567.2,
+     257.2
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     1.5,
+     0.0,
+     0.9
+    ]
+   },
+   "Vase_Back1": {
+    "center_xy": [
+     211.5,
+     208.3
+    ],
+    "bbox_xyxy": [
+     196.3,
+     156.0,
+     228.9,
+     258.6
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     -2.5,
+     4.0,
+     0.75
+    ]
+   },
+   "Vase_Back2": {
+    "center_xy": [
+     272.2,
+     216.0
+    ],
+    "bbox_xyxy": [
+     257.4,
+     165.8,
+     288.5,
+     264.3
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     -1.5,
+     4.5,
+     0.75
+    ]
+   },
+   "Vase_Right": {
+    "center_xy": [
+     591.4,
+     218.7
+    ],
+    "bbox_xyxy": [
+     575.1,
+     169.2,
+     605.9,
+     266.3
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     3.58,
+     3.5,
+     0.75
+    ]
+   },
+   "Domino_Purple.001": {
+    "center_xy": [
+     653.9,
+     187.6
+    ],
+    "bbox_xyxy": [
+     632.3,
+     111.8,
+     676.8,
+     260.6
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     3.0,
+     0.0,
+     0.9
+    ]
+   }
+  }
+ },
+ "straight_domino_line__delete__edit_001__cf": {
+  "scene_id": "Domino_Series/straight_domino_line",
+  "image": "straight_domino_line__delete__edit_001__cf.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "objects": {
+   "Domino_Teal": {
+    "center_xy": [
+     193.8,
+     164.8
+    ],
+    "bbox_xyxy": [
+     181.6,
+     80.5,
+     206.5,
+     245.8
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Wood1": {
+    "center_xy": [
+     317.6,
+     171.0
+    ],
+    "bbox_xyxy": [
+     303.7,
+     88.9,
+     332.1,
+     249.8
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -1.5,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Wood2": {
+    "center_xy": [
+     435.3,
+     176.8
+    ],
+    "bbox_xyxy": [
+     419.7,
+     97.0,
+     451.9,
+     253.6
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -0.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Vase_Back1": {
+    "center_xy": [
+     211.5,
+     208.3
+    ],
+    "bbox_xyxy": [
+     196.3,
+     156.0,
+     228.9,
+     258.6
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     -2.5,
+     4.0,
+     0.75
+    ]
+   },
+   "Vase_Back2": {
+    "center_xy": [
+     272.2,
+     216.0
+    ],
+    "bbox_xyxy": [
+     257.4,
+     165.8,
+     288.5,
+     264.3
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     -1.5,
+     4.5,
+     0.75
+    ]
+   },
+   "Vase_Right": {
+    "center_xy": [
+     591.4,
+     218.7
+    ],
+    "bbox_xyxy": [
+     575.1,
+     169.2,
+     605.9,
+     266.3
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     3.58,
+     3.5,
+     0.75
+    ]
+   },
+   "Domino_Purple.001": {
+    "center_xy": [
+     653.9,
+     187.6
+    ],
+    "bbox_xyxy": [
+     632.3,
+     111.8,
+     676.8,
+     260.6
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     3.0,
+     0.0,
+     0.9
+    ]
+   }
+  }
+ },
+ "straight_domino_line__move__edit_012_obj03__cf": {
+  "scene_id": "Domino_Series/straight_domino_line",
+  "image": "straight_domino_line__move__edit_012_obj03__cf.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "objects": {
+   "Domino_Teal": {
+    "center_xy": [
+     193.8,
+     164.8
+    ],
+    "bbox_xyxy": [
+     181.6,
+     80.5,
+     206.5,
+     245.8
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Wood1": {
+    "center_xy": [
+     317.6,
+     171.0
+    ],
+    "bbox_xyxy": [
+     303.7,
+     88.9,
+     332.1,
+     249.8
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -1.5,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Wood2": {
+    "center_xy": [
+     408.8,
+     196.0
+    ],
+    "bbox_xyxy": [
+     395.0,
+     123.4,
+     423.2,
+     266.1
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -0.0,
+     1.4,
+     0.9
+    ]
+   },
+   "Domino_Purple": {
+    "center_xy": [
+     547.2,
+     182.3
+    ],
+    "bbox_xyxy": [
+     528.5,
+     104.6,
+     567.2,
+     257.2
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     1.5,
+     0.0,
+     0.9
+    ]
+   },
+   "Vase_Back1": {
+    "center_xy": [
+     211.5,
+     208.3
+    ],
+    "bbox_xyxy": [
+     196.3,
+     156.0,
+     228.9,
+     258.6
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     -2.5,
+     4.0,
+     0.75
+    ]
+   },
+   "Vase_Back2": {
+    "center_xy": [
+     272.2,
+     216.0
+    ],
+    "bbox_xyxy": [
+     257.4,
+     165.8,
+     288.5,
+     264.3
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     -1.5,
+     4.5,
+     0.75
+    ]
+   },
+   "Vase_Right": {
+    "center_xy": [
+     591.4,
+     218.7
+    ],
+    "bbox_xyxy": [
+     575.1,
+     169.2,
+     605.9,
+     266.3
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     3.58,
+     3.5,
+     0.75
+    ]
+   },
+   "Domino_Purple.001": {
+    "center_xy": [
+     653.9,
+     187.6
+    ],
+    "bbox_xyxy": [
+     632.3,
+     111.8,
+     676.8,
+     260.6
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     3.0,
+     0.0,
+     0.9
+    ]
+   }
+  }
+ },
+ "ball_drop_stack_collapse__factual": {
+  "scene_id": "Instability_Series/ball_drop_stack_collapse",
+  "image": "ball_drop_stack_collapse__factual.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "objects": {
+   "平面.001": {
+    "center_xy": [
+     1192.9,
+     942.9
+    ],
+    "bbox_xyxy": [
+     716.8,
+     -228.8,
+     5461.2,
+     6479.5
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     0.0,
+     15.0,
+     15.0
+    ]
+   },
+   "平面.002": {
+    "center_xy": [
+     278.2,
+     838.2
+    ],
+    "bbox_xyxy": [
+     -486.3,
+     252.8,
+     796.0,
+     1731.9
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -15.0,
+     0.0,
+     15.0
+    ]
+   },
+   "Ball": {
+    "center_xy": [
+     511.4,
+     391.5
+    ],
+    "bbox_xyxy": [
+     483.9,
+     363.2,
+     538.9,
+     419.9
+    ],
+    "dynamic": true,
+    "mass_kg": 5.0,
+    "location": [
+     0.0,
+     1.0,
+     5.2
+    ]
+   },
+   "Block_0_0": {
+    "center_xy": [
+     440.9,
+     120.9
+    ],
+    "bbox_xyxy": [
+     410.2,
+     88.4,
+     474.2,
+     150.7
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.0,
+     -0.325,
+     0.2
+    ]
+   },
+   "Block_0_1": {
+    "center_xy": [
+     472.8,
+     124.8
+    ],
+    "bbox_xyxy": [
+     441.2,
+     92.8,
+     507.1,
+     154.3
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.0,
+     0.325,
+     0.2
+    ]
+   },
+   "Block_1_0": {
+    "center_xy": [
+     451.5,
+     148.8
+    ],
+    "bbox_xyxy": [
+     397.5,
+     127.3,
+     505.6,
+     169.3
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -0.325,
+     0.0,
+     0.6
+    ]
+   },
+   "Block_1_1": {
+    "center_xy": [
+     463.0,
+     136.8
+    ],
+    "bbox_xyxy": [
+     407.6,
+     114.4,
+     518.6,
+     158.2
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.325,
+     0.0,
+     0.6
+    ]
+   },
+   "Block_2_0": {
+    "center_xy": [
+     441.2,
+     161.3
+    ],
+    "bbox_xyxy": [
+     410.2,
+     130.3,
+     474.8,
+     189.7
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.0,
+     -0.325,
+     1.0
+    ]
+   },
+   "Block_2_1": {
+    "center_xy": [
+     473.4,
+     164.9
+    ],
+    "bbox_xyxy": [
+     441.5,
+     134.4,
+     508.1,
+     193.0
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.0,
+     0.325,
+     1.0
+    ]
+   },
+   "Block_3_0": {
+    "center_xy": [
+     451.9,
+     189.0
+    ],
+    "bbox_xyxy": [
+     397.3,
+     168.2,
+     506.5,
+     208.8
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -0.325,
+     0.0,
+     1.4
+    ]
+   },
+   "Block_3_1": {
+    "center_xy": [
+     463.5,
+     178.0
+    ],
+    "bbox_xyxy": [
+     407.5,
+     156.4,
+     519.6,
+     198.7
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.325,
+     0.0,
+     1.4
+    ]
+   },
+   "Block_4_0": {
+    "center_xy": [
+     441.5,
+     202.5
+    ],
+    "bbox_xyxy": [
+     410.1,
+     173.0,
+     475.4,
+     229.5
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.0,
+     -0.325,
+     1.8
+    ]
+   },
+   "Block_4_1": {
+    "center_xy": [
+     474.0,
+     205.9
+    ],
+    "bbox_xyxy": [
+     441.7,
+     176.8,
+     509.0,
+     232.5
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.0,
+     0.325,
+     1.8
+    ]
+   },
+   "Block_5_0": {
+    "center_xy": [
+     452.2,
+     230.0
+    ],
+    "bbox_xyxy": [
+     397.1,
+     209.9,
+     507.4,
+     249.1
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -0.325,
+     0.0,
+     2.2
+    ]
+   },
+   "Block_5_1": {
+    "center_xy": [
+     464.0,
+     220.0
+    ],
+    "bbox_xyxy": [
+     407.4,
+     199.2,
+     520.7,
+     239.9
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.325,
+     0.0,
+     2.2
+    ]
+   }
+  }
+ },
+ "ball_drop_stack_collapse__delete__edit_007__cf": {
+  "scene_id": "Instability_Series/ball_drop_stack_collapse",
+  "image": "ball_drop_stack_collapse__delete__edit_007__cf.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "objects": {
+   "平面.001": {
+    "center_xy": [
+     1192.9,
+     942.9
+    ],
+    "bbox_xyxy": [
+     716.8,
+     -228.8,
+     5461.2,
+     6479.5
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     0.0,
+     15.0,
+     15.0
+    ]
+   },
+   "平面.002": {
+    "center_xy": [
+     278.2,
+     838.2
+    ],
+    "bbox_xyxy": [
+     -486.3,
+     252.8,
+     796.0,
+     1731.9
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -15.0,
+     0.0,
+     15.0
+    ]
+   },
+   "Ball": {
+    "center_xy": [
+     511.4,
+     391.5
+    ],
+    "bbox_xyxy": [
+     483.9,
+     363.2,
+     538.9,
+     419.9
+    ],
+    "dynamic": true,
+    "mass_kg": 5.0,
+    "location": [
+     0.0,
+     1.0,
+     5.2
+    ]
+   },
+   "Block_0_0": {
+    "center_xy": [
+     440.9,
+     120.9
+    ],
+    "bbox_xyxy": [
+     410.2,
+     88.4,
+     474.2,
+     150.7
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.0,
+     -0.325,
+     0.2
+    ]
+   },
+   "Block_0_1": {
+    "center_xy": [
+     472.8,
+     124.8
+    ],
+    "bbox_xyxy": [
+     441.2,
+     92.8,
+     507.1,
+     154.3
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.0,
+     0.325,
+     0.2
+    ]
+   },
+   "Block_1_0": {
+    "center_xy": [
+     451.5,
+     148.8
+    ],
+    "bbox_xyxy": [
+     397.5,
+     127.3,
+     505.6,
+     169.3
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -0.325,
+     0.0,
+     0.6
+    ]
+   },
+   "Block_1_1": {
+    "center_xy": [
+     463.0,
+     136.8
+    ],
+    "bbox_xyxy": [
+     407.6,
+     114.4,
+     518.6,
+     158.2
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.325,
+     0.0,
+     0.6
+    ]
+   },
+   "Block_2_0": {
+    "center_xy": [
+     441.2,
+     161.3
+    ],
+    "bbox_xyxy": [
+     410.2,
+     130.3,
+     474.8,
+     189.7
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.0,
+     -0.325,
+     1.0
+    ]
+   },
+   "Block_3_0": {
+    "center_xy": [
+     451.9,
+     189.0
+    ],
+    "bbox_xyxy": [
+     397.3,
+     168.2,
+     506.5,
+     208.8
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -0.325,
+     0.0,
+     1.4
+    ]
+   },
+   "Block_3_1": {
+    "center_xy": [
+     463.5,
+     178.0
+    ],
+    "bbox_xyxy": [
+     407.5,
+     156.4,
+     519.6,
+     198.7
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.325,
+     0.0,
+     1.4
+    ]
+   },
+   "Block_4_0": {
+    "center_xy": [
+     441.5,
+     202.5
+    ],
+    "bbox_xyxy": [
+     410.1,
+     173.0,
+     475.4,
+     229.5
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.0,
+     -0.325,
+     1.8
+    ]
+   },
+   "Block_4_1": {
+    "center_xy": [
+     474.0,
+     205.9
+    ],
+    "bbox_xyxy": [
+     441.7,
+     176.8,
+     509.0,
+     232.5
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.0,
+     0.325,
+     1.8
+    ]
+   },
+   "Block_5_0": {
+    "center_xy": [
+     452.2,
+     230.0
+    ],
+    "bbox_xyxy": [
+     397.1,
+     209.9,
+     507.4,
+     249.1
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -0.325,
+     0.0,
+     2.2
+    ]
+   },
+   "Block_5_1": {
+    "center_xy": [
+     464.0,
+     220.0
+    ],
+    "bbox_xyxy": [
+     407.4,
+     199.2,
+     520.7,
+     239.9
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.325,
+     0.0,
+     2.2
+    ]
+   }
+  }
+ },
+ "ball_drop_stack_collapse__move__edit_004_obj01__cf": {
+  "scene_id": "Instability_Series/ball_drop_stack_collapse",
+  "image": "ball_drop_stack_collapse__move__edit_004_obj01__cf.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "objects": {
+   "平面.001": {
+    "center_xy": [
+     1192.9,
+     942.9
+    ],
+    "bbox_xyxy": [
+     716.8,
+     -228.8,
+     5461.2,
+     6479.5
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     0.0,
+     15.0,
+     15.0
+    ]
+   },
+   "平面.002": {
+    "center_xy": [
+     278.2,
+     838.2
+    ],
+    "bbox_xyxy": [
+     -486.3,
+     252.8,
+     796.0,
+     1731.9
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -15.0,
+     0.0,
+     15.0
+    ]
+   },
+   "Ball": {
+    "center_xy": [
+     533.2,
+     382.6
+    ],
+    "bbox_xyxy": [
+     504.4,
+     353.1,
+     562.0,
+     412.3
+    ],
+    "dynamic": true,
+    "mass_kg": 5.0,
+    "location": [
+     1.0,
+     1.0,
+     5.2
+    ]
+   },
+   "Block_0_0": {
+    "center_xy": [
+     440.9,
+     120.9
+    ],
+    "bbox_xyxy": [
+     410.2,
+     88.4,
+     474.2,
+     150.7
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.0,
+     -0.325,
+     0.2
+    ]
+   },
+   "Block_0_1": {
+    "center_xy": [
+     472.8,
+     124.8
+    ],
+    "bbox_xyxy": [
+     441.2,
+     92.8,
+     507.1,
+     154.3
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.0,
+     0.325,
+     0.2
+    ]
+   },
+   "Block_1_0": {
+    "center_xy": [
+     451.5,
+     148.8
+    ],
+    "bbox_xyxy": [
+     397.5,
+     127.3,
+     505.6,
+     169.3
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -0.325,
+     0.0,
+     0.6
+    ]
+   },
+   "Block_1_1": {
+    "center_xy": [
+     463.0,
+     136.8
+    ],
+    "bbox_xyxy": [
+     407.6,
+     114.4,
+     518.6,
+     158.2
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.325,
+     0.0,
+     0.6
+    ]
+   },
+   "Block_2_0": {
+    "center_xy": [
+     441.2,
+     161.3
+    ],
+    "bbox_xyxy": [
+     410.2,
+     130.3,
+     474.8,
+     189.7
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.0,
+     -0.325,
+     1.0
+    ]
+   },
+   "Block_2_1": {
+    "center_xy": [
+     473.4,
+     164.9
+    ],
+    "bbox_xyxy": [
+     441.5,
+     134.4,
+     508.1,
+     193.0
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.0,
+     0.325,
+     1.0
+    ]
+   },
+   "Block_3_0": {
+    "center_xy": [
+     451.9,
+     189.0
+    ],
+    "bbox_xyxy": [
+     397.3,
+     168.2,
+     506.5,
+     208.8
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -0.325,
+     0.0,
+     1.4
+    ]
+   },
+   "Block_3_1": {
+    "center_xy": [
+     463.5,
+     178.0
+    ],
+    "bbox_xyxy": [
+     407.5,
+     156.4,
+     519.6,
+     198.7
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.325,
+     0.0,
+     1.4
+    ]
+   },
+   "Block_4_0": {
+    "center_xy": [
+     441.5,
+     202.5
+    ],
+    "bbox_xyxy": [
+     410.1,
+     173.0,
+     475.4,
+     229.5
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.0,
+     -0.325,
+     1.8
+    ]
+   },
+   "Block_4_1": {
+    "center_xy": [
+     474.0,
+     205.9
+    ],
+    "bbox_xyxy": [
+     441.7,
+     176.8,
+     509.0,
+     232.5
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.0,
+     0.325,
+     1.8
+    ]
+   },
+   "Block_5_0": {
+    "center_xy": [
+     452.2,
+     230.0
+    ],
+    "bbox_xyxy": [
+     397.1,
+     209.9,
+     507.4,
+     249.1
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -0.325,
+     0.0,
+     2.2
+    ]
+   },
+   "Block_5_1": {
+    "center_xy": [
+     464.0,
+     220.0
+    ],
+    "bbox_xyxy": [
+     407.4,
+     199.2,
+     520.7,
+     239.9
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     0.325,
+     0.0,
+     2.2
+    ]
+   }
+  }
+ },
+ "simple_platform_collapse__factual": {
+  "scene_id": "Instability_Series/simple_platform_collapse",
+  "image": "simple_platform_collapse__factual.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "objects": {
+   "Tower_Base": {
+    "center_xy": [
+     344.3,
+     155.4
+    ],
+    "bbox_xyxy": [
+     333.4,
+     75.8,
+     355.1,
+     234.1
+    ],
+    "dynamic": true,
+    "mass_kg": 10.0,
+    "location": [
+     0.0,
+     0.0,
+     2.0
+    ]
+   },
+   "Heavy_Top_Block": {
+    "center_xy": [
+     402.5,
+     255.8
+    ],
+    "bbox_xyxy": [
+     310.8,
+     227.3,
+     499.7,
+     281.1
+    ],
+    "dynamic": true,
+    "mass_kg": 50.0,
+    "location": [
+     1.8,
+     0.0,
+     4.6
+    ]
+   },
+   "Target_Pillar": {
+    "center_xy": [
+     492.4,
+     122.9
+    ],
+    "bbox_xyxy": [
+     475.4,
+     56.6,
+     509.2,
+     187.7
+    ],
+    "dynamic": true,
+    "mass_kg": 5.0,
+    "location": [
+     4.37,
+     0.0,
+     1.5
+    ]
+   },
+   "Detail_Decor_0": {
+    "center_xy": [
+     365.8,
+     119.4
+    ],
+    "bbox_xyxy": [
+     352.5,
+     105.7,
+     379.1,
+     133.1
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -2.0,
+     4.0,
+     0.4
+    ]
+   },
+   "Detail_Decor_1": {
+    "center_xy": [
+     625.7,
+     17.0
+    ],
+    "bbox_xyxy": [
+     604.6,
+     -4.9,
+     647.0,
+     38.7
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     9.33,
+     -4.0,
+     0.4
+    ]
+   },
+   "Detail_Decor_2": {
+    "center_xy": [
+     747.1,
+     107.5
+    ],
+    "bbox_xyxy": [
+     727.8,
+     100.0,
+     766.5,
+     114.8
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     8.0,
+     9.32,
+     0.15
+    ]
+   },
+   "Detail_Decor_3": {
+    "center_xy": [
+     109.9,
+     90.5
+    ],
+    "bbox_xyxy": [
+     94.1,
+     71.8,
+     126.0,
+     106.2
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -4.96,
+     -3.5,
+     0.4
+    ]
+   },
+   "Detail_Decor_4": {
+    "center_xy": [
+     692.9,
+     33.2
+    ],
+    "bbox_xyxy": [
+     672.7,
+     12.7,
+     713.1,
+     53.7
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     10.0,
+     -2.0,
+     0.4
+    ]
+   }
+  }
+ },
+ "simple_platform_collapse__delete__edit_002__cf": {
+  "scene_id": "Instability_Series/simple_platform_collapse",
+  "image": "simple_platform_collapse__delete__edit_002__cf.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "objects": {
+   "Tower_Base": {
+    "center_xy": [
+     344.3,
+     155.4
+    ],
+    "bbox_xyxy": [
+     333.4,
+     75.8,
+     355.1,
+     234.1
+    ],
+    "dynamic": true,
+    "mass_kg": 10.0,
+    "location": [
+     0.0,
+     0.0,
+     2.0
+    ]
+   },
+   "Heavy_Top_Block": {
+    "center_xy": [
+     402.5,
+     255.8
+    ],
+    "bbox_xyxy": [
+     310.8,
+     227.3,
+     499.7,
+     281.1
+    ],
+    "dynamic": true,
+    "mass_kg": 50.0,
+    "location": [
+     1.8,
+     0.0,
+     4.6
+    ]
+   },
+   "Detail_Decor_0": {
+    "center_xy": [
+     365.8,
+     119.4
+    ],
+    "bbox_xyxy": [
+     352.5,
+     105.7,
+     379.1,
+     133.1
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -2.0,
+     4.0,
+     0.4
+    ]
+   },
+   "Detail_Decor_1": {
+    "center_xy": [
+     625.7,
+     17.0
+    ],
+    "bbox_xyxy": [
+     604.6,
+     -4.9,
+     647.0,
+     38.7
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     9.33,
+     -4.0,
+     0.4
+    ]
+   },
+   "Detail_Decor_2": {
+    "center_xy": [
+     747.1,
+     107.5
+    ],
+    "bbox_xyxy": [
+     727.8,
+     100.0,
+     766.5,
+     114.8
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     8.0,
+     9.32,
+     0.15
+    ]
+   },
+   "Detail_Decor_3": {
+    "center_xy": [
+     109.9,
+     90.5
+    ],
+    "bbox_xyxy": [
+     94.1,
+     71.8,
+     126.0,
+     106.2
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -4.96,
+     -3.5,
+     0.4
+    ]
+   },
+   "Detail_Decor_4": {
+    "center_xy": [
+     692.9,
+     33.2
+    ],
+    "bbox_xyxy": [
+     672.7,
+     12.7,
+     713.1,
+     53.7
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     10.0,
+     -2.0,
+     0.4
+    ]
+   }
+  }
+ },
+ "simple_platform_collapse__scale__edit_0003_obj001__cf": {
+  "scene_id": "Instability_Series/simple_platform_collapse",
+  "image": "simple_platform_collapse__scale__edit_0003_obj001__cf.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "objects": {
+   "Tower_Base": {
+    "center_xy": [
+     344.3,
+     155.4
+    ],
+    "bbox_xyxy": [
+     333.4,
+     75.8,
+     355.1,
+     234.1
+    ],
+    "dynamic": true,
+    "mass_kg": 10.0,
+    "location": [
+     0.0,
+     0.0,
+     2.0
+    ]
+   },
+   "Heavy_Top_Block": {
+    "center_xy": [
+     402.5,
+     255.8
+    ],
+    "bbox_xyxy": [
+     310.8,
+     236.4,
+     499.7,
+     273.1
+    ],
+    "dynamic": true,
+    "mass_kg": 50.0,
+    "location": [
+     1.8,
+     0.0,
+     4.6
+    ]
+   },
+   "Target_Pillar": {
+    "center_xy": [
+     492.4,
+     122.9
+    ],
+    "bbox_xyxy": [
+     475.4,
+     56.6,
+     509.2,
+     187.7
+    ],
+    "dynamic": true,
+    "mass_kg": 5.0,
+    "location": [
+     4.37,
+     0.0,
+     1.5
+    ]
+   },
+   "Detail_Decor_0": {
+    "center_xy": [
+     365.8,
+     119.4
+    ],
+    "bbox_xyxy": [
+     352.5,
+     105.7,
+     379.1,
+     133.1
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -2.0,
+     4.0,
+     0.4
+    ]
+   },
+   "Detail_Decor_1": {
+    "center_xy": [
+     625.7,
+     17.0
+    ],
+    "bbox_xyxy": [
+     604.6,
+     -4.9,
+     647.0,
+     38.7
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     9.33,
+     -4.0,
+     0.4
+    ]
+   },
+   "Detail_Decor_2": {
+    "center_xy": [
+     747.1,
+     107.5
+    ],
+    "bbox_xyxy": [
+     727.8,
+     100.0,
+     766.5,
+     114.8
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     8.0,
+     9.32,
+     0.15
+    ]
+   },
+   "Detail_Decor_3": {
+    "center_xy": [
+     109.9,
+     90.5
+    ],
+    "bbox_xyxy": [
+     94.1,
+     71.8,
+     126.0,
+     106.2
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -4.96,
+     -3.5,
+     0.4
+    ]
+   },
+   "Detail_Decor_4": {
+    "center_xy": [
+     692.9,
+     33.2
+    ],
+    "bbox_xyxy": [
+     672.7,
+     12.7,
+     713.1,
+     53.7
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     10.0,
+     -2.0,
+     0.4
+    ]
+   }
+  }
+ },
+ "simple_platform_collapse__scale__edit_0012_obj002__cf": {
+  "scene_id": "Instability_Series/simple_platform_collapse",
+  "image": "simple_platform_collapse__scale__edit_0012_obj002__cf.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "objects": {
+   "Tower_Base": {
+    "center_xy": [
+     344.4,
+     132.1
+    ],
+    "bbox_xyxy": [
+     333.5,
+     75.8,
+     355.1,
+     187.6
+    ],
+    "dynamic": true,
+    "mass_kg": 10.0,
+    "location": [
+     0.0,
+     0.0,
+     1.4
+    ]
+   },
+   "Heavy_Top_Block": {
+    "center_xy": [
+     402.5,
+     255.8
+    ],
+    "bbox_xyxy": [
+     310.8,
+     227.3,
+     499.7,
+     281.1
+    ],
+    "dynamic": true,
+    "mass_kg": 50.0,
+    "location": [
+     1.8,
+     0.0,
+     4.6
+    ]
+   },
+   "Target_Pillar": {
+    "center_xy": [
+     492.4,
+     122.9
+    ],
+    "bbox_xyxy": [
+     475.4,
+     56.6,
+     509.2,
+     187.7
+    ],
+    "dynamic": true,
+    "mass_kg": 5.0,
+    "location": [
+     4.37,
+     0.0,
+     1.5
+    ]
+   },
+   "Detail_Decor_0": {
+    "center_xy": [
+     365.8,
+     119.4
+    ],
+    "bbox_xyxy": [
+     352.5,
+     105.7,
+     379.1,
+     133.1
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -2.0,
+     4.0,
+     0.4
+    ]
+   },
+   "Detail_Decor_1": {
+    "center_xy": [
+     625.7,
+     17.0
+    ],
+    "bbox_xyxy": [
+     604.6,
+     -4.9,
+     647.0,
+     38.7
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     9.33,
+     -4.0,
+     0.4
+    ]
+   },
+   "Detail_Decor_2": {
+    "center_xy": [
+     747.1,
+     107.5
+    ],
+    "bbox_xyxy": [
+     727.8,
+     100.0,
+     766.5,
+     114.8
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     8.0,
+     9.32,
+     0.15
+    ]
+   },
+   "Detail_Decor_3": {
+    "center_xy": [
+     109.9,
+     90.5
+    ],
+    "bbox_xyxy": [
+     94.1,
+     71.8,
+     126.0,
+     106.2
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     -4.96,
+     -3.5,
+     0.4
+    ]
+   },
+   "Detail_Decor_4": {
+    "center_xy": [
+     692.9,
+     33.2
+    ],
+    "bbox_xyxy": [
+     672.7,
+     12.7,
+     713.1,
+     53.7
+    ],
+    "dynamic": false,
+    "mass_kg": 1.0,
+    "location": [
+     10.0,
+     -2.0,
+     0.4
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,4 @@
+objects_2d_rerender.json: unmodified copy of experiments/goalforce_causalcascade/rerender/objects_2d.json
+from github.com/Melodyliuliuliu/computer-vision-project, branch goalforce-rerender @ b6a5e22 (fetched 2026-12-03).
+Per frame: projected 2D centre/box (x right, y from BOTTOM) and 3D location of every object, rendered with
+CausalCascade's own camera at 832x480 (rebuild_scenes.py, bpy 5.0.1).

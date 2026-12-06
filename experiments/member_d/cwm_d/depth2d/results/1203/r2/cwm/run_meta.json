@@ -1,0 +1,22 @@
+{
+ "python": "3.12.2",
+ "torch": "2.7.1",
+ "device": "mps",
+ "cwm_commit": "c3a4d6a08b5e540cdf3ff610749ca17c18438ad7",
+ "weights": "weights/stanford_neuroai_models/cwm/3frame_cwm_8x8.pth",
+ "checkpoint_epoch": 399,
+ "tau_px": 0.5,
+ "crop_side_832": 480,
+ "min_px": 20,
+ "dilate_832": 3,
+ "flow_rule": {
+  "mean_px": 1.0,
+  "frac": 0.2,
+  "cos": 0.7
+ },
+ "renders": "cwm_d/depth2d/results/1203/r2/renders",
+ "bg_margin_patches": 3,
+ "started": "2026-12-04 00:44:24",
+ "finished": "2026-12-04 01:01:13",
+ "wall_seconds": 1013.4464655420161
+}

@@ -1,0 +1,4952 @@
+[
+ {
+  "id": "a+1_domino_B15",
+  "cell": "B15",
+  "B": "domino",
+  "a_x": 1.0,
+  "gap832": 1.2,
+  "contour_dist832": 7.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.015529615804553032,
+   "B_proj": -0.016360890120267868,
+   "coupling": null,
+   "B_absdiff": 0.008984306827187538,
+   "bg_absdiff": 0.003465040121227503,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.708219051361084,
+   "B_proj": 7.389917373657227,
+   "coupling": 0.9587061971665617,
+   "B_absdiff": 0.08355428278446198,
+   "bg_absdiff": 0.004289529286324978,
+   "dst_on_B": 0.625,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.580663681030273,
+   "B_proj": 13.544585227966309,
+   "coupling": 0.869320171800966,
+   "B_absdiff": 0.16455817222595215,
+   "bg_absdiff": 0.006866340059787035,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 23.27457046508789,
+   "B_proj": 21.258316040039062,
+   "coupling": 0.9133709286676963,
+   "B_absdiff": 0.14954254031181335,
+   "bg_absdiff": 0.00903337448835373,
+   "dst_on_B": 0.375,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.249032974243164,
+   "B_proj": 15.337667465209961,
+   "coupling": 1.0058124663456698,
+   "B_absdiff": 0.11109541356563568,
+   "bg_absdiff": 0.00622736057266593,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 16.5388126373291,
+   "B_proj": 0.060695499181747437,
+   "coupling": 0.003669882506846593,
+   "B_absdiff": 0.05677170306444168,
+   "bg_absdiff": 0.004193597007542849,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 621,
+   "frac_teal": 0.9066022544283414,
+   "frac_purple": 0.04669887278582931
+  },
+  "background_k2": {
+   "A_proj": 0.18978410959243774,
+   "B_proj": 0.19385015964508057,
+   "coupling": 1.0214246074730633,
+   "B_absdiff": 0.01927126757800579,
+   "bg_absdiff": 0.005710105411708355,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    123,
+    139
+   ]
+  }
+ },
+ {
+  "id": "a+1_domino_B40",
+  "cell": "B40",
+  "B": "domino",
+  "a_x": 1.0,
+  "gap832": 1.8,
+  "contour_dist832": 5.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.0018700876971706748,
+   "B_proj": 0.0015588169917464256,
+   "coupling": null,
+   "B_absdiff": 0.00992585439234972,
+   "bg_absdiff": 0.0035059379879385233,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.569088935852051,
+   "B_proj": 7.565631866455078,
+   "coupling": 0.9995432647936533,
+   "B_absdiff": 0.1104893758893013,
+   "bg_absdiff": 0.004263994283974171,
+   "dst_on_B": 0.375,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 14.875211715698242,
+   "B_proj": 15.586756706237793,
+   "coupling": 1.0478342765225073,
+   "B_absdiff": 0.1882823407649994,
+   "bg_absdiff": 0.007104541175067425,
+   "dst_on_B": 0.859375,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 22.765893936157227,
+   "B_proj": 22.762304306030273,
+   "coupling": 0.9998423242181036,
+   "B_absdiff": 0.1877242922782898,
+   "bg_absdiff": 0.009555642493069172,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.49111270904541,
+   "B_proj": 14.958292961120605,
+   "coupling": 0.9656048110983219,
+   "B_absdiff": 0.13412870466709137,
+   "bg_absdiff": 0.006372709758579731,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 15.14214038848877,
+   "B_proj": 0.06303133070468903,
+   "coupling": 0.004162643397006553,
+   "B_absdiff": 0.011468169279396534,
+   "bg_absdiff": 0.005023119505494833,
+   "dst_on_B": 0.859375,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 414,
+   "frac_teal": 0.8671497584541062,
+   "frac_purple": 0.08454106280193237
+  },
+  "background_k2": {
+   "A_proj": 0.23393136262893677,
+   "B_proj": 0.2631073594093323,
+   "coupling": 1.124720330153741,
+   "B_absdiff": 0.020192522555589676,
+   "bg_absdiff": 0.005782224703580141,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    123,
+    135
+   ]
+  }
+ },
+ {
+  "id": "a+1_domino_CH",
+  "cell": "CH",
+  "B": "domino",
+  "a_x": 1.0,
+  "gap832": 43.9,
+  "contour_dist832": 51.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.020267849788069725,
+   "B_proj": -0.015365298837423325,
+   "coupling": null,
+   "B_absdiff": 0.0077635543420910835,
+   "bg_absdiff": 0.0033941203728318214,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.569246292114258,
+   "B_proj": 4.981836795806885,
+   "coupling": 0.6581681456180161,
+   "B_absdiff": 0.06455487012863159,
+   "bg_absdiff": 0.004374003037810326,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.180337905883789,
+   "B_proj": -22.069904327392578,
+   "coupling": -1.4538480279044674,
+   "B_absdiff": 0.1177930012345314,
+   "bg_absdiff": 0.007923506200313568,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k3": {
+   "A_proj": 22.57059097290039,
+   "B_proj": -11.875492095947266,
+   "coupling": -0.5261489214086461,
+   "B_absdiff": 0.13384182751178741,
+   "bg_absdiff": 0.008342241868376732,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.654022216796875,
+   "B_proj": 0.06099976971745491,
+   "coupling": 0.004162663930421449,
+   "B_absdiff": 0.05562067776918411,
+   "bg_absdiff": 0.006356389261782169,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 14.87955093383789,
+   "B_proj": 0.013867282308638096,
+   "coupling": 0.000931969141427664,
+   "B_absdiff": 0.008256464265286922,
+   "bg_absdiff": 0.005928996484726667,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 0,
+   "frac_teal": null,
+   "frac_purple": null
+  },
+  "background_k2": {
+   "A_proj": 0.21268592774868011,
+   "B_proj": 0.21396896243095398,
+   "coupling": 1.0060325320807777,
+   "B_absdiff": 0.011023668572306633,
+   "bg_absdiff": 0.005384629592299461,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    144,
+    162
+   ]
+  }
+ },
+ {
+  "id": "a+1_domino_F15",
+  "cell": "F15",
+  "B": "domino",
+  "a_x": 1.0,
+  "gap832": 1.3,
+  "contour_dist832": 11.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.0018233648734167218,
+   "B_proj": 0.00112055242061615,
+   "coupling": null,
+   "B_absdiff": 0.00635941419750452,
+   "bg_absdiff": 0.003342811716720462,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.95119047164917,
+   "B_proj": 7.395071983337402,
+   "coupling": 0.9300584622774831,
+   "B_absdiff": 0.0565626323223114,
+   "bg_absdiff": 0.004217409063130617,
+   "dst_on_B": 0.375,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.760929107666016,
+   "B_proj": 16.00959587097168,
+   "coupling": 1.01577741779098,
+   "B_absdiff": 0.11611972004175186,
+   "bg_absdiff": 0.006799720227718353,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 23.362457275390625,
+   "B_proj": 24.616418838500977,
+   "coupling": 1.0536742153588117,
+   "B_absdiff": 0.1146409660577774,
+   "bg_absdiff": 0.008859945461153984,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.216185569763184,
+   "B_proj": 14.3439359664917,
+   "coupling": 0.9426761983630921,
+   "B_absdiff": 0.076617032289505,
+   "bg_absdiff": 0.00621973117813468,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 5.511806011199951,
+   "B_proj": 0.004913841374218464,
+   "coupling": 0.0008915120314890569,
+   "B_absdiff": 0.029574541375041008,
+   "bg_absdiff": 0.003681126981973648,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 633,
+   "frac_teal": 0.7677725118483413,
+   "frac_purple": 0.15955766192733017
+  },
+  "background_k2": {
+   "A_proj": 0.27908673882484436,
+   "B_proj": 0.31140774488449097,
+   "coupling": 1.1158098955032447,
+   "B_absdiff": 0.009822595864534378,
+   "bg_absdiff": 0.005422742571681738,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    124,
+    144
+   ]
+  }
+ },
+ {
+  "id": "a+1_domino_F25",
+  "cell": "F25",
+  "B": "domino",
+  "a_x": 1.0,
+  "gap832": 1.1,
+  "contour_dist832": 12.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.00809922069311142,
+   "B_proj": -0.007061748765408993,
+   "coupling": null,
+   "B_absdiff": 0.006522689014673233,
+   "bg_absdiff": 0.0032931084278970957,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.778043270111084,
+   "B_proj": 6.59037971496582,
+   "coupling": 0.8473056122342321,
+   "B_absdiff": 0.05240534618496895,
+   "bg_absdiff": 0.004081143531948328,
+   "dst_on_B": 0.25,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.548416137695312,
+   "B_proj": 14.78220272064209,
+   "coupling": 0.9507208058835248,
+   "B_absdiff": 0.10198993980884552,
+   "bg_absdiff": 0.006684060674160719,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 23.087684631347656,
+   "B_proj": 24.397586822509766,
+   "coupling": 1.0567359703702626,
+   "B_absdiff": 0.11752867698669434,
+   "bg_absdiff": 0.009105701930820942,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.139914512634277,
+   "B_proj": 3.6556026935577393,
+   "coupling": 0.24145464563271704,
+   "B_absdiff": 0.048621874302625656,
+   "bg_absdiff": 0.005936196073889732,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 15.89699935913086,
+   "B_proj": 0.03486085683107376,
+   "coupling": 0.0021929205659211724,
+   "B_absdiff": 0.02449227310717106,
+   "bg_absdiff": 0.003818206023424864,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 520,
+   "frac_teal": 0.9519230769230769,
+   "frac_purple": 0.028846153846153848
+  },
+  "background_k2": {
+   "A_proj": 0.23083843290805817,
+   "B_proj": 0.10820910334587097,
+   "coupling": 0.4687655429933114,
+   "B_absdiff": 0.00761697581037879,
+   "bg_absdiff": 0.0052110906690359116,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    125,
+    146
+   ]
+  }
+ },
+ {
+  "id": "a+1_domino_FAR",
+  "cell": "FAR",
+  "B": "domino",
+  "a_x": 1.0,
+  "gap832": -168.4,
+  "contour_dist832": 109.07336980216573,
+  "B_side": "trailing",
+  "anchors_only": {
+   "A_proj": -0.006972363218665123,
+   "B_proj": -0.008948931470513344,
+   "coupling": null,
+   "B_absdiff": 0.012651295401155949,
+   "bg_absdiff": 0.0034492299892008305,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.4267258644104,
+   "B_proj": 0.06600230932235718,
+   "coupling": 0.00888713418636424,
+   "B_absdiff": 0.0160578191280365,
+   "bg_absdiff": 0.0040708682499825954,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2": {
+   "A_proj": 15.063082695007324,
+   "B_proj": 0.1555849015712738,
+   "coupling": 0.010328888496565354,
+   "B_absdiff": 0.03934841975569725,
+   "bg_absdiff": 0.0072924853302538395,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k3": {
+   "A_proj": 22.894258499145508,
+   "B_proj": 0.14225001633167267,
+   "coupling": 0.00621334892051568,
+   "B_absdiff": 0.04179173335433006,
+   "bg_absdiff": 0.009243163280189037,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.748632431030273,
+   "B_proj": -0.012897669337689877,
+   "coupling": -0.00087449934073575,
+   "B_absdiff": 0.015781860798597336,
+   "bg_absdiff": 0.005824956577271223,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 15.19172191619873,
+   "B_proj": 0.019721902906894684,
+   "coupling": 0.0012982006263467397,
+   "B_absdiff": 0.012945336289703846,
+   "bg_absdiff": 0.00641143973916769,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 0,
+   "frac_teal": null,
+   "frac_purple": null
+  },
+  "background_k2": {
+   "A_proj": 0.037035733461380005,
+   "B_proj": 0.7423526048660278,
+   "coupling": 20.04422581883347,
+   "B_absdiff": 0.07491529732942581,
+   "bg_absdiff": 0.005291638895869255,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     8
+    ],
+    [
+     17,
+     10
+    ]
+   ],
+   "B_cols_224": [
+    43,
+    53
+   ]
+  }
+ },
+ {
+  "id": "a+1_domino_O40",
+  "cell": "O40",
+  "B": "domino",
+  "a_x": 1.0,
+  "gap832": -54.3,
+  "contour_dist832": 1.0,
+  "B_side": "trailing",
+  "anchors_only": {
+   "A_proj": 0.02107798308134079,
+   "B_proj": 0.017487268894910812,
+   "coupling": null,
+   "B_absdiff": 0.010972288437187672,
+   "bg_absdiff": 0.0034855545964092016,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.5355448722839355,
+   "B_proj": 7.268335819244385,
+   "coupling": 0.9645401815570952,
+   "B_absdiff": 0.10690487176179886,
+   "bg_absdiff": 0.004095548763871193,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.318929672241211,
+   "B_proj": 15.745989799499512,
+   "coupling": 1.0278779351035314,
+   "B_absdiff": 0.13145022094249725,
+   "bg_absdiff": 0.007490185089409351,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 23.398780822753906,
+   "B_proj": 23.31757354736328,
+   "coupling": 0.9965294227931886,
+   "B_absdiff": 0.1342214196920395,
+   "bg_absdiff": 0.010189802385866642,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.31722354888916,
+   "B_proj": 15.103866577148438,
+   "coupling": 0.986070780317351,
+   "B_absdiff": 0.1846449226140976,
+   "bg_absdiff": 0.006225189194083214,
+   "dst_on_B": 0.796875,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 13.808815956115723,
+   "B_proj": 0.05467211455106735,
+   "coupling": 0.003959218134618839,
+   "B_absdiff": 0.012564215809106827,
+   "bg_absdiff": 0.006120224483311176,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 0,
+   "frac_teal": null,
+   "frac_purple": null
+  },
+  "background_k2": {
+   "A_proj": 0.23774631321430206,
+   "B_proj": 0.21556705236434937,
+   "coupling": 0.9067103899526696,
+   "B_absdiff": 0.021814368665218353,
+   "bg_absdiff": 0.005683125462383032,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    96,
+    108
+   ]
+  }
+ },
+ {
+  "id": "a+1_domino_S0",
+  "cell": "S0",
+  "B": "domino",
+  "a_x": 1.0,
+  "gap832": 1.9,
+  "contour_dist832": 9.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.0038206332828849554,
+   "B_proj": 0.003187848487868905,
+   "coupling": null,
+   "B_absdiff": 0.008821091614663601,
+   "bg_absdiff": 0.0034163473173975945,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.500294208526611,
+   "B_proj": 7.820257663726807,
+   "coupling": 1.042660120563864,
+   "B_absdiff": 0.11714595556259155,
+   "bg_absdiff": 0.004253169056028128,
+   "dst_on_B": 0.5,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.245987892150879,
+   "B_proj": 15.215209007263184,
+   "coupling": 0.9979811813373182,
+   "B_absdiff": 0.15161874890327454,
+   "bg_absdiff": 0.006961580831557512,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 23.120649337768555,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.010234149172902107,
+   "dst_on_B": 0.75,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.0850248336792,
+   "B_proj": 15.141778945922852,
+   "coupling": 1.0037622816580947,
+   "B_absdiff": 0.17765191197395325,
+   "bg_absdiff": 0.006210617255419493,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 9.484172821044922,
+   "B_proj": 0.7674430012702942,
+   "coupling": 0.08091828520536606,
+   "B_absdiff": 0.0888218954205513,
+   "bg_absdiff": 0.0036468766629695892,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 718,
+   "frac_teal": 0.7938718662952646,
+   "frac_purple": 0.14484679665738162
+  },
+  "background_k2": {
+   "A_proj": 0.31392359733581543,
+   "B_proj": 0.4542096257209778,
+   "coupling": 1.4468795260239495,
+   "B_absdiff": 0.018466055393218994,
+   "bg_absdiff": 0.005647213198244572,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    124,
+    141
+   ]
+  }
+ },
+ {
+  "id": "a+1_domino_T0",
+  "cell": "T0",
+  "B": "domino",
+  "a_x": 1.0,
+  "gap832": -26.2,
+  "contour_dist832": 1.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.025217022746801376,
+   "B_proj": -0.017790965735912323,
+   "coupling": null,
+   "B_absdiff": 0.02037033438682556,
+   "bg_absdiff": 0.0034780800342559814,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 6.997634410858154,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.003962913062423468,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2": {
+   "A_proj": 14.957780838012695,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.0069366078823804855,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k3": {
+   "A_proj": 23.124725341796875,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.00988240260630846,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.181848526000977,
+   "B_proj": 15.307912826538086,
+   "coupling": 1.0083036199657247,
+   "B_absdiff": 0.17293648421764374,
+   "bg_absdiff": 0.005734421778470278,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "background_k2": {
+   "A_proj": 0.13309144973754883,
+   "B_proj": 0.23508131504058838,
+   "coupling": 1.7663141809947942,
+   "B_absdiff": 0.018389064818620682,
+   "bg_absdiff": 0.005776544567197561,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    112,
+    128
+   ]
+  }
+ },
+ {
+  "id": "a+1_vase_B15",
+  "cell": "B15",
+  "B": "vase",
+  "a_x": 1.0,
+  "gap832": 0.9,
+  "contour_dist832": 7.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.015569254755973816,
+   "B_proj": -0.00886145606637001,
+   "coupling": null,
+   "B_absdiff": 0.011089538224041462,
+   "bg_absdiff": 0.003432001918554306,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.642428398132324,
+   "B_proj": 7.5448479652404785,
+   "coupling": 0.9872317504583108,
+   "B_absdiff": 0.13986407220363617,
+   "bg_absdiff": 0.0042207310907542706,
+   "dst_on_B": 0.359375,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.335335731506348,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.0061941794119775295,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k3": {
+   "A_proj": 23.150169372558594,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.008150486275553703,
+   "dst_on_B": 0.265625,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.170805931091309,
+   "B_proj": 14.4443941116333,
+   "coupling": 0.9521177831449754,
+   "B_absdiff": 0.15644307434558868,
+   "bg_absdiff": 0.005952728912234306,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "background_k2": {
+   "A_proj": 0.009217469953000546,
+   "B_proj": 0.3276444673538208,
+   "coupling": 35.546030420979385,
+   "B_absdiff": 0.02551647461950779,
+   "bg_absdiff": 0.005611107684671879,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    123,
+    139
+   ]
+  }
+ },
+ {
+  "id": "a+1_vase_B40",
+  "cell": "B40",
+  "B": "vase",
+  "a_x": 1.0,
+  "gap832": 1.5,
+  "contour_dist832": 6.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.000862782821059227,
+   "B_proj": 0.0030077947303652763,
+   "coupling": null,
+   "B_absdiff": 0.014742975123226643,
+   "bg_absdiff": 0.003464166074991226,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.422865390777588,
+   "B_proj": 8.463153839111328,
+   "coupling": 1.140146478962993,
+   "B_absdiff": 0.1347750872373581,
+   "bg_absdiff": 0.0041591995395720005,
+   "dst_on_B": 0.484375,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 14.934747695922852,
+   "B_proj": 14.912927627563477,
+   "coupling": 0.9985389730845382,
+   "B_absdiff": 0.13565456867218018,
+   "bg_absdiff": 0.00638119550421834,
+   "dst_on_B": 0.828125,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 22.90530776977539,
+   "B_proj": 19.665771484375,
+   "coupling": 0.858568314472722,
+   "B_absdiff": 0.13867421448230743,
+   "bg_absdiff": 0.008441150188446045,
+   "dst_on_B": 0.03125,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.559771537780762,
+   "B_proj": 13.412345886230469,
+   "coupling": 0.8619886129859865,
+   "B_absdiff": 0.1565270721912384,
+   "bg_absdiff": 0.005880174692720175,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "background_k2": {
+   "A_proj": 0.19068126380443573,
+   "B_proj": 0.2880252003669739,
+   "coupling": 1.5105060382984188,
+   "B_absdiff": 0.033241499215364456,
+   "bg_absdiff": 0.005692328792065382,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    123,
+    136
+   ]
+  }
+ },
+ {
+  "id": "a+1_vase_CH",
+  "cell": "CH",
+  "B": "vase",
+  "a_x": 1.0,
+  "gap832": 42.6,
+  "contour_dist832": 50.35871324805669,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.035253118723630905,
+   "B_proj": -0.02067812718451023,
+   "coupling": null,
+   "B_absdiff": 0.010577859356999397,
+   "bg_absdiff": 0.0033651653211563826,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.660292148590088,
+   "B_proj": 5.174973487854004,
+   "coupling": 0.6755582407919627,
+   "B_absdiff": 0.1085704043507576,
+   "bg_absdiff": 0.004203693009912968,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 14.970029830932617,
+   "B_proj": 13.806103706359863,
+   "coupling": 0.9222495788106093,
+   "B_absdiff": 0.16589391231536865,
+   "bg_absdiff": 0.007761256769299507,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 22.291378021240234,
+   "B_proj": 15.116521835327148,
+   "coupling": 0.6781331248756107,
+   "B_absdiff": 0.1797926276922226,
+   "bg_absdiff": 0.00844174437224865,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.77900218963623,
+   "B_proj": 0.03406720608472824,
+   "coupling": 0.002305108670233357,
+   "B_absdiff": 0.0692068561911583,
+   "bg_absdiff": 0.006034832913428545,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 15.064011573791504,
+   "B_proj": 0.06592567265033722,
+   "coupling": 0.004376368959051736,
+   "B_absdiff": 0.011571026407182217,
+   "bg_absdiff": 0.006075064651668072,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 0,
+   "frac_teal": null,
+   "frac_purple": null
+  },
+  "background_k2": {
+   "A_proj": 0.17902691662311554,
+   "B_proj": 0.23543843626976013,
+   "coupling": 1.3151007720554178,
+   "B_absdiff": 0.019919389858841896,
+   "bg_absdiff": 0.005450844764709473,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    143,
+    160
+   ]
+  }
+ },
+ {
+  "id": "a+1_vase_F15",
+  "cell": "F15",
+  "B": "vase",
+  "a_x": 1.0,
+  "gap832": 0.9,
+  "contour_dist832": 13.601470508735444,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.0021839311812072992,
+   "B_proj": 0.02516017109155655,
+   "coupling": null,
+   "B_absdiff": 0.01101619377732277,
+   "bg_absdiff": 0.003338531358167529,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.472551345825195,
+   "B_proj": 6.899125099182129,
+   "coupling": 0.9232623209791082,
+   "B_absdiff": 0.11699946969747543,
+   "bg_absdiff": 0.004221417009830475,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.092578887939453,
+   "B_proj": 15.06818675994873,
+   "coupling": 0.9983838329968767,
+   "B_absdiff": 0.15397320687770844,
+   "bg_absdiff": 0.006462815683335066,
+   "dst_on_B": 0.75,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 22.805133819580078,
+   "B_proj": 24.821128845214844,
+   "coupling": 1.0884009294391366,
+   "B_absdiff": 0.19247792661190033,
+   "bg_absdiff": 0.008777939714491367,
+   "dst_on_B": 0.640625,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.632930755615234,
+   "B_proj": 1.225251317024231,
+   "coupling": 0.08373246190303016,
+   "B_absdiff": 0.09905010461807251,
+   "bg_absdiff": 0.0059626721777021885,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 15.674160957336426,
+   "B_proj": 0.026059938594698906,
+   "coupling": 0.0016626050137950974,
+   "B_absdiff": 0.03341779112815857,
+   "bg_absdiff": 0.004011836834251881,
+   "dst_on_B": 0.75,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 316,
+   "frac_teal": 0.45569620253164556,
+   "frac_purple": 0.439873417721519
+  },
+  "background_k2": {
+   "A_proj": 0.15981179475784302,
+   "B_proj": 0.16816841065883636,
+   "coupling": 1.052290357627582,
+   "B_absdiff": 0.012693946249783039,
+   "bg_absdiff": 0.005252159666270018,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    124,
+    144
+   ]
+  }
+ },
+ {
+  "id": "a+1_vase_F25",
+  "cell": "F25",
+  "B": "vase",
+  "a_x": 1.0,
+  "gap832": 1.6,
+  "contour_dist832": 18.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.015764912590384483,
+   "B_proj": -0.010643480345606804,
+   "coupling": null,
+   "B_absdiff": 0.008484781719744205,
+   "bg_absdiff": 0.0033196816220879555,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.669736385345459,
+   "B_proj": 7.097075939178467,
+   "coupling": 0.9253350548969098,
+   "B_absdiff": 0.10502778738737106,
+   "bg_absdiff": 0.0041193487122654915,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 14.990320205688477,
+   "B_proj": 14.013130187988281,
+   "coupling": 0.9348119316804604,
+   "B_absdiff": 0.1544332653284073,
+   "bg_absdiff": 0.006305535789579153,
+   "dst_on_B": 0.515625,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 22.463985443115234,
+   "B_proj": 24.407041549682617,
+   "coupling": 1.086496499540908,
+   "B_absdiff": 0.19339671730995178,
+   "bg_absdiff": 0.008794429711997509,
+   "dst_on_B": 0.828125,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.734748840332031,
+   "B_proj": 1.0889670848846436,
+   "coupling": 0.07390469268834207,
+   "B_absdiff": 0.08151364326477051,
+   "bg_absdiff": 0.00587282981723547,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 15.559637069702148,
+   "B_proj": 0.014699870720505714,
+   "coupling": 0.0009447438044123421,
+   "B_absdiff": 0.027692744508385658,
+   "bg_absdiff": 0.004225755576044321,
+   "dst_on_B": 0.515625,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 205,
+   "frac_teal": 0.6585365853658537,
+   "frac_purple": 0.23902439024390243
+  },
+  "background_k2": {
+   "A_proj": 0.1615857183933258,
+   "B_proj": 0.13150015473365784,
+   "coupling": 0.8138105028166237,
+   "B_absdiff": 0.01178482361137867,
+   "bg_absdiff": 0.0054510170593857765,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    125,
+    146
+   ]
+  }
+ },
+ {
+  "id": "a+1_vase_FAR",
+  "cell": "FAR",
+  "B": "vase",
+  "a_x": 1.0,
+  "gap832": -172.6,
+  "contour_dist832": 104.30723848324239,
+  "B_side": "trailing",
+  "anchors_only": {
+   "A_proj": -0.011668821796774864,
+   "B_proj": -0.020935066044330597,
+   "coupling": null,
+   "B_absdiff": 0.01345150638371706,
+   "bg_absdiff": 0.003411911427974701,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.554557800292969,
+   "B_proj": 0.03270852938294411,
+   "coupling": 0.004329641819892576,
+   "B_absdiff": 0.017117686569690704,
+   "bg_absdiff": 0.004002684727311134,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2": {
+   "A_proj": 15.069963455200195,
+   "B_proj": 0.040894076228141785,
+   "coupling": 0.002713614823931803,
+   "B_absdiff": 0.03426235541701317,
+   "bg_absdiff": 0.006901458837091923,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k3": {
+   "A_proj": 22.912944793701172,
+   "B_proj": 0.04389028251171112,
+   "coupling": 0.0019155234260319377,
+   "B_absdiff": 0.03816142678260803,
+   "bg_absdiff": 0.008959398604929447,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.73667049407959,
+   "B_proj": 0.008727645501494408,
+   "coupling": 0.0005922399842624365,
+   "B_absdiff": 0.016731953248381615,
+   "bg_absdiff": 0.0057111093774437904,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 15.241606712341309,
+   "B_proj": -0.004490524064749479,
+   "coupling": -0.00029462274873642087,
+   "B_absdiff": 0.013160651549696922,
+   "bg_absdiff": 0.006449530832469463,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 0,
+   "frac_teal": null,
+   "frac_purple": null
+  },
+  "background_k2": {
+   "A_proj": 0.016570841893553734,
+   "B_proj": 0.11147948354482651,
+   "coupling": 6.727448385600337,
+   "B_absdiff": 0.03148394823074341,
+   "bg_absdiff": 0.004514163825660944,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     8
+    ],
+    [
+     17,
+     10
+    ]
+   ],
+   "B_cols_224": [
+    41,
+    55
+   ]
+  }
+ },
+ {
+  "id": "a+1_vase_O40",
+  "cell": "O40",
+  "B": "vase",
+  "a_x": 1.0,
+  "gap832": -58.5,
+  "contour_dist832": 1.0,
+  "B_side": "trailing",
+  "anchors_only": {
+   "A_proj": 0.010583367198705673,
+   "B_proj": 0.0010291917715221643,
+   "coupling": null,
+   "B_absdiff": 0.011559919454157352,
+   "bg_absdiff": 0.0034739018883556128,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.650396347045898,
+   "B_proj": 6.831652641296387,
+   "coupling": 0.8929802236892395,
+   "B_absdiff": 0.17403535544872284,
+   "bg_absdiff": 0.004040806088596582,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.115059852600098,
+   "B_proj": 15.264931678771973,
+   "coupling": 1.0099153974667254,
+   "B_absdiff": 0.20198950171470642,
+   "bg_absdiff": 0.006933741737157106,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 23.101041793823242,
+   "B_proj": 23.134674072265625,
+   "coupling": 1.0014558771306745,
+   "B_absdiff": 0.20377084612846375,
+   "bg_absdiff": 0.009324859827756882,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.570428848266602,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.006256749387830496,
+   "dst_on_B": 0.953125,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 12.584129333496094,
+   "B_proj": 0.03112274408340454,
+   "coupling": 0.002473174206860928,
+   "B_absdiff": 0.014595698565244675,
+   "bg_absdiff": 0.006094191689044237,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 0,
+   "frac_teal": null,
+   "frac_purple": null
+  },
+  "background_k2": {
+   "A_proj": 0.22738607227802277,
+   "B_proj": 0.22134289145469666,
+   "coupling": 0.9734232586772633,
+   "B_absdiff": 0.0518878698348999,
+   "bg_absdiff": 0.005614985711872578,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    95,
+    105
+   ]
+  }
+ },
+ {
+  "id": "a+1_vase_S0",
+  "cell": "S0",
+  "B": "vase",
+  "a_x": 1.0,
+  "gap832": 1.5,
+  "contour_dist832": 10.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.0001253683294635266,
+   "B_proj": 0.00139177730306983,
+   "coupling": null,
+   "B_absdiff": 0.01067465078085661,
+   "bg_absdiff": 0.003403926268219948,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.702534198760986,
+   "B_proj": 7.789708137512207,
+   "coupling": 1.011317565946704,
+   "B_absdiff": 0.18011894822120667,
+   "bg_absdiff": 0.004262174014002085,
+   "dst_on_B": 0.078125,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.629127502441406,
+   "B_proj": 14.529611587524414,
+   "coupling": 0.9296495652271544,
+   "B_absdiff": 0.13605403900146484,
+   "bg_absdiff": 0.006299089174717665,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 23.064985275268555,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.008728068321943283,
+   "dst_on_B": 0.46875,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.785452842712402,
+   "B_proj": 14.872166633605957,
+   "coupling": 1.0058648045356484,
+   "B_absdiff": 0.16408251225948334,
+   "bg_absdiff": 0.005897862836718559,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "background_k2": {
+   "A_proj": 0.16832329332828522,
+   "B_proj": 0.37597474455833435,
+   "coupling": 2.2336465567190467,
+   "B_absdiff": 0.025401053950190544,
+   "bg_absdiff": 0.00562716880813241,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    124,
+    141
+   ]
+  }
+ },
+ {
+  "id": "a+1_vase_T0",
+  "cell": "T0",
+  "B": "vase",
+  "a_x": 1.0,
+  "gap832": -17.6,
+  "contour_dist832": 1.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.002296127611771226,
+   "B_proj": 0.0039583416655659676,
+   "coupling": null,
+   "B_absdiff": 0.012929828837513924,
+   "bg_absdiff": 0.0034550337586551905,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.852031707763672,
+   "B_proj": 7.152901649475098,
+   "coupling": 0.9109618905897551,
+   "B_absdiff": 0.20635472238063812,
+   "bg_absdiff": 0.004094694275408983,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.829880714416504,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.0067461407743394375,
+   "dst_on_B": 0.328125,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k3": {
+   "A_proj": 23.620019912719727,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.009857154451310635,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.932425498962402,
+   "B_proj": 15.142276763916016,
+   "coupling": 1.014053394404559,
+   "B_absdiff": 0.21033598482608795,
+   "bg_absdiff": 0.005901504307985306,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "background_k2": {
+   "A_proj": 0.27372995018959045,
+   "B_proj": 0.3586348593235016,
+   "coupling": 1.3101776370291391,
+   "B_absdiff": 0.020604632794857025,
+   "bg_absdiff": 0.005784444510936737,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    120,
+    132
+   ]
+  }
+ },
+ {
+  "id": "a-1_domino_B15",
+  "cell": "B15",
+  "B": "domino",
+  "a_x": -1.0,
+  "gap832": 1.0,
+  "contour_dist832": 5.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.0019177532522007823,
+   "B_proj": -0.006700292229652405,
+   "coupling": null,
+   "B_absdiff": 0.011053407564759254,
+   "bg_absdiff": 0.0030954303219914436,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.189311981201172,
+   "B_proj": 7.21084451675415,
+   "coupling": 1.0029950759696176,
+   "B_absdiff": 0.10335848480463028,
+   "bg_absdiff": 0.003874152200296521,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.380904197692871,
+   "B_proj": 13.015417098999023,
+   "coupling": 0.8462062393543373,
+   "B_absdiff": 0.1338205337524414,
+   "bg_absdiff": 0.006299502216279507,
+   "dst_on_B": 0.875,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 23.046804428100586,
+   "B_proj": 19.4383544921875,
+   "coupling": 0.8434294894474237,
+   "B_absdiff": 0.1258537620306015,
+   "bg_absdiff": 0.008366266265511513,
+   "dst_on_B": 0.625,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.649505615234375,
+   "B_proj": 15.069267272949219,
+   "coupling": 0.9629228963169092,
+   "B_absdiff": 0.11155776679515839,
+   "bg_absdiff": 0.005939300172030926,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "background_k2": {
+   "A_proj": 0.1500190645456314,
+   "B_proj": 0.06864966452121735,
+   "coupling": 0.45760626977070723,
+   "B_absdiff": 0.013292811810970306,
+   "bg_absdiff": 0.005359825678169727,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    120,
+    132
+   ]
+  }
+ },
+ {
+  "id": "a-1_domino_B40",
+  "cell": "B40",
+  "B": "domino",
+  "a_x": -1.0,
+  "gap832": 0.7,
+  "contour_dist832": 4.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.004552625119686127,
+   "B_proj": -0.001875672023743391,
+   "coupling": null,
+   "B_absdiff": 0.011651856824755669,
+   "bg_absdiff": 0.0031339970882982016,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.701355457305908,
+   "B_proj": 7.178827285766602,
+   "coupling": 0.9321511421676285,
+   "B_absdiff": 0.13821162283420563,
+   "bg_absdiff": 0.0038602352142333984,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.859724044799805,
+   "B_proj": 15.22010326385498,
+   "coupling": 0.9596701191560425,
+   "B_absdiff": 0.18783320486545563,
+   "bg_absdiff": 0.006578085478395224,
+   "dst_on_B": 0.984375,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 23.126113891601562,
+   "B_proj": 22.69190216064453,
+   "coupling": 0.9812241808981699,
+   "B_absdiff": 0.19055084884166718,
+   "bg_absdiff": 0.008470130153000355,
+   "dst_on_B": 0.375,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.29885196685791,
+   "B_proj": 15.29541301727295,
+   "coupling": 0.9997752151865767,
+   "B_absdiff": 0.12421441823244095,
+   "bg_absdiff": 0.00619725463911891,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 15.980310440063477,
+   "B_proj": -0.05917373672127724,
+   "coupling": -0.0037029153434294726,
+   "B_absdiff": 0.022343110293149948,
+   "bg_absdiff": 0.004790791776031256,
+   "dst_on_B": 0.984375,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 334,
+   "frac_teal": 0.7934131736526946,
+   "frac_purple": 0.08682634730538923
+  },
+  "background_k2": {
+   "A_proj": 0.12439475208520889,
+   "B_proj": 0.08108995854854584,
+   "coupling": 0.6518760413059885,
+   "B_absdiff": 0.017832281067967415,
+   "bg_absdiff": 0.005370721220970154,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    120,
+    130
+   ]
+  }
+ },
+ {
+  "id": "a-1_domino_CH",
+  "cell": "CH",
+  "B": "domino",
+  "a_x": -1.0,
+  "gap832": 57.7,
+  "contour_dist832": 64.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.011776799336075783,
+   "B_proj": -0.026203211396932602,
+   "coupling": null,
+   "B_absdiff": 0.0084464643150568,
+   "bg_absdiff": 0.0030298929195851088,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.098743438720703,
+   "B_proj": 3.3279120922088623,
+   "coupling": 0.4688029819554375,
+   "B_absdiff": 0.07047037780284882,
+   "bg_absdiff": 0.003990087658166885,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 14.942940711975098,
+   "B_proj": 12.94528579711914,
+   "coupling": 0.866314472274185,
+   "B_absdiff": 0.1381462812423706,
+   "bg_absdiff": 0.008437791839241982,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 22.303504943847656,
+   "B_proj": 22.69652557373047,
+   "coupling": 1.0176214738836922,
+   "B_absdiff": 0.15614672005176544,
+   "bg_absdiff": 0.010578968562185764,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.560798645019531,
+   "B_proj": 0.05229639261960983,
+   "coupling": 0.0035915882016195333,
+   "B_absdiff": 0.04567168653011322,
+   "bg_absdiff": 0.006532077211886644,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 15.14897632598877,
+   "B_proj": -0.0016504684463143349,
+   "coupling": -0.00010894917325092652,
+   "B_absdiff": 0.008850754238665104,
+   "bg_absdiff": 0.005962389521300793,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 0,
+   "frac_teal": null,
+   "frac_purple": null
+  },
+  "background_k2": {
+   "A_proj": 0.10195058584213257,
+   "B_proj": 0.011842247098684311,
+   "coupling": 0.11615673417533545,
+   "B_absdiff": 0.0094898771494627,
+   "bg_absdiff": 0.005500149447470903,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    148,
+    162
+   ]
+  }
+ },
+ {
+  "id": "a-1_domino_F15",
+  "cell": "F15",
+  "B": "domino",
+  "a_x": -1.0,
+  "gap832": 1.0,
+  "contour_dist832": 8.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.023195240646600723,
+   "B_proj": -0.03526696562767029,
+   "coupling": null,
+   "B_absdiff": 0.006862279027700424,
+   "bg_absdiff": 0.0030410969629883766,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.5326828956604,
+   "B_proj": 7.042908668518066,
+   "coupling": 0.9349801081598039,
+   "B_absdiff": 0.07500526309013367,
+   "bg_absdiff": 0.003932842053472996,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.199734687805176,
+   "B_proj": 15.624107360839844,
+   "coupling": 1.0279197421370219,
+   "B_absdiff": 0.12888790667057037,
+   "bg_absdiff": 0.006526729092001915,
+   "dst_on_B": 0.75,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 23.195587158203125,
+   "B_proj": 25.491817474365234,
+   "coupling": 1.0989942742341854,
+   "B_absdiff": 0.12852029502391815,
+   "bg_absdiff": 0.008770185522735119,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.869771957397461,
+   "B_proj": 13.429957389831543,
+   "coupling": 0.8462602629630961,
+   "B_absdiff": 0.06287971138954163,
+   "bg_absdiff": 0.006050364580005407,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 15.5523681640625,
+   "B_proj": 0.012137779034674168,
+   "coupling": 0.0007804457113304091,
+   "B_absdiff": 0.018518919125199318,
+   "bg_absdiff": 0.003600084688514471,
+   "dst_on_B": 0.75,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 763,
+   "frac_teal": 0.6107470511140236,
+   "frac_purple": 0.2686762778505898
+  },
+  "background_k2": {
+   "A_proj": 0.10342199355363846,
+   "B_proj": 0.01932409591972828,
+   "coupling": 0.1868470646884803,
+   "B_absdiff": 0.008228939957916737,
+   "bg_absdiff": 0.005252183880656958,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    122,
+    137
+   ]
+  }
+ },
+ {
+  "id": "a-1_domino_F25",
+  "cell": "F25",
+  "B": "domino",
+  "a_x": -1.0,
+  "gap832": 0.7,
+  "contour_dist832": 9.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.012088008224964142,
+   "B_proj": -0.021097907796502113,
+   "coupling": null,
+   "B_absdiff": 0.008672135882079601,
+   "bg_absdiff": 0.003001041477546096,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.4451375007629395,
+   "B_proj": 5.684279918670654,
+   "coupling": 0.7634889104584245,
+   "B_absdiff": 0.06413290649652481,
+   "bg_absdiff": 0.0036518012639135122,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.772505760192871,
+   "B_proj": 15.074150085449219,
+   "coupling": 0.9557232258867717,
+   "B_absdiff": 0.11990179866552353,
+   "bg_absdiff": 0.006254998967051506,
+   "dst_on_B": 0.75,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 23.06109619140625,
+   "B_proj": 23.58626937866211,
+   "coupling": 1.0227731233110924,
+   "B_absdiff": 0.11711858212947845,
+   "bg_absdiff": 0.008632874116301537,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 16.06513214111328,
+   "B_proj": 0.12658484280109406,
+   "coupling": 0.007879477223666458,
+   "B_absdiff": 0.044896237552165985,
+   "bg_absdiff": 0.005988651420921087,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 16.409238815307617,
+   "B_proj": 0.008791166357696056,
+   "coupling": 0.0005357449212997667,
+   "B_absdiff": 0.01601659134030342,
+   "bg_absdiff": 0.003478000173345208,
+   "dst_on_B": 0.75,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 665,
+   "frac_teal": 0.9368421052631579,
+   "frac_purple": 0.019548872180451128
+  },
+  "background_k2": {
+   "A_proj": 0.1301649957895279,
+   "B_proj": 0.06265930086374283,
+   "coupling": 0.48138365067871747,
+   "B_absdiff": 0.009407298639416695,
+   "bg_absdiff": 0.005209470167756081,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    122,
+    139
+   ]
+  }
+ },
+ {
+  "id": "a-1_domino_FAR",
+  "cell": "FAR",
+  "B": "domino",
+  "a_x": -1.0,
+  "gap832": -153.5,
+  "contour_dist832": 106.0,
+  "B_side": "trailing",
+  "anchors_only": {
+   "A_proj": -0.014558338560163975,
+   "B_proj": -0.03834545239806175,
+   "coupling": null,
+   "B_absdiff": 0.015387908555567265,
+   "bg_absdiff": 0.0031203271355479956,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 6.920515537261963,
+   "B_proj": -0.14997556805610657,
+   "coupling": -0.02167115545779744,
+   "B_absdiff": 0.038912300020456314,
+   "bg_absdiff": 0.003793170442804694,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2": {
+   "A_proj": 15.303994178771973,
+   "B_proj": -0.2521667778491974,
+   "coupling": -0.016477187256054734,
+   "B_absdiff": 0.05142662301659584,
+   "bg_absdiff": 0.006871358025819063,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k3": {
+   "A_proj": 22.282316207885742,
+   "B_proj": -0.015915527939796448,
+   "coupling": -0.0007142672149210378,
+   "B_absdiff": 0.07936477661132812,
+   "bg_absdiff": 0.008891595527529716,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.602212905883789,
+   "B_proj": 0.09181229770183563,
+   "coupling": 0.0062875605426107,
+   "B_absdiff": 0.06184978783130646,
+   "bg_absdiff": 0.0064975363202393055,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 15.378238677978516,
+   "B_proj": -0.00047064159298315644,
+   "coupling": -3.06043886324323e-05,
+   "B_absdiff": 0.01716429553925991,
+   "bg_absdiff": 0.006021855399012566,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 0,
+   "frac_teal": null,
+   "frac_purple": null
+  },
+  "background_k2": {
+   "A_proj": 0.21141622960567474,
+   "B_proj": 16.117313385009766,
+   "coupling": 76.23498638241324,
+   "B_absdiff": 0.14674882590770721,
+   "bg_absdiff": 0.006403873674571514,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": true,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    47,
+    56
+   ]
+  }
+ },
+ {
+  "id": "a-1_domino_O40",
+  "cell": "O40",
+  "B": "domino",
+  "a_x": -1.0,
+  "gap832": -44.4,
+  "contour_dist832": 1.0,
+  "B_side": "trailing",
+  "anchors_only": {
+   "A_proj": 0.019440051168203354,
+   "B_proj": 0.010261490009725094,
+   "coupling": null,
+   "B_absdiff": 0.01678403653204441,
+   "bg_absdiff": 0.0031330385245382786,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.116553783416748,
+   "B_proj": 7.638466835021973,
+   "coupling": 1.0733378918348662,
+   "B_absdiff": 0.1318991482257843,
+   "bg_absdiff": 0.00363958184607327,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.429126739501953,
+   "B_proj": 14.685585975646973,
+   "coupling": 0.9518092775820324,
+   "B_absdiff": 0.14858628809452057,
+   "bg_absdiff": 0.006641145329922438,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 22.307477951049805,
+   "B_proj": 22.604219436645508,
+   "coupling": 1.0133023323500243,
+   "B_absdiff": 0.15098334848880768,
+   "bg_absdiff": 0.008495465852320194,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.842123985290527,
+   "B_proj": 15.525569915771484,
+   "coupling": 1.046047717372412,
+   "B_absdiff": 0.1903514266014099,
+   "bg_absdiff": 0.00635921536013484,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 15.41513729095459,
+   "B_proj": -0.07862789928913116,
+   "coupling": -0.005100694064870187,
+   "B_absdiff": 0.022359691560268402,
+   "bg_absdiff": 0.005951307248324156,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 0,
+   "frac_teal": null,
+   "frac_purple": null
+  },
+  "background_k2": {
+   "A_proj": 0.14616329967975616,
+   "B_proj": 0.27516764402389526,
+   "coupling": 1.8826042147843383,
+   "B_absdiff": 0.023800410330295563,
+   "bg_absdiff": 0.0054173218086361885,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    98,
+    108
+   ]
+  }
+ },
+ {
+  "id": "a-1_domino_S0",
+  "cell": "S0",
+  "B": "domino",
+  "a_x": -1.0,
+  "gap832": 0.7,
+  "contour_dist832": 7.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.0039510587230324745,
+   "B_proj": 0.0009419274283573031,
+   "coupling": null,
+   "B_absdiff": 0.010454094037413597,
+   "bg_absdiff": 0.0030928361229598522,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.599534034729004,
+   "B_proj": 7.399608612060547,
+   "coupling": 0.9736924103826865,
+   "B_absdiff": 0.11879082024097443,
+   "bg_absdiff": 0.0037834320683032274,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.240262985229492,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.0063240970484912395,
+   "dst_on_B": 0.875,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k3": {
+   "A_proj": 23.192697525024414,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.009183883666992188,
+   "dst_on_B": 0.875,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.616019248962402,
+   "B_proj": 15.178568840026855,
+   "coupling": 0.9719870728921769,
+   "B_absdiff": 0.14448724687099457,
+   "bg_absdiff": 0.0056141274981200695,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "background_k2": {
+   "A_proj": 0.231111541390419,
+   "B_proj": 0.13513687252998352,
+   "coupling": 0.5847257636592691,
+   "B_absdiff": 0.011937030591070652,
+   "bg_absdiff": 0.005249863024801016,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    121,
+    134
+   ]
+  }
+ },
+ {
+  "id": "a-1_domino_T0",
+  "cell": "T0",
+  "B": "domino",
+  "a_x": -1.0,
+  "gap832": -17.3,
+  "contour_dist832": 1.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.006493329536169767,
+   "B_proj": -0.004412863403558731,
+   "coupling": null,
+   "B_absdiff": 0.010902749374508858,
+   "bg_absdiff": 0.00307276239618659,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.415984630584717,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.0035713876131922007,
+   "dst_on_B": 0.25,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2": {
+   "A_proj": 14.95435905456543,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.00641222670674324,
+   "dst_on_B": 0.875,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k3": {
+   "A_proj": 22.985763549804688,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.009253453463315964,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.354365348815918,
+   "B_proj": 14.764244079589844,
+   "coupling": 0.9615665476351595,
+   "B_absdiff": 0.161524698138237,
+   "bg_absdiff": 0.0055158259347081184,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "background_k2": {
+   "A_proj": 0.22283430397510529,
+   "B_proj": 0.15168413519859314,
+   "coupling": 0.6807036999812159,
+   "B_absdiff": 0.012018807232379913,
+   "bg_absdiff": 0.005387149751186371,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    113,
+    126
+   ]
+  }
+ },
+ {
+  "id": "a-1_vase_B15",
+  "cell": "B15",
+  "B": "vase",
+  "a_x": -1.0,
+  "gap832": 0.7,
+  "contour_dist832": 6.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.00432678684592247,
+   "B_proj": 0.0036041666753590107,
+   "coupling": null,
+   "B_absdiff": 0.012538441456854343,
+   "bg_absdiff": 0.003096043597906828,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.282665729522705,
+   "B_proj": 7.9977240562438965,
+   "coupling": 1.0981863445719422,
+   "B_absdiff": 0.11160815507173538,
+   "bg_absdiff": 0.003950685728341341,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.084753036499023,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.006112158298492432,
+   "dst_on_B": 0.625,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k3": {
+   "A_proj": 23.03058624267578,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.008022280409932137,
+   "dst_on_B": 0.984375,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2_reversed": {
+   "A_proj": 16.03689956665039,
+   "B_proj": 14.68907356262207,
+   "coupling": 0.9159547019405673,
+   "B_absdiff": 0.1580909639596939,
+   "bg_absdiff": 0.005743978079408407,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "background_k2": {
+   "A_proj": 0.24319025874137878,
+   "B_proj": 0.20419244468212128,
+   "coupling": 0.8396407230244785,
+   "B_absdiff": 0.018569014966487885,
+   "bg_absdiff": 0.00539034977555275,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    121,
+    137
+   ]
+  }
+ },
+ {
+  "id": "a-1_vase_B40",
+  "cell": "B40",
+  "B": "vase",
+  "a_x": -1.0,
+  "gap832": 0.5,
+  "contour_dist832": 4.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.004161413758993149,
+   "B_proj": -0.004943313542753458,
+   "coupling": null,
+   "B_absdiff": 0.013830417767167091,
+   "bg_absdiff": 0.0031046858057379723,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.47918176651001,
+   "B_proj": 7.336028575897217,
+   "coupling": 0.9808597791734653,
+   "B_absdiff": 0.10613641887903214,
+   "bg_absdiff": 0.0038310810923576355,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.638391494750977,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.006287410389631987,
+   "dst_on_B": 0.96875,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k3": {
+   "A_proj": 23.10164451599121,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.007919262163341045,
+   "dst_on_B": 0.78125,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.455216407775879,
+   "B_proj": 15.206038475036621,
+   "coupling": 0.9838774219548365,
+   "B_absdiff": 0.16270793974399567,
+   "bg_absdiff": 0.005772803444415331,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "background_k2": {
+   "A_proj": 0.16281484067440033,
+   "B_proj": 0.10411371290683746,
+   "coupling": 0.6394608284821265,
+   "B_absdiff": 0.027812277898192406,
+   "bg_absdiff": 0.005417221691459417,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    120,
+    134
+   ]
+  }
+ },
+ {
+  "id": "a-1_vase_CH",
+  "cell": "CH",
+  "B": "vase",
+  "a_x": -1.0,
+  "gap832": 53.4,
+  "contour_dist832": 60.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.0034968333784490824,
+   "B_proj": -0.008061254397034645,
+   "coupling": null,
+   "B_absdiff": 0.0095938416197896,
+   "bg_absdiff": 0.003023085417225957,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 6.9658308029174805,
+   "B_proj": 5.510358810424805,
+   "coupling": 0.7910555059874431,
+   "B_absdiff": 0.10400941222906113,
+   "bg_absdiff": 0.0039130751974880695,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.118051528930664,
+   "B_proj": 15.500908851623535,
+   "coupling": 1.0253245149985246,
+   "B_absdiff": 0.18131761252880096,
+   "bg_absdiff": 0.008050458505749702,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 21.904850006103516,
+   "B_proj": 23.21401023864746,
+   "coupling": 1.0597657702371468,
+   "B_absdiff": 0.2021787315607071,
+   "bg_absdiff": 0.010122772306203842,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.817022323608398,
+   "B_proj": 0.024212906137108803,
+   "coupling": 0.001634127668049043,
+   "B_absdiff": 0.10204034298658371,
+   "bg_absdiff": 0.006474466063082218,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 15.241837501525879,
+   "B_proj": 0.03349386155605316,
+   "coupling": 0.00219749499052854,
+   "B_absdiff": 0.011138946749269962,
+   "bg_absdiff": 0.005915709305554628,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 0,
+   "frac_teal": null,
+   "frac_purple": null
+  },
+  "background_k2": {
+   "A_proj": 0.1588611602783203,
+   "B_proj": 0.0591166615486145,
+   "coupling": 0.37212784701461177,
+   "B_absdiff": 0.012410789728164673,
+   "bg_absdiff": 0.00538337929174304,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    146,
+    163
+   ]
+  }
+ },
+ {
+  "id": "a-1_vase_F15",
+  "cell": "F15",
+  "B": "vase",
+  "a_x": -1.0,
+  "gap832": 0.6,
+  "contour_dist832": 11.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.012558704242110252,
+   "B_proj": -0.01629241742193699,
+   "coupling": null,
+   "B_absdiff": 0.009274414740502834,
+   "bg_absdiff": 0.0030413977801799774,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.0113348960876465,
+   "B_proj": 6.0561041831970215,
+   "coupling": 0.8637590805391927,
+   "B_absdiff": 0.10030850768089294,
+   "bg_absdiff": 0.003765249392017722,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 14.913739204406738,
+   "B_proj": 14.752281188964844,
+   "coupling": 0.9891738742894078,
+   "B_absdiff": 0.148762047290802,
+   "bg_absdiff": 0.00619451655074954,
+   "dst_on_B": 0.125,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 22.085308074951172,
+   "B_proj": 22.821874618530273,
+   "coupling": 1.0333509743708083,
+   "B_absdiff": 0.2108016461133957,
+   "bg_absdiff": 0.008471677079796791,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.366438865661621,
+   "B_proj": 14.656018257141113,
+   "coupling": 0.9537680385981921,
+   "B_absdiff": 0.11453945189714432,
+   "bg_absdiff": 0.006005552131682634,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 14.307703018188477,
+   "B_proj": 0.007817801088094711,
+   "coupling": 0.000546405043364154,
+   "B_absdiff": 0.01543295569717884,
+   "bg_absdiff": 0.003655537497252226,
+   "dst_on_B": 0.125,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 457,
+   "frac_teal": 0.40700218818380746,
+   "frac_purple": 0.4288840262582057
+  },
+  "background_k2": {
+   "A_proj": 0.14929263293743134,
+   "B_proj": 0.05552166327834129,
+   "coupling": 0.3718982121616843,
+   "B_absdiff": 0.011444827541708946,
+   "bg_absdiff": 0.005241929553449154,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    122,
+    142
+   ]
+  }
+ },
+ {
+  "id": "a-1_vase_F25",
+  "cell": "F25",
+  "B": "vase",
+  "a_x": -1.0,
+  "gap832": 0.3,
+  "contour_dist832": 15.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.00039508086047135293,
+   "B_proj": -0.013334757648408413,
+   "coupling": null,
+   "B_absdiff": 0.009829297661781311,
+   "bg_absdiff": 0.0030085158068686724,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.224226474761963,
+   "B_proj": 5.535706520080566,
+   "coupling": 0.7662697922635332,
+   "B_absdiff": 0.08947824686765671,
+   "bg_absdiff": 0.0036055545788258314,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.451349258422852,
+   "B_proj": 13.930312156677246,
+   "coupling": 0.9015595935146922,
+   "B_absdiff": 0.14797548949718475,
+   "bg_absdiff": 0.0061965580098330975,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 22.68927574157715,
+   "B_proj": 23.342731475830078,
+   "coupling": 1.0288002024258316,
+   "B_absdiff": 0.1927497684955597,
+   "bg_absdiff": 0.008410058915615082,
+   "dst_on_B": 0.859375,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.675729751586914,
+   "B_proj": 0.4782769978046417,
+   "coupling": 0.03258965693020647,
+   "B_absdiff": 0.09298649430274963,
+   "bg_absdiff": 0.005887415260076523,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 15.140656471252441,
+   "B_proj": 0.0383453294634819,
+   "coupling": 0.00253260679523957,
+   "B_absdiff": 0.012399091385304928,
+   "bg_absdiff": 0.0038958934601396322,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 330,
+   "frac_teal": 0.10909090909090909,
+   "frac_purple": 0.7787878787878788
+  },
+  "background_k2": {
+   "A_proj": 0.11249462515115738,
+   "B_proj": 0.03720158711075783,
+   "coupling": 0.3306965738209323,
+   "B_absdiff": 0.011312413029372692,
+   "bg_absdiff": 0.005227012559771538,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    123,
+    144
+   ]
+  }
+ },
+ {
+  "id": "a-1_vase_FAR",
+  "cell": "FAR",
+  "B": "vase",
+  "a_x": -1.0,
+  "gap832": -165.8,
+  "contour_dist832": 103.0,
+  "B_side": "trailing",
+  "anchors_only": {
+   "A_proj": 0.0016225437866523862,
+   "B_proj": -0.006866520270705223,
+   "coupling": null,
+   "B_absdiff": 0.01350700855255127,
+   "bg_absdiff": 0.003115805797278881,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 6.940523624420166,
+   "B_proj": 0.3146991729736328,
+   "coupling": 0.0453422810731984,
+   "B_absdiff": 0.037822168320417404,
+   "bg_absdiff": 0.003844569670036435,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2": {
+   "A_proj": 15.241991996765137,
+   "B_proj": 0.11133363842964172,
+   "coupling": 0.0073044021052675046,
+   "B_absdiff": 0.03975435718894005,
+   "bg_absdiff": 0.006760549731552601,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k3": {
+   "A_proj": 22.29794692993164,
+   "B_proj": 0.029264597222208977,
+   "coupling": 0.0013124346072833125,
+   "B_absdiff": 0.05527230724692345,
+   "bg_absdiff": 0.008357166312634945,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.609658241271973,
+   "B_proj": 0.007734766695648432,
+   "coupling": 0.0005294283115944411,
+   "B_absdiff": 0.03140958771109581,
+   "bg_absdiff": 0.006139826960861683,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 15.372126579284668,
+   "B_proj": 0.0035130977630615234,
+   "coupling": 0.00022853687451388415,
+   "B_absdiff": 0.01344657689332962,
+   "bg_absdiff": 0.006096700206398964,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 0,
+   "frac_teal": null,
+   "frac_purple": null
+  },
+  "background_k2": {
+   "A_proj": -0.17941385507583618,
+   "B_proj": -0.12982125580310822,
+   "coupling": 0.7235854541347114,
+   "B_absdiff": 0.023136572912335396,
+   "bg_absdiff": 0.006040161941200495,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     19
+    ],
+    [
+     17,
+     21
+    ]
+   ],
+   "B_cols_224": [
+    42,
+    57
+   ]
+  }
+ },
+ {
+  "id": "a-1_vase_O40",
+  "cell": "O40",
+  "B": "vase",
+  "a_x": -1.0,
+  "gap832": -51.6,
+  "contour_dist832": 1.0,
+  "B_side": "trailing",
+  "anchors_only": {
+   "A_proj": 0.026525869965553284,
+   "B_proj": 0.025653649121522903,
+   "coupling": null,
+   "B_absdiff": 0.012873160652816296,
+   "bg_absdiff": 0.0031142286024987698,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.21547269821167,
+   "B_proj": 6.90289306640625,
+   "coupling": 0.9566792579115584,
+   "B_absdiff": 0.17726990580558777,
+   "bg_absdiff": 0.0036188727244734764,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.322355270385742,
+   "B_proj": 15.105278015136719,
+   "coupling": 0.9858326444323753,
+   "B_absdiff": 0.2112182229757309,
+   "bg_absdiff": 0.006230349186807871,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 22.553802490234375,
+   "B_proj": 23.311382293701172,
+   "coupling": 1.0335898926043545,
+   "B_absdiff": 0.21414406597614288,
+   "bg_absdiff": 0.007956194691359997,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.697105407714844,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.006288626231253147,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 15.761313438415527,
+   "B_proj": -0.021750137209892273,
+   "coupling": -0.0013799698416554552,
+   "B_absdiff": 0.017251551151275635,
+   "bg_absdiff": 0.005738318897783756,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 0,
+   "frac_teal": null,
+   "frac_purple": null
+  },
+  "background_k2": {
+   "A_proj": 0.14120858907699585,
+   "B_proj": 0.2585398256778717,
+   "coupling": 1.8309072229090784,
+   "B_absdiff": 0.0475991889834404,
+   "bg_absdiff": 0.005317615810781717,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    95,
+    105
+   ]
+  }
+ },
+ {
+  "id": "a-1_vase_S0",
+  "cell": "S0",
+  "B": "vase",
+  "a_x": -1.0,
+  "gap832": 0.3,
+  "contour_dist832": 7.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.006850529462099075,
+   "B_proj": 0.0010891332058236003,
+   "coupling": null,
+   "B_absdiff": 0.010403936728835106,
+   "bg_absdiff": 0.0030841052066534758,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.347785949707031,
+   "B_proj": 7.263828754425049,
+   "coupling": 0.9885738104162751,
+   "B_absdiff": 0.15778523683547974,
+   "bg_absdiff": 0.0038711875677108765,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.136405944824219,
+   "B_proj": 15.221431732177734,
+   "coupling": 1.0056173035833906,
+   "B_absdiff": 0.13446855545043945,
+   "bg_absdiff": 0.006095165386795998,
+   "dst_on_B": 0.4375,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 22.730697631835938,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.008937010541558266,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.722199440002441,
+   "B_proj": 14.904891014099121,
+   "coupling": 0.9480156431660688,
+   "B_absdiff": 0.17169877886772156,
+   "bg_absdiff": 0.005764614790678024,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "background_k2": {
+   "A_proj": 0.13324271142482758,
+   "B_proj": 0.03855010122060776,
+   "coupling": 0.28932240126587955,
+   "B_absdiff": 0.013430312275886536,
+   "bg_absdiff": 0.005225047003477812,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    121,
+    139
+   ]
+  }
+ },
+ {
+  "id": "a-1_vase_T0",
+  "cell": "T0",
+  "B": "vase",
+  "a_x": -1.0,
+  "gap832": -11.7,
+  "contour_dist832": 1.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.01786671206355095,
+   "B_proj": 0.011168182827532291,
+   "coupling": null,
+   "B_absdiff": 0.01013781875371933,
+   "bg_absdiff": 0.0030834984499961138,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.768757343292236,
+   "B_proj": 7.845399379730225,
+   "coupling": 1.0098654177304383,
+   "B_absdiff": 0.19352862238883972,
+   "bg_absdiff": 0.003824773011729121,
+   "dst_on_B": 0.125,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.19637393951416,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.006408187095075846,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k3": {
+   "A_proj": 22.906368255615234,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.009721124544739723,
+   "dst_on_B": 0.359375,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2_reversed": {
+   "A_proj": 15.264795303344727,
+   "B_proj": 15.056498527526855,
+   "coupling": 0.9863544337360206,
+   "B_absdiff": 0.19672757387161255,
+   "bg_absdiff": 0.005823390558362007,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "background_k2": {
+   "A_proj": 0.2697204053401947,
+   "B_proj": 0.13769282400608063,
+   "coupling": 0.5105020653977237,
+   "B_absdiff": 0.014634089544415474,
+   "bg_absdiff": 0.005232039839029312,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     17,
+     2
+    ],
+    [
+     17,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    118,
+    134
+   ]
+  }
+ },
+ {
+  "id": "a-3_domino_B15",
+  "cell": "B15",
+  "B": "domino",
+  "a_x": -3.0,
+  "gap832": 0.3,
+  "contour_dist832": 3.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.005542198196053505,
+   "B_proj": -0.011984970420598984,
+   "coupling": null,
+   "B_absdiff": 0.010476086288690567,
+   "bg_absdiff": 0.002878782106563449,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.73816442489624,
+   "B_proj": 6.2069878578186035,
+   "coupling": 0.8021266436066757,
+   "B_absdiff": 0.1113538071513176,
+   "bg_absdiff": 0.0037256055511534214,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.050838470458984,
+   "B_proj": 11.414627075195312,
+   "coupling": 0.7584047292514207,
+   "B_absdiff": 0.12142781913280487,
+   "bg_absdiff": 0.0066696354188025,
+   "dst_on_B": 0.25,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 22.98685646057129,
+   "B_proj": 16.102487564086914,
+   "coupling": 0.700508466292773,
+   "B_absdiff": 0.12028361856937408,
+   "bg_absdiff": 0.008675659075379372,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.40039348602295,
+   "B_proj": 15.057403564453125,
+   "coupling": 1.0456244531837182,
+   "B_absdiff": 0.1687326282262802,
+   "bg_absdiff": 0.006238777190446854,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 0.05525657907128334,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.0034596368204802275,
+   "dst_on_B": 0.25,
+   "A_follows": false,
+   "B_follows": null,
+   "overlap_px": 228,
+   "frac_teal": 0.5087719298245614,
+   "frac_purple": 0.2719298245614035
+  },
+  "background_k2": {
+   "A_proj": 0.32579395174980164,
+   "B_proj": 0.12052532285451889,
+   "coupling": 0.36994340197904635,
+   "B_absdiff": 0.021731575950980186,
+   "bg_absdiff": 0.00540976133197546,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     18,
+     2
+    ],
+    [
+     18,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    95,
+    105
+   ]
+  }
+ },
+ {
+  "id": "a-3_domino_B40",
+  "cell": "B40",
+  "B": "domino",
+  "a_x": -3.0,
+  "gap832": 0.5,
+  "contour_dist832": 2.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.004905708599835634,
+   "B_proj": -0.01464537438005209,
+   "coupling": null,
+   "B_absdiff": 0.015490639954805374,
+   "bg_absdiff": 0.002893444849178195,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.3529791831970215,
+   "B_proj": 7.175374984741211,
+   "coupling": 0.9758459538602162,
+   "B_absdiff": 0.19543007016181946,
+   "bg_absdiff": 0.0036597363650798798,
+   "dst_on_B": 0.8125,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.264996528625488,
+   "B_proj": 14.89768123626709,
+   "coupling": 0.975937413960783,
+   "B_absdiff": 0.201426699757576,
+   "bg_absdiff": 0.006842737086117268,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 22.894092559814453,
+   "B_proj": 21.814050674438477,
+   "coupling": 0.9528244291598719,
+   "B_absdiff": 0.19746540486812592,
+   "bg_absdiff": 0.008607110939919949,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.359684944152832,
+   "B_proj": 14.299123764038086,
+   "coupling": 0.9957825550943298,
+   "B_absdiff": 0.18370650708675385,
+   "bg_absdiff": 0.006338456645607948,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 0.1270768642425537,
+   "B_proj": -0.027939310297369957,
+   "coupling": -0.2198615024371528,
+   "B_absdiff": 0.01791057176887989,
+   "bg_absdiff": 0.004533848725259304,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "overlap_px": 101,
+   "frac_teal": 0.24752475247524752,
+   "frac_purple": 0.5841584158415841
+  },
+  "background_k2": {
+   "A_proj": 0.4075372517108917,
+   "B_proj": -0.0777176022529602,
+   "coupling": -0.19070060939629963,
+   "B_absdiff": 0.038422297686338425,
+   "bg_absdiff": 0.005828515160828829,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     18,
+     2
+    ],
+    [
+     18,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    95,
+    103
+   ]
+  }
+ },
+ {
+  "id": "a-3_domino_CH",
+  "cell": "CH",
+  "B": "domino",
+  "a_x": -3.0,
+  "gap832": 73.6,
+  "contour_dist832": 77.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.03010670281946659,
+   "B_proj": 0.017768269404768944,
+   "coupling": null,
+   "B_absdiff": 0.01363028772175312,
+   "bg_absdiff": 0.0027783422265201807,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 8.087603569030762,
+   "B_proj": 3.8817298412323,
+   "coupling": 0.47996044911205954,
+   "B_absdiff": 0.071213498711586,
+   "bg_absdiff": 0.0037254502531141043,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 14.67007064819336,
+   "B_proj": 2.635207176208496,
+   "coupling": 0.17963152594176673,
+   "B_absdiff": 0.08107535541057587,
+   "bg_absdiff": 0.006563549395650625,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 22.156042098999023,
+   "B_proj": -16.64536476135254,
+   "coupling": -0.7512788018264576,
+   "B_absdiff": 0.06329741328954697,
+   "bg_absdiff": 0.007440114859491587,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_reversed": {
+   "A_proj": 13.073870658874512,
+   "B_proj": 0.11686625331640244,
+   "coupling": 0.008938917659941351,
+   "B_absdiff": 0.04523633047938347,
+   "bg_absdiff": 0.006446041166782379,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 14.461796760559082,
+   "B_proj": 0.022722596302628517,
+   "coupling": 0.001571215297714506,
+   "B_absdiff": 0.01362498477101326,
+   "bg_absdiff": 0.005551746115088463,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 0,
+   "frac_teal": null,
+   "frac_purple": null
+  },
+  "background_k2": {
+   "A_proj": 0.48494818806648254,
+   "B_proj": 0.12768831849098206,
+   "coupling": 0.26330301181262894,
+   "B_absdiff": 0.015645479783415794,
+   "bg_absdiff": 0.005736157763749361,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     18,
+     2
+    ],
+    [
+     18,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    130,
+    142
+   ]
+  }
+ },
+ {
+  "id": "a-3_domino_F15",
+  "cell": "F15",
+  "B": "domino",
+  "a_x": -3.0,
+  "gap832": 0.1,
+  "contour_dist832": 4.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.008825734257698059,
+   "B_proj": 0.002290592063218355,
+   "coupling": null,
+   "B_absdiff": 0.011522703804075718,
+   "bg_absdiff": 0.002811314770951867,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.450528621673584,
+   "B_proj": 6.152496337890625,
+   "coupling": 0.8257798406401683,
+   "B_absdiff": 0.08642570674419403,
+   "bg_absdiff": 0.0034597699996083975,
+   "dst_on_B": 0.875,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 14.85265064239502,
+   "B_proj": 15.234430313110352,
+   "coupling": 1.0257044806282314,
+   "B_absdiff": 0.1308983713388443,
+   "bg_absdiff": 0.0059912074357271194,
+   "dst_on_B": 0.625,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 22.344009399414062,
+   "B_proj": 23.00737190246582,
+   "coupling": 1.029688606516123,
+   "B_absdiff": 0.14980201423168182,
+   "bg_absdiff": 0.008131715469062328,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.687827110290527,
+   "B_proj": 14.681808471679688,
+   "coupling": 0.9995902294760385,
+   "B_absdiff": 0.13675981760025024,
+   "bg_absdiff": 0.006165996193885803,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 0.01848721317946911,
+   "B_proj": 0.0038090727757662535,
+   "coupling": 0.20603823511898495,
+   "B_absdiff": 0.012374406680464745,
+   "bg_absdiff": 0.0030777135398238897,
+   "dst_on_B": 0.625,
+   "A_follows": false,
+   "B_follows": false,
+   "overlap_px": 414,
+   "frac_teal": 0.7874396135265701,
+   "frac_purple": 0.1111111111111111
+  },
+  "background_k2": {
+   "A_proj": 0.3050241470336914,
+   "B_proj": 0.05994587764143944,
+   "coupling": 0.19652830185545317,
+   "B_absdiff": 0.014754022471606731,
+   "bg_absdiff": 0.00541947316378355,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     18,
+     2
+    ],
+    [
+     18,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    96,
+    109
+   ]
+  }
+ },
+ {
+  "id": "a-3_domino_F25",
+  "cell": "F25",
+  "B": "domino",
+  "a_x": -3.0,
+  "gap832": 0.4,
+  "contour_dist832": 5.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.01856178790330887,
+   "B_proj": 0.0067214518785476685,
+   "coupling": null,
+   "B_absdiff": 0.012378661893308163,
+   "bg_absdiff": 0.002781408606097102,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.539143085479736,
+   "B_proj": 6.72708797454834,
+   "coupling": 0.8922881418054791,
+   "B_absdiff": 0.08977615833282471,
+   "bg_absdiff": 0.0031690301839262247,
+   "dst_on_B": 0.875,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.016244888305664,
+   "B_proj": 15.515403747558594,
+   "coupling": 1.0332412572494516,
+   "B_absdiff": 0.1297670602798462,
+   "bg_absdiff": 0.005960578564554453,
+   "dst_on_B": 0.75,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 22.77901268005371,
+   "B_proj": 23.469013214111328,
+   "coupling": 1.0302910641364984,
+   "B_absdiff": 0.14507511258125305,
+   "bg_absdiff": 0.007898710668087006,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.408652305603027,
+   "B_proj": 14.973027229309082,
+   "coupling": 1.039169168062067,
+   "B_absdiff": 0.12606821954250336,
+   "bg_absdiff": 0.006076102610677481,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 0.014054241590201855,
+   "B_proj": -0.011662439443171024,
+   "coupling": -0.82981634891645,
+   "B_absdiff": 0.014381024986505508,
+   "bg_absdiff": 0.0030469410121440887,
+   "dst_on_B": 0.75,
+   "A_follows": false,
+   "B_follows": false,
+   "overlap_px": 446,
+   "frac_teal": 0.6860986547085202,
+   "frac_purple": 0.21076233183856502
+  },
+  "background_k2": {
+   "A_proj": 0.4232419729232788,
+   "B_proj": 0.023262616246938705,
+   "coupling": 0.054962923658697545,
+   "B_absdiff": 0.018076270818710327,
+   "bg_absdiff": 0.005364562850445509,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     18,
+     2
+    ],
+    [
+     18,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    97,
+    111
+   ]
+  }
+ },
+ {
+  "id": "a-3_domino_FAR",
+  "cell": "FAR",
+  "B": "domino",
+  "a_x": -3.0,
+  "gap832": -140.6,
+  "contour_dist832": 102.82509421342633,
+  "B_side": "trailing",
+  "anchors_only": {
+   "A_proj": 0.018736107274889946,
+   "B_proj": -0.036252181977033615,
+   "coupling": null,
+   "B_absdiff": 0.012747363187372684,
+   "bg_absdiff": 0.0028773746453225613,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 8.250370025634766,
+   "B_proj": -0.04342462867498398,
+   "coupling": -0.0052633552846792445,
+   "B_absdiff": 0.04616006463766098,
+   "bg_absdiff": 0.003707009833306074,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2": {
+   "A_proj": 14.536785125732422,
+   "B_proj": -0.057845667004585266,
+   "coupling": -0.0039792613362764255,
+   "B_absdiff": 0.023559996858239174,
+   "bg_absdiff": 0.0060508968308568,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k3": {
+   "A_proj": 21.446393966674805,
+   "B_proj": -0.091146320104599,
+   "coupling": -0.004249960167953165,
+   "B_absdiff": 0.022004960104823112,
+   "bg_absdiff": 0.006818999070674181,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_reversed": {
+   "A_proj": 13.328075408935547,
+   "B_proj": 0.11423712968826294,
+   "coupling": 0.008571164716825874,
+   "B_absdiff": 0.019793899729847908,
+   "bg_absdiff": 0.005901075433939695,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 14.557010650634766,
+   "B_proj": -0.05542378127574921,
+   "coupling": -0.0038073600827744415,
+   "B_absdiff": 0.01307753100991249,
+   "bg_absdiff": 0.00560685433447361,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 0,
+   "frac_teal": null,
+   "frac_purple": null
+  },
+  "background_k2": {
+   "A_proj": 0.09215056151151657,
+   "B_proj": 0.04584679752588272,
+   "coupling": 0.4975205443555869,
+   "B_absdiff": 0.019221415743231773,
+   "bg_absdiff": 0.004710597451776266,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     18,
+     17
+    ],
+    [
+     18,
+     19
+    ]
+   ],
+   "B_cols_224": [
+    28,
+    37
+   ]
+  }
+ },
+ {
+  "id": "a-3_domino_O40",
+  "cell": "O40",
+  "B": "domino",
+  "a_x": -3.0,
+  "gap832": -31.4,
+  "contour_dist832": 1.0,
+  "B_side": "trailing",
+  "anchors_only": {
+   "A_proj": 0.011666780337691307,
+   "B_proj": -0.003235467476770282,
+   "coupling": null,
+   "B_absdiff": 0.01772892288863659,
+   "bg_absdiff": 0.002882093656808138,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.411819934844971,
+   "B_proj": 5.962914943695068,
+   "coupling": 0.8045142753214757,
+   "B_absdiff": 0.12974372506141663,
+   "bg_absdiff": 0.003574023488909006,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 14.5656156539917,
+   "B_proj": 11.523113250732422,
+   "coupling": 0.7911174868584782,
+   "B_absdiff": 0.11617191880941391,
+   "bg_absdiff": 0.006509887054562569,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 21.17644500732422,
+   "B_proj": 6.335022449493408,
+   "coupling": 0.29915419926726783,
+   "B_absdiff": 0.08947396278381348,
+   "bg_absdiff": 0.008234377950429916,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.35589599609375,
+   "B_proj": 12.776508331298828,
+   "coupling": 0.8899833444582856,
+   "B_absdiff": 0.2201394885778427,
+   "bg_absdiff": 0.006396756507456303,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 6.514855861663818,
+   "B_proj": -0.312970370054245,
+   "coupling": -0.04803949261500868,
+   "B_absdiff": 0.01779012754559517,
+   "bg_absdiff": 0.005463567562401295,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 0,
+   "frac_teal": null,
+   "frac_purple": null
+  },
+  "background_k2": {
+   "A_proj": -0.4163561165332794,
+   "B_proj": -0.10031004995107651,
+   "coupling": 0.2409236852007642,
+   "B_absdiff": 0.04064036160707474,
+   "bg_absdiff": 0.005755497608333826,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     18,
+     2
+    ],
+    [
+     18,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    80,
+    87
+   ]
+  }
+ },
+ {
+  "id": "a-3_domino_S0",
+  "cell": "S0",
+  "B": "domino",
+  "a_x": -3.0,
+  "gap832": 0.4,
+  "contour_dist832": 4.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.009152173064649105,
+   "B_proj": 0.009335155598819256,
+   "coupling": null,
+   "B_absdiff": 0.01590062491595745,
+   "bg_absdiff": 0.0028767932672053576,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.3580403327941895,
+   "B_proj": 6.39996337890625,
+   "coupling": 0.8697918317166776,
+   "B_absdiff": 0.11994774639606476,
+   "bg_absdiff": 0.003499796614050865,
+   "dst_on_B": 0.90625,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 14.742883682250977,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.006230051163583994,
+   "dst_on_B": 0.375,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k3": {
+   "A_proj": 22.963720321655273,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.008676026947796345,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.774274826049805,
+   "B_proj": 15.426595687866211,
+   "coupling": 1.0441524791908054,
+   "B_absdiff": 0.17834526300430298,
+   "bg_absdiff": 0.006163650657981634,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "background_k2": {
+   "A_proj": 0.40916237235069275,
+   "B_proj": 0.13793528079986572,
+   "coupling": 0.3371162406929284,
+   "B_absdiff": 0.02927333489060402,
+   "bg_absdiff": 0.005414622835814953,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     18,
+     2
+    ],
+    [
+     18,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    96,
+    107
+   ]
+  }
+ },
+ {
+  "id": "a-3_domino_T0",
+  "cell": "T0",
+  "B": "domino",
+  "a_x": -3.0,
+  "gap832": -5.9,
+  "contour_dist832": 1.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.016261959448456764,
+   "B_proj": 0.026360560208559036,
+   "coupling": null,
+   "B_absdiff": 0.009288862347602844,
+   "bg_absdiff": 0.0028970635030418634,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.082328796386719,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.003528750268742442,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2": {
+   "A_proj": 14.749552726745605,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.006715285591781139,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k3": {
+   "A_proj": 21.821529388427734,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.00937738548964262,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.49875545501709,
+   "B_proj": 14.43985366821289,
+   "coupling": 0.9959374591159259,
+   "B_absdiff": 0.17743435502052307,
+   "bg_absdiff": 0.006389639340341091,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "background_k2": {
+   "A_proj": 1.2080366611480713,
+   "B_proj": 0.6297373175621033,
+   "coupling": 0.521289906022906,
+   "B_absdiff": 0.02704656682908535,
+   "bg_absdiff": 0.005524119827896357,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     18,
+     2
+    ],
+    [
+     18,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    93,
+    104
+   ]
+  }
+ },
+ {
+  "id": "a-3_vase_B15",
+  "cell": "B15",
+  "B": "vase",
+  "a_x": -3.0,
+  "gap832": 0.5,
+  "contour_dist832": 4.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": -0.02713172882795334,
+   "B_proj": -0.026298819109797478,
+   "coupling": null,
+   "B_absdiff": 0.011616901494562626,
+   "bg_absdiff": 0.0028584597166627645,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 8.187222480773926,
+   "B_proj": 7.665946006774902,
+   "coupling": 0.9363304862884649,
+   "B_absdiff": 0.10126698017120361,
+   "bg_absdiff": 0.00378317479044199,
+   "dst_on_B": 0.734375,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.226126670837402,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.0059929718263447285,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k3": {
+   "A_proj": 22.699302673339844,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.007748464122414589,
+   "dst_on_B": 0.078125,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.550329208374023,
+   "B_proj": 14.656572341918945,
+   "coupling": 1.0073017683671224,
+   "B_absdiff": 0.16389967501163483,
+   "bg_absdiff": 0.006153499241918325,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "background_k2": {
+   "A_proj": 0.4556828439235687,
+   "B_proj": 0.16030298173427582,
+   "coupling": 0.3517863002127052,
+   "B_absdiff": 0.02964688278734684,
+   "bg_absdiff": 0.005483178421854973,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     18,
+     2
+    ],
+    [
+     18,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    97,
+    114
+   ]
+  }
+ },
+ {
+  "id": "a-3_vase_B40",
+  "cell": "B40",
+  "B": "vase",
+  "a_x": -3.0,
+  "gap832": 0.3,
+  "contour_dist832": 3.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.005900953896343708,
+   "B_proj": -0.0009160975459963083,
+   "coupling": null,
+   "B_absdiff": 0.013122618198394775,
+   "bg_absdiff": 0.002866550115868449,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 8.044669151306152,
+   "B_proj": 7.171505928039551,
+   "coupling": 0.8914606422161149,
+   "B_absdiff": 0.09341304004192352,
+   "bg_absdiff": 0.003725252812728286,
+   "dst_on_B": 0.734375,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.29311752319336,
+   "B_proj": 13.103678703308105,
+   "coupling": 0.8568350229072145,
+   "B_absdiff": 0.12318067997694016,
+   "bg_absdiff": 0.006035564001649618,
+   "dst_on_B": 0.640625,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 22.807409286499023,
+   "B_proj": 19.74582862854004,
+   "coupling": 0.8657637691549954,
+   "B_absdiff": 0.11174435168504715,
+   "bg_absdiff": 0.00728977657854557,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.224483489990234,
+   "B_proj": 14.697731018066406,
+   "coupling": 1.033269927052831,
+   "B_absdiff": 0.14920109510421753,
+   "bg_absdiff": 0.006127869710326195,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "background_k2": {
+   "A_proj": 0.6862801313400269,
+   "B_proj": 0.9018073678016663,
+   "coupling": 1.3140514006150843,
+   "B_absdiff": 0.052335552871227264,
+   "bg_absdiff": 0.005698880180716515,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     18,
+     2
+    ],
+    [
+     18,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    96,
+    110
+   ]
+  }
+ },
+ {
+  "id": "a-3_vase_CH",
+  "cell": "CH",
+  "B": "vase",
+  "a_x": -3.0,
+  "gap832": 65.1,
+  "contour_dist832": 69.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.023066986352205276,
+   "B_proj": -0.0070509291253983974,
+   "coupling": null,
+   "B_absdiff": 0.011515623889863491,
+   "bg_absdiff": 0.002759822178632021,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 8.080751419067383,
+   "B_proj": 3.982998847961426,
+   "coupling": 0.4928995635929502,
+   "B_absdiff": 0.08335157483816147,
+   "bg_absdiff": 0.003736552083864808,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 14.472993850708008,
+   "B_proj": 2.5890462398529053,
+   "coupling": 0.17888809092019695,
+   "B_absdiff": 0.07013208419084549,
+   "bg_absdiff": 0.006344303488731384,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 21.605560302734375,
+   "B_proj": 0.37948882579803467,
+   "coupling": 0.017564405665980668,
+   "B_absdiff": 0.043851885944604874,
+   "bg_absdiff": 0.007138390094041824,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_reversed": {
+   "A_proj": 13.306232452392578,
+   "B_proj": 0.0589226596057415,
+   "coupling": 0.004428200079666178,
+   "B_absdiff": 0.018055398017168045,
+   "bg_absdiff": 0.00588804529979825,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 14.309590339660645,
+   "B_proj": 0.009320215322077274,
+   "coupling": 0.0006513264950880701,
+   "B_absdiff": 0.013274041004478931,
+   "bg_absdiff": 0.005477917846292257,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 0,
+   "frac_teal": null,
+   "frac_purple": null
+  },
+  "background_k2": {
+   "A_proj": 0.7627872824668884,
+   "B_proj": 0.05275711044669151,
+   "coupling": 0.06916359469978661,
+   "B_absdiff": 0.015909656882286072,
+   "bg_absdiff": 0.005653778091073036,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     18,
+     2
+    ],
+    [
+     18,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    128,
+    146
+   ]
+  }
+ },
+ {
+  "id": "a-3_vase_F15",
+  "cell": "F15",
+  "B": "vase",
+  "a_x": -3.0,
+  "gap832": 0.2,
+  "contour_dist832": 8.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.00785648450255394,
+   "B_proj": 0.003515826538205147,
+   "coupling": null,
+   "B_absdiff": 0.00983364973217249,
+   "bg_absdiff": 0.0027822484262287617,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.746419906616211,
+   "B_proj": 5.478102684020996,
+   "coupling": 0.7071786386563105,
+   "B_absdiff": 0.08978032320737839,
+   "bg_absdiff": 0.0034026859793812037,
+   "dst_on_B": 0.25,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.084514617919922,
+   "B_proj": 13.22861385345459,
+   "coupling": 0.876966491035742,
+   "B_absdiff": 0.1449221521615982,
+   "bg_absdiff": 0.005614150315523148,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 21.945369720458984,
+   "B_proj": 22.380521774291992,
+   "coupling": 1.0198288777713018,
+   "B_absdiff": 0.20227928459644318,
+   "bg_absdiff": 0.007548334542661905,
+   "dst_on_B": 0.328125,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 13.897575378417969,
+   "B_proj": 14.527917861938477,
+   "coupling": 1.0453562917528325,
+   "B_absdiff": 0.1272510290145874,
+   "bg_absdiff": 0.006133159622550011,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 0.693728506565094,
+   "B_proj": -0.01259665098041296,
+   "coupling": -0.01815789730594124,
+   "B_absdiff": 0.02243453823029995,
+   "bg_absdiff": 0.003335345769301057,
+   "dst_on_B": 1.0,
+   "A_follows": false,
+   "B_follows": false,
+   "overlap_px": 431,
+   "frac_teal": 0.7610208816705336,
+   "frac_purple": 0.13225058004640372
+  },
+  "background_k2": {
+   "A_proj": 0.6059290766716003,
+   "B_proj": 0.22861844301223755,
+   "coupling": 0.3773023144359575,
+   "B_absdiff": 0.02468937821686268,
+   "bg_absdiff": 0.005605841521173716,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     18,
+     2
+    ],
+    [
+     18,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    98,
+    119
+   ]
+  }
+ },
+ {
+  "id": "a-3_vase_F25",
+  "cell": "F25",
+  "B": "vase",
+  "a_x": -3.0,
+  "gap832": 0.8,
+  "contour_dist832": 12.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.03564310073852539,
+   "B_proj": 0.0026283778715878725,
+   "coupling": null,
+   "B_absdiff": 0.008902516216039658,
+   "bg_absdiff": 0.0027756611816585064,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.680810451507568,
+   "B_proj": 6.2903571128845215,
+   "coupling": 0.8189704917988007,
+   "B_absdiff": 0.09249075502157211,
+   "bg_absdiff": 0.003245285712182522,
+   "dst_on_B": 0.015625,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.204985618591309,
+   "B_proj": 13.751023292541504,
+   "coupling": 0.904375948618325,
+   "B_absdiff": 0.1409844607114792,
+   "bg_absdiff": 0.0055784499272704124,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 21.68597412109375,
+   "B_proj": 22.398372650146484,
+   "coupling": 1.0328506584520818,
+   "B_absdiff": 0.18426311016082764,
+   "bg_absdiff": 0.007352329790592194,
+   "dst_on_B": 0.390625,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_reversed": {
+   "A_proj": 13.344218254089355,
+   "B_proj": 14.273276329040527,
+   "coupling": 1.0696225179520322,
+   "B_absdiff": 0.12926825881004333,
+   "bg_absdiff": 0.006211108528077602,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 13.541471481323242,
+   "B_proj": -0.01827421970665455,
+   "coupling": -0.001349500291150695,
+   "B_absdiff": 0.015224158763885498,
+   "bg_absdiff": 0.003647737903520465,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 334,
+   "frac_teal": 0.7005988023952096,
+   "frac_purple": 0.19760479041916168
+  },
+  "background_k2": {
+   "A_proj": 0.37491127848625183,
+   "B_proj": 0.14792104065418243,
+   "coupling": 0.3945494551442436,
+   "B_absdiff": 0.020419064909219742,
+   "bg_absdiff": 0.00562817370519042,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     18,
+     2
+    ],
+    [
+     18,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    99,
+    122
+   ]
+  }
+ },
+ {
+  "id": "a-3_vase_FAR",
+  "cell": "FAR",
+  "B": "vase",
+  "a_x": -3.0,
+  "gap832": -157.9,
+  "contour_dist832": 102.0,
+  "B_side": "trailing",
+  "anchors_only": {
+   "A_proj": 0.01820024847984314,
+   "B_proj": -0.0013963213423267007,
+   "coupling": null,
+   "B_absdiff": 0.011364512145519257,
+   "bg_absdiff": 0.0028598520439118147,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 8.276263236999512,
+   "B_proj": 0.5063346028327942,
+   "coupling": 0.06117913221623935,
+   "B_absdiff": 0.03237844631075859,
+   "bg_absdiff": 0.0036554194521158934,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2": {
+   "A_proj": 14.565454483032227,
+   "B_proj": 0.09973928332328796,
+   "coupling": 0.006847660225053569,
+   "B_absdiff": 0.02077716961503029,
+   "bg_absdiff": 0.005939492955803871,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k3": {
+   "A_proj": 21.32168960571289,
+   "B_proj": 0.04770538583397865,
+   "coupling": 0.0022374111393684564,
+   "B_absdiff": 0.01802578940987587,
+   "bg_absdiff": 0.006766593549400568,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_reversed": {
+   "A_proj": 13.3632173538208,
+   "B_proj": -0.0007589322631247342,
+   "coupling": -5.679263032474293e-05,
+   "B_absdiff": 0.017099501565098763,
+   "bg_absdiff": 0.0057247658260166645,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 14.433959007263184,
+   "B_proj": 0.020983632653951645,
+   "coupling": 0.001453768341963051,
+   "B_absdiff": 0.013656305149197578,
+   "bg_absdiff": 0.0055912151001393795,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false,
+   "overlap_px": 0,
+   "frac_teal": null,
+   "frac_purple": null
+  },
+  "background_k2": {
+   "A_proj": 0.1310589611530304,
+   "B_proj": 0.19173018634319305,
+   "coupling": 1.4629307653317973,
+   "B_absdiff": 0.020666038617491722,
+   "bg_absdiff": 0.0046035535633563995,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     18,
+     17
+    ],
+    [
+     18,
+     19
+    ]
+   ],
+   "B_cols_224": [
+    22,
+    38
+   ]
+  }
+ },
+ {
+  "id": "a-3_vase_O40",
+  "cell": "O40",
+  "B": "vase",
+  "a_x": -3.0,
+  "gap832": -42.8,
+  "contour_dist832": 1.0,
+  "B_side": "trailing",
+  "anchors_only": {
+   "A_proj": 0.018208682537078857,
+   "B_proj": 0.00692686066031456,
+   "coupling": null,
+   "B_absdiff": 0.012733511626720428,
+   "bg_absdiff": 0.0028735885862261057,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.595396041870117,
+   "B_proj": 6.62601900100708,
+   "coupling": 0.872373075015538,
+   "B_absdiff": 0.10525502264499664,
+   "bg_absdiff": 0.0035195904783904552,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.088749885559082,
+   "B_proj": 8.117846488952637,
+   "coupling": 0.5380065645280492,
+   "B_absdiff": 0.10745498538017273,
+   "bg_absdiff": 0.0062527223490178585,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 19.851957321166992,
+   "B_proj": 0.7707073092460632,
+   "coupling": 0.03882273655828902,
+   "B_absdiff": 0.09512846916913986,
+   "bg_absdiff": 0.008137864992022514,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": false
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.303678512573242,
+   "B_proj": 10.932226181030273,
+   "coupling": 0.7642947351914132,
+   "B_absdiff": 0.1148676723241806,
+   "bg_absdiff": 0.006357983686029911,
+   "dst_on_B": 0.421875,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2_Bstop": {
+   "A_proj": 0.10487674176692963,
+   "B_proj": 0.06538455188274384,
+   "coupling": 0.623441868818252,
+   "B_absdiff": 0.01147474255412817,
+   "bg_absdiff": 0.005446124821901321,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "overlap_px": 0,
+   "frac_teal": null,
+   "frac_purple": null
+  },
+  "background_k2": {
+   "A_proj": 0.4232560396194458,
+   "B_proj": 0.5011914968490601,
+   "coupling": 1.1841331249512397,
+   "B_absdiff": 0.06499674171209335,
+   "bg_absdiff": 0.005645970348268747,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     18,
+     2
+    ],
+    [
+     18,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    76,
+    85
+   ]
+  }
+ },
+ {
+  "id": "a-3_vase_S0",
+  "cell": "S0",
+  "B": "vase",
+  "a_x": -3.0,
+  "gap832": 0.0,
+  "contour_dist832": 4.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.00932865310460329,
+   "B_proj": 0.0034380904398858547,
+   "coupling": null,
+   "B_absdiff": 0.011617770418524742,
+   "bg_absdiff": 0.0028308306355029345,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.945471286773682,
+   "B_proj": 7.472680568695068,
+   "coupling": 0.9404955727590838,
+   "B_absdiff": 0.16091293096542358,
+   "bg_absdiff": 0.0035820472985506058,
+   "dst_on_B": 0.5,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.238486289978027,
+   "B_proj": 14.301106452941895,
+   "coupling": 0.9384860268140528,
+   "B_absdiff": 0.13091431558132172,
+   "bg_absdiff": 0.005620388779789209,
+   "dst_on_B": 1.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k3": {
+   "A_proj": 21.046207427978516,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.008024309761822224,
+   "dst_on_B": 0.1875,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.187834739685059,
+   "B_proj": 15.552192687988281,
+   "coupling": 1.0961639301088666,
+   "B_absdiff": 0.17002929747104645,
+   "bg_absdiff": 0.0060561541467905045,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "background_k2": {
+   "A_proj": 0.6872415542602539,
+   "B_proj": 0.09298532456159592,
+   "coupling": 0.13530224414570685,
+   "B_absdiff": 0.028103336691856384,
+   "bg_absdiff": 0.005432035308331251,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     18,
+     2
+    ],
+    [
+     18,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    97,
+    116
+   ]
+  }
+ },
+ {
+  "id": "a-3_vase_T0",
+  "cell": "T0",
+  "B": "vase",
+  "a_x": -3.0,
+  "gap832": -4.0,
+  "contour_dist832": 1.0,
+  "B_side": "push",
+  "anchors_only": {
+   "A_proj": 0.014162863604724407,
+   "B_proj": 0.00808683130890131,
+   "coupling": null,
+   "B_absdiff": 0.01235942542552948,
+   "bg_absdiff": 0.0028504952788352966,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false
+  },
+  "poke_k1": {
+   "A_proj": 7.732436656951904,
+   "B_proj": 6.782840251922607,
+   "coupling": 0.8771931220185871,
+   "B_absdiff": 0.17769299447536469,
+   "bg_absdiff": 0.003655287204310298,
+   "dst_on_B": 0.75,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "poke_k2": {
+   "A_proj": 15.023017883300781,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.005947584751993418,
+   "dst_on_B": 0.90625,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k3": {
+   "A_proj": 21.628814697265625,
+   "B_proj": null,
+   "coupling": null,
+   "B_absdiff": null,
+   "bg_absdiff": 0.009096324443817139,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": null
+  },
+  "poke_k2_reversed": {
+   "A_proj": 14.275839805603027,
+   "B_proj": 13.90410041809082,
+   "coupling": 0.9739602438403445,
+   "B_absdiff": 0.17365983128547668,
+   "bg_absdiff": 0.0061460258439183235,
+   "dst_on_B": 0.0,
+   "A_follows": true,
+   "B_follows": true
+  },
+  "background_k2": {
+   "A_proj": 0.6159936785697937,
+   "B_proj": 0.10774248838424683,
+   "coupling": 0.17490843190859032,
+   "B_absdiff": 0.025135738775134087,
+   "bg_absdiff": 0.005342225078493357,
+   "dst_on_B": 0.0,
+   "A_follows": false,
+   "B_follows": false,
+   "bg_moves": [
+    [
+     18,
+     2
+    ],
+    [
+     18,
+     4
+    ]
+   ],
+   "B_cols_224": [
+    96,
+    114
+   ]
+  }
+ }
+]
