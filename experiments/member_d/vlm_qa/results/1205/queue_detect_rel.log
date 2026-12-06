@@ -1,0 +1,6 @@
+[13:59:34] DESIGN §17 queue launched; DESIGN.md mtime 13:59:26
+[13:59:34] start qwen3.5-4b (detect_rel_items_4b.jsonl)
+[14:14:39] qwen3.5-4b exit code 0
+[14:14:39] start qwen3.5-0.8b (detect_rel_items_08b.jsonl)
+[14:24:19] qwen3.5-0.8b exit code 0
+[14:24:19] queue done

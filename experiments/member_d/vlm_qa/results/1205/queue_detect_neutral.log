@@ -1,0 +1,2 @@
+[10:11:42] start (DESIGN §14 written 10:11, DESIGN.md mtime 10:11:34): python -I vlm_qa/code/run_vlm.py --model-dir vlm_qa/models/Qwen3.5-4B --name qwen3.5-4b --items vlm_qa/items/detect_neutral_items.jsonl --out vlm_qa/results/1205 --max-new-tokens 400 --prefill ```json\n[ --parse-prefill --tag s1_detect_neutral
+[10:21:20] exit code 0

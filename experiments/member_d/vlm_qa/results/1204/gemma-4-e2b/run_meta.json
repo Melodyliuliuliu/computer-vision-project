@@ -1,0 +1,37 @@
+{
+ "model_dir": "vlm_qa/models/gemma-4-E2B-it",
+ "name": "gemma-4-e2b",
+ "thinking": false,
+ "max_new_tokens": 60,
+ "device": "mps",
+ "prefill": "",
+ "torch": "2.7.1",
+ "option_token_ids": {
+  "A": [
+   562,
+   236776
+  ],
+  "B": [
+   603,
+   236799
+  ],
+  "C": [
+   565,
+   236780
+  ],
+  "Yes": [
+   4443,
+   8438,
+   10784,
+   11262,
+   26915
+  ],
+  "No": [
+   951,
+   1904,
+   2301,
+   3771,
+   7018
+  ]
+ }
+}

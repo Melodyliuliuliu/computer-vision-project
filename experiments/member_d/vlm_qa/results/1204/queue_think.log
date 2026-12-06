@@ -1,0 +1,4 @@
+[05:28:03] qwen3.5-4b: start  python -I vlm_qa/code/run_vlm.py --model-dir vlm_qa/models/Qwen3.5-4B --name qwen3.5-4b --items vlm_qa/items/s1_items.jsonl --out vlm_qa/results/1204 --thinking --conds I-act
+[05:38:01] qwen3.5-4b: exit code -15 after 10.0 min
+[05:38:01] queue done
+[manual 2026-12-04 05:38] D's assistant stopped the exploratory thinking run after 3/52 items: all 3 used the full 1024-token budget without closing </think> (160-190 s/item on MPS, ~2.5 h for 52 items, likely all truncated). Kept raw_s1_think.jsonl (3 items).

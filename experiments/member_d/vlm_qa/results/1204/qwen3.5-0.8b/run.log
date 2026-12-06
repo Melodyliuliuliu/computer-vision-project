@@ -1,0 +1,122 @@
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 473/473 [00:00<00:00, 8573.64it/s]
+loaded qwen3.5-0.8b in 7s
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 25 new items, 1.11 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 50 new items, 1.04 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 75 new items, 1.03 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 100 new items, 1.02 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 125 new items, 1.01 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 150 new items, 1.01 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 175 new items, 1.01 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 200 new items, 1.01 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 225 new items, 1.01 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 250 new items, 1.02 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 275 new items, 1.03 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 300 new items, 1.02 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 325 new items, 1.02 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 350 new items, 1.02 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 375 new items, 1.02 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 400 new items, 1.02 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 425 new items, 1.02 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 450 new items, 1.02 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 475 new items, 1.02 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 500 new items, 1.03 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 525 new items, 1.02 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: 550 new items, 1.03 s/item
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-0.8b] raw_s1.jsonl: done, 572 new items in 590s
+[qwen3.5-0.8b] raw_s2.jsonl: 25 new items, 1.28 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 50 new items, 1.26 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 75 new items, 1.25 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 100 new items, 1.25 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 125 new items, 1.25 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 150 new items, 1.25 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 175 new items, 1.25 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 200 new items, 1.24 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 225 new items, 1.24 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 250 new items, 1.24 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 275 new items, 1.25 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 300 new items, 1.25 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 325 new items, 1.25 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 350 new items, 1.25 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 375 new items, 1.25 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 400 new items, 1.25 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 425 new items, 1.25 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 450 new items, 1.25 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 475 new items, 1.26 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 500 new items, 1.26 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 525 new items, 1.26 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 550 new items, 1.26 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 575 new items, 1.26 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 600 new items, 1.26 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 625 new items, 1.26 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 650 new items, 1.26 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: 675 new items, 1.26 s/item
+[qwen3.5-0.8b] raw_s2.jsonl: done, 690 new items in 872s
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 473/473 [00:00<00:00, 7663.00it/s]
+loaded qwen3.5-0.8b in 6s
+[qwen3.5-0.8b] raw_vp.jsonl: 25 new items, 1.29 s/item
+[qwen3.5-0.8b] raw_vp.jsonl: 50 new items, 1.28 s/item
+[qwen3.5-0.8b] raw_vp.jsonl: 75 new items, 1.28 s/item
+[qwen3.5-0.8b] raw_vp.jsonl: 100 new items, 1.28 s/item
+[qwen3.5-0.8b] raw_vp.jsonl: 125 new items, 1.28 s/item
+[qwen3.5-0.8b] raw_vp.jsonl: 150 new items, 1.28 s/item
+[qwen3.5-0.8b] raw_vp.jsonl: 175 new items, 1.28 s/item
+[qwen3.5-0.8b] raw_vp.jsonl: 200 new items, 1.27 s/item
+[qwen3.5-0.8b] raw_vp.jsonl: done, 208 new items in 265s

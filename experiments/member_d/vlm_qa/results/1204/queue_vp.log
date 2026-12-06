@@ -1,0 +1,5 @@
+[05:08:54] qwen3.5-4b: start  python -I vlm_qa/code/run_vlm.py --model-dir vlm_qa/models/Qwen3.5-4B --name qwen3.5-4b --items vlm_qa/items/vp_items.jsonl --out vlm_qa/results/1204
+[05:23:28] qwen3.5-4b: exit code 0 after 14.6 min
+[05:23:28] qwen3.5-0.8b: start  python -I vlm_qa/code/run_vlm.py --model-dir vlm_qa/models/Qwen3.5-0.8B --name qwen3.5-0.8b --items vlm_qa/items/vp_items.jsonl --out vlm_qa/results/1204
+[05:28:03] qwen3.5-0.8b: exit code 0 after 4.6 min
+[05:28:03] queue done

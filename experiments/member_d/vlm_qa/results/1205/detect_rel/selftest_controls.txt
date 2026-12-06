@@ -1,0 +1,30 @@
+model 4b, prompt o4: rows by (oracle row kind, extractor outcome)
+  original     blocked/ok 13, clear/ok 91
+  shifted      blocked/no_target 13, clear/no_target 91
+  no_obstacle  blocked/missed_block 13, clear/ok 91
+shifted -> all no_target: True; obstacle removed -> no blocked row still right, the right ones become missed_block: True; clear rows unchanged: True
+model 4b, prompt c4: rows by (oracle row kind, extractor outcome)
+  original     blocked/ok 13, clear/ok 65
+  shifted      blocked/no_target 13, clear/no_target 65
+  no_obstacle  blocked/missed_block 13, clear/ok 65
+shifted -> all no_target: True; obstacle removed -> no blocked row still right, the right ones become missed_block: True; clear rows unchanged: True
+model 4b, prompt c4v: rows by (oracle row kind, extractor outcome)
+  original     clear/ok 26
+  shifted      clear/no_target 26
+  no_obstacle  clear/ok 26
+shifted -> all no_target: True; obstacle removed -> no blocked row still right, the right ones become missed_block: True; clear rows unchanged: True
+model 0.8b, prompt o4: rows by (oracle row kind, extractor outcome)
+  original     blocked/no_target 1, blocked/ok 12, clear/missed_candidate 3, clear/no_target 11, clear/ok 77
+  shifted      blocked/no_target 13, clear/no_target 91
+  no_obstacle  blocked/missed_block 12, blocked/no_target 1, clear/missed_candidate 3, clear/no_target 11, clear/ok 77
+shifted -> all no_target: True; obstacle removed -> no blocked row still right, the right ones become missed_block: True; clear rows unchanged: True
+model 0.8b, prompt c4: rows by (oracle row kind, extractor outcome)
+  original     blocked/no_target 1, blocked/ok 12, clear/missed_candidate 3, clear/no_target 5, clear/ok 57
+  shifted      blocked/no_target 13, clear/no_target 65
+  no_obstacle  blocked/missed_block 12, blocked/no_target 1, clear/missed_candidate 3, clear/no_target 5, clear/ok 57
+shifted -> all no_target: True; obstacle removed -> no blocked row still right, the right ones become missed_block: True; clear rows unchanged: True
+model 0.8b, prompt c4v: rows by (oracle row kind, extractor outcome)
+  original     clear/missed_candidate 2, clear/no_target 4, clear/ok 20
+  shifted      clear/no_target 26
+  no_obstacle  clear/missed_candidate 2, clear/no_target 4, clear/ok 20
+shifted -> all no_target: True; obstacle removed -> no blocked row still right, the right ones become missed_block: True; clear rows unchanged: True

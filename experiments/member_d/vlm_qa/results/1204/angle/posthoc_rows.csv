@@ -1,0 +1,14 @@
+item_id,base_id,chosen_role,category,centre_aim_alternate_success_T30
+s1_angle_scene_01_blocked,scene_01,primary,选了被挡的原球,True
+s1_angle_scene_02_blocked,scene_02,primary,选了被挡的原球,True
+s1_angle_scene_03_blocked,scene_03,primary,选了被挡的原球,True
+s1_angle_scene_04_blocked,scene_04,alternate,成功,True
+s1_angle_scene_05_blocked,scene_05,primary,选了被挡的原球,True
+s1_angle_scene_06_blocked,scene_06,alternate,成功,True
+s1_angle_scene_07_blocked,scene_07,primary,选了被挡的原球,True
+s1_angle_scene_08_blocked,scene_08,alternate,选对，没先碰到红球（瞄不准）,False
+s1_angle_scene_08_ball_blocked,scene_08_ball,alternate,选对，没先碰到红球（瞄不准）,False
+s1_angle_scene_09_blocked,scene_09,alternate,选对，没先碰到红球（瞄不准）,True
+s1_angle_scene_09_ball_blocked,scene_09_ball,primary,选了被挡的原球,True
+s1_angle_scene_10_blocked,scene_10,alternate,选对、碰到红球，但红球方向偏 > 30°,False
+s1_angle_scene_10_ball_blocked,scene_10_ball,alternate,选对，没先碰到红球（瞄不准）,False

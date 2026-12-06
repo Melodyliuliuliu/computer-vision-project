@@ -1,0 +1,65 @@
+
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]
+Loading weights:  47%|████▋     | 924/1951 [00:00<00:00, 9177.32it/s]
+Loading weights: 100%|██████████| 1951/1951 [00:00<00:00, 10185.01it/s]
+loaded gemma-4-e2b in 31s
+[gemma-4-e2b] raw_s1.jsonl: 25 new items, 1.64 s/item
+[gemma-4-e2b] raw_s1.jsonl: 50 new items, 1.75 s/item
+[gemma-4-e2b] raw_s1.jsonl: 75 new items, 1.88 s/item
+[gemma-4-e2b] raw_s1.jsonl: 100 new items, 1.96 s/item
+[gemma-4-e2b] raw_s1.jsonl: 125 new items, 1.97 s/item
+[gemma-4-e2b] raw_s1.jsonl: 150 new items, 1.99 s/item
+[gemma-4-e2b] raw_s1.jsonl: 175 new items, 2.00 s/item
+[gemma-4-e2b] raw_s1.jsonl: 200 new items, 2.00 s/item
+[gemma-4-e2b] raw_s1.jsonl: 225 new items, 1.98 s/item
+[gemma-4-e2b] raw_s1.jsonl: 250 new items, 1.97 s/item
+[gemma-4-e2b] raw_s1.jsonl: 275 new items, 1.98 s/item
+[gemma-4-e2b] raw_s1.jsonl: 300 new items, 1.97 s/item
+[gemma-4-e2b] raw_s1.jsonl: 325 new items, 1.97 s/item
+[gemma-4-e2b] raw_s1.jsonl: 350 new items, 1.97 s/item
+[gemma-4-e2b] raw_s1.jsonl: 375 new items, 1.96 s/item
+[gemma-4-e2b] raw_s1.jsonl: 400 new items, 1.96 s/item
+[gemma-4-e2b] raw_s1.jsonl: 425 new items, 1.95 s/item
+[gemma-4-e2b] raw_s1.jsonl: 450 new items, 1.95 s/item
+[gemma-4-e2b] raw_s1.jsonl: 475 new items, 1.95 s/item
+[gemma-4-e2b] raw_s1.jsonl: 500 new items, 1.95 s/item
+[gemma-4-e2b] raw_s1.jsonl: 525 new items, 1.94 s/item
+[gemma-4-e2b] raw_s1.jsonl: 550 new items, 1.95 s/item
+[gemma-4-e2b] raw_s1.jsonl: done, 572 new items in 1116s
+[gemma-4-e2b] raw_s2.jsonl: 25 new items, 2.45 s/item
+[gemma-4-e2b] raw_s2.jsonl: 50 new items, 2.47 s/item
+[gemma-4-e2b] raw_s2.jsonl: 75 new items, 2.54 s/item
+[gemma-4-e2b] raw_s2.jsonl: 100 new items, 2.49 s/item
+[gemma-4-e2b] raw_s2.jsonl: 125 new items, 2.49 s/item
+[gemma-4-e2b] raw_s2.jsonl: 150 new items, 2.47 s/item
+[gemma-4-e2b] raw_s2.jsonl: 175 new items, 2.47 s/item
+[gemma-4-e2b] raw_s2.jsonl: 200 new items, 2.46 s/item
+[gemma-4-e2b] raw_s2.jsonl: 225 new items, 2.46 s/item
+[gemma-4-e2b] raw_s2.jsonl: 250 new items, 2.45 s/item
+[gemma-4-e2b] raw_s2.jsonl: 275 new items, 2.44 s/item
+[gemma-4-e2b] raw_s2.jsonl: 300 new items, 2.44 s/item
+[gemma-4-e2b] raw_s2.jsonl: 325 new items, 2.43 s/item
+[gemma-4-e2b] raw_s2.jsonl: 350 new items, 2.43 s/item
+[gemma-4-e2b] raw_s2.jsonl: 375 new items, 2.44 s/item
+[gemma-4-e2b] raw_s2.jsonl: 400 new items, 2.45 s/item
+[gemma-4-e2b] raw_s2.jsonl: 425 new items, 2.47 s/item
+[gemma-4-e2b] raw_s2.jsonl: 450 new items, 2.47 s/item
+[gemma-4-e2b] raw_s2.jsonl: 475 new items, 2.46 s/item
+[gemma-4-e2b] raw_s2.jsonl: 500 new items, 2.45 s/item
+[gemma-4-e2b] raw_s2.jsonl: 525 new items, 2.45 s/item
+[gemma-4-e2b] raw_s2.jsonl: 550 new items, 2.45 s/item
+[gemma-4-e2b] raw_s2.jsonl: 575 new items, 2.44 s/item
+[gemma-4-e2b] raw_s2.jsonl: 600 new items, 2.44 s/item
+[gemma-4-e2b] raw_s2.jsonl: 625 new items, 2.44 s/item
+[gemma-4-e2b] raw_s2.jsonl: 650 new items, 2.43 s/item
+[gemma-4-e2b] raw_s2.jsonl: 675 new items, 2.43 s/item
+[gemma-4-e2b] raw_s2.jsonl: done, 690 new items in 1676s
+[gemma-4-e2b] raw_vp.jsonl: 25 new items, 3.21 s/item
+[gemma-4-e2b] raw_vp.jsonl: 50 new items, 3.15 s/item
+[gemma-4-e2b] raw_vp.jsonl: 75 new items, 3.06 s/item
+[gemma-4-e2b] raw_vp.jsonl: 100 new items, 3.00 s/item
+[gemma-4-e2b] raw_vp.jsonl: 125 new items, 3.09 s/item
+[gemma-4-e2b] raw_vp.jsonl: 150 new items, 3.02 s/item
+[gemma-4-e2b] raw_vp.jsonl: 175 new items, 2.94 s/item
+[gemma-4-e2b] raw_vp.jsonl: 200 new items, 2.88 s/item
+[gemma-4-e2b] raw_vp.jsonl: done, 208 new items in 599s

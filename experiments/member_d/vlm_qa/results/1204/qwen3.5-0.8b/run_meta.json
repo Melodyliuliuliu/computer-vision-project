@@ -1,0 +1,37 @@
+{
+ "model_dir": "vlm_qa/models/Qwen3.5-0.8B",
+ "name": "qwen3.5-0.8b",
+ "thinking": false,
+ "max_new_tokens": 60,
+ "device": "mps",
+ "prefill": "",
+ "torch": "2.7.1",
+ "option_token_ids": {
+  "A": [
+   32,
+   357
+  ],
+  "B": [
+   33,
+   417
+  ],
+  "C": [
+   34,
+   351
+  ],
+  "Yes": [
+   7179,
+   9175,
+   9405,
+   9542,
+   13602
+  ],
+  "No": [
+   874,
+   2083,
+   2233,
+   2665,
+   8725
+  ]
+ }
+}

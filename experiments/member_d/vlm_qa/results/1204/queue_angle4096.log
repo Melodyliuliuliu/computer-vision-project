@@ -1,0 +1,2 @@
+[22:09:30] start (DESIGN §12, user approved 21:55): python -I vlm_qa/code/run_vlm.py --model-dir vlm_qa/models/Qwen3.5-4B --name qwen3.5-4b --items vlm_qa/items/angle_items.jsonl --out vlm_qa/results/1204 --thinking --think-budget 4096 --sampling qwen-think --force-answer --tag s1_angle_think4096
+[05:29:11] exit code 0
