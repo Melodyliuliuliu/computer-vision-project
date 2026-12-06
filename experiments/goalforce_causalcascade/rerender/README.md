@@ -165,12 +165,50 @@ LIST=../experiments/goalforce_causalcascade/rerender/inputs_P1/all_csvs.txt \
 delete/move/scale counterfactuals), with the straight-domino factual first as a pilot.
 `batch2_csvs.txt` lists the 20 mass-pair generations.
 
+## Ground-truth rollouts (`render_rollouts.py`)
+
+Ground-truth videos of the 8 domino variants in Goal Force's own format: 81 frames, 15 fps,
+832×480, frame 0 = the first frame Goal Force was given. Needs only `blend/`.
+
+Per variant: push the starter exactly as for `stability.json` (7° over 2 frames), step
+Bullet at the scene's own 24 fps / 20 substeps (changing the fps would change the
+physics), record every dynamic object's pose at every sim frame, keep the sim frames
+closest to t = k/15 s (error ≤ 0.3 sim frame, 12 ms), then turn physics off, add the
+bevels and render each kept frame with the objects at their recorded poses.
+
+Outputs in `rollouts/<tag>/`:
+
+| File | What it is |
+|---|---|
+| `video.mp4` | 81 frames, 15 fps, H.264 |
+| `trajectory.json` | Per output frame: time, sim frame, and per dynamic object its 3D location, quaternion (wxyz), 2D centre and box (832×480, y from the **bottom**, projected with the render camera). `summary`: per object `moved`, `onset_s`, `max_disp_m`, `final_rot_deg` from the full 24 fps trajectory, same rule as `stability.json`. `check_vs_stability_json`: moved objects vs `stability.json`. |
+| `frames/*.png` | The rendered frames (gitignored; `--resume` skips existing ones) |
+
+All 8 variants: moved objects match `stability.json`. Straight factual: all five dominoes
+fall, the last one at 1.67 s.
+
+The 2D boxes in `trajectory.json` are projected after `setup_render()` (832×480 camera),
+so they line up with the rendered pixels. `objects_2d.json` was projected before it and
+sits 1–3 px lower in y.
+
+```bash
+# Python 3.11 env, separate from the Goal Force one
+pip install bpy==5.0.1 "numpy<2" pillow imageio-ffmpeg
+cd experiments/goalforce_causalcascade/rerender
+python render_rollouts.py --no-render                       # physics + trajectory.json, ~2 s
+python render_rollouts.py --only straight --frames 0,40,80 --samples 16   # quick look
+python render_rollouts.py --device OPTIX --samples 128      # all 8 on an NVIDIA GPU (or CUDA)
+python render_rollouts.py --samples 64                      # all 8 on CPU (~35 s/frame on 2 cores)
+```
+
 ## Caveats
 
 - The reference videos in `manifest.csv` are still CausalCascade's. They start from the
   leaning domino, and in the L-turn scene the second leg is 10 cm off. They show the same
   causal outcome (which objects move, in which order), not the same pixels or timing.
-  To compare pixels, render new rollouts from `--save-blend` files with the same push.
+  For the 8 domino variants, `rollouts/` holds rollouts of the rebuilt scenes instead.
+- The ground-truth push (7° tilt over 2 frames) is not calibrated to Goal Force's force 30.
+  Compare which objects move and in what order; absolute timing only roughly.
 - The force angle is the image-space direction from the trigger to the next participant
   (e02), as in `../inputs/`. For the upright dominoes it now really is a push, not a
   stand-in trigger.
