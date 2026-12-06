@@ -1,0 +1,31 @@
+{
+ "python": "3.12.2",
+ "torch": "2.7.1",
+ "device": "mps",
+ "cwm_commit": "c3a4d6a08b5e540cdf3ff610749ca17c18438ad7",
+ "weights": "weights/stanford_neuroai_models/cwm/3frame_cwm_8x8.pth",
+ "checkpoint_epoch": 399,
+ "train_args": {
+  "model": "vitbase_8x8patch_3frames_1tube",
+  "mask_ratio": 0.9,
+  "context_frames": 2,
+  "target_frames": 1,
+  "sampling_rate": 150,
+  "context_target_gap": [
+   150,
+   150
+  ],
+  "temporal_units": "ms",
+  "input_size": 224,
+  "epochs": 400
+ },
+ "load_seconds": 7.092963792005321,
+ "tau_px": 0.5,
+ "crop_side_832": 480,
+ "min_excl_px": 20,
+ "data": "data/causalcascade_inputs_rerender",
+ "labels": "data/causalcascade_inputs_rerender/object_frames_rr.csv",
+ "started": "2026-12-03 19:31:11",
+ "finished": "2026-12-03 19:38:18",
+ "wall_seconds": 434.34499079201487
+}

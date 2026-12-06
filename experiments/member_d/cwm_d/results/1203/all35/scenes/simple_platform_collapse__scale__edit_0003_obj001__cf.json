@@ -1,0 +1,1078 @@
+{
+ "scene": "simple_platform_collapse__scale__edit_0003_obj001__cf",
+ "file_md5": "577322f7a17800420172b41b1dc44b76",
+ "poke_832": [
+  402.0,
+  224.0
+ ],
+ "force_angle_deg": -82.3,
+ "force_dir_img": [
+  0.1339861854182922,
+  0.9909831997148363
+ ],
+ "crop_x0": 162,
+ "poke_224": [
+  112.0,
+  104.53333333333333
+ ],
+ "src_patch": [
+  13,
+  14
+ ],
+ "anchors": [
+  [
+   1,
+   1
+  ],
+  [
+   1,
+   26
+  ],
+  [
+   26,
+   1
+  ],
+  [
+   26,
+   26
+  ]
+ ],
+ "background_src_patch": [
+  13,
+  2
+ ],
+ "objects": [
+  {
+   "object": "Tower_Base",
+   "participant": "red",
+   "is_trigger": false,
+   "box832": [
+    333.3824,
+    245.856,
+    355.0976,
+    404.2079999999999
+   ],
+   "key": "Tower_Base",
+   "box224": [
+    79.97845333333335,
+    114.7328,
+    90.11221333333333,
+    188.63039999999995
+   ],
+   "frac_in_crop": 1.0,
+   "dist_to_poke_px224": 54.30942003724787,
+   "excl_px": 900
+  },
+  {
+   "object": "Heavy_Top_Block",
+   "participant": "plank",
+   "is_trigger": true,
+   "box832": [
+    310.83519999999993,
+    206.92800000000003,
+    499.6992,
+    243.64800000000002
+   ],
+   "key": "Heavy_Top_Block",
+   "box224": [
+    69.45642666666663,
+    96.56640000000002,
+    157.59296,
+    113.70240000000001
+   ],
+   "frac_in_crop": 1.0,
+   "dist_to_poke_px224": 1.6388931931303086,
+   "excl_px": 1602
+  },
+  {
+   "object": "Target_Pillar",
+   "participant": "green",
+   "is_trigger": false,
+   "box832": [
+    475.4048,
+    292.32,
+    509.2672,
+    423.456
+   ],
+   "key": "Target_Pillar",
+   "box224": [
+    146.25557333333336,
+    136.416,
+    162.05802666666668,
+    197.61280000000002
+   ],
+   "frac_in_crop": 1.0,
+   "dist_to_poke_px224": 75.37293597866844,
+   "excl_px": 1054
+  }
+ ],
+ "conditions": {
+  "anchors_only": {
+   "moves": [
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      26
+     ],
+     [
+      1,
+      26
+     ]
+    ],
+    [
+     [
+      26,
+      1
+     ],
+     [
+      26,
+      1
+     ]
+    ],
+    [
+     [
+      26,
+      26
+     ],
+     [
+      26,
+      26
+     ]
+    ]
+   ],
+   "effective_move_patches": [
+    0,
+    0
+   ],
+   "background": {
+    "n_px": 46364,
+    "mean_flow": 0.013807695358991623,
+    "p95_flow": 0.024621494114398956,
+    "frac_moving": 0.0,
+    "mean_cos_with_poke": null,
+    "mean_abs_diff": 0.0023958636447787285
+   },
+   "objects": {
+    "Tower_Base": {
+     "box": {
+      "n_px": 900,
+      "mean_flow": 0.011510430835187435,
+      "p95_flow": 0.022410845384001732,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.010276224464178085
+     },
+     "excl": {
+      "n_px": 900,
+      "mean_flow": 0.011510430835187435,
+      "p95_flow": 0.022410845384001732,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.010276224464178085
+     }
+    },
+    "Heavy_Top_Block": {
+     "box": {
+      "n_px": 1602,
+      "mean_flow": 0.014626256190240383,
+      "p95_flow": 0.01857818104326725,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.004382868763059378
+     },
+     "excl": {
+      "n_px": 1602,
+      "mean_flow": 0.014626256190240383,
+      "p95_flow": 0.01857818104326725,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.004382868763059378
+     }
+    },
+    "Target_Pillar": {
+     "box": {
+      "n_px": 1054,
+      "mean_flow": 0.007502319756895304,
+      "p95_flow": 0.013496171683073044,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.012894748710095882
+     },
+     "excl": {
+      "n_px": 1054,
+      "mean_flow": 0.007502319756895304,
+      "p95_flow": 0.013496171683073044,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.012894748710095882
+     }
+    }
+   }
+  },
+  "poke_k1": {
+   "moves": [
+    [
+     [
+      13,
+      14
+     ],
+     [
+      14,
+      14
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      26
+     ],
+     [
+      1,
+      26
+     ]
+    ],
+    [
+     [
+      26,
+      1
+     ],
+     [
+      26,
+      1
+     ]
+    ],
+    [
+     [
+      26,
+      26
+     ],
+     [
+      26,
+      26
+     ]
+    ]
+   ],
+   "effective_move_patches": [
+    1,
+    0
+   ],
+   "background": {
+    "n_px": 46316,
+    "mean_flow": 0.02270795963704586,
+    "p95_flow": 0.045228760689496994,
+    "frac_moving": 0.0002590897202026099,
+    "mean_cos_with_poke": 0.999569833278656,
+    "mean_abs_diff": 0.007257439661771059
+   },
+   "objects": {
+    "Tower_Base": {
+     "box": {
+      "n_px": 900,
+      "mean_flow": 4.332727432250977,
+      "p95_flow": 6.508366107940674,
+      "frac_moving": 0.8811110854148865,
+      "mean_cos_with_poke": 0.996662437915802,
+      "mean_abs_diff": 0.03680798038840294
+     },
+     "excl": {
+      "n_px": 900,
+      "mean_flow": 4.332727432250977,
+      "p95_flow": 6.508366107940674,
+      "frac_moving": 0.8811110854148865,
+      "mean_cos_with_poke": 0.996662437915802,
+      "mean_abs_diff": 0.03680798038840294
+     }
+    },
+    "Heavy_Top_Block": {
+     "box": {
+      "n_px": 1522,
+      "mean_flow": 6.662744522094727,
+      "p95_flow": 7.9257001876831055,
+      "frac_moving": 0.9303547739982605,
+      "mean_cos_with_poke": 0.9969173669815063,
+      "mean_abs_diff": 0.24069108068943024
+     },
+     "excl": {
+      "n_px": 1522,
+      "mean_flow": 6.662744522094727,
+      "p95_flow": 7.9257001876831055,
+      "frac_moving": 0.9303547739982605,
+      "mean_cos_with_poke": 0.9969173669815063,
+      "mean_abs_diff": 0.24069108068943024
+     }
+    },
+    "Target_Pillar": {
+     "box": {
+      "n_px": 1054,
+      "mean_flow": 0.013272479176521301,
+      "p95_flow": 0.021477770060300827,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.014902736060321331
+     },
+     "excl": {
+      "n_px": 1054,
+      "mean_flow": 0.013272479176521301,
+      "p95_flow": 0.021477770060300827,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.014902736060321331
+     }
+    }
+   }
+  },
+  "poke_k2": {
+   "moves": [
+    [
+     [
+      13,
+      14
+     ],
+     [
+      15,
+      14
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      26
+     ],
+     [
+      1,
+      26
+     ]
+    ],
+    [
+     [
+      26,
+      1
+     ],
+     [
+      26,
+      1
+     ]
+    ],
+    [
+     [
+      26,
+      26
+     ],
+     [
+      26,
+      26
+     ]
+    ]
+   ],
+   "effective_move_patches": [
+    2,
+    0
+   ],
+   "background": {
+    "n_px": 46300,
+    "mean_flow": 0.02786923758685589,
+    "p95_flow": 0.05542226880788803,
+    "frac_moving": 0.0011447083670645952,
+    "mean_cos_with_poke": 0.18042393028736115,
+    "mean_abs_diff": 0.013488458469510078
+   },
+   "objects": {
+    "Tower_Base": {
+     "box": {
+      "n_px": 900,
+      "mean_flow": 9.181584358215332,
+      "p95_flow": 13.998948097229004,
+      "frac_moving": 0.9444444179534912,
+      "mean_cos_with_poke": 0.9949045181274414,
+      "mean_abs_diff": 0.05625532194972038
+     },
+     "excl": {
+      "n_px": 900,
+      "mean_flow": 9.181584358215332,
+      "p95_flow": 13.998948097229004,
+      "frac_moving": 0.9444444179534912,
+      "mean_cos_with_poke": 0.9949045181274414,
+      "mean_abs_diff": 0.05625532194972038
+     }
+    },
+    "Heavy_Top_Block": {
+     "box": {
+      "n_px": 1538,
+      "mean_flow": 13.654809951782227,
+      "p95_flow": 16.453432083129883,
+      "frac_moving": 0.9323797225952148,
+      "mean_cos_with_poke": 0.9998785853385925,
+      "mean_abs_diff": 0.3820340037345886
+     },
+     "excl": {
+      "n_px": 1538,
+      "mean_flow": 13.654809951782227,
+      "p95_flow": 16.453432083129883,
+      "frac_moving": 0.9323797225952148,
+      "mean_cos_with_poke": 0.9998785853385925,
+      "mean_abs_diff": 0.3820340037345886
+     }
+    },
+    "Target_Pillar": {
+     "box": {
+      "n_px": 1054,
+      "mean_flow": 0.007813135161995888,
+      "p95_flow": 0.013566791079938412,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.020664501935243607
+     },
+     "excl": {
+      "n_px": 1054,
+      "mean_flow": 0.007813135161995888,
+      "p95_flow": 0.013566791079938412,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.020664501935243607
+     }
+    }
+   }
+  },
+  "poke_k3": {
+   "moves": [
+    [
+     [
+      13,
+      14
+     ],
+     [
+      16,
+      14
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      26
+     ],
+     [
+      1,
+      26
+     ]
+    ],
+    [
+     [
+      26,
+      1
+     ],
+     [
+      26,
+      1
+     ]
+    ],
+    [
+     [
+      26,
+      26
+     ],
+     [
+      26,
+      26
+     ]
+    ]
+   ],
+   "effective_move_patches": [
+    3,
+    0
+   ],
+   "background": {
+    "n_px": 46300,
+    "mean_flow": 0.03595978766679764,
+    "p95_flow": 0.08651483803987503,
+    "frac_moving": 0.0017278618179261684,
+    "mean_cos_with_poke": 0.38221415877342224,
+    "mean_abs_diff": 0.01453924085944891
+   },
+   "objects": {
+    "Tower_Base": {
+     "box": {
+      "n_px": 900,
+      "mean_flow": 17.871122360229492,
+      "p95_flow": 24.29439353942871,
+      "frac_moving": 0.9688888788223267,
+      "mean_cos_with_poke": 0.9988512992858887,
+      "mean_abs_diff": 0.07651542872190475
+     },
+     "excl": {
+      "n_px": 900,
+      "mean_flow": 17.871122360229492,
+      "p95_flow": 24.29439353942871,
+      "frac_moving": 0.9688888788223267,
+      "mean_cos_with_poke": 0.9988512992858887,
+      "mean_abs_diff": 0.07651542872190475
+     }
+    },
+    "Heavy_Top_Block": {
+     "box": {
+      "n_px": 1538,
+      "mean_flow": 20.947608947753906,
+      "p95_flow": 24.89740753173828,
+      "frac_moving": 0.959037721157074,
+      "mean_cos_with_poke": 0.9969271421432495,
+      "mean_abs_diff": 0.3750135004520416
+     },
+     "excl": {
+      "n_px": 1538,
+      "mean_flow": 20.947608947753906,
+      "p95_flow": 24.89740753173828,
+      "frac_moving": 0.959037721157074,
+      "mean_cos_with_poke": 0.9969271421432495,
+      "mean_abs_diff": 0.3750135004520416
+     }
+    },
+    "Target_Pillar": {
+     "box": {
+      "n_px": 1054,
+      "mean_flow": 0.008962705731391907,
+      "p95_flow": 0.015340018086135387,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.030307970941066742
+     },
+     "excl": {
+      "n_px": 1054,
+      "mean_flow": 0.008962705731391907,
+      "p95_flow": 0.015340018086135387,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.030307970941066742
+     }
+    }
+   }
+  },
+  "poke_k2_reversed": {
+   "moves": [
+    [
+     [
+      13,
+      14
+     ],
+     [
+      11,
+      14
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      26
+     ],
+     [
+      1,
+      26
+     ]
+    ],
+    [
+     [
+      26,
+      1
+     ],
+     [
+      26,
+      1
+     ]
+    ],
+    [
+     [
+      26,
+      26
+     ],
+     [
+      26,
+      26
+     ]
+    ]
+   ],
+   "effective_move_patches": [
+    -2,
+    0
+   ],
+   "background": {
+    "n_px": 46300,
+    "mean_flow": 0.03233589604496956,
+    "p95_flow": 0.055498115718364716,
+    "frac_moving": 0.0028293735813349485,
+    "mean_cos_with_poke": 0.5020824074745178,
+    "mean_abs_diff": 0.01526625920087099
+   },
+   "objects": {
+    "Tower_Base": {
+     "box": {
+      "n_px": 900,
+      "mean_flow": 10.66669750213623,
+      "p95_flow": 15.772350311279297,
+      "frac_moving": 0.9344444274902344,
+      "mean_cos_with_poke": 0.9976610541343689,
+      "mean_abs_diff": 0.03152211382985115
+     },
+     "excl": {
+      "n_px": 900,
+      "mean_flow": 10.66669750213623,
+      "p95_flow": 15.772350311279297,
+      "frac_moving": 0.9344444274902344,
+      "mean_cos_with_poke": 0.9976610541343689,
+      "mean_abs_diff": 0.03152211382985115
+     }
+    },
+    "Heavy_Top_Block": {
+     "box": {
+      "n_px": 1538,
+      "mean_flow": 13.687339782714844,
+      "p95_flow": 16.613277435302734,
+      "frac_moving": 0.9479843974113464,
+      "mean_cos_with_poke": 0.9924518465995789,
+      "mean_abs_diff": 0.35444894433021545
+     },
+     "excl": {
+      "n_px": 1538,
+      "mean_flow": 13.687339782714844,
+      "p95_flow": 16.613277435302734,
+      "frac_moving": 0.9479843974113464,
+      "mean_cos_with_poke": 0.9924518465995789,
+      "mean_abs_diff": 0.35444894433021545
+     }
+    },
+    "Target_Pillar": {
+     "box": {
+      "n_px": 1054,
+      "mean_flow": 0.020898113027215004,
+      "p95_flow": 0.029618533328175545,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.018993927165865898
+     },
+     "excl": {
+      "n_px": 1054,
+      "mean_flow": 0.020898113027215004,
+      "p95_flow": 0.029618533328175545,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.018993927165865898
+     }
+    }
+   }
+  },
+  "poke_k2_perp1": {
+   "moves": [
+    [
+     [
+      13,
+      14
+     ],
+     [
+      13,
+      12
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      26
+     ],
+     [
+      1,
+      26
+     ]
+    ],
+    [
+     [
+      26,
+      1
+     ],
+     [
+      26,
+      1
+     ]
+    ],
+    [
+     [
+      26,
+      26
+     ],
+     [
+      26,
+      26
+     ]
+    ]
+   ],
+   "effective_move_patches": [
+    0,
+    -2
+   ],
+   "background": {
+    "n_px": 46364,
+    "mean_flow": 0.02488209493458271,
+    "p95_flow": 0.044647183269262314,
+    "frac_moving": 0.00043136917520314455,
+    "mean_cos_with_poke": 0.9984011650085449,
+    "mean_abs_diff": 0.004432062152773142
+   },
+   "objects": {
+    "Tower_Base": {
+     "box": {
+      "n_px": 900,
+      "mean_flow": 2.164893627166748,
+      "p95_flow": 7.196485996246338,
+      "frac_moving": 0.596666693687439,
+      "mean_cos_with_poke": 0.9994842410087585,
+      "mean_abs_diff": 0.08570072799921036
+     },
+     "excl": {
+      "n_px": 900,
+      "mean_flow": 2.164893627166748,
+      "p95_flow": 7.196485996246338,
+      "frac_moving": 0.596666693687439,
+      "mean_cos_with_poke": 0.9994842410087585,
+      "mean_abs_diff": 0.08570072799921036
+     }
+    },
+    "Heavy_Top_Block": {
+     "box": {
+      "n_px": 1474,
+      "mean_flow": 13.571438789367676,
+      "p95_flow": 17.026859283447266,
+      "frac_moving": 0.9158751964569092,
+      "mean_cos_with_poke": 0.9994382262229919,
+      "mean_abs_diff": 0.09776970744132996
+     },
+     "excl": {
+      "n_px": 1474,
+      "mean_flow": 13.571438789367676,
+      "p95_flow": 17.026859283447266,
+      "frac_moving": 0.9158751964569092,
+      "mean_cos_with_poke": 0.9994382262229919,
+      "mean_abs_diff": 0.09776970744132996
+     }
+    },
+    "Target_Pillar": {
+     "box": {
+      "n_px": 1054,
+      "mean_flow": 0.0128446901217103,
+      "p95_flow": 0.020126445218920708,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.01728936843574047
+     },
+     "excl": {
+      "n_px": 1054,
+      "mean_flow": 0.0128446901217103,
+      "p95_flow": 0.020126445218920708,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.01728936843574047
+     }
+    }
+   }
+  },
+  "poke_k2_perp2": {
+   "moves": [
+    [
+     [
+      13,
+      14
+     ],
+     [
+      13,
+      16
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      26
+     ],
+     [
+      1,
+      26
+     ]
+    ],
+    [
+     [
+      26,
+      1
+     ],
+     [
+      26,
+      1
+     ]
+    ],
+    [
+     [
+      26,
+      26
+     ],
+     [
+      26,
+      26
+     ]
+    ]
+   ],
+   "effective_move_patches": [
+    0,
+    2
+   ],
+   "background": {
+    "n_px": 46364,
+    "mean_flow": 0.0330381765961647,
+    "p95_flow": 0.05338277667760849,
+    "frac_moving": 0.00021568458760157228,
+    "mean_cos_with_poke": 0.9866568446159363,
+    "mean_abs_diff": 0.00751953199505806
+   },
+   "objects": {
+    "Tower_Base": {
+     "box": {
+      "n_px": 900,
+      "mean_flow": 0.2960001230239868,
+      "p95_flow": 0.7362933158874512,
+      "frac_moving": 0.1111111119389534,
+      "mean_cos_with_poke": 0.30084744095802307,
+      "mean_abs_diff": 0.08674952387809753
+     },
+     "excl": {
+      "n_px": 900,
+      "mean_flow": 0.2960001230239868,
+      "p95_flow": 0.7362933158874512,
+      "frac_moving": 0.1111111119389534,
+      "mean_cos_with_poke": 0.30084744095802307,
+      "mean_abs_diff": 0.08674952387809753
+     }
+    },
+    "Heavy_Top_Block": {
+     "box": {
+      "n_px": 1474,
+      "mean_flow": 13.689735412597656,
+      "p95_flow": 16.80868148803711,
+      "frac_moving": 0.9545454382896423,
+      "mean_cos_with_poke": 0.9969446659088135,
+      "mean_abs_diff": 0.0658586323261261
+     },
+     "excl": {
+      "n_px": 1474,
+      "mean_flow": 13.689735412597656,
+      "p95_flow": 16.80868148803711,
+      "frac_moving": 0.9545454382896423,
+      "mean_cos_with_poke": 0.9969446659088135,
+      "mean_abs_diff": 0.0658586323261261
+     }
+    },
+    "Target_Pillar": {
+     "box": {
+      "n_px": 1054,
+      "mean_flow": 0.020699486136436462,
+      "p95_flow": 0.028050381690263748,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.024950483813881874
+     },
+     "excl": {
+      "n_px": 1054,
+      "mean_flow": 0.020699486136436462,
+      "p95_flow": 0.028050381690263748,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.024950483813881874
+     }
+    }
+   }
+  },
+  "background_k2": {
+   "moves": [
+    [
+     [
+      13,
+      2
+     ],
+     [
+      15,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      26
+     ],
+     [
+      1,
+      26
+     ]
+    ],
+    [
+     [
+      26,
+      1
+     ],
+     [
+      26,
+      1
+     ]
+    ],
+    [
+     [
+      26,
+      26
+     ],
+     [
+      26,
+      26
+     ]
+    ]
+   ],
+   "effective_move_patches": [
+    2,
+    0
+   ],
+   "background": {
+    "n_px": 46236,
+    "mean_flow": 0.008810361847281456,
+    "p95_flow": 0.017727762460708618,
+    "frac_moving": 0.0,
+    "mean_cos_with_poke": null,
+    "mean_abs_diff": 0.002636623801663518
+   },
+   "objects": {
+    "Tower_Base": {
+     "box": {
+      "n_px": 900,
+      "mean_flow": 0.01561414822936058,
+      "p95_flow": 0.02660837024450302,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.011191758327186108
+     },
+     "excl": {
+      "n_px": 900,
+      "mean_flow": 0.01561414822936058,
+      "p95_flow": 0.02660837024450302,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.011191758327186108
+     }
+    },
+    "Heavy_Top_Block": {
+     "box": {
+      "n_px": 1602,
+      "mean_flow": 0.015469216741621494,
+      "p95_flow": 0.020099662244319916,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.007076600566506386
+     },
+     "excl": {
+      "n_px": 1602,
+      "mean_flow": 0.015469216741621494,
+      "p95_flow": 0.020099662244319916,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.007076600566506386
+     }
+    },
+    "Target_Pillar": {
+     "box": {
+      "n_px": 1054,
+      "mean_flow": 0.0071558705531060696,
+      "p95_flow": 0.017346015200018883,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.012888699769973755
+     },
+     "excl": {
+      "n_px": 1054,
+      "mean_flow": 0.0071558705531060696,
+      "p95_flow": 0.017346015200018883,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.012888699769973755
+     }
+    }
+   }
+  }
+ },
+ "seconds": 22.225006332999328
+}

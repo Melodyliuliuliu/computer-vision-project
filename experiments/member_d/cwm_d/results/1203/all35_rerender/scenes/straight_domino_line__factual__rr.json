@@ -1,0 +1,1471 @@
+{
+ "scene": "straight_domino_line__factual__rr",
+ "file_md5": "572dfc3e98a3a6c4acbfd03300670b54",
+ "poke_832": [
+  194.0,
+  315.0
+ ],
+ "force_angle_deg": 2.9,
+ "force_dir_img": [
+  0.9987193571841863,
+  -0.05059294007671331
+ ],
+ "crop_x0": 0,
+ "poke_224": [
+  90.53333333333333,
+  147.0
+ ],
+ "src_patch": [
+  18,
+  11
+ ],
+ "anchors": [
+  [
+   1,
+   1
+  ],
+  [
+   1,
+   26
+  ],
+  [
+   26,
+   1
+  ],
+  [
+   26,
+   26
+  ]
+ ],
+ "background_src_patch": [
+  18,
+  2
+ ],
+ "objects": [
+  {
+   "object": "Domino_Teal",
+   "participant": "teal",
+   "is_trigger": true,
+   "box832": [
+    181.6,
+    234.2,
+    206.50000000000003,
+    399.50000000000006
+   ],
+   "key": "Domino_Teal",
+   "box224": [
+    84.74666666666667,
+    109.29333333333334,
+    96.36666666666669,
+    186.43333333333337
+   ],
+   "frac_in_crop": 1.0,
+   "dist_to_poke_px224": 0.863648591088359,
+   "excl_px": 756
+  },
+  {
+   "object": "Domino_Wood1",
+   "participant": "wood",
+   "is_trigger": false,
+   "box832": [
+    303.69999999999993,
+    230.19999999999996,
+    332.09999999999997,
+    391.09999999999997
+   ],
+   "key": "Domino_Wood1",
+   "box224": [
+    141.72666666666663,
+    107.42666666666665,
+    154.98,
+    182.51333333333332
+   ],
+   "frac_in_crop": 1.0,
+   "dist_to_poke_px224": 57.85562461852776,
+   "excl_px": 1064
+  },
+  {
+   "object": "Domino_Wood2",
+   "participant": "wood",
+   "is_trigger": false,
+   "box832": [
+    419.7,
+    226.4,
+    451.8999999999999,
+    383.0
+   ],
+   "key": "Domino_Wood2",
+   "box224": [
+    195.85999999999999,
+    105.65333333333334,
+    210.88666666666663,
+    178.73333333333335
+   ],
+   "frac_in_crop": 1.0,
+   "dist_to_poke_px224": 112.94232884284102,
+   "excl_px": 1184
+  },
+  {
+   "object": "Domino_Purple",
+   "participant": "purple",
+   "is_trigger": false,
+   "box832": [
+    528.5,
+    222.80000000000004,
+    567.2000000000002,
+    375.40000000000003
+   ],
+   "key": "Domino_Purple",
+   "box224": [
+    246.63333333333333,
+    103.97333333333336,
+    264.6933333333334,
+    175.1866666666667
+   ],
+   "frac_in_crop": 0.0,
+   "dist_to_poke_px224": 165.29662216754463,
+   "excl_px": 0
+  },
+  {
+   "object": "Vase_Back1",
+   "participant": "bystander",
+   "is_trigger": false,
+   "box832": [
+    196.30000000000004,
+    221.39999999999998,
+    228.90000000000003,
+    324.0
+   ],
+   "key": "Vase_Back1",
+   "box224": [
+    91.60666666666668,
+    103.32,
+    106.82000000000002,
+    151.2
+   ],
+   "frac_in_crop": 1.0,
+   "dist_to_poke_px224": 21.564090521049124,
+   "excl_px": 526
+  },
+  {
+   "object": "Vase_Back2",
+   "participant": "bystander",
+   "is_trigger": false,
+   "box832": [
+    257.4,
+    215.70000000000002,
+    288.5,
+    314.2
+   ],
+   "key": "Vase_Back2",
+   "box224": [
+    120.11999999999999,
+    100.66000000000001,
+    134.63333333333333,
+    146.62666666666667
+   ],
+   "frac_in_crop": 1.0,
+   "dist_to_poke_px224": 43.622988078407566,
+   "excl_px": 705
+  },
+  {
+   "object": "Vase_Right",
+   "participant": "bystander",
+   "is_trigger": false,
+   "box832": [
+    575.0999999999999,
+    213.7,
+    605.9,
+    310.8
+   ],
+   "key": "Vase_Right",
+   "box224": [
+    268.37999999999994,
+    99.72666666666666,
+    282.75333333333333,
+    145.04000000000002
+   ],
+   "frac_in_crop": 0.0,
+   "dist_to_poke_px224": 186.66364060047206,
+   "excl_px": 0
+  },
+  {
+   "object": "Domino_Purple.001",
+   "participant": "purple",
+   "is_trigger": false,
+   "box832": [
+    632.3,
+    219.39999999999992,
+    676.8,
+    368.19999999999993
+   ],
+   "key": "Domino_Purple.001",
+   "box224": [
+    295.0733333333333,
+    102.38666666666663,
+    315.84,
+    171.82666666666663
+   ],
+   "frac_in_crop": 0.0,
+   "dist_to_poke_px224": 215.15091739417602,
+   "excl_px": 0
+  }
+ ],
+ "conditions": {
+  "anchors_only": {
+   "moves": [
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      26
+     ],
+     [
+      1,
+      26
+     ]
+    ],
+    [
+     [
+      26,
+      1
+     ],
+     [
+      26,
+      1
+     ]
+    ],
+    [
+     [
+      26,
+      26
+     ],
+     [
+      26,
+      26
+     ]
+    ]
+   ],
+   "effective_move_patches": [
+    0,
+    0
+   ],
+   "background": {
+    "n_px": 45427,
+    "mean_flow": 0.02147284895181656,
+    "p95_flow": 0.03560487553477287,
+    "frac_moving": 0.0,
+    "mean_cos_with_poke": null,
+    "mean_abs_diff": 0.0028321407735347748
+   },
+   "objects": {
+    "Domino_Teal": {
+     "box": {
+      "n_px": 1014,
+      "mean_flow": 0.021812427788972855,
+      "p95_flow": 0.043565116822719574,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.008646407164633274
+     },
+     "excl": {
+      "n_px": 756,
+      "mean_flow": 0.02088797464966774,
+      "p95_flow": 0.04161925986409187,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.00806342251598835
+     }
+    },
+    "Domino_Wood1": {
+     "box": {
+      "n_px": 1064,
+      "mean_flow": 0.007464289665222168,
+      "p95_flow": 0.01517865527421236,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.006098534911870956
+     },
+     "excl": {
+      "n_px": 1064,
+      "mean_flow": 0.007464289665222168,
+      "p95_flow": 0.01517865527421236,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.006098534911870956
+     }
+    },
+    "Domino_Wood2": {
+     "box": {
+      "n_px": 1184,
+      "mean_flow": 0.025192415341734886,
+      "p95_flow": 0.037784773856401443,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.005658991169184446
+     },
+     "excl": {
+      "n_px": 1184,
+      "mean_flow": 0.025192415341734886,
+      "p95_flow": 0.037784773856401443,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.005658991169184446
+     }
+    },
+    "Vase_Back1": {
+     "box": {
+      "n_px": 784,
+      "mean_flow": 0.02001018077135086,
+      "p95_flow": 0.03866739943623543,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.0063317203894257545
+     },
+     "excl": {
+      "n_px": 526,
+      "mean_flow": 0.017797505483031273,
+      "p95_flow": 0.03291241079568863,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.004358478356152773
+     }
+    },
+    "Vase_Back2": {
+     "box": {
+      "n_px": 705,
+      "mean_flow": 0.02045534737408161,
+      "p95_flow": 0.03922737017273903,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.0042365361005067825
+     },
+     "excl": {
+      "n_px": 705,
+      "mean_flow": 0.02045534737408161,
+      "p95_flow": 0.03922737017273903,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.0042365361005067825
+     }
+    }
+   }
+  },
+  "poke_k1": {
+   "moves": [
+    [
+     [
+      18,
+      11
+     ],
+     [
+      18,
+      12
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      26
+     ],
+     [
+      1,
+      26
+     ]
+    ],
+    [
+     [
+      26,
+      1
+     ],
+     [
+      26,
+      1
+     ]
+    ],
+    [
+     [
+      26,
+      26
+     ],
+     [
+      26,
+      26
+     ]
+    ]
+   ],
+   "effective_move_patches": [
+    0,
+    1
+   ],
+   "background": {
+    "n_px": 45427,
+    "mean_flow": 0.05963728949427605,
+    "p95_flow": 0.08934316784143448,
+    "frac_moving": 0.009113523177802563,
+    "mean_cos_with_poke": 0.997839093208313,
+    "mean_abs_diff": 0.0049684736877679825
+   },
+   "objects": {
+    "Domino_Teal": {
+     "box": {
+      "n_px": 942,
+      "mean_flow": 6.107436180114746,
+      "p95_flow": 8.938446044921875,
+      "frac_moving": 0.8110403418540955,
+      "mean_cos_with_poke": 0.9976573586463928,
+      "mean_abs_diff": 0.10769807547330856
+     },
+     "excl": {
+      "n_px": 732,
+      "mean_flow": 5.5774335861206055,
+      "p95_flow": 8.93548583984375,
+      "frac_moving": 0.7568305730819702,
+      "mean_cos_with_poke": 0.9973269104957581,
+      "mean_abs_diff": 0.09964549541473389
+     }
+    },
+    "Domino_Wood1": {
+     "box": {
+      "n_px": 1064,
+      "mean_flow": 0.030672317370772362,
+      "p95_flow": 0.059923749417066574,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.008204379118978977
+     },
+     "excl": {
+      "n_px": 1064,
+      "mean_flow": 0.030672317370772362,
+      "p95_flow": 0.059923749417066574,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.008204379118978977
+     }
+    },
+    "Domino_Wood2": {
+     "box": {
+      "n_px": 1184,
+      "mean_flow": 0.017067432403564453,
+      "p95_flow": 0.026359427720308304,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.005953812040388584
+     },
+     "excl": {
+      "n_px": 1184,
+      "mean_flow": 0.017067432403564453,
+      "p95_flow": 0.026359427720308304,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.005953812040388584
+     }
+    },
+    "Vase_Back1": {
+     "box": {
+      "n_px": 680,
+      "mean_flow": 5.988770484924316,
+      "p95_flow": 9.098487854003906,
+      "frac_moving": 0.8514705896377563,
+      "mean_cos_with_poke": 0.9916372299194336,
+      "mean_abs_diff": 0.12161263823509216
+     },
+     "excl": {
+      "n_px": 470,
+      "mean_flow": 5.110297679901123,
+      "p95_flow": 9.245436668395996,
+      "frac_moving": 0.785106360912323,
+      "mean_cos_with_poke": 0.9877150654792786,
+      "mean_abs_diff": 0.11528829485177994
+     }
+    },
+    "Vase_Back2": {
+     "box": {
+      "n_px": 705,
+      "mean_flow": 3.546459436416626,
+      "p95_flow": 6.305464267730713,
+      "frac_moving": 0.7134751677513123,
+      "mean_cos_with_poke": 0.9991298317909241,
+      "mean_abs_diff": 0.04607820883393288
+     },
+     "excl": {
+      "n_px": 705,
+      "mean_flow": 3.546459436416626,
+      "p95_flow": 6.305464267730713,
+      "frac_moving": 0.7134751677513123,
+      "mean_cos_with_poke": 0.9991298317909241,
+      "mean_abs_diff": 0.04607820883393288
+     }
+    }
+   }
+  },
+  "poke_k2": {
+   "moves": [
+    [
+     [
+      18,
+      11
+     ],
+     [
+      18,
+      13
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      26
+     ],
+     [
+      1,
+      26
+     ]
+    ],
+    [
+     [
+      26,
+      1
+     ],
+     [
+      26,
+      1
+     ]
+    ],
+    [
+     [
+      26,
+      26
+     ],
+     [
+      26,
+      26
+     ]
+    ]
+   ],
+   "effective_move_patches": [
+    0,
+    2
+   ],
+   "background": {
+    "n_px": 45387,
+    "mean_flow": 0.058128565549850464,
+    "p95_flow": 0.11274950951337814,
+    "frac_moving": 0.002952387323603034,
+    "mean_cos_with_poke": 0.10452389717102051,
+    "mean_abs_diff": 0.006105172913521528
+   },
+   "objects": {
+    "Domino_Teal": {
+     "box": {
+      "n_px": 950,
+      "mean_flow": 11.524276733398438,
+      "p95_flow": 16.696163177490234,
+      "frac_moving": 0.8252631425857544,
+      "mean_cos_with_poke": 0.9985514879226685,
+      "mean_abs_diff": 0.10729651898145676
+     },
+     "excl": {
+      "n_px": 732,
+      "mean_flow": 10.469324111938477,
+      "p95_flow": 16.61990737915039,
+      "frac_moving": 0.7732240557670593,
+      "mean_cos_with_poke": 0.9984614253044128,
+      "mean_abs_diff": 0.10633644461631775
+     }
+    },
+    "Domino_Wood1": {
+     "box": {
+      "n_px": 1064,
+      "mean_flow": 0.03786076232790947,
+      "p95_flow": 0.1007370874285698,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.013088191859424114
+     },
+     "excl": {
+      "n_px": 1064,
+      "mean_flow": 0.03786076232790947,
+      "p95_flow": 0.1007370874285698,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.013088191859424114
+     }
+    },
+    "Domino_Wood2": {
+     "box": {
+      "n_px": 1184,
+      "mean_flow": 0.025109652429819107,
+      "p95_flow": 0.03424229845404625,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.006074755918234587
+     },
+     "excl": {
+      "n_px": 1184,
+      "mean_flow": 0.025109652429819107,
+      "p95_flow": 0.03424229845404625,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.006074755918234587
+     }
+    },
+    "Vase_Back1": {
+     "box": {
+      "n_px": 720,
+      "mean_flow": 11.654617309570312,
+      "p95_flow": 18.17168426513672,
+      "frac_moving": 0.8277778029441833,
+      "mean_cos_with_poke": 0.9825793504714966,
+      "mean_abs_diff": 0.10767102986574173
+     },
+     "excl": {
+      "n_px": 502,
+      "mean_flow": 10.172921180725098,
+      "p95_flow": 18.220640182495117,
+      "frac_moving": 0.7529880404472351,
+      "mean_cos_with_poke": 0.973233163356781,
+      "mean_abs_diff": 0.10643372684717178
+     }
+    },
+    "Vase_Back2": {
+     "box": {
+      "n_px": 705,
+      "mean_flow": 5.875258922576904,
+      "p95_flow": 11.128471374511719,
+      "frac_moving": 0.7276595830917358,
+      "mean_cos_with_poke": -0.992804765701294,
+      "mean_abs_diff": 0.043849796056747437
+     },
+     "excl": {
+      "n_px": 705,
+      "mean_flow": 5.875258922576904,
+      "p95_flow": 11.128471374511719,
+      "frac_moving": 0.7276595830917358,
+      "mean_cos_with_poke": -0.992804765701294,
+      "mean_abs_diff": 0.043849796056747437
+     }
+    }
+   }
+  },
+  "poke_k3": {
+   "moves": [
+    [
+     [
+      18,
+      11
+     ],
+     [
+      18,
+      14
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      26
+     ],
+     [
+      1,
+      26
+     ]
+    ],
+    [
+     [
+      26,
+      1
+     ],
+     [
+      26,
+      1
+     ]
+    ],
+    [
+     [
+      26,
+      26
+     ],
+     [
+      26,
+      26
+     ]
+    ]
+   ],
+   "effective_move_patches": [
+    0,
+    3
+   ],
+   "background": {
+    "n_px": 45363,
+    "mean_flow": 0.053297270089387894,
+    "p95_flow": 0.1186407282948494,
+    "frac_moving": 0.00041884355596266687,
+    "mean_cos_with_poke": 0.997145414352417,
+    "mean_abs_diff": 0.006717375013977289
+   },
+   "objects": {
+    "Domino_Teal": {
+     "box": {
+      "n_px": 950,
+      "mean_flow": 17.247108459472656,
+      "p95_flow": 25.351625442504883,
+      "frac_moving": 0.8178947567939758,
+      "mean_cos_with_poke": 0.999605655670166,
+      "mean_abs_diff": 0.10588657855987549
+     },
+     "excl": {
+      "n_px": 732,
+      "mean_flow": 15.47282600402832,
+      "p95_flow": 24.633264541625977,
+      "frac_moving": 0.7636612057685852,
+      "mean_cos_with_poke": 0.9996164441108704,
+      "mean_abs_diff": 0.10546504706144333
+     }
+    },
+    "Domino_Wood1": {
+     "box": {
+      "n_px": 1064,
+      "mean_flow": 0.020859353244304657,
+      "p95_flow": 0.030416416004300117,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.011511341668665409
+     },
+     "excl": {
+      "n_px": 1064,
+      "mean_flow": 0.020859353244304657,
+      "p95_flow": 0.030416416004300117,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.011511341668665409
+     }
+    },
+    "Domino_Wood2": {
+     "box": {
+      "n_px": 1184,
+      "mean_flow": 0.03335303068161011,
+      "p95_flow": 0.04730461165308952,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.006197577808052301
+     },
+     "excl": {
+      "n_px": 1184,
+      "mean_flow": 0.03335303068161011,
+      "p95_flow": 0.04730461165308952,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.006197577808052301
+     }
+    },
+    "Vase_Back1": {
+     "box": {
+      "n_px": 744,
+      "mean_flow": 17.18842315673828,
+      "p95_flow": 26.947900772094727,
+      "frac_moving": 0.8252688050270081,
+      "mean_cos_with_poke": 0.9994088411331177,
+      "mean_abs_diff": 0.07054125517606735
+     },
+     "excl": {
+      "n_px": 526,
+      "mean_flow": 14.6949462890625,
+      "p95_flow": 27.003446578979492,
+      "frac_moving": 0.7528517246246338,
+      "mean_cos_with_poke": 0.9993157982826233,
+      "mean_abs_diff": 0.055305834859609604
+     }
+    },
+    "Vase_Back2": {
+     "box": {
+      "n_px": 705,
+      "mean_flow": 0.028882410377264023,
+      "p95_flow": 0.040501538664102554,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.03376542404294014
+     },
+     "excl": {
+      "n_px": 705,
+      "mean_flow": 0.028882410377264023,
+      "p95_flow": 0.040501538664102554,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.03376542404294014
+     }
+    }
+   }
+  },
+  "poke_k2_reversed": {
+   "moves": [
+    [
+     [
+      18,
+      11
+     ],
+     [
+      18,
+      9
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      26
+     ],
+     [
+      1,
+      26
+     ]
+    ],
+    [
+     [
+      26,
+      1
+     ],
+     [
+      26,
+      1
+     ]
+    ],
+    [
+     [
+      26,
+      26
+     ],
+     [
+      26,
+      26
+     ]
+    ]
+   ],
+   "effective_move_patches": [
+    0,
+    -2
+   ],
+   "background": {
+    "n_px": 45363,
+    "mean_flow": 0.04965851455926895,
+    "p95_flow": 0.07823626697063446,
+    "frac_moving": 0.0006613319274038076,
+    "mean_cos_with_poke": 0.5075923800468445,
+    "mean_abs_diff": 0.006865061819553375
+   },
+   "objects": {
+    "Domino_Teal": {
+     "box": {
+      "n_px": 950,
+      "mean_flow": 11.224762916564941,
+      "p95_flow": 16.37111473083496,
+      "frac_moving": 0.8157894611358643,
+      "mean_cos_with_poke": 0.9995455145835876,
+      "mean_abs_diff": 0.12062765657901764
+     },
+     "excl": {
+      "n_px": 732,
+      "mean_flow": 10.157583236694336,
+      "p95_flow": 16.32175636291504,
+      "frac_moving": 0.7609289884567261,
+      "mean_cos_with_poke": 0.9995293617248535,
+      "mean_abs_diff": 0.12405970692634583
+     }
+    },
+    "Domino_Wood1": {
+     "box": {
+      "n_px": 1064,
+      "mean_flow": 0.0410660021007061,
+      "p95_flow": 0.055372875183820724,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.008432405069470406
+     },
+     "excl": {
+      "n_px": 1064,
+      "mean_flow": 0.0410660021007061,
+      "p95_flow": 0.055372875183820724,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.008432405069470406
+     }
+    },
+    "Domino_Wood2": {
+     "box": {
+      "n_px": 1184,
+      "mean_flow": 0.03727543726563454,
+      "p95_flow": 0.04770086333155632,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.006247997283935547
+     },
+     "excl": {
+      "n_px": 1184,
+      "mean_flow": 0.03727543726563454,
+      "p95_flow": 0.04770086333155632,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.006247997283935547
+     }
+    },
+    "Vase_Back1": {
+     "box": {
+      "n_px": 744,
+      "mean_flow": 10.326433181762695,
+      "p95_flow": 16.33087730407715,
+      "frac_moving": 0.8293010592460632,
+      "mean_cos_with_poke": 0.9981699585914612,
+      "mean_abs_diff": 0.06386085599660873
+     },
+     "excl": {
+      "n_px": 526,
+      "mean_flow": 8.468997955322266,
+      "p95_flow": 14.827315330505371,
+      "frac_moving": 0.7585551142692566,
+      "mean_cos_with_poke": 0.9973956942558289,
+      "mean_abs_diff": 0.04511009529232979
+     }
+    },
+    "Vase_Back2": {
+     "box": {
+      "n_px": 705,
+      "mean_flow": 0.17119494080543518,
+      "p95_flow": 0.30847877264022827,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.024872832000255585
+     },
+     "excl": {
+      "n_px": 705,
+      "mean_flow": 0.17119494080543518,
+      "p95_flow": 0.30847877264022827,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.024872832000255585
+     }
+    }
+   }
+  },
+  "poke_k2_perp1": {
+   "moves": [
+    [
+     [
+      18,
+      11
+     ],
+     [
+      20,
+      11
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      26
+     ],
+     [
+      1,
+      26
+     ]
+    ],
+    [
+     [
+      26,
+      1
+     ],
+     [
+      26,
+      1
+     ]
+    ],
+    [
+     [
+      26,
+      26
+     ],
+     [
+      26,
+      26
+     ]
+    ]
+   ],
+   "effective_move_patches": [
+    2,
+    0
+   ],
+   "background": {
+    "n_px": 45427,
+    "mean_flow": 0.10730675607919693,
+    "p95_flow": 0.1288488805294037,
+    "frac_moving": 0.0,
+    "mean_cos_with_poke": null,
+    "mean_abs_diff": 0.0031953132711350918
+   },
+   "objects": {
+    "Domino_Teal": {
+     "box": {
+      "n_px": 886,
+      "mean_flow": 0.1122049018740654,
+      "p95_flow": 0.13199079036712646,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.01650945469737053
+     },
+     "excl": {
+      "n_px": 668,
+      "mean_flow": 0.11342800408601761,
+      "p95_flow": 0.1326330602169037,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.01572439819574356
+     }
+    },
+    "Domino_Wood1": {
+     "box": {
+      "n_px": 1064,
+      "mean_flow": 0.12350437790155411,
+      "p95_flow": 0.1313246786594391,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.007931088097393513
+     },
+     "excl": {
+      "n_px": 1064,
+      "mean_flow": 0.12350437790155411,
+      "p95_flow": 0.1313246786594391,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.007931088097393513
+     }
+    },
+    "Domino_Wood2": {
+     "box": {
+      "n_px": 1184,
+      "mean_flow": 0.12957216799259186,
+      "p95_flow": 0.14314278960227966,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.00664088549092412
+     },
+     "excl": {
+      "n_px": 1184,
+      "mean_flow": 0.12957216799259186,
+      "p95_flow": 0.14314278960227966,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.00664088549092412
+     }
+    },
+    "Vase_Back1": {
+     "box": {
+      "n_px": 744,
+      "mean_flow": 0.1122000515460968,
+      "p95_flow": 0.12408890575170517,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.011455266736447811
+     },
+     "excl": {
+      "n_px": 526,
+      "mean_flow": 0.11375131458044052,
+      "p95_flow": 0.12416104972362518,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.008363574743270874
+     }
+    },
+    "Vase_Back2": {
+     "box": {
+      "n_px": 705,
+      "mean_flow": 0.11387874186038971,
+      "p95_flow": 0.11839121580123901,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.006567168515175581
+     },
+     "excl": {
+      "n_px": 705,
+      "mean_flow": 0.11387874186038971,
+      "p95_flow": 0.11839121580123901,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.006567168515175581
+     }
+    }
+   }
+  },
+  "poke_k2_perp2": {
+   "moves": [
+    [
+     [
+      18,
+      11
+     ],
+     [
+      16,
+      11
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      26
+     ],
+     [
+      1,
+      26
+     ]
+    ],
+    [
+     [
+      26,
+      1
+     ],
+     [
+      26,
+      1
+     ]
+    ],
+    [
+     [
+      26,
+      26
+     ],
+     [
+      26,
+      26
+     ]
+    ]
+   ],
+   "effective_move_patches": [
+    -2,
+    0
+   ],
+   "background": {
+    "n_px": 45427,
+    "mean_flow": 0.03587939590215683,
+    "p95_flow": 0.06196935847401619,
+    "frac_moving": 0.0,
+    "mean_cos_with_poke": null,
+    "mean_abs_diff": 0.00305721047334373
+   },
+   "objects": {
+    "Domino_Teal": {
+     "box": {
+      "n_px": 886,
+      "mean_flow": 0.06852266937494278,
+      "p95_flow": 0.1139574721455574,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.017476826906204224
+     },
+     "excl": {
+      "n_px": 708,
+      "mean_flow": 0.06754066050052643,
+      "p95_flow": 0.11432444304227829,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.010370801202952862
+     }
+    },
+    "Domino_Wood1": {
+     "box": {
+      "n_px": 1064,
+      "mean_flow": 0.02409074269235134,
+      "p95_flow": 0.03686878830194473,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.006668569520115852
+     },
+     "excl": {
+      "n_px": 1064,
+      "mean_flow": 0.02409074269235134,
+      "p95_flow": 0.03686878830194473,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.006668569520115852
+     }
+    },
+    "Domino_Wood2": {
+     "box": {
+      "n_px": 1184,
+      "mean_flow": 0.00933869183063507,
+      "p95_flow": 0.01914471946656704,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.0058496263809502125
+     },
+     "excl": {
+      "n_px": 1184,
+      "mean_flow": 0.00933869183063507,
+      "p95_flow": 0.01914471946656704,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.0058496263809502125
+     }
+    },
+    "Vase_Back1": {
+     "box": {
+      "n_px": 704,
+      "mean_flow": 0.06510520726442337,
+      "p95_flow": 0.09947469085454941,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.04044267535209656
+     },
+     "excl": {
+      "n_px": 526,
+      "mean_flow": 0.06262694299221039,
+      "p95_flow": 0.09945471584796906,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.03864962235093117
+     }
+    },
+    "Vase_Back2": {
+     "box": {
+      "n_px": 705,
+      "mean_flow": 0.04845757409930229,
+      "p95_flow": 0.06719942390918732,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.034487009048461914
+     },
+     "excl": {
+      "n_px": 705,
+      "mean_flow": 0.04845757409930229,
+      "p95_flow": 0.06719942390918732,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.034487009048461914
+     }
+    }
+   }
+  },
+  "background_k2": {
+   "moves": [
+    [
+     [
+      18,
+      2
+     ],
+     [
+      18,
+      4
+     ]
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      1,
+      26
+     ],
+     [
+      1,
+      26
+     ]
+    ],
+    [
+     [
+      26,
+      1
+     ],
+     [
+      26,
+      1
+     ]
+    ],
+    [
+     [
+      26,
+      26
+     ],
+     [
+      26,
+      26
+     ]
+    ]
+   ],
+   "effective_move_patches": [
+    0,
+    2
+   ],
+   "background": {
+    "n_px": 45299,
+    "mean_flow": 0.9967511892318726,
+    "p95_flow": 14.74515151977539,
+    "frac_moving": 0.06684473901987076,
+    "mean_cos_with_poke": 0.9961142539978027,
+    "mean_abs_diff": 0.005124497693032026
+   },
+   "objects": {
+    "Domino_Teal": {
+     "box": {
+      "n_px": 1014,
+      "mean_flow": 0.08025961369276047,
+      "p95_flow": 0.12572839856147766,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.021558282896876335
+     },
+     "excl": {
+      "n_px": 756,
+      "mean_flow": 0.07155243307352066,
+      "p95_flow": 0.10843439400196075,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.022899890318512917
+     }
+    },
+    "Domino_Wood1": {
+     "box": {
+      "n_px": 1064,
+      "mean_flow": 0.03615695610642433,
+      "p95_flow": 0.05109592527151108,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.007054351735860109
+     },
+     "excl": {
+      "n_px": 1064,
+      "mean_flow": 0.03615695610642433,
+      "p95_flow": 0.05109592527151108,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.007054351735860109
+     }
+    },
+    "Domino_Wood2": {
+     "box": {
+      "n_px": 1184,
+      "mean_flow": 0.02206256240606308,
+      "p95_flow": 0.03534088656306267,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.006092585623264313
+     },
+     "excl": {
+      "n_px": 1184,
+      "mean_flow": 0.02206256240606308,
+      "p95_flow": 0.03534088656306267,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.006092585623264313
+     }
+    },
+    "Vase_Back1": {
+     "box": {
+      "n_px": 784,
+      "mean_flow": 0.10264133661985397,
+      "p95_flow": 0.22223573923110962,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.017495224252343178
+     },
+     "excl": {
+      "n_px": 526,
+      "mean_flow": 0.10110495239496231,
+      "p95_flow": 0.22670121490955353,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.017430564388632774
+     }
+    },
+    "Vase_Back2": {
+     "box": {
+      "n_px": 705,
+      "mean_flow": 0.05278870090842247,
+      "p95_flow": 0.07368545234203339,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.007929123938083649
+     },
+     "excl": {
+      "n_px": 705,
+      "mean_flow": 0.05278870090842247,
+      "p95_flow": 0.07368545234203339,
+      "frac_moving": 0.0,
+      "mean_cos_with_poke": null,
+      "mean_abs_diff": 0.007929123938083649
+     }
+    }
+   }
+  }
+ },
+ "seconds": 20.114973540999927
+}
