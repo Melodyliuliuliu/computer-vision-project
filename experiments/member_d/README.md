@@ -57,6 +57,5 @@ vlm_qa/                     branch part-d-vlm
 - **VLM weights**: `vlm_qa/code/download_models.py`; versions in `vlm_qa/models/MODELS.md`.
 - **Item images**: A's first frames from A's scene package, and the depth2d renders.
 - **Human-baseline images and answer key**: ask D. The answer key must not reach the raters.
-- **DESIGN §18** (replication of §11 with a new seed): added to `part-d-vlm` once the run finishes.
 
 This is a sanitised copy of D's working folder: local absolute paths were made relative, and teammates are referred to by role letter.

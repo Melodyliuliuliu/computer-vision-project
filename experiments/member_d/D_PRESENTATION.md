@@ -45,7 +45,7 @@ In the GIF, every panel should stay still apart from A. One example per depth wa
 
 **On the slide**
 - Answering in one pass, three open VLMs choose the unblocked ball in 46–62% of blocked scenes, which is chance.
-- With explicit reasoning, Qwen3.5-4B switches in 12/13 blocked scenes, against 4/13 without it. When it must give a numeric angle instead, it chooses correctly in only 7/13.
+- With explicit reasoning, Qwen3.5-4B switches in 12/13 blocked scenes, against 4/13 without it; a second sampling seed again gives 12/13. When it must give a numeric angle instead, it chooses correctly in only 7/13.
 - The only legal push in a blocked scene lies in a window 1.6–5.8° wide, about half the original's. None of 8 compass directions can succeed. The reasoning model executes 2/13.
 
 **Speaker note**
