@@ -1,0 +1,4 @@
+[23:42:35] DESIGN §18 queue launched; DESIGN.md mtime 23:40:51; think_rep.py selftest reproduced §11
+[23:42:35] start qwen3.5-4b (think_items.jsonl, seed 1205, tag s1_think4096_s2)
+[06:01:55] qwen3.5-4b exit code 0
+[06:01:55] queue done

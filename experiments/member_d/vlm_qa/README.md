@@ -29,7 +29,7 @@
 | `code/detect_rel.py` | DESIGN §17：检测管线补齐四种变体，并从检测框自动提取结构化关系（RQ3 的自动版）。子命令 `items` 写 `items/detect_rel_items_4b.jsonl`（52 题）和 `items/detect_rel_items_08b.jsonl`（78 题）；`baseline` 算写定前的数（不看标签的走廊规则在真实位置上与 A 的表 104/104 一致、平凡提取器、规划器上限、r17 与 r15 逐框一致）；`analyze` 输出 `results/1205/detect_rel/` |
 | `code/run_detect_rel.sh` | §17 的运行队列：先 4B、后 0.8B，起止时间和退出码记在 `results/1205/queue_detect_rel.log` |
 | `code/think_rep.py` | DESIGN §18（交付清单 P1-1）：§11 换随机种子的复现。按 §11 的口径给新种子评分，套 §18 的判据，并报两个种子合并、逐族一致性、种子间和对贪心的 McNemar；`--selftest` 把 §11 自己的输出当新种子，应逐项得到 §11 的数。输出 `results/1205/think_rep/` |
-| `code/run_think_rep.sh` | §18 的运行脚本（4B，thinking，`--seed 1205`，其余同 §11），起止时间和退出码记在 `results/1205/queue_think_rep.log`；运行中不要改它 |
+| `code/run_think_rep.sh` | §18 的运行脚本（4B，thinking，`--seed 1205`，其余同 §11），起止时间和退出码记在 `results/1205/queue_think_rep.log`；12-06 06:01 跑完，退出码 0，结果见 FINDINGS §2.13 |
 | `code/detect_rel_selftest.py` | §17 提取器的阴性对照（代码自检，不是实验）：同一批输出上把所有框平移约 50 px（应全部变成 no_target），或删掉障碍物的框（blocked 行应全部变成 missed_block，畅通行不变） |
 | `code/fig_precision.py` | 结论三的图：13 族配对的成功窗口（factual 原球 vs blocked 替代球）和离散方向的上限；输出 `results/1205/precision_windows.png`（数据来自 `results/1204/action_precision/precision_rows.csv`） |
 | `code/detect_plan.py` | DESIGN §13：4B 只做检测（不开 thinking），几何由代码算。子命令 `items` 写 `items/detect_items.jsonl`；`oracle` 算两个规划器用 oracle 几何的上限；`analyze` 解析检测框、规划、按 oracle 几何评分，输出 `results/1204/detect/` |
