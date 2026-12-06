@@ -25,6 +25,32 @@ read only, never modified.
 | `make_inputs.py` | Builds Goal Force CSVs from these frames into `inputs_P1/` (P1 caption, force 30). `--force 100` writes `inputs_P1_f100/`. |
 | `inputs_P1/` | 35 CSVs for 21 pairs, in the same format and naming as `../inputs*/`, with an `__rr` suffix. Also holds `manifest.csv`, `all_csvs.txt` and `previews/`. |
 | `make_compare.py`, `compare/` | Original vs rebuilt, one image per variant. |
+| `save_scenes.py`, `blend/*.blend` | The 8 rebuilt domino scenes (factual + 7 geometric counterfactuals) saved as standalone `.blend` files (plain git, ~6 MB each, HDRI packed), so ground-truth rollouts need only `blend/`, not `CausalCascade/`. See "Saved scenes" below. |
+
+## Saved scenes (`blend/`)
+
+`python save_scenes.py` (Blender 5 + `CausalCascade/` needed once) writes, per domino
+variant, the scene behind `frames/<tag>.png` at rest, before any push: `build()` →
+`setup_render()` → `add_key_light()`. It checks that the scene-fix log and every object's
+2D centre match `scene_fixes.json` and `objects_2d.json` (all 8: identical, 0 px).
+
+**Bevels are not in these files, on purpose.** `add_bevels()` bakes each box's object
+scale (e.g. 0.2 × 0.8 × 1.8) into its mesh. The size is unchanged, but Bullet simulates
+the scaled and the unscaled box differently: with bevels, the L-turn factual chain stops
+at the corner for every push from 6° to 10°, while without them it passes (as in
+`stability.json`, which was simulated without bevels). The bevel modifier alone does not
+change the physics; the scale baking does. So the files keep the geometry `stability.json`
+validated, and carry `gt_bevels_pending = True`. A renderer must simulate on the file as
+is, record the trajectory, then call `rebuild_scenes.add_bevels()` and drive the objects
+from the recorded poses.
+
+Checks on the saved files (reloaded from disk):
+
+| check | result |
+|---|---|
+| no force: nothing moves | 8 / 8 |
+| 7° push: same moved objects as `stability.json` `rebuilt_pushed` | 8 / 8 |
+| frame 0 rendered from the file + `add_bevels()` (64 samples) vs `frames/<tag>.png` | mean \|diff\| 0.46 and 0.38 / 255 (straight factual, L-turn delete) |
 
 ## What changed in the scenes
 
