@@ -3,7 +3,8 @@
 Status: first draft, 2026-12-05. On 2026-12-06:
 - added X.1, the cross-model case study (CWM vs Goal Force on the same CausalCascade inputs);
 - made the opening independent of which plan version frames the paper;
-- renumbered the later subsections.
+- renumbered the later subsections;
+- added the pre-registered replication of the reasoning result with a second sampling seed (DESIGN §18) to X.3, Table X and the limitations.
 
 The Chinese version is `D_CONCLUSIONS.md` §8. DESIGN §17 numbers (Preserve, automatic relation extraction) were filled in on 2026-12-05 after its pre-registered analysis. Every number traces to a results file listed in `D_CONCLUSIONS.md`; X.1 traces to `cwm_d/results/1203/cross_model/` and `cwm_d/results/1206/cross_model_nuisance/`. X.2–X.4 are pre-registered unless marked post hoc. X.1 is an exploratory case study, and its comparison with physically identical inputs is post hoc.
 
@@ -122,7 +123,9 @@ A decomposition on Qwen3.5-4B locates the failure:
 - the model switched in 12/13 blocked scenes and in only 4/13 scenes with an irrelevant obstacle (specificity +0.62);
 - without thinking, the same items gave 4/13 (paired exact McNemar p = 0.021); fully legal actions rose from 3/13 to 12/13 (p = 0.004).
 
-**But this is fragile.** When the same model had to output a numeric angle instead of a compass direction, it chose correctly in only 7/13 blocked scenes.
+A pre-registered replication changed only the sampling seed. It again gave 12/13 in blocked scenes, and 2/13 with an irrelevant obstacle (specificity +0.77); each seed missed a different family. Pooled over both seeds, the model switched in 24/26 blocked runs (92%; 95% Wilson interval 76–98%). This interval treats the 26 runs as independent, although each family contributes two, so it is optimistic.
+
+**But it depends on the output format.** When the same model had to output a numeric angle instead of a compass direction, it chose correctly in only 7/13 blocked scenes. Since the compass-direction result replicated, a lucky first sample is an unlikely explanation for this drop. The numeric-angle run, however, also used a single seed.
 
 ### X.4 How precise must execution be?
 
@@ -171,7 +174,7 @@ A decomposition on Qwen3.5-4B locates the failure:
 | Planner | Blocked (n = 13): chooses unblocked ball | Blocked: push succeeds (T = 30°) | Other variants (n = 39): keeps original ball | Other variants: push succeeds |
 |---|---|---|---|---|
 | VLM, single pass (≤ 4B), 8 directions | 46–62% (chance) | 0/13 possible with 8 directions | — | — |
-| Qwen3.5-4B, thinking, 8 directions | 12/13 | 0/13 | 9/13 (irrelevant only) | — |
+| Qwen3.5-4B, thinking, 8 directions (two seeds) | 12/13; 12/13 | 0/13 | 9/13; 11/13 (irrelevant only) | — |
 | Qwen3.5-4B, thinking, numeric angle | 7/13 | 2/13 | — | — |
 | Qwen3.5-4B boxes + code, prompt lists objects | 4/13 | 4/13 | — | — |
 | Qwen3.5-4B boxes + code, colour words, no object list | 13/13 | 13/13 | 39/39 | 39/39 |
@@ -203,7 +206,7 @@ A decomposition on Qwen3.5-4B locates the failure:
 
 ### Limitations (for the discussion)
 - **Models.** Only open VLMs of ≤ 4B parameters; frontier models may differ. One CWM checkpoint (a one-step, 150 ms predictor), one scene and one camera in X.2.
-- **Samples.** n = 13 families (10 independent layouts). One sample per item for the reasoning runs. One wording per detection prompt.
+- **Samples.** n = 13 families (10 independent layouts). One sample per item and seed for the reasoning runs. The compass-direction reasoning result was replicated with a second seed; this tests sampling variation, not wording or budget. One wording per detection prompt.
 - **Cross-model case study (X.1).**
   - Four distinct factual first frames.
   - Time is aligned by the pushed object's onset, not physical time.
