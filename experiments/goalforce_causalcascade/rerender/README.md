@@ -34,6 +34,15 @@ variant, the scene behind `frames/<tag>.png` at rest, before any push: `build()`
 `setup_render()` → `add_key_light()`. It checks that the scene-fix log and every object's
 2D centre match `scene_fixes.json` and `objects_2d.json` (all 8: identical, 0 px).
 
+`CausalCascade/` is not on this branch. To re-run `save_scenes.py` or `rebuild_scenes.py`
+(e.g. after changing a scene fix), bring back what they read from `main`:
+
+```bash
+git checkout origin/main -- CausalCascade/.gitattributes CausalCascade/tables/rq2_pairs.parquet \
+  CausalCascade/annotations/interventions CausalCascade/source_scenes/blender/Domino_Series
+git lfs pull --include "CausalCascade/**"
+```
+
 **Bevels are not in these files, on purpose.** `add_bevels()` bakes each box's object
 scale (e.g. 0.2 × 0.8 × 1.8) into its mesh. The size is unchanged, but Bullet simulates
 the scaled and the unscaled box differently: with bevels, the L-turn factual chain stops
