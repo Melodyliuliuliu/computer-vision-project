@@ -131,7 +131,10 @@ def metrics(y, pred, task):
                 "ang_err_deg": float(np.mean(np.degrees(np.abs(np.angle(np.exp(1j * d)))))),
                 "n": int(len(y))}
     if task == "reg":
-        r = np.corrcoef(y, pred)[0, 1] if np.std(y) > 0 and np.std(pred) > 0 else np.nan
+        # flatten: for 2-column targets (vx, vy) corrcoef would otherwise treat every ROW as a
+        # variable and build an N x N matrix (segfaulted on the grid_velocity table)
+        r = (np.corrcoef(y.ravel(), pred.ravel())[0, 1]
+             if np.std(y) > 0 and np.std(pred) > 0 else np.nan)
         return {"r2": float(r2_score(y, pred)), "pearson": float(r), "n": int(len(y))}
     out = {"bal_acc": float(balanced_accuracy_score(y, pred >= 0.5)), "n": int(len(y)),
            "pos_rate": float(np.mean(y))}

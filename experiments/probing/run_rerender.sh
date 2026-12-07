@@ -9,9 +9,9 @@
 #   bash experiments/probing/run_rerender.sh analyse  # labels, sweep, figures, selection (CPU, ~2 h)
 #
 # The selection gate is NOT changed from the first run, so stage "analyse" is a replication.
-# Known issue (2026-12-06): select_subspace.py dies in the grid_velocity pair check. If it does,
-# rerun it with --vars speed velocity moved will_move, then rebuild selected.csv from the
-# per-variable JSONs (README, "Rerun results"). The activations live on host dhaka.
+# 2026-12-06: the grid_velocity pair-check segfault is fixed in probe_lib.metrics. The results_rr
+# selection was run per variable around it and merged into one selected.csv
+# (README, "Rerun results"). The activations live on host dhaka.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 ROOT=$(pwd)

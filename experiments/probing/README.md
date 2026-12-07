@@ -290,10 +290,14 @@ variable). `results_rr/subspaces_speed_L36/` holds speed forced to the first run
 hi.L36@s15 (`select_subspace.py --key`), which still passes the gate (4/4 scenes) and the
 pair check.
 
-**grid_velocity is missing.** `select_subspace.py` passes the gate for it, writes the npz, then
-dies during the pair check: a segfault in the full run, and in an isolated rerun on dhaka memory
-grew past 68 GB. The other variables were therefore run per variable and merged. B never needed
-grid_velocity, and it was not validated in the first run either.
+**grid_velocity crash (fixed).** The first selection run segfaulted in the grid_velocity pair
+check. The cause was `probe_lib.metrics`: for 2-column targets `np.corrcoef(y, pred)` treated
+every row as a variable and built an N x N matrix. It now flattens both arrays first.
+* The "pearson" column for velocity and grid_velocity in `sweep.csv` (both runs) is therefore
+  meaningless; nothing reads it.
+* R², selection and the pair check are unaffected.
+* After the crash, the remaining variables were run separately and merged into one
+  `selected.csv`.
 
 | var | first run | rerun | recommended (rerun) |
 |---|---|---|---|
@@ -301,6 +305,7 @@ grid_velocity, and it was not validated in the first run either.
 | speed, forced to hi.L36@s15 | – | R² 0.80, pair r 0.88 | yes |
 | grid_speed | hi.L32@s20, recommended | hi.L32@s15, R² 0.80, pair r 0.66 | yes |
 | velocity | hi.L28@s15, R² 0.12, pair r 0.63, recommended (weak) | hi.L16@s15, R² 0.31, pair r 0.24 | **no (dropped)** |
+| grid_velocity | not validated | hi.L28@s20, R² 0.42, pair r 0.30 | no |
 | direction | hi.L12@s20, not recommended | hi.L28@s20, cos 0.78, pair r 0.39 | no |
 | contact | hi.L28@s10, not recommended | not validated: the probe is no better than box geometry alone (AUROC 0.81) | – |
 | moved | hi.L4@s10, not recommended | not validated: geometry alone gives AUROC 0.94, gain +0.049 < 0.05 | – |
