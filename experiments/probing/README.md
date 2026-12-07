@@ -14,6 +14,7 @@ CausalCascade scenes (`experiments/goalforce_causalcascade/rerender/`). Branched
 | `make_labels.py` | `part-c-probing`, unchanged | per-object optical-flow speed of a generated video |
 | `probe_lib.py` | `part-c-probing`, unchanged | probe helpers |
 | `check_patch.py` | `part-c-probing`, unchanged | checks that a patch did what it should |
+| `download_weights.py` | `part-c-probing`, unchanged | downloads the ~133 GB of weights Goal Force needs and links them into `goal-force/` (for a machine that has none, e.g. HPC) |
 | `results_rr/subspaces_speed_L36/speed.{npz,json}`, `speed_pairs.csv` | `part-c-probing` | **the speed direction to steer along** (see below) |
 | `results_rr/labels/object_frames.csv` | `part-c-probing` | speed labels of the 35 re-rendered generations (for the steering scale) |
 | `../goalforce_causalcascade/inputs/object_boxes.json` | `main`, unchanged | participant roles; `common.load_jobs` reads it for every input set |
