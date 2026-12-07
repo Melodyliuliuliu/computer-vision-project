@@ -1,0 +1,472 @@
+{
+ "straight_domino_line__C1_push_middle": {
+  "rebuilt_no_force": {
+   "Domino_Teal": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Wood1": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Wood2": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Purple": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Back1": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Back2": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Right": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Purple.001": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   }
+  },
+  "rebuilt_pushed": {
+   "Domino_Teal": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Wood1": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Wood2": {
+    "moved": true,
+    "onset_s": 0.0417,
+    "max_disp_m": 1.0013,
+    "final_rot_deg": 90.0
+   },
+   "Domino_Purple": {
+    "moved": true,
+    "onset_s": 0.5417,
+    "max_disp_m": 1.2312,
+    "final_rot_deg": 83.59
+   },
+   "Vase_Back1": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Back2": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Right": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Purple.001": {
+    "moved": true,
+    "onset_s": 0.9583,
+    "max_disp_m": 1.5467,
+    "final_rot_deg": 90.01
+   }
+  },
+  "push": {
+   "object": "Domino_Wood2",
+   "dir": [
+    1.0,
+    0.0
+   ],
+   "deg": 7.0,
+   "frames": 2
+  },
+  "expected_moved": [
+   "Domino_Purple",
+   "Domino_Purple.001",
+   "Domino_Wood2"
+  ],
+  "last_onset_s": 0.9583,
+  "check": "OK"
+ },
+ "straight_domino_line__C2_push_first_backward": {
+  "rebuilt_no_force": {
+   "Domino_Teal": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Wood1": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Wood2": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Purple": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Back1": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Back2": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Right": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Purple.001": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   }
+  },
+  "rebuilt_pushed": {
+   "Domino_Teal": {
+    "moved": true,
+    "onset_s": 0.0417,
+    "max_disp_m": 1.4139,
+    "final_rot_deg": 90.0
+   },
+   "Domino_Wood1": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Wood2": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Purple": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Back1": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Back2": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Right": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Purple.001": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   }
+  },
+  "push": {
+   "object": "Domino_Teal",
+   "dir": [
+    -1.0,
+    0.0
+   ],
+   "deg": 7.0,
+   "frames": 2
+  },
+  "expected_moved": [
+   "Domino_Teal"
+  ],
+  "last_onset_s": 0.0417,
+  "check": "OK"
+ },
+ "straight_domino_line__C3_push_first_sideways": {
+  "rebuilt_no_force": {
+   "Domino_Teal": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Wood1": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Wood2": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Purple": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Back1": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Back2": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Right": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Purple.001": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   }
+  },
+  "rebuilt_pushed": {
+   "Domino_Teal": {
+    "moved": true,
+    "onset_s": 0.0417,
+    "max_disp_m": 2.0865,
+    "final_rot_deg": 90.0
+   },
+   "Domino_Wood1": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Wood2": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Purple": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Back1": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Back2": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Right": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Purple.001": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   }
+  },
+  "push": {
+   "object": "Domino_Teal",
+   "dir": [
+    0.0,
+    -1.0
+   ],
+   "deg": 26.0,
+   "frames": 4
+  },
+  "expected_moved": [
+   "Domino_Teal"
+  ],
+  "last_onset_s": 0.0417,
+  "check": "OK"
+ },
+ "straight_domino_line__C4_push_last_backward": {
+  "rebuilt_no_force": {
+   "Domino_Teal": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Wood1": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Wood2": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Purple": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Back1": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Back2": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Right": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Purple.001": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0004,
+    "final_rot_deg": 0.0
+   }
+  },
+  "rebuilt_pushed": {
+   "Domino_Teal": {
+    "moved": true,
+    "onset_s": 1.6667,
+    "max_disp_m": 1.789,
+    "final_rot_deg": 90.01
+   },
+   "Domino_Wood1": {
+    "moved": true,
+    "onset_s": 1.3333,
+    "max_disp_m": 1.2949,
+    "final_rot_deg": 90.0
+   },
+   "Domino_Wood2": {
+    "moved": true,
+    "onset_s": 0.9583,
+    "max_disp_m": 1.1987,
+    "final_rot_deg": 82.44
+   },
+   "Domino_Purple": {
+    "moved": true,
+    "onset_s": 0.5417,
+    "max_disp_m": 1.1899,
+    "final_rot_deg": 82.4
+   },
+   "Vase_Back1": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Back2": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0002,
+    "final_rot_deg": 0.0
+   },
+   "Vase_Right": {
+    "moved": false,
+    "onset_s": null,
+    "max_disp_m": 0.0001,
+    "final_rot_deg": 0.0
+   },
+   "Domino_Purple.001": {
+    "moved": true,
+    "onset_s": 0.0417,
+    "max_disp_m": 1.0011,
+    "final_rot_deg": 90.0
+   }
+  },
+  "push": {
+   "object": "Domino_Purple.001",
+   "dir": [
+    -1.0,
+    0.0
+   ],
+   "deg": 7.0,
+   "frames": 2
+  },
+  "expected_moved": [
+   "Domino_Purple",
+   "Domino_Purple.001",
+   "Domino_Teal",
+   "Domino_Wood1",
+   "Domino_Wood2"
+  ],
+  "last_onset_s": 1.6667,
+  "check": "OK"
+ }
+}

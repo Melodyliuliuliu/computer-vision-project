@@ -1,0 +1,690 @@
+{
+ "straight_domino_line__C1_push_middle": {
+  "scene_id": "Domino_Series/straight_domino_line",
+  "image": "straight_domino_line__C1_push_middle.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "first_frame": "copy of ../frames/straight_domino_line__factual.png",
+  "push": {
+   "object": "Domino_Wood2",
+   "dir": [
+    1.0,
+    0.0
+   ],
+   "deg": 7.0,
+   "frames": 2,
+   "image_angle_deg": 2.8
+  },
+  "objects": {
+   "Domino_Teal": {
+    "center_xy": [
+     193.8,
+     166.7
+    ],
+    "bbox_xyxy": [
+     181.6,
+     84.5,
+     206.5,
+     245.7
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Wood1": {
+    "center_xy": [
+     317.6,
+     172.7
+    ],
+    "bbox_xyxy": [
+     303.7,
+     92.7,
+     332.1,
+     249.5
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -1.5,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Wood2": {
+    "center_xy": [
+     435.3,
+     178.4
+    ],
+    "bbox_xyxy": [
+     419.7,
+     100.5,
+     451.9,
+     253.2
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -0.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Purple": {
+    "center_xy": [
+     547.2,
+     183.8
+    ],
+    "bbox_xyxy": [
+     528.5,
+     108.0,
+     567.2,
+     256.7
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     1.5,
+     0.0,
+     0.9
+    ]
+   },
+   "Vase_Back1": {
+    "center_xy": [
+     211.5,
+     209.1
+    ],
+    "bbox_xyxy": [
+     196.3,
+     158.1,
+     228.9,
+     258.1
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     -2.5,
+     4.0,
+     0.75
+    ]
+   },
+   "Vase_Back2": {
+    "center_xy": [
+     272.2,
+     216.6
+    ],
+    "bbox_xyxy": [
+     257.4,
+     167.6,
+     288.5,
+     263.7
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     -1.5,
+     4.5,
+     0.75
+    ]
+   },
+   "Vase_Right": {
+    "center_xy": [
+     591.4,
+     219.2
+    ],
+    "bbox_xyxy": [
+     575.1,
+     171.0,
+     605.9,
+     265.6
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     3.58,
+     3.5,
+     0.75
+    ]
+   },
+   "Domino_Purple.001": {
+    "center_xy": [
+     653.9,
+     188.9
+    ],
+    "bbox_xyxy": [
+     632.3,
+     115.0,
+     676.8,
+     260.1
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     3.0,
+     0.0,
+     0.9
+    ]
+   }
+  }
+ },
+ "straight_domino_line__C2_push_first_backward": {
+  "scene_id": "Domino_Series/straight_domino_line",
+  "image": "straight_domino_line__C2_push_first_backward.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "first_frame": "copy of ../frames/straight_domino_line__factual.png",
+  "push": {
+   "object": "Domino_Teal",
+   "dir": [
+    -1.0,
+    0.0
+   ],
+   "deg": 7.0,
+   "frames": 2,
+   "image_angle_deg": 182.8
+  },
+  "objects": {
+   "Domino_Teal": {
+    "center_xy": [
+     193.8,
+     166.7
+    ],
+    "bbox_xyxy": [
+     181.6,
+     84.5,
+     206.5,
+     245.7
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Wood1": {
+    "center_xy": [
+     317.6,
+     172.7
+    ],
+    "bbox_xyxy": [
+     303.7,
+     92.7,
+     332.1,
+     249.5
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -1.5,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Wood2": {
+    "center_xy": [
+     435.3,
+     178.4
+    ],
+    "bbox_xyxy": [
+     419.7,
+     100.5,
+     451.9,
+     253.2
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -0.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Purple": {
+    "center_xy": [
+     547.2,
+     183.8
+    ],
+    "bbox_xyxy": [
+     528.5,
+     108.0,
+     567.2,
+     256.7
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     1.5,
+     0.0,
+     0.9
+    ]
+   },
+   "Vase_Back1": {
+    "center_xy": [
+     211.5,
+     209.1
+    ],
+    "bbox_xyxy": [
+     196.3,
+     158.1,
+     228.9,
+     258.1
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     -2.5,
+     4.0,
+     0.75
+    ]
+   },
+   "Vase_Back2": {
+    "center_xy": [
+     272.2,
+     216.6
+    ],
+    "bbox_xyxy": [
+     257.4,
+     167.6,
+     288.5,
+     263.7
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     -1.5,
+     4.5,
+     0.75
+    ]
+   },
+   "Vase_Right": {
+    "center_xy": [
+     591.4,
+     219.2
+    ],
+    "bbox_xyxy": [
+     575.1,
+     171.0,
+     605.9,
+     265.6
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     3.58,
+     3.5,
+     0.75
+    ]
+   },
+   "Domino_Purple.001": {
+    "center_xy": [
+     653.9,
+     188.9
+    ],
+    "bbox_xyxy": [
+     632.3,
+     115.0,
+     676.8,
+     260.1
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     3.0,
+     0.0,
+     0.9
+    ]
+   }
+  }
+ },
+ "straight_domino_line__C3_push_first_sideways": {
+  "scene_id": "Domino_Series/straight_domino_line",
+  "image": "straight_domino_line__C3_push_first_sideways.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "first_frame": "copy of ../frames/straight_domino_line__factual.png",
+  "push": {
+   "object": "Domino_Teal",
+   "dir": [
+    0.0,
+    -1.0
+   ],
+   "deg": 26.0,
+   "frames": 4,
+   "image_angle_deg": 287.1
+  },
+  "objects": {
+   "Domino_Teal": {
+    "center_xy": [
+     193.8,
+     166.7
+    ],
+    "bbox_xyxy": [
+     181.6,
+     84.5,
+     206.5,
+     245.7
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Wood1": {
+    "center_xy": [
+     317.6,
+     172.7
+    ],
+    "bbox_xyxy": [
+     303.7,
+     92.7,
+     332.1,
+     249.5
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -1.5,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Wood2": {
+    "center_xy": [
+     435.3,
+     178.4
+    ],
+    "bbox_xyxy": [
+     419.7,
+     100.5,
+     451.9,
+     253.2
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -0.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Purple": {
+    "center_xy": [
+     547.2,
+     183.8
+    ],
+    "bbox_xyxy": [
+     528.5,
+     108.0,
+     567.2,
+     256.7
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     1.5,
+     0.0,
+     0.9
+    ]
+   },
+   "Vase_Back1": {
+    "center_xy": [
+     211.5,
+     209.1
+    ],
+    "bbox_xyxy": [
+     196.3,
+     158.1,
+     228.9,
+     258.1
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     -2.5,
+     4.0,
+     0.75
+    ]
+   },
+   "Vase_Back2": {
+    "center_xy": [
+     272.2,
+     216.6
+    ],
+    "bbox_xyxy": [
+     257.4,
+     167.6,
+     288.5,
+     263.7
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     -1.5,
+     4.5,
+     0.75
+    ]
+   },
+   "Vase_Right": {
+    "center_xy": [
+     591.4,
+     219.2
+    ],
+    "bbox_xyxy": [
+     575.1,
+     171.0,
+     605.9,
+     265.6
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     3.58,
+     3.5,
+     0.75
+    ]
+   },
+   "Domino_Purple.001": {
+    "center_xy": [
+     653.9,
+     188.9
+    ],
+    "bbox_xyxy": [
+     632.3,
+     115.0,
+     676.8,
+     260.1
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     3.0,
+     0.0,
+     0.9
+    ]
+   }
+  }
+ },
+ "straight_domino_line__C4_push_last_backward": {
+  "scene_id": "Domino_Series/straight_domino_line",
+  "image": "straight_domino_line__C4_push_last_backward.png",
+  "width": 832,
+  "height": 480,
+  "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
+  "first_frame": "copy of ../frames/straight_domino_line__factual.png",
+  "push": {
+   "object": "Domino_Purple.001",
+   "dir": [
+    -1.0,
+    0.0
+   ],
+   "deg": 7.0,
+   "frames": 2,
+   "image_angle_deg": 182.8
+  },
+  "objects": {
+   "Domino_Teal": {
+    "center_xy": [
+     193.8,
+     166.7
+    ],
+    "bbox_xyxy": [
+     181.6,
+     84.5,
+     206.5,
+     245.7
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -3.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Wood1": {
+    "center_xy": [
+     317.6,
+     172.7
+    ],
+    "bbox_xyxy": [
+     303.7,
+     92.7,
+     332.1,
+     249.5
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -1.5,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Wood2": {
+    "center_xy": [
+     435.3,
+     178.4
+    ],
+    "bbox_xyxy": [
+     419.7,
+     100.5,
+     451.9,
+     253.2
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     -0.0,
+     0.0,
+     0.9
+    ]
+   },
+   "Domino_Purple": {
+    "center_xy": [
+     547.2,
+     183.8
+    ],
+    "bbox_xyxy": [
+     528.5,
+     108.0,
+     567.2,
+     256.7
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     1.5,
+     0.0,
+     0.9
+    ]
+   },
+   "Vase_Back1": {
+    "center_xy": [
+     211.5,
+     209.1
+    ],
+    "bbox_xyxy": [
+     196.3,
+     158.1,
+     228.9,
+     258.1
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     -2.5,
+     4.0,
+     0.75
+    ]
+   },
+   "Vase_Back2": {
+    "center_xy": [
+     272.2,
+     216.6
+    ],
+    "bbox_xyxy": [
+     257.4,
+     167.6,
+     288.5,
+     263.7
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     -1.5,
+     4.5,
+     0.75
+    ]
+   },
+   "Vase_Right": {
+    "center_xy": [
+     591.4,
+     219.2
+    ],
+    "bbox_xyxy": [
+     575.1,
+     171.0,
+     605.9,
+     265.6
+    ],
+    "dynamic": true,
+    "mass_kg": 2.0,
+    "location": [
+     3.58,
+     3.5,
+     0.75
+    ]
+   },
+   "Domino_Purple.001": {
+    "center_xy": [
+     653.9,
+     188.9
+    ],
+    "bbox_xyxy": [
+     632.3,
+     115.0,
+     676.8,
+     260.1
+    ],
+    "dynamic": true,
+    "mass_kg": 0.5,
+    "location": [
+     3.0,
+     0.0,
+     0.9
+    ]
+   }
+  }
+ }
+}
