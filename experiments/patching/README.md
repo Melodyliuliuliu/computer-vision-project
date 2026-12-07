@@ -29,9 +29,10 @@ Nanda 2024). Recovery is normalised as in Zhang & Nanda 2024 / Wang et al. 2023:
 | `regions.py` | Token regions on the 21 × 30 × 52 DiT grid: `upstream`, `end`, `background`, `all`, `shuffled` (see below). `python regions.py` prints a map. |
 | `patcher.py` | The mechanism, independent of Goal Force: pre-hooks on `blocks[L]` of both experts, a `model_fn` wrapper that runs capture-then-patch, and the sources (`gt`, `seed<K>`, `self`). Also the trajectory recorder and the x0 check used by `check-gt`. |
 | `patch_run.py` | Loads Goal Force once per call and runs one stage: `baseline`, `check-gt` or `patch` (conditions and presets below). Writes videos, a JSON log per run and caches. |
-| `measure_patch.py` | Per video: speed / moved / onset of every chain domino (`probing/make_labels.labels_for`), pixel error vs GT in the end domino's box; recovery `R_speed`, `R_pix` per run against the same seed's baseline. |
+| `measure_patch.py` | The metrics below: recovery (`R_speed`, `R_tilt`, `R_pix`), causal order (`COA`, `O_e`, `lag_err`), specificity (`IoU_eff`, `prec`, `rec`, `IoU_pres`) and a `valid` flag per run. |
+| `measure_selftest.py` | CPU test of the metrics on synthetic domino videos (GT, failure with the purple domino leaning on the end one, good / copied / noisy patches): 10 checks. |
 | `plot_patch.py` | Step-sweep curve, layer × step heat map, region bar charts from `patch_summary.csv`. |
-| `selftest.py` | CPU test with a stand-in two-expert model and the real `FlowMatchScheduler`: 13 checks of the hooks, sources and regions. Run it after any change to `patcher.py` / `regions.py`. |
+| `selftest.py` | CPU test of the patching mechanism with a stand-in two-expert model and the real `FlowMatchScheduler`: 13 checks of the hooks, sources and regions. Run it after any change to `patcher.py` / `regions.py`. |
 | `gt_videos/` | **Put the GT video here** (see `gt_videos/README.md`). |
 
 Reused from `../probing/`: `common.py` (jobs, boxes, token grid), `extract_activations.py`
@@ -91,14 +92,60 @@ Latent frames 1–20 (`--frames`; frame 0 is the conditioning frame).
 The boxes are where the dominoes stand at frame 0. A falling Purple swings into the end
 box; that is part of what is being tested, not a leak.
 
+## Metrics (`measure_patch.py`)
+
+Notation: GT video $V^{gt}$, baseline of seed $s$ $V^b_s$, patched run $V^p_{s,c}$; pixel
+frames $\tau = 0..80$, latent frames $k$ with pixel windows $W_k$; chain $o_1..o_5$, end
+$e = o_5$, previous domino $o_4$; $B_o$ first-frame box. All at 416×240.
+Change vs frame 0: $c_\tau(x) = 1[\,|g_\tau - g_0| - \mathrm{med}_x|g_\tau - g_0| > \theta_d\,]$, $\theta_d = 0.08$.
+
+**End-domino zone.** The end domino is measured in its landing zone
+$Z_e = [x_1, x_1 + h] \times [y_0, y_1]$ (right of $B_e$, one domino height $h$ wide), not in
+$B_e$: in a failure the purple domino leans on the end one and enters $B_e$ while the end
+domino stays up (`measure_selftest.py` shows the box counting that as a fall). Other
+dominoes are measured in their boxes. `--end-zone box` switches back.
+
+**1. Recovery** (0 = failing baseline of the same seed, 1 = GT; seeds with
+$|m^{gt} - m^b| \le \varepsilon$ get NaN)
+
+* $m_{speed} = \frac{1}{20}\sum_{k=1}^{20} \log(1 + \lVert \bar u_{Z_e}(k) \rVert)$, mean flow in $Z_e$
+* $m_{tilt}$ = mean over the last 20 frames of $|\varphi_\tau - \varphi_0|$: angle from vertical of the
+  principal axis of the end domino's colour mask in $[\text{centre of } B_e,\ x_1 + h] \times [y_0, y_1]$
+  (colour = median over the centre of $B_e$ in the video's own frame 0, tolerance `--color-tol`)
+* $R = (m(V^p) - m(V^b_s)) / (m(V^{gt}) - m(V^b_s))$ for both → `R_speed`, `R_tilt`
+* `R_pix` $= (\epsilon_b - \epsilon_p)/\epsilon_b$, $\epsilon$ = mean $|g - g^{gt}|$ in $Z_e$ over the last 20 frames
+
+**2. Validity (causal order)**
+
+* onset $\tau_o$ = first pixel frame whose changed fraction in the object's region ≥ 0.10 ($\infty$ if never)
+* `COA` $= \frac14 \sum_{i=1}^{4} 1[\tau_{o_i} < \tau_{o_{i+1}} < \infty]$ (ties and non-falls count as wrong)
+* `O_e` $= 1[\tau_{o_4} < \tau_e < \infty]$: 0 with a falling end domino = it fell before being hit (copied)
+* `lag_err` $= |(\tau_e - \tau_{o_4}) - (\tau^{gt}_e - \tau^{gt}_{o_4})|$, `R_COA` as above
+
+**3. Specificity**
+
+* $D_{A,B}(x) = \frac{1}{80}\sum_{\tau=1}^{80} |g^A_\tau - g^B_\tau|$; $\Delta_p = 1[D_{V^p, V^b} > \theta_\Delta]$ (what the patch changed),
+  $\Delta^* = 1[D_{V^{gt}, V^b} > \theta_\Delta]$ (what had to change), $P = \Omega \setminus \mathrm{dilate}_2(\Delta^*)$
+* `IoU_eff` $= |\Delta_p \cap \Delta^*| / |\Delta_p \cup \Delta^*|$, `prec` $= |\Delta_p \cap \Delta^*| / |\Delta_p|$, `rec` $= |\Delta_p \cap \Delta^*| / |\Delta^*|$
+* `IoU_pres` $= |\neg\Delta_p \cap P| / |\neg\Delta_p \cup P|$
+* at $\theta_\Delta$ = `--theta-delta` (0.05) and averaged over `--theta-sweep` (0.02–0.10) → `*_auc`
+
+**Validity flag** `valid` = `R_speed` ≥ 0.5 and `R_pix` ≥ 0.5 and `O_e` = 1 and `prec` ≥ 0.5
+(`--r-min`, `--prec-min`). `IoU_pres` is compared with the failure → failure control's,
+printed under the table. A run with high R but `O_e` = 0 or low `prec` is a false recovery.
+
+Before reading patch results, check on the GT video (printed first): `COA` = 1, `O_e` = 1,
+large tilt. If not, the zone or the thresholds do not fit the render.
+
 ## Running it (AutoDL, goalforce env, this branch's `experiments/` next to `goal-force/`)
 
 ```bash
 cd /root/autodl-tmp
 OUT=/root/autodl-tmp/patch
 
-# 0. once, on any machine (CPU): the logic still works
+# 0. once, on any machine (CPU): the logic and the metrics still work
 python experiments/patching/selftest.py
+python experiments/patching/measure_selftest.py
 
 # 1. baselines: which seeds fail? (video + latent trajectory per seed)
 python experiments/patching/patch_run.py baseline --seeds 5-12 --out-dir $OUT
@@ -121,7 +168,7 @@ python experiments/patching/patch_run.py patch --seeds 5,6,7 --preset regions --
     --control-seed 8 --out-dir $OUT
 
 python experiments/patching/measure_patch.py --out-dir $OUT
-python experiments/patching/plot_patch.py --out-dir $OUT
+python experiments/patching/plot_patch.py --out-dir $OUT            # --metric R_tilt / O_e / prec ...
 ```
 
 (The window `5-9`, block `20` and seed `8` above are placeholders: take them from the

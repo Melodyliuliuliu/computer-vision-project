@@ -5,8 +5,10 @@ summary has the runs for it; values are means over seeds, error bars SD over see
   step_sweep.png    R vs step window: gt|all|W|upstream (upstream forced to GT) and
                     gt|head|W|all (the whole prediction from GT, upper bound)
   layer_step.png    heat map of R for gt|<single layer>|<window>|upstream
-  regions.png       R per region (and the failure->failure control) at each layer/window
+  regions_*.png     R per region (and the failure->failure control) at each layer/window
                     that has more than one region
+--metric picks the column (default R_speed); validity and specificity columns work too,
+e.g. --metric O_e or --metric prec.
 
 Usage:
     python experiments/patching/plot_patch.py --out-dir /root/autodl-tmp/patch [--metric R_pix]
@@ -30,7 +32,8 @@ def win_key(w):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", type=Path, required=True)
-    ap.add_argument("--metric", default="R_speed", choices=["R_speed", "R_pix"])
+    ap.add_argument("--metric", default="R_speed",
+                    choices=["R_speed", "R_tilt", "R_pix", "R_COA", "COA", "O_e", "IoU_eff", "prec", "IoU_pres", "valid"])
     a = ap.parse_args()
     df = pd.read_csv(a.out_dir / "patch_summary.csv")
     m = a.metric
@@ -54,7 +57,7 @@ def main():
         ax.axhline(0, color="0.6", lw=0.8)
         ax.axhline(1, color="0.6", lw=0.8, ls="--")
         ax.set_xlabel("patched denoising steps")
-        ax.set_ylabel(f"{m} (0 = baseline, 1 = GT)")
+        ax.set_ylabel(f"{m} (0 = baseline, 1 = GT)" if m.startswith("R_") else m)
         ax.set_title("When is the last domino's fate decided?")
         ax.legend(frameon=False, fontsize=8)
         fig.tight_layout()
