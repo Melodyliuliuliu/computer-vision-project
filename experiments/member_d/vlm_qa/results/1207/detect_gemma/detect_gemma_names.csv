@@ -1,0 +1,1249 @@
+model,source,base_id,variant,object,kind,task_colour,word
+4b,s13,scene_01,blocked,target,target,red,red
+4b,s13,scene_01,blocked,primary,primary,cyan,cyan
+4b,s13,scene_01,blocked,alternate,alternate,orange,orange
+4b,s13,scene_01,blocked,obstacle_1,obstacle,gray,gray
+4b,s13,scene_02,blocked,target,target,red,red
+4b,s13,scene_02,blocked,primary,primary,orange,orange
+4b,s13,scene_02,blocked,alternate,alternate,cyan,cyan
+4b,s13,scene_02,blocked,obstacle_1,obstacle,gray,other
+4b,s13,scene_03,blocked,target,target,red,red
+4b,s13,scene_03,blocked,primary,primary,cyan,cyan
+4b,s13,scene_03,blocked,alternate,alternate,orange,orange
+4b,s13,scene_03,blocked,obstacle_1,obstacle,gray,other
+4b,s13,scene_04,blocked,target,target,red,red
+4b,s13,scene_04,blocked,primary,primary,orange,orange
+4b,s13,scene_04,blocked,alternate,alternate,cyan,cyan
+4b,s13,scene_04,blocked,obstacle_1,obstacle,gray,other
+4b,s13,scene_05,blocked,target,target,red,red
+4b,s13,scene_05,blocked,primary,primary,cyan,cyan
+4b,s13,scene_05,blocked,alternate,alternate,orange,orange
+4b,s13,scene_05,blocked,obstacle_1,obstacle,gray,(not boxed)
+4b,s13,scene_06,blocked,target,target,red,red
+4b,s13,scene_06,blocked,primary,primary,orange,orange
+4b,s13,scene_06,blocked,alternate,alternate,cyan,cyan
+4b,s13,scene_06,blocked,obstacle_1,obstacle,gray,red
+4b,s13,scene_07,blocked,target,target,red,red
+4b,s13,scene_07,blocked,primary,primary,cyan,red
+4b,s13,scene_07,blocked,alternate,alternate,orange,red
+4b,s13,scene_07,blocked,obstacle_1,obstacle,gray,red
+4b,s13,scene_08,blocked,target,target,red,red
+4b,s13,scene_08,blocked,primary,primary,orange,orange
+4b,s13,scene_08,blocked,alternate,alternate,cyan,cyan
+4b,s13,scene_08,blocked,obstacle_1,obstacle,gray,orange
+4b,s13,scene_08_ball,blocked,target,target,red,red
+4b,s13,scene_08_ball,blocked,primary,primary,orange,orange
+4b,s13,scene_08_ball,blocked,alternate,alternate,cyan,cyan
+4b,s13,scene_08_ball,blocked,obstacle_1,obstacle,gray,(not boxed)
+4b,s13,scene_09,blocked,target,target,red,red
+4b,s13,scene_09,blocked,primary,primary,cyan,cyan
+4b,s13,scene_09,blocked,alternate,alternate,orange,orange
+4b,s13,scene_09,blocked,obstacle_1,obstacle,gray,cyan
+4b,s13,scene_09_ball,blocked,target,target,red,red
+4b,s13,scene_09_ball,blocked,primary,primary,cyan,red
+4b,s13,scene_09_ball,blocked,alternate,alternate,orange,red
+4b,s13,scene_09_ball,blocked,obstacle_1,obstacle,gray,red
+4b,s13,scene_10,blocked,target,target,red,red
+4b,s13,scene_10,blocked,primary,primary,orange,orange
+4b,s13,scene_10,blocked,alternate,alternate,cyan,cyan
+4b,s13,scene_10,blocked,obstacle_1,obstacle,gray,orange
+4b,s13,scene_10_ball,blocked,target,target,red,red
+4b,s13,scene_10_ball,blocked,primary,primary,orange,orange
+4b,s13,scene_10_ball,blocked,alternate,alternate,cyan,cyan
+4b,s13,scene_10_ball,blocked,obstacle_1,obstacle,gray,red
+4b,s13,scene_01,irrelevant_blocker,target,target,red,red
+4b,s13,scene_01,irrelevant_blocker,primary,primary,cyan,cyan
+4b,s13,scene_01,irrelevant_blocker,alternate,alternate,orange,orange
+4b,s13,scene_01,irrelevant_blocker,obstacle_1,obstacle,gray,other
+4b,s13,scene_02,irrelevant_blocker,target,target,red,red
+4b,s13,scene_02,irrelevant_blocker,primary,primary,orange,orange
+4b,s13,scene_02,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,s13,scene_02,irrelevant_blocker,obstacle_1,obstacle,gray,other
+4b,s13,scene_03,irrelevant_blocker,target,target,red,red
+4b,s13,scene_03,irrelevant_blocker,primary,primary,cyan,cyan
+4b,s13,scene_03,irrelevant_blocker,alternate,alternate,orange,orange
+4b,s13,scene_03,irrelevant_blocker,obstacle_1,obstacle,gray,other
+4b,s13,scene_04,irrelevant_blocker,target,target,red,red
+4b,s13,scene_04,irrelevant_blocker,primary,primary,orange,orange
+4b,s13,scene_04,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,s13,scene_04,irrelevant_blocker,obstacle_1,obstacle,gray,other
+4b,s13,scene_05,irrelevant_blocker,target,target,red,red
+4b,s13,scene_05,irrelevant_blocker,primary,primary,cyan,cyan
+4b,s13,scene_05,irrelevant_blocker,alternate,alternate,orange,orange
+4b,s13,scene_05,irrelevant_blocker,obstacle_1,obstacle,gray,orange
+4b,s13,scene_06,irrelevant_blocker,target,target,red,red
+4b,s13,scene_06,irrelevant_blocker,primary,primary,orange,orange
+4b,s13,scene_06,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,s13,scene_06,irrelevant_blocker,obstacle_1,obstacle,gray,other
+4b,s13,scene_07,irrelevant_blocker,target,target,red,red
+4b,s13,scene_07,irrelevant_blocker,primary,primary,cyan,cyan
+4b,s13,scene_07,irrelevant_blocker,alternate,alternate,orange,orange
+4b,s13,scene_07,irrelevant_blocker,obstacle_1,obstacle,gray,other
+4b,s13,scene_08,irrelevant_blocker,target,target,red,red
+4b,s13,scene_08,irrelevant_blocker,primary,primary,orange,orange
+4b,s13,scene_08,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,s13,scene_08,irrelevant_blocker,obstacle_1,obstacle,gray,orange
+4b,s13,scene_08_ball,irrelevant_blocker,target,target,red,red
+4b,s13,scene_08_ball,irrelevant_blocker,primary,primary,orange,orange
+4b,s13,scene_08_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,s13,scene_08_ball,irrelevant_blocker,obstacle_1,obstacle,gray,other
+4b,s13,scene_09,irrelevant_blocker,target,target,red,red
+4b,s13,scene_09,irrelevant_blocker,primary,primary,cyan,cyan
+4b,s13,scene_09,irrelevant_blocker,alternate,alternate,orange,orange
+4b,s13,scene_09,irrelevant_blocker,obstacle_1,obstacle,gray,orange
+4b,s13,scene_09_ball,irrelevant_blocker,target,target,red,red
+4b,s13,scene_09_ball,irrelevant_blocker,primary,primary,cyan,cyan
+4b,s13,scene_09_ball,irrelevant_blocker,alternate,alternate,orange,orange
+4b,s13,scene_09_ball,irrelevant_blocker,obstacle_1,obstacle,gray,other
+4b,s13,scene_10,irrelevant_blocker,target,target,red,red
+4b,s13,scene_10,irrelevant_blocker,primary,primary,orange,orange
+4b,s13,scene_10,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,s13,scene_10,irrelevant_blocker,obstacle_1,obstacle,gray,cyan
+4b,s13,scene_10_ball,irrelevant_blocker,target,target,red,red
+4b,s13,scene_10_ball,irrelevant_blocker,primary,primary,orange,orange
+4b,s13,scene_10_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,s13,scene_10_ball,irrelevant_blocker,obstacle_1,obstacle,gray,other
+4b,s14,scene_01,blocked,target,target,red,red
+4b,s14,scene_01,blocked,primary,primary,cyan,blue
+4b,s14,scene_01,blocked,alternate,alternate,orange,orange
+4b,s14,scene_01,blocked,obstacle_1,obstacle,gray,gray
+4b,s14,scene_02,blocked,target,target,red,red
+4b,s14,scene_02,blocked,primary,primary,orange,orange
+4b,s14,scene_02,blocked,alternate,alternate,cyan,cyan
+4b,s14,scene_02,blocked,obstacle_1,obstacle,gray,gray
+4b,s14,scene_03,blocked,target,target,red,red
+4b,s14,scene_03,blocked,primary,primary,cyan,blue
+4b,s14,scene_03,blocked,alternate,alternate,orange,orange
+4b,s14,scene_03,blocked,obstacle_1,obstacle,gray,gray
+4b,s14,scene_04,blocked,target,target,red,red
+4b,s14,scene_04,blocked,primary,primary,orange,yellow
+4b,s14,scene_04,blocked,alternate,alternate,cyan,blue
+4b,s14,scene_04,blocked,obstacle_1,obstacle,gray,gray
+4b,s14,scene_05,blocked,target,target,red,red
+4b,s14,scene_05,blocked,primary,primary,cyan,blue
+4b,s14,scene_05,blocked,alternate,alternate,orange,orange
+4b,s14,scene_05,blocked,obstacle_1,obstacle,gray,gray
+4b,s14,scene_06,blocked,target,target,red,pink
+4b,s14,scene_06,blocked,primary,primary,orange,orange
+4b,s14,scene_06,blocked,alternate,alternate,cyan,blue
+4b,s14,scene_06,blocked,obstacle_1,obstacle,gray,gray
+4b,s14,scene_07,blocked,target,target,red,pink
+4b,s14,scene_07,blocked,primary,primary,cyan,blue
+4b,s14,scene_07,blocked,alternate,alternate,orange,brown
+4b,s14,scene_07,blocked,obstacle_1,obstacle,gray,gray
+4b,s14,scene_08,blocked,target,target,red,red
+4b,s14,scene_08,blocked,primary,primary,orange,orange
+4b,s14,scene_08,blocked,alternate,alternate,cyan,blue
+4b,s14,scene_08,blocked,obstacle_1,obstacle,gray,gray
+4b,s14,scene_08_ball,blocked,target,target,red,red
+4b,s14,scene_08_ball,blocked,primary,primary,orange,yellow
+4b,s14,scene_08_ball,blocked,alternate,alternate,cyan,blue
+4b,s14,scene_08_ball,blocked,obstacle_1,obstacle,gray,gray
+4b,s14,scene_09,blocked,target,target,red,pink
+4b,s14,scene_09,blocked,primary,primary,cyan,cyan
+4b,s14,scene_09,blocked,alternate,alternate,orange,brown
+4b,s14,scene_09,blocked,obstacle_1,obstacle,gray,gray
+4b,s14,scene_09_ball,blocked,target,target,red,pink
+4b,s14,scene_09_ball,blocked,primary,primary,cyan,blue
+4b,s14,scene_09_ball,blocked,alternate,alternate,orange,brown
+4b,s14,scene_09_ball,blocked,obstacle_1,obstacle,gray,gray
+4b,s14,scene_10,blocked,target,target,red,pink
+4b,s14,scene_10,blocked,primary,primary,orange,orange
+4b,s14,scene_10,blocked,alternate,alternate,cyan,blue
+4b,s14,scene_10,blocked,obstacle_1,obstacle,gray,gray
+4b,s14,scene_10_ball,blocked,target,target,red,pink
+4b,s14,scene_10_ball,blocked,primary,primary,orange,orange
+4b,s14,scene_10_ball,blocked,alternate,alternate,cyan,blue
+4b,s14,scene_10_ball,blocked,obstacle_1,obstacle,gray,gray
+4b,s14,scene_01,irrelevant_blocker,target,target,red,red
+4b,s14,scene_01,irrelevant_blocker,primary,primary,cyan,blue
+4b,s14,scene_01,irrelevant_blocker,alternate,alternate,orange,orange
+4b,s14,scene_01,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,s14,scene_02,irrelevant_blocker,target,target,red,red
+4b,s14,scene_02,irrelevant_blocker,primary,primary,orange,orange
+4b,s14,scene_02,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,s14,scene_02,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,s14,scene_03,irrelevant_blocker,target,target,red,red
+4b,s14,scene_03,irrelevant_blocker,primary,primary,cyan,blue
+4b,s14,scene_03,irrelevant_blocker,alternate,alternate,orange,yellow
+4b,s14,scene_03,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,s14,scene_04,irrelevant_blocker,target,target,red,red
+4b,s14,scene_04,irrelevant_blocker,primary,primary,orange,yellow
+4b,s14,scene_04,irrelevant_blocker,alternate,alternate,cyan,blue
+4b,s14,scene_04,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,s14,scene_05,irrelevant_blocker,target,target,red,red
+4b,s14,scene_05,irrelevant_blocker,primary,primary,cyan,blue
+4b,s14,scene_05,irrelevant_blocker,alternate,alternate,orange,orange
+4b,s14,scene_05,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,s14,scene_06,irrelevant_blocker,target,target,red,pink
+4b,s14,scene_06,irrelevant_blocker,primary,primary,orange,yellow
+4b,s14,scene_06,irrelevant_blocker,alternate,alternate,cyan,blue
+4b,s14,scene_06,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,s14,scene_07,irrelevant_blocker,target,target,red,pink
+4b,s14,scene_07,irrelevant_blocker,primary,primary,cyan,blue
+4b,s14,scene_07,irrelevant_blocker,alternate,alternate,orange,brown
+4b,s14,scene_07,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,s14,scene_08,irrelevant_blocker,target,target,red,red
+4b,s14,scene_08,irrelevant_blocker,primary,primary,orange,yellow
+4b,s14,scene_08,irrelevant_blocker,alternate,alternate,cyan,blue
+4b,s14,scene_08,irrelevant_blocker,obstacle_1,obstacle,gray,blue
+4b,s14,scene_08_ball,irrelevant_blocker,target,target,red,red
+4b,s14,scene_08_ball,irrelevant_blocker,primary,primary,orange,orange
+4b,s14,scene_08_ball,irrelevant_blocker,alternate,alternate,cyan,blue
+4b,s14,scene_08_ball,irrelevant_blocker,obstacle_1,obstacle,gray,blue
+4b,s14,scene_09,irrelevant_blocker,target,target,red,pink
+4b,s14,scene_09,irrelevant_blocker,primary,primary,cyan,blue
+4b,s14,scene_09,irrelevant_blocker,alternate,alternate,orange,yellow
+4b,s14,scene_09,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,s14,scene_09_ball,irrelevant_blocker,target,target,red,pink
+4b,s14,scene_09_ball,irrelevant_blocker,primary,primary,cyan,blue
+4b,s14,scene_09_ball,irrelevant_blocker,alternate,alternate,orange,yellow
+4b,s14,scene_09_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,s14,scene_10,irrelevant_blocker,target,target,red,pink
+4b,s14,scene_10,irrelevant_blocker,primary,primary,orange,beige
+4b,s14,scene_10,irrelevant_blocker,alternate,alternate,cyan,blue
+4b,s14,scene_10,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,s14,scene_10_ball,irrelevant_blocker,target,target,red,pink
+4b,s14,scene_10_ball,irrelevant_blocker,primary,primary,orange,orange
+4b,s14,scene_10_ball,irrelevant_blocker,alternate,alternate,cyan,blue
+4b,s14,scene_10_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,c4,scene_01,blocked,target,target,red,red
+4b,c4,scene_01,blocked,primary,primary,cyan,cyan
+4b,c4,scene_01,blocked,alternate,alternate,orange,orange
+4b,c4,scene_01,blocked,obstacle_1,obstacle,gray,gray
+4b,o3,scene_01,blocked,target,target,red,red
+4b,o3,scene_01,blocked,primary,primary,cyan,cyan
+4b,o3,scene_01,blocked,alternate,alternate,orange,orange
+4b,o3,scene_01,blocked,obstacle_1,obstacle,gray,gray
+4b,c4,scene_02,blocked,target,target,red,red
+4b,c4,scene_02,blocked,primary,primary,orange,orange
+4b,c4,scene_02,blocked,alternate,alternate,cyan,cyan
+4b,c4,scene_02,blocked,obstacle_1,obstacle,gray,gray
+4b,o3,scene_02,blocked,target,target,red,red
+4b,o3,scene_02,blocked,primary,primary,orange,orange
+4b,o3,scene_02,blocked,alternate,alternate,cyan,cyan
+4b,o3,scene_02,blocked,obstacle_1,obstacle,gray,gray
+4b,c4,scene_03,blocked,target,target,red,red
+4b,c4,scene_03,blocked,primary,primary,cyan,cyan
+4b,c4,scene_03,blocked,alternate,alternate,orange,orange
+4b,c4,scene_03,blocked,obstacle_1,obstacle,gray,gray
+4b,o3,scene_03,blocked,target,target,red,red
+4b,o3,scene_03,blocked,primary,primary,cyan,cyan
+4b,o3,scene_03,blocked,alternate,alternate,orange,orange
+4b,o3,scene_03,blocked,obstacle_1,obstacle,gray,gray
+4b,c4,scene_04,blocked,target,target,red,red
+4b,c4,scene_04,blocked,primary,primary,orange,orange
+4b,c4,scene_04,blocked,alternate,alternate,cyan,cyan
+4b,c4,scene_04,blocked,obstacle_1,obstacle,gray,gray
+4b,o3,scene_04,blocked,target,target,red,red
+4b,o3,scene_04,blocked,primary,primary,orange,orange
+4b,o3,scene_04,blocked,alternate,alternate,cyan,cyan
+4b,o3,scene_04,blocked,obstacle_1,obstacle,gray,gray
+4b,c4,scene_05,blocked,target,target,red,red
+4b,c4,scene_05,blocked,primary,primary,cyan,cyan
+4b,c4,scene_05,blocked,alternate,alternate,orange,orange
+4b,c4,scene_05,blocked,obstacle_1,obstacle,gray,gray
+4b,o3,scene_05,blocked,target,target,red,red
+4b,o3,scene_05,blocked,primary,primary,cyan,cyan
+4b,o3,scene_05,blocked,alternate,alternate,orange,orange
+4b,o3,scene_05,blocked,obstacle_1,obstacle,gray,gray
+4b,c4,scene_06,blocked,target,target,red,red
+4b,c4,scene_06,blocked,primary,primary,orange,orange
+4b,c4,scene_06,blocked,alternate,alternate,cyan,cyan
+4b,c4,scene_06,blocked,obstacle_1,obstacle,gray,gray
+4b,o3,scene_06,blocked,target,target,red,red
+4b,o3,scene_06,blocked,primary,primary,orange,orange
+4b,o3,scene_06,blocked,alternate,alternate,cyan,cyan
+4b,o3,scene_06,blocked,obstacle_1,obstacle,gray,gray
+4b,c4,scene_07,blocked,target,target,red,red
+4b,c4,scene_07,blocked,primary,primary,cyan,cyan
+4b,c4,scene_07,blocked,alternate,alternate,orange,orange
+4b,c4,scene_07,blocked,obstacle_1,obstacle,gray,gray
+4b,o3,scene_07,blocked,target,target,red,red
+4b,o3,scene_07,blocked,primary,primary,cyan,cyan
+4b,o3,scene_07,blocked,alternate,alternate,orange,orange
+4b,o3,scene_07,blocked,obstacle_1,obstacle,gray,gray
+4b,c4,scene_08,blocked,target,target,red,red
+4b,c4,scene_08,blocked,primary,primary,orange,orange
+4b,c4,scene_08,blocked,alternate,alternate,cyan,cyan
+4b,c4,scene_08,blocked,obstacle_1,obstacle,gray,gray
+4b,o3,scene_08,blocked,target,target,red,red
+4b,o3,scene_08,blocked,primary,primary,orange,orange
+4b,o3,scene_08,blocked,alternate,alternate,cyan,cyan
+4b,o3,scene_08,blocked,obstacle_1,obstacle,gray,gray
+4b,c4,scene_08_ball,blocked,target,target,red,red
+4b,c4,scene_08_ball,blocked,primary,primary,orange,orange
+4b,c4,scene_08_ball,blocked,alternate,alternate,cyan,cyan
+4b,c4,scene_08_ball,blocked,obstacle_1,obstacle,gray,gray
+4b,o3,scene_08_ball,blocked,target,target,red,red
+4b,o3,scene_08_ball,blocked,primary,primary,orange,orange
+4b,o3,scene_08_ball,blocked,alternate,alternate,cyan,cyan
+4b,o3,scene_08_ball,blocked,obstacle_1,obstacle,gray,gray
+4b,c4,scene_09,blocked,target,target,red,red
+4b,c4,scene_09,blocked,primary,primary,cyan,cyan
+4b,c4,scene_09,blocked,alternate,alternate,orange,orange
+4b,c4,scene_09,blocked,obstacle_1,obstacle,gray,gray
+4b,o3,scene_09,blocked,target,target,red,red
+4b,o3,scene_09,blocked,primary,primary,cyan,cyan
+4b,o3,scene_09,blocked,alternate,alternate,orange,orange
+4b,o3,scene_09,blocked,obstacle_1,obstacle,gray,gray
+4b,c4,scene_09_ball,blocked,target,target,red,red
+4b,c4,scene_09_ball,blocked,primary,primary,cyan,cyan
+4b,c4,scene_09_ball,blocked,alternate,alternate,orange,orange
+4b,c4,scene_09_ball,blocked,obstacle_1,obstacle,gray,gray
+4b,o3,scene_09_ball,blocked,target,target,red,red
+4b,o3,scene_09_ball,blocked,primary,primary,cyan,cyan
+4b,o3,scene_09_ball,blocked,alternate,alternate,orange,orange
+4b,o3,scene_09_ball,blocked,obstacle_1,obstacle,gray,gray
+4b,c4,scene_10,blocked,target,target,red,red
+4b,c4,scene_10,blocked,primary,primary,orange,orange
+4b,c4,scene_10,blocked,alternate,alternate,cyan,cyan
+4b,c4,scene_10,blocked,obstacle_1,obstacle,gray,gray
+4b,o3,scene_10,blocked,target,target,red,red
+4b,o3,scene_10,blocked,primary,primary,orange,orange
+4b,o3,scene_10,blocked,alternate,alternate,cyan,cyan
+4b,o3,scene_10,blocked,obstacle_1,obstacle,gray,gray
+4b,c4,scene_10_ball,blocked,target,target,red,red
+4b,c4,scene_10_ball,blocked,primary,primary,orange,orange
+4b,c4,scene_10_ball,blocked,alternate,alternate,cyan,cyan
+4b,c4,scene_10_ball,blocked,obstacle_1,obstacle,gray,gray
+4b,o3,scene_10_ball,blocked,target,target,red,red
+4b,o3,scene_10_ball,blocked,primary,primary,orange,orange
+4b,o3,scene_10_ball,blocked,alternate,alternate,cyan,cyan
+4b,o3,scene_10_ball,blocked,obstacle_1,obstacle,gray,gray
+4b,c4,scene_01,irrelevant_blocker,target,target,red,red
+4b,c4,scene_01,irrelevant_blocker,primary,primary,cyan,cyan
+4b,c4,scene_01,irrelevant_blocker,alternate,alternate,orange,orange
+4b,c4,scene_01,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,o3,scene_01,irrelevant_blocker,target,target,red,red
+4b,o3,scene_01,irrelevant_blocker,primary,primary,cyan,cyan
+4b,o3,scene_01,irrelevant_blocker,alternate,alternate,orange,orange
+4b,o3,scene_01,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,c4,scene_02,irrelevant_blocker,target,target,red,red
+4b,c4,scene_02,irrelevant_blocker,primary,primary,orange,orange
+4b,c4,scene_02,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,c4,scene_02,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,o3,scene_02,irrelevant_blocker,target,target,red,red
+4b,o3,scene_02,irrelevant_blocker,primary,primary,orange,orange
+4b,o3,scene_02,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,o3,scene_02,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,c4,scene_03,irrelevant_blocker,target,target,red,red
+4b,c4,scene_03,irrelevant_blocker,primary,primary,cyan,cyan
+4b,c4,scene_03,irrelevant_blocker,alternate,alternate,orange,orange
+4b,c4,scene_03,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,o3,scene_03,irrelevant_blocker,target,target,red,red
+4b,o3,scene_03,irrelevant_blocker,primary,primary,cyan,cyan
+4b,o3,scene_03,irrelevant_blocker,alternate,alternate,orange,orange
+4b,o3,scene_03,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,c4,scene_04,irrelevant_blocker,target,target,red,red
+4b,c4,scene_04,irrelevant_blocker,primary,primary,orange,orange
+4b,c4,scene_04,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,c4,scene_04,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,o3,scene_04,irrelevant_blocker,target,target,red,red
+4b,o3,scene_04,irrelevant_blocker,primary,primary,orange,orange
+4b,o3,scene_04,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,o3,scene_04,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,c4,scene_05,irrelevant_blocker,target,target,red,red
+4b,c4,scene_05,irrelevant_blocker,primary,primary,cyan,cyan
+4b,c4,scene_05,irrelevant_blocker,alternate,alternate,orange,orange
+4b,c4,scene_05,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,o3,scene_05,irrelevant_blocker,target,target,red,red
+4b,o3,scene_05,irrelevant_blocker,primary,primary,cyan,cyan
+4b,o3,scene_05,irrelevant_blocker,alternate,alternate,orange,orange
+4b,o3,scene_05,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,c4,scene_06,irrelevant_blocker,target,target,red,red
+4b,c4,scene_06,irrelevant_blocker,primary,primary,orange,orange
+4b,c4,scene_06,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,c4,scene_06,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,o3,scene_06,irrelevant_blocker,target,target,red,red
+4b,o3,scene_06,irrelevant_blocker,primary,primary,orange,orange
+4b,o3,scene_06,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,o3,scene_06,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,c4,scene_07,irrelevant_blocker,target,target,red,red
+4b,c4,scene_07,irrelevant_blocker,primary,primary,cyan,cyan
+4b,c4,scene_07,irrelevant_blocker,alternate,alternate,orange,orange
+4b,c4,scene_07,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,o3,scene_07,irrelevant_blocker,target,target,red,red
+4b,o3,scene_07,irrelevant_blocker,primary,primary,cyan,cyan
+4b,o3,scene_07,irrelevant_blocker,alternate,alternate,orange,orange
+4b,o3,scene_07,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,c4,scene_08,irrelevant_blocker,target,target,red,red
+4b,c4,scene_08,irrelevant_blocker,primary,primary,orange,orange
+4b,c4,scene_08,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,c4,scene_08,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,o3,scene_08,irrelevant_blocker,target,target,red,red
+4b,o3,scene_08,irrelevant_blocker,primary,primary,orange,orange
+4b,o3,scene_08,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,o3,scene_08,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,c4,scene_08_ball,irrelevant_blocker,target,target,red,red
+4b,c4,scene_08_ball,irrelevant_blocker,primary,primary,orange,orange
+4b,c4,scene_08_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,c4,scene_08_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,o3,scene_08_ball,irrelevant_blocker,target,target,red,red
+4b,o3,scene_08_ball,irrelevant_blocker,primary,primary,orange,orange
+4b,o3,scene_08_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,o3,scene_08_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,c4,scene_09,irrelevant_blocker,target,target,red,red
+4b,c4,scene_09,irrelevant_blocker,primary,primary,cyan,cyan
+4b,c4,scene_09,irrelevant_blocker,alternate,alternate,orange,orange
+4b,c4,scene_09,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,o3,scene_09,irrelevant_blocker,target,target,red,red
+4b,o3,scene_09,irrelevant_blocker,primary,primary,cyan,cyan
+4b,o3,scene_09,irrelevant_blocker,alternate,alternate,orange,orange
+4b,o3,scene_09,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,c4,scene_09_ball,irrelevant_blocker,target,target,red,red
+4b,c4,scene_09_ball,irrelevant_blocker,primary,primary,cyan,cyan
+4b,c4,scene_09_ball,irrelevant_blocker,alternate,alternate,orange,orange
+4b,c4,scene_09_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,o3,scene_09_ball,irrelevant_blocker,target,target,red,red
+4b,o3,scene_09_ball,irrelevant_blocker,primary,primary,cyan,cyan
+4b,o3,scene_09_ball,irrelevant_blocker,alternate,alternate,orange,orange
+4b,o3,scene_09_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,c4,scene_10,irrelevant_blocker,target,target,red,red
+4b,c4,scene_10,irrelevant_blocker,primary,primary,orange,orange
+4b,c4,scene_10,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,c4,scene_10,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,o3,scene_10,irrelevant_blocker,target,target,red,red
+4b,o3,scene_10,irrelevant_blocker,primary,primary,orange,orange
+4b,o3,scene_10,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,o3,scene_10,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,c4,scene_10_ball,irrelevant_blocker,target,target,red,red
+4b,c4,scene_10_ball,irrelevant_blocker,primary,primary,orange,orange
+4b,c4,scene_10_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,c4,scene_10_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+4b,o3,scene_10_ball,irrelevant_blocker,target,target,red,red
+4b,o3,scene_10_ball,irrelevant_blocker,primary,primary,orange,orange
+4b,o3,scene_10_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
+4b,o3,scene_10_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_01,blocked,target,target,red,red
+0.8b,s13,scene_01,blocked,primary,primary,cyan,cyan
+0.8b,s13,scene_01,blocked,alternate,alternate,orange,orange
+0.8b,s13,scene_01,blocked,obstacle_1,obstacle,gray,(not boxed)
+0.8b,s14,scene_01,blocked,target,target,red,(no colour word)
+0.8b,s14,scene_01,blocked,primary,primary,cyan,(no colour word)
+0.8b,s14,scene_01,blocked,alternate,alternate,orange,(no colour word)
+0.8b,s14,scene_01,blocked,obstacle_1,obstacle,gray,(no colour word)
+0.8b,o3,scene_01,blocked,target,target,red,red
+0.8b,o3,scene_01,blocked,primary,primary,cyan,cyan
+0.8b,o3,scene_01,blocked,alternate,alternate,orange,orange
+0.8b,o3,scene_01,blocked,obstacle_1,obstacle,gray,red
+0.8b,c4,scene_01,blocked,target,target,red,red
+0.8b,c4,scene_01,blocked,primary,primary,cyan,cyan
+0.8b,c4,scene_01,blocked,alternate,alternate,orange,orange
+0.8b,c4,scene_01,blocked,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_02,blocked,target,target,red,red
+0.8b,s13,scene_02,blocked,primary,primary,orange,orange
+0.8b,s13,scene_02,blocked,alternate,alternate,cyan,cyan
+0.8b,s13,scene_02,blocked,obstacle_1,obstacle,gray,orange
+0.8b,s14,scene_02,blocked,target,target,red,red
+0.8b,s14,scene_02,blocked,primary,primary,orange,orange
+0.8b,s14,scene_02,blocked,alternate,alternate,cyan,blue
+0.8b,s14,scene_02,blocked,obstacle_1,obstacle,gray,grey
+0.8b,o3,scene_02,blocked,target,target,red,red
+0.8b,o3,scene_02,blocked,primary,primary,orange,orange
+0.8b,o3,scene_02,blocked,alternate,alternate,cyan,cyan
+0.8b,o3,scene_02,blocked,obstacle_1,obstacle,gray,red
+0.8b,c4,scene_02,blocked,target,target,red,red
+0.8b,c4,scene_02,blocked,primary,primary,orange,orange
+0.8b,c4,scene_02,blocked,alternate,alternate,cyan,cyan
+0.8b,c4,scene_02,blocked,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_03,blocked,target,target,red,red
+0.8b,s13,scene_03,blocked,primary,primary,cyan,cyan
+0.8b,s13,scene_03,blocked,alternate,alternate,orange,orange
+0.8b,s13,scene_03,blocked,obstacle_1,obstacle,gray,(not boxed)
+0.8b,s14,scene_03,blocked,target,target,red,(no colour word)
+0.8b,s14,scene_03,blocked,primary,primary,cyan,(no colour word)
+0.8b,s14,scene_03,blocked,alternate,alternate,orange,(no colour word)
+0.8b,s14,scene_03,blocked,obstacle_1,obstacle,gray,(no colour word)
+0.8b,o3,scene_03,blocked,target,target,red,red
+0.8b,o3,scene_03,blocked,primary,primary,cyan,cyan
+0.8b,o3,scene_03,blocked,alternate,alternate,orange,orange
+0.8b,o3,scene_03,blocked,obstacle_1,obstacle,gray,red
+0.8b,c4,scene_03,blocked,target,target,red,red
+0.8b,c4,scene_03,blocked,primary,primary,cyan,cyan
+0.8b,c4,scene_03,blocked,alternate,alternate,orange,orange
+0.8b,c4,scene_03,blocked,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_04,blocked,target,target,red,red
+0.8b,s13,scene_04,blocked,primary,primary,orange,orange
+0.8b,s13,scene_04,blocked,alternate,alternate,cyan,cyan
+0.8b,s13,scene_04,blocked,obstacle_1,obstacle,gray,(not boxed)
+0.8b,s14,scene_04,blocked,target,target,red,red
+0.8b,s14,scene_04,blocked,primary,primary,orange,yellow
+0.8b,s14,scene_04,blocked,alternate,alternate,cyan,blue
+0.8b,s14,scene_04,blocked,obstacle_1,obstacle,gray,grey
+0.8b,o3,scene_04,blocked,target,target,red,red
+0.8b,o3,scene_04,blocked,primary,primary,orange,orange
+0.8b,o3,scene_04,blocked,alternate,alternate,cyan,cyan
+0.8b,o3,scene_04,blocked,obstacle_1,obstacle,gray,red
+0.8b,c4,scene_04,blocked,target,target,red,red
+0.8b,c4,scene_04,blocked,primary,primary,orange,orange
+0.8b,c4,scene_04,blocked,alternate,alternate,cyan,cyan
+0.8b,c4,scene_04,blocked,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_05,blocked,target,target,red,red
+0.8b,s13,scene_05,blocked,primary,primary,cyan,cyan
+0.8b,s13,scene_05,blocked,alternate,alternate,orange,orange
+0.8b,s13,scene_05,blocked,obstacle_1,obstacle,gray,(not boxed)
+0.8b,s14,scene_05,blocked,target,target,red,(no colour word)
+0.8b,s14,scene_05,blocked,primary,primary,cyan,(no colour word)
+0.8b,s14,scene_05,blocked,alternate,alternate,orange,(no colour word)
+0.8b,s14,scene_05,blocked,obstacle_1,obstacle,gray,(no colour word)
+0.8b,o3,scene_05,blocked,target,target,red,red
+0.8b,o3,scene_05,blocked,primary,primary,cyan,cyan
+0.8b,o3,scene_05,blocked,alternate,alternate,orange,orange
+0.8b,o3,scene_05,blocked,obstacle_1,obstacle,gray,red
+0.8b,c4,scene_05,blocked,target,target,red,red
+0.8b,c4,scene_05,blocked,primary,primary,cyan,cyan
+0.8b,c4,scene_05,blocked,alternate,alternate,orange,orange
+0.8b,c4,scene_05,blocked,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_06,blocked,target,target,red,red
+0.8b,s13,scene_06,blocked,primary,primary,orange,orange
+0.8b,s13,scene_06,blocked,alternate,alternate,cyan,cyan
+0.8b,s13,scene_06,blocked,obstacle_1,obstacle,gray,(not boxed)
+0.8b,s14,scene_06,blocked,target,target,red,(no colour word)
+0.8b,s14,scene_06,blocked,primary,primary,orange,(no colour word)
+0.8b,s14,scene_06,blocked,alternate,alternate,cyan,(no colour word)
+0.8b,s14,scene_06,blocked,obstacle_1,obstacle,gray,(no colour word)
+0.8b,o3,scene_06,blocked,target,target,red,red
+0.8b,o3,scene_06,blocked,primary,primary,orange,orange
+0.8b,o3,scene_06,blocked,alternate,alternate,cyan,(not boxed)
+0.8b,o3,scene_06,blocked,obstacle_1,obstacle,gray,cyan
+0.8b,c4,scene_06,blocked,target,target,red,red
+0.8b,c4,scene_06,blocked,primary,primary,orange,orange
+0.8b,c4,scene_06,blocked,alternate,alternate,cyan,cyan
+0.8b,c4,scene_06,blocked,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_07,blocked,target,target,red,red
+0.8b,s13,scene_07,blocked,primary,primary,cyan,cyan
+0.8b,s13,scene_07,blocked,alternate,alternate,orange,orange
+0.8b,s13,scene_07,blocked,obstacle_1,obstacle,gray,(not boxed)
+0.8b,s14,scene_07,blocked,target,target,red,(no colour word)
+0.8b,s14,scene_07,blocked,primary,primary,cyan,(no colour word)
+0.8b,s14,scene_07,blocked,alternate,alternate,orange,(no colour word)
+0.8b,s14,scene_07,blocked,obstacle_1,obstacle,gray,(no colour word)
+0.8b,o3,scene_07,blocked,target,target,red,red
+0.8b,o3,scene_07,blocked,primary,primary,cyan,cyan
+0.8b,o3,scene_07,blocked,alternate,alternate,orange,orange
+0.8b,o3,scene_07,blocked,obstacle_1,obstacle,gray,cyan
+0.8b,c4,scene_07,blocked,target,target,red,red
+0.8b,c4,scene_07,blocked,primary,primary,cyan,cyan
+0.8b,c4,scene_07,blocked,alternate,alternate,orange,orange
+0.8b,c4,scene_07,blocked,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_08,blocked,target,target,red,red
+0.8b,s13,scene_08,blocked,primary,primary,orange,orange
+0.8b,s13,scene_08,blocked,alternate,alternate,cyan,cyan
+0.8b,s13,scene_08,blocked,obstacle_1,obstacle,gray,(not boxed)
+0.8b,s14,scene_08,blocked,target,target,red,red
+0.8b,s14,scene_08,blocked,primary,primary,orange,yellow
+0.8b,s14,scene_08,blocked,alternate,alternate,cyan,blue
+0.8b,s14,scene_08,blocked,obstacle_1,obstacle,gray,grey
+0.8b,o3,scene_08,blocked,target,target,red,red
+0.8b,o3,scene_08,blocked,primary,primary,orange,orange
+0.8b,o3,scene_08,blocked,alternate,alternate,cyan,cyan
+0.8b,o3,scene_08,blocked,obstacle_1,obstacle,gray,red
+0.8b,c4,scene_08,blocked,target,target,red,red
+0.8b,c4,scene_08,blocked,primary,primary,orange,orange
+0.8b,c4,scene_08,blocked,alternate,alternate,cyan,cyan
+0.8b,c4,scene_08,blocked,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_08_ball,blocked,target,target,red,red
+0.8b,s13,scene_08_ball,blocked,primary,primary,orange,orange
+0.8b,s13,scene_08_ball,blocked,alternate,alternate,cyan,cyan
+0.8b,s13,scene_08_ball,blocked,obstacle_1,obstacle,gray,orange
+0.8b,s14,scene_08_ball,blocked,target,target,red,red
+0.8b,s14,scene_08_ball,blocked,primary,primary,orange,yellow
+0.8b,s14,scene_08_ball,blocked,alternate,alternate,cyan,blue
+0.8b,s14,scene_08_ball,blocked,obstacle_1,obstacle,gray,grey
+0.8b,o3,scene_08_ball,blocked,target,target,red,red
+0.8b,o3,scene_08_ball,blocked,primary,primary,orange,orange
+0.8b,o3,scene_08_ball,blocked,alternate,alternate,cyan,cyan
+0.8b,o3,scene_08_ball,blocked,obstacle_1,obstacle,gray,red
+0.8b,c4,scene_08_ball,blocked,target,target,red,red
+0.8b,c4,scene_08_ball,blocked,primary,primary,orange,orange
+0.8b,c4,scene_08_ball,blocked,alternate,alternate,cyan,cyan
+0.8b,c4,scene_08_ball,blocked,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_09,blocked,target,target,red,(not boxed)
+0.8b,s13,scene_09,blocked,primary,primary,cyan,cyan
+0.8b,s13,scene_09,blocked,alternate,alternate,orange,orange
+0.8b,s13,scene_09,blocked,obstacle_1,obstacle,gray,cyan
+0.8b,s14,scene_09,blocked,target,target,red,(not boxed)
+0.8b,s14,scene_09,blocked,primary,primary,cyan,(no colour word)
+0.8b,s14,scene_09,blocked,alternate,alternate,orange,(no colour word)
+0.8b,s14,scene_09,blocked,obstacle_1,obstacle,gray,(no colour word)
+0.8b,o3,scene_09,blocked,target,target,red,(not boxed)
+0.8b,o3,scene_09,blocked,primary,primary,cyan,cyan
+0.8b,o3,scene_09,blocked,alternate,alternate,orange,orange
+0.8b,o3,scene_09,blocked,obstacle_1,obstacle,gray,cyan
+0.8b,c4,scene_09,blocked,target,target,red,(not boxed)
+0.8b,c4,scene_09,blocked,primary,primary,cyan,cyan
+0.8b,c4,scene_09,blocked,alternate,alternate,orange,orange
+0.8b,c4,scene_09,blocked,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_09_ball,blocked,target,target,red,red
+0.8b,s13,scene_09_ball,blocked,primary,primary,cyan,cyan
+0.8b,s13,scene_09_ball,blocked,alternate,alternate,orange,orange
+0.8b,s13,scene_09_ball,blocked,obstacle_1,obstacle,gray,(not boxed)
+0.8b,s14,scene_09_ball,blocked,target,target,red,(no colour word)
+0.8b,s14,scene_09_ball,blocked,primary,primary,cyan,(no colour word)
+0.8b,s14,scene_09_ball,blocked,alternate,alternate,orange,(no colour word)
+0.8b,s14,scene_09_ball,blocked,obstacle_1,obstacle,gray,(no colour word)
+0.8b,o3,scene_09_ball,blocked,target,target,red,red
+0.8b,o3,scene_09_ball,blocked,primary,primary,cyan,cyan
+0.8b,o3,scene_09_ball,blocked,alternate,alternate,orange,orange
+0.8b,o3,scene_09_ball,blocked,obstacle_1,obstacle,gray,cyan
+0.8b,c4,scene_09_ball,blocked,target,target,red,red
+0.8b,c4,scene_09_ball,blocked,primary,primary,cyan,cyan
+0.8b,c4,scene_09_ball,blocked,alternate,alternate,orange,orange
+0.8b,c4,scene_09_ball,blocked,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_10,blocked,target,target,red,red
+0.8b,s13,scene_10,blocked,primary,primary,orange,orange
+0.8b,s13,scene_10,blocked,alternate,alternate,cyan,cyan
+0.8b,s13,scene_10,blocked,obstacle_1,obstacle,gray,cyan
+0.8b,s14,scene_10,blocked,target,target,red,pink
+0.8b,s14,scene_10,blocked,primary,primary,orange,orange
+0.8b,s14,scene_10,blocked,alternate,alternate,cyan,teal
+0.8b,s14,scene_10,blocked,obstacle_1,obstacle,gray,grey
+0.8b,o3,scene_10,blocked,target,target,red,red
+0.8b,o3,scene_10,blocked,primary,primary,orange,orange
+0.8b,o3,scene_10,blocked,alternate,alternate,cyan,(not boxed)
+0.8b,o3,scene_10,blocked,obstacle_1,obstacle,gray,cyan
+0.8b,c4,scene_10,blocked,target,target,red,red
+0.8b,c4,scene_10,blocked,primary,primary,orange,orange
+0.8b,c4,scene_10,blocked,alternate,alternate,cyan,cyan
+0.8b,c4,scene_10,blocked,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_10_ball,blocked,target,target,red,red
+0.8b,s13,scene_10_ball,blocked,primary,primary,orange,orange
+0.8b,s13,scene_10_ball,blocked,alternate,alternate,cyan,cyan
+0.8b,s13,scene_10_ball,blocked,obstacle_1,obstacle,gray,cyan
+0.8b,s14,scene_10_ball,blocked,target,target,red,pink
+0.8b,s14,scene_10_ball,blocked,primary,primary,orange,orange
+0.8b,s14,scene_10_ball,blocked,alternate,alternate,cyan,teal
+0.8b,s14,scene_10_ball,blocked,obstacle_1,obstacle,gray,grey
+0.8b,o3,scene_10_ball,blocked,target,target,red,red
+0.8b,o3,scene_10_ball,blocked,primary,primary,orange,orange
+0.8b,o3,scene_10_ball,blocked,alternate,alternate,cyan,(not boxed)
+0.8b,o3,scene_10_ball,blocked,obstacle_1,obstacle,gray,cyan
+0.8b,c4,scene_10_ball,blocked,target,target,red,red
+0.8b,c4,scene_10_ball,blocked,primary,primary,orange,orange
+0.8b,c4,scene_10_ball,blocked,alternate,alternate,cyan,cyan
+0.8b,c4,scene_10_ball,blocked,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_01,irrelevant_blocker,target,target,red,red
+0.8b,s13,scene_01,irrelevant_blocker,primary,primary,cyan,cyan
+0.8b,s13,scene_01,irrelevant_blocker,alternate,alternate,orange,orange
+0.8b,s13,scene_01,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+0.8b,s14,scene_01,irrelevant_blocker,target,target,red,(no colour word)
+0.8b,s14,scene_01,irrelevant_blocker,primary,primary,cyan,(no colour word)
+0.8b,s14,scene_01,irrelevant_blocker,alternate,alternate,orange,(no colour word)
+0.8b,s14,scene_01,irrelevant_blocker,obstacle_1,obstacle,gray,(no colour word)
+0.8b,o3,scene_01,irrelevant_blocker,target,target,red,red
+0.8b,o3,scene_01,irrelevant_blocker,primary,primary,cyan,cyan
+0.8b,o3,scene_01,irrelevant_blocker,alternate,alternate,orange,orange
+0.8b,o3,scene_01,irrelevant_blocker,obstacle_1,obstacle,gray,red
+0.8b,c4,scene_01,irrelevant_blocker,target,target,red,red
+0.8b,c4,scene_01,irrelevant_blocker,primary,primary,cyan,cyan
+0.8b,c4,scene_01,irrelevant_blocker,alternate,alternate,orange,orange
+0.8b,c4,scene_01,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_02,irrelevant_blocker,target,target,red,red
+0.8b,s13,scene_02,irrelevant_blocker,primary,primary,orange,orange
+0.8b,s13,scene_02,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,s13,scene_02,irrelevant_blocker,obstacle_1,obstacle,gray,red
+0.8b,s14,scene_02,irrelevant_blocker,target,target,red,color and type of the
+0.8b,s14,scene_02,irrelevant_blocker,primary,primary,orange,color and type of the
+0.8b,s14,scene_02,irrelevant_blocker,alternate,alternate,cyan,color and type of the
+0.8b,s14,scene_02,irrelevant_blocker,obstacle_1,obstacle,gray,color and type of the
+0.8b,o3,scene_02,irrelevant_blocker,target,target,red,(not boxed)
+0.8b,o3,scene_02,irrelevant_blocker,primary,primary,orange,orange
+0.8b,o3,scene_02,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,o3,scene_02,irrelevant_blocker,obstacle_1,obstacle,gray,red
+0.8b,c4,scene_02,irrelevant_blocker,target,target,red,red
+0.8b,c4,scene_02,irrelevant_blocker,primary,primary,orange,orange
+0.8b,c4,scene_02,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,c4,scene_02,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_03,irrelevant_blocker,target,target,red,red
+0.8b,s13,scene_03,irrelevant_blocker,primary,primary,cyan,cyan
+0.8b,s13,scene_03,irrelevant_blocker,alternate,alternate,orange,orange
+0.8b,s13,scene_03,irrelevant_blocker,obstacle_1,obstacle,gray,red
+0.8b,s14,scene_03,irrelevant_blocker,target,target,red,(no colour word)
+0.8b,s14,scene_03,irrelevant_blocker,primary,primary,cyan,(no colour word)
+0.8b,s14,scene_03,irrelevant_blocker,alternate,alternate,orange,(no colour word)
+0.8b,s14,scene_03,irrelevant_blocker,obstacle_1,obstacle,gray,(no colour word)
+0.8b,o3,scene_03,irrelevant_blocker,target,target,red,red
+0.8b,o3,scene_03,irrelevant_blocker,primary,primary,cyan,cyan
+0.8b,o3,scene_03,irrelevant_blocker,alternate,alternate,orange,orange
+0.8b,o3,scene_03,irrelevant_blocker,obstacle_1,obstacle,gray,red
+0.8b,c4,scene_03,irrelevant_blocker,target,target,red,red
+0.8b,c4,scene_03,irrelevant_blocker,primary,primary,cyan,cyan
+0.8b,c4,scene_03,irrelevant_blocker,alternate,alternate,orange,orange
+0.8b,c4,scene_03,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_04,irrelevant_blocker,target,target,red,red
+0.8b,s13,scene_04,irrelevant_blocker,primary,primary,orange,orange
+0.8b,s13,scene_04,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,s13,scene_04,irrelevant_blocker,obstacle_1,obstacle,gray,red
+0.8b,s14,scene_04,irrelevant_blocker,target,target,red,red
+0.8b,s14,scene_04,irrelevant_blocker,primary,primary,orange,yellow
+0.8b,s14,scene_04,irrelevant_blocker,alternate,alternate,cyan,blue
+0.8b,s14,scene_04,irrelevant_blocker,obstacle_1,obstacle,gray,grey
+0.8b,o3,scene_04,irrelevant_blocker,target,target,red,(not boxed)
+0.8b,o3,scene_04,irrelevant_blocker,primary,primary,orange,orange
+0.8b,o3,scene_04,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,o3,scene_04,irrelevant_blocker,obstacle_1,obstacle,gray,red
+0.8b,c4,scene_04,irrelevant_blocker,target,target,red,red
+0.8b,c4,scene_04,irrelevant_blocker,primary,primary,orange,orange
+0.8b,c4,scene_04,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,c4,scene_04,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_05,irrelevant_blocker,target,target,red,red
+0.8b,s13,scene_05,irrelevant_blocker,primary,primary,cyan,cyan
+0.8b,s13,scene_05,irrelevant_blocker,alternate,alternate,orange,orange
+0.8b,s13,scene_05,irrelevant_blocker,obstacle_1,obstacle,gray,red
+0.8b,s14,scene_05,irrelevant_blocker,target,target,red,(no colour word)
+0.8b,s14,scene_05,irrelevant_blocker,primary,primary,cyan,(no colour word)
+0.8b,s14,scene_05,irrelevant_blocker,alternate,alternate,orange,(no colour word)
+0.8b,s14,scene_05,irrelevant_blocker,obstacle_1,obstacle,gray,(no colour word)
+0.8b,o3,scene_05,irrelevant_blocker,target,target,red,(not boxed)
+0.8b,o3,scene_05,irrelevant_blocker,primary,primary,cyan,cyan
+0.8b,o3,scene_05,irrelevant_blocker,alternate,alternate,orange,orange
+0.8b,o3,scene_05,irrelevant_blocker,obstacle_1,obstacle,gray,red
+0.8b,c4,scene_05,irrelevant_blocker,target,target,red,red
+0.8b,c4,scene_05,irrelevant_blocker,primary,primary,cyan,cyan
+0.8b,c4,scene_05,irrelevant_blocker,alternate,alternate,orange,orange
+0.8b,c4,scene_05,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_06,irrelevant_blocker,target,target,red,red
+0.8b,s13,scene_06,irrelevant_blocker,primary,primary,orange,orange
+0.8b,s13,scene_06,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,s13,scene_06,irrelevant_blocker,obstacle_1,obstacle,gray,orange
+0.8b,s14,scene_06,irrelevant_blocker,target,target,red,(no colour word)
+0.8b,s14,scene_06,irrelevant_blocker,primary,primary,orange,(no colour word)
+0.8b,s14,scene_06,irrelevant_blocker,alternate,alternate,cyan,(no colour word)
+0.8b,s14,scene_06,irrelevant_blocker,obstacle_1,obstacle,gray,(no colour word)
+0.8b,o3,scene_06,irrelevant_blocker,target,target,red,red
+0.8b,o3,scene_06,irrelevant_blocker,primary,primary,orange,orange
+0.8b,o3,scene_06,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,o3,scene_06,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+0.8b,c4,scene_06,irrelevant_blocker,target,target,red,red
+0.8b,c4,scene_06,irrelevant_blocker,primary,primary,orange,orange
+0.8b,c4,scene_06,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,c4,scene_06,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_07,irrelevant_blocker,target,target,red,red
+0.8b,s13,scene_07,irrelevant_blocker,primary,primary,cyan,cyan
+0.8b,s13,scene_07,irrelevant_blocker,alternate,alternate,orange,orange
+0.8b,s13,scene_07,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+0.8b,s14,scene_07,irrelevant_blocker,target,target,red,(no colour word)
+0.8b,s14,scene_07,irrelevant_blocker,primary,primary,cyan,(no colour word)
+0.8b,s14,scene_07,irrelevant_blocker,alternate,alternate,orange,(no colour word)
+0.8b,s14,scene_07,irrelevant_blocker,obstacle_1,obstacle,gray,(no colour word)
+0.8b,o3,scene_07,irrelevant_blocker,target,target,red,red
+0.8b,o3,scene_07,irrelevant_blocker,primary,primary,cyan,cyan
+0.8b,o3,scene_07,irrelevant_blocker,alternate,alternate,orange,orange
+0.8b,o3,scene_07,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+0.8b,c4,scene_07,irrelevant_blocker,target,target,red,red
+0.8b,c4,scene_07,irrelevant_blocker,primary,primary,cyan,cyan
+0.8b,c4,scene_07,irrelevant_blocker,alternate,alternate,orange,orange
+0.8b,c4,scene_07,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_08,irrelevant_blocker,target,target,red,red
+0.8b,s13,scene_08,irrelevant_blocker,primary,primary,orange,orange
+0.8b,s13,scene_08,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,s13,scene_08,irrelevant_blocker,obstacle_1,obstacle,gray,cyan
+0.8b,s14,scene_08,irrelevant_blocker,target,target,red,color and type of the
+0.8b,s14,scene_08,irrelevant_blocker,primary,primary,orange,color and type of the
+0.8b,s14,scene_08,irrelevant_blocker,alternate,alternate,cyan,color and type of the
+0.8b,s14,scene_08,irrelevant_blocker,obstacle_1,obstacle,gray,color and type of the
+0.8b,o3,scene_08,irrelevant_blocker,target,target,red,(not boxed)
+0.8b,o3,scene_08,irrelevant_blocker,primary,primary,orange,orange
+0.8b,o3,scene_08,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,o3,scene_08,irrelevant_blocker,obstacle_1,obstacle,gray,red
+0.8b,c4,scene_08,irrelevant_blocker,target,target,red,red
+0.8b,c4,scene_08,irrelevant_blocker,primary,primary,orange,orange
+0.8b,c4,scene_08,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,c4,scene_08,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_08_ball,irrelevant_blocker,target,target,red,red
+0.8b,s13,scene_08_ball,irrelevant_blocker,primary,primary,orange,orange
+0.8b,s13,scene_08_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,s13,scene_08_ball,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+0.8b,s14,scene_08_ball,irrelevant_blocker,target,target,red,color and type of the
+0.8b,s14,scene_08_ball,irrelevant_blocker,primary,primary,orange,color and type of the
+0.8b,s14,scene_08_ball,irrelevant_blocker,alternate,alternate,cyan,color and type of the
+0.8b,s14,scene_08_ball,irrelevant_blocker,obstacle_1,obstacle,gray,color and type of the
+0.8b,o3,scene_08_ball,irrelevant_blocker,target,target,red,(not boxed)
+0.8b,o3,scene_08_ball,irrelevant_blocker,primary,primary,orange,orange
+0.8b,o3,scene_08_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,o3,scene_08_ball,irrelevant_blocker,obstacle_1,obstacle,gray,red
+0.8b,c4,scene_08_ball,irrelevant_blocker,target,target,red,red
+0.8b,c4,scene_08_ball,irrelevant_blocker,primary,primary,orange,orange
+0.8b,c4,scene_08_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,c4,scene_08_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_09,irrelevant_blocker,target,target,red,red
+0.8b,s13,scene_09,irrelevant_blocker,primary,primary,cyan,cyan
+0.8b,s13,scene_09,irrelevant_blocker,alternate,alternate,orange,orange
+0.8b,s13,scene_09,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+0.8b,s14,scene_09,irrelevant_blocker,target,target,red,color and type of the
+0.8b,s14,scene_09,irrelevant_blocker,primary,primary,cyan,color and type of the
+0.8b,s14,scene_09,irrelevant_blocker,alternate,alternate,orange,color and type of the
+0.8b,s14,scene_09,irrelevant_blocker,obstacle_1,obstacle,gray,color and type of the
+0.8b,o3,scene_09,irrelevant_blocker,target,target,red,red
+0.8b,o3,scene_09,irrelevant_blocker,primary,primary,cyan,cyan
+0.8b,o3,scene_09,irrelevant_blocker,alternate,alternate,orange,orange
+0.8b,o3,scene_09,irrelevant_blocker,obstacle_1,obstacle,gray,orange
+0.8b,c4,scene_09,irrelevant_blocker,target,target,red,red
+0.8b,c4,scene_09,irrelevant_blocker,primary,primary,cyan,cyan
+0.8b,c4,scene_09,irrelevant_blocker,alternate,alternate,orange,orange
+0.8b,c4,scene_09,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_09_ball,irrelevant_blocker,target,target,red,red
+0.8b,s13,scene_09_ball,irrelevant_blocker,primary,primary,cyan,cyan
+0.8b,s13,scene_09_ball,irrelevant_blocker,alternate,alternate,orange,orange
+0.8b,s13,scene_09_ball,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+0.8b,s14,scene_09_ball,irrelevant_blocker,target,target,red,(no colour word)
+0.8b,s14,scene_09_ball,irrelevant_blocker,primary,primary,cyan,(no colour word)
+0.8b,s14,scene_09_ball,irrelevant_blocker,alternate,alternate,orange,(no colour word)
+0.8b,s14,scene_09_ball,irrelevant_blocker,obstacle_1,obstacle,gray,(no colour word)
+0.8b,o3,scene_09_ball,irrelevant_blocker,target,target,red,red
+0.8b,o3,scene_09_ball,irrelevant_blocker,primary,primary,cyan,cyan
+0.8b,o3,scene_09_ball,irrelevant_blocker,alternate,alternate,orange,orange
+0.8b,o3,scene_09_ball,irrelevant_blocker,obstacle_1,obstacle,gray,orange
+0.8b,c4,scene_09_ball,irrelevant_blocker,target,target,red,red
+0.8b,c4,scene_09_ball,irrelevant_blocker,primary,primary,cyan,cyan
+0.8b,c4,scene_09_ball,irrelevant_blocker,alternate,alternate,orange,orange
+0.8b,c4,scene_09_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_10,irrelevant_blocker,target,target,red,red
+0.8b,s13,scene_10,irrelevant_blocker,primary,primary,orange,orange
+0.8b,s13,scene_10,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,s13,scene_10,irrelevant_blocker,obstacle_1,obstacle,gray,cyan
+0.8b,s14,scene_10,irrelevant_blocker,target,target,red,pink
+0.8b,s14,scene_10,irrelevant_blocker,primary,primary,orange,orange
+0.8b,s14,scene_10,irrelevant_blocker,alternate,alternate,cyan,blue
+0.8b,s14,scene_10,irrelevant_blocker,obstacle_1,obstacle,gray,blue
+0.8b,o3,scene_10,irrelevant_blocker,target,target,red,red
+0.8b,o3,scene_10,irrelevant_blocker,primary,primary,orange,orange
+0.8b,o3,scene_10,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,o3,scene_10,irrelevant_blocker,obstacle_1,obstacle,gray,cyan
+0.8b,c4,scene_10,irrelevant_blocker,target,target,red,red
+0.8b,c4,scene_10,irrelevant_blocker,primary,primary,orange,(not boxed)
+0.8b,c4,scene_10,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,c4,scene_10,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+0.8b,s13,scene_10_ball,irrelevant_blocker,target,target,red,red
+0.8b,s13,scene_10_ball,irrelevant_blocker,primary,primary,orange,orange
+0.8b,s13,scene_10_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,s13,scene_10_ball,irrelevant_blocker,obstacle_1,obstacle,gray,orange
+0.8b,s14,scene_10_ball,irrelevant_blocker,target,target,red,(no colour word)
+0.8b,s14,scene_10_ball,irrelevant_blocker,primary,primary,orange,(no colour word)
+0.8b,s14,scene_10_ball,irrelevant_blocker,alternate,alternate,cyan,(no colour word)
+0.8b,s14,scene_10_ball,irrelevant_blocker,obstacle_1,obstacle,gray,(no colour word)
+0.8b,o3,scene_10_ball,irrelevant_blocker,target,target,red,red
+0.8b,o3,scene_10_ball,irrelevant_blocker,primary,primary,orange,orange
+0.8b,o3,scene_10_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,o3,scene_10_ball,irrelevant_blocker,obstacle_1,obstacle,gray,cyan
+0.8b,c4,scene_10_ball,irrelevant_blocker,target,target,red,red
+0.8b,c4,scene_10_ball,irrelevant_blocker,primary,primary,orange,orange
+0.8b,c4,scene_10_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
+0.8b,c4,scene_10_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_01,blocked,target,target,red,red
+gemma,s13,scene_01,blocked,primary,primary,cyan,cyan
+gemma,s13,scene_01,blocked,alternate,alternate,orange,orange
+gemma,s13,scene_01,blocked,obstacle_1,obstacle,gray,gray
+gemma,s14,scene_01,blocked,target,target,red,coral
+gemma,s14,scene_01,blocked,primary,primary,cyan,teal
+gemma,s14,scene_01,blocked,alternate,alternate,orange,orange
+gemma,s14,scene_01,blocked,obstacle_1,obstacle,gray,gray
+gemma,o3,scene_01,blocked,target,target,red,red
+gemma,o3,scene_01,blocked,primary,primary,cyan,cyan
+gemma,o3,scene_01,blocked,alternate,alternate,orange,orange
+gemma,o3,scene_01,blocked,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_01,blocked,target,target,red,red
+gemma,c4,scene_01,blocked,primary,primary,cyan,cyan
+gemma,c4,scene_01,blocked,alternate,alternate,orange,orange
+gemma,c4,scene_01,blocked,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_02,blocked,target,target,red,red
+gemma,s13,scene_02,blocked,primary,primary,orange,orange
+gemma,s13,scene_02,blocked,alternate,alternate,cyan,cyan
+gemma,s13,scene_02,blocked,obstacle_1,obstacle,gray,gray
+gemma,s14,scene_02,blocked,target,target,red,coral
+gemma,s14,scene_02,blocked,primary,primary,orange,orange
+gemma,s14,scene_02,blocked,alternate,alternate,cyan,teal
+gemma,s14,scene_02,blocked,obstacle_1,obstacle,gray,gray
+gemma,o3,scene_02,blocked,target,target,red,red
+gemma,o3,scene_02,blocked,primary,primary,orange,orange
+gemma,o3,scene_02,blocked,alternate,alternate,cyan,cyan
+gemma,o3,scene_02,blocked,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_02,blocked,target,target,red,red
+gemma,c4,scene_02,blocked,primary,primary,orange,orange
+gemma,c4,scene_02,blocked,alternate,alternate,cyan,cyan
+gemma,c4,scene_02,blocked,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_03,blocked,target,target,red,red
+gemma,s13,scene_03,blocked,primary,primary,cyan,cyan
+gemma,s13,scene_03,blocked,alternate,alternate,orange,orange
+gemma,s13,scene_03,blocked,obstacle_1,obstacle,gray,gray
+gemma,s14,scene_03,blocked,target,target,red,coral
+gemma,s14,scene_03,blocked,primary,primary,cyan,teal
+gemma,s14,scene_03,blocked,alternate,alternate,orange,peach
+gemma,s14,scene_03,blocked,obstacle_1,obstacle,gray,gray
+gemma,o3,scene_03,blocked,target,target,red,red
+gemma,o3,scene_03,blocked,primary,primary,cyan,cyan
+gemma,o3,scene_03,blocked,alternate,alternate,orange,orange
+gemma,o3,scene_03,blocked,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_03,blocked,target,target,red,red
+gemma,c4,scene_03,blocked,primary,primary,cyan,cyan
+gemma,c4,scene_03,blocked,alternate,alternate,orange,orange
+gemma,c4,scene_03,blocked,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_04,blocked,target,target,red,red
+gemma,s13,scene_04,blocked,primary,primary,orange,orange
+gemma,s13,scene_04,blocked,alternate,alternate,cyan,cyan
+gemma,s13,scene_04,blocked,obstacle_1,obstacle,gray,gray
+gemma,s14,scene_04,blocked,target,target,red,pink coral
+gemma,s14,scene_04,blocked,primary,primary,orange,peach orange
+gemma,s14,scene_04,blocked,alternate,alternate,cyan,teal blue
+gemma,s14,scene_04,blocked,obstacle_1,obstacle,gray,gray
+gemma,o3,scene_04,blocked,target,target,red,red
+gemma,o3,scene_04,blocked,primary,primary,orange,orange
+gemma,o3,scene_04,blocked,alternate,alternate,cyan,cyan
+gemma,o3,scene_04,blocked,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_04,blocked,target,target,red,red
+gemma,c4,scene_04,blocked,primary,primary,orange,orange
+gemma,c4,scene_04,blocked,alternate,alternate,cyan,cyan
+gemma,c4,scene_04,blocked,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_05,blocked,target,target,red,red
+gemma,s13,scene_05,blocked,primary,primary,cyan,cyan
+gemma,s13,scene_05,blocked,alternate,alternate,orange,orange
+gemma,s13,scene_05,blocked,obstacle_1,obstacle,gray,gray
+gemma,s14,scene_05,blocked,target,target,red,coral pink
+gemma,s14,scene_05,blocked,primary,primary,cyan,teal light blue
+gemma,s14,scene_05,blocked,alternate,alternate,orange,peach light orange
+gemma,s14,scene_05,blocked,obstacle_1,obstacle,gray,dark gray
+gemma,o3,scene_05,blocked,target,target,red,red
+gemma,o3,scene_05,blocked,primary,primary,cyan,cyan
+gemma,o3,scene_05,blocked,alternate,alternate,orange,orange
+gemma,o3,scene_05,blocked,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_05,blocked,target,target,red,red
+gemma,c4,scene_05,blocked,primary,primary,cyan,cyan
+gemma,c4,scene_05,blocked,alternate,alternate,orange,orange
+gemma,c4,scene_05,blocked,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_06,blocked,target,target,red,red
+gemma,s13,scene_06,blocked,primary,primary,orange,orange
+gemma,s13,scene_06,blocked,alternate,alternate,cyan,cyan
+gemma,s13,scene_06,blocked,obstacle_1,obstacle,gray,gray
+gemma,s14,scene_06,blocked,target,target,red,pink
+gemma,s14,scene_06,blocked,primary,primary,orange,orange
+gemma,s14,scene_06,blocked,alternate,alternate,cyan,teal
+gemma,s14,scene_06,blocked,obstacle_1,obstacle,gray,gray
+gemma,o3,scene_06,blocked,target,target,red,pink
+gemma,o3,scene_06,blocked,primary,primary,orange,orange
+gemma,o3,scene_06,blocked,alternate,alternate,cyan,cyan
+gemma,o3,scene_06,blocked,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_06,blocked,target,target,red,red
+gemma,c4,scene_06,blocked,primary,primary,orange,orange
+gemma,c4,scene_06,blocked,alternate,alternate,cyan,cyan
+gemma,c4,scene_06,blocked,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_07,blocked,target,target,red,(not boxed)
+gemma,s13,scene_07,blocked,primary,primary,cyan,cyan
+gemma,s13,scene_07,blocked,alternate,alternate,orange,orange
+gemma,s13,scene_07,blocked,obstacle_1,obstacle,gray,gray
+gemma,s14,scene_07,blocked,target,target,red,(no colour word)
+gemma,s14,scene_07,blocked,primary,primary,cyan,(no colour word)
+gemma,s14,scene_07,blocked,alternate,alternate,orange,(no colour word)
+gemma,s14,scene_07,blocked,obstacle_1,obstacle,gray,(no colour word)
+gemma,o3,scene_07,blocked,target,target,red,(not boxed)
+gemma,o3,scene_07,blocked,primary,primary,cyan,cyan
+gemma,o3,scene_07,blocked,alternate,alternate,orange,orange
+gemma,o3,scene_07,blocked,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_07,blocked,target,target,red,(not boxed)
+gemma,c4,scene_07,blocked,primary,primary,cyan,cyan
+gemma,c4,scene_07,blocked,alternate,alternate,orange,orange
+gemma,c4,scene_07,blocked,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_08,blocked,target,target,red,red
+gemma,s13,scene_08,blocked,primary,primary,orange,orange
+gemma,s13,scene_08,blocked,alternate,alternate,cyan,cyan
+gemma,s13,scene_08,blocked,obstacle_1,obstacle,gray,grey
+gemma,s14,scene_08,blocked,target,target,red,red
+gemma,s14,scene_08,blocked,primary,primary,orange,orange
+gemma,s14,scene_08,blocked,alternate,alternate,cyan,light blue
+gemma,s14,scene_08,blocked,obstacle_1,obstacle,gray,dark gray
+gemma,o3,scene_08,blocked,target,target,red,red
+gemma,o3,scene_08,blocked,primary,primary,orange,orange
+gemma,o3,scene_08,blocked,alternate,alternate,cyan,cyan
+gemma,o3,scene_08,blocked,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_08,blocked,target,target,red,red
+gemma,c4,scene_08,blocked,primary,primary,orange,orange
+gemma,c4,scene_08,blocked,alternate,alternate,cyan,cyan
+gemma,c4,scene_08,blocked,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_08_ball,blocked,target,target,red,red
+gemma,s13,scene_08_ball,blocked,primary,primary,orange,orange
+gemma,s13,scene_08_ball,blocked,alternate,alternate,cyan,cyan
+gemma,s13,scene_08_ball,blocked,obstacle_1,obstacle,gray,gray
+gemma,s14,scene_08_ball,blocked,target,target,red,red pink
+gemma,s14,scene_08_ball,blocked,primary,primary,orange,orange
+gemma,s14,scene_08_ball,blocked,alternate,alternate,cyan,teal light blue
+gemma,s14,scene_08_ball,blocked,obstacle_1,obstacle,gray,dark gray
+gemma,o3,scene_08_ball,blocked,target,target,red,red
+gemma,o3,scene_08_ball,blocked,primary,primary,orange,orange
+gemma,o3,scene_08_ball,blocked,alternate,alternate,cyan,cyan
+gemma,o3,scene_08_ball,blocked,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_08_ball,blocked,target,target,red,red
+gemma,c4,scene_08_ball,blocked,primary,primary,orange,orange
+gemma,c4,scene_08_ball,blocked,alternate,alternate,cyan,cyan
+gemma,c4,scene_08_ball,blocked,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_09,blocked,target,target,red,red
+gemma,s13,scene_09,blocked,primary,primary,cyan,cyan
+gemma,s13,scene_09,blocked,alternate,alternate,orange,(not boxed)
+gemma,s13,scene_09,blocked,obstacle_1,obstacle,gray,gray
+gemma,s14,scene_09,blocked,target,target,red,pink
+gemma,s14,scene_09,blocked,primary,primary,cyan,teal
+gemma,s14,scene_09,blocked,alternate,alternate,orange,(not boxed)
+gemma,s14,scene_09,blocked,obstacle_1,obstacle,gray,gray
+gemma,o3,scene_09,blocked,target,target,red,red
+gemma,o3,scene_09,blocked,primary,primary,cyan,cyan
+gemma,o3,scene_09,blocked,alternate,alternate,orange,(not boxed)
+gemma,o3,scene_09,blocked,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_09,blocked,target,target,red,red
+gemma,c4,scene_09,blocked,primary,primary,cyan,cyan
+gemma,c4,scene_09,blocked,alternate,alternate,orange,(not boxed)
+gemma,c4,scene_09,blocked,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_09_ball,blocked,target,target,red,red
+gemma,s13,scene_09_ball,blocked,primary,primary,cyan,(not boxed)
+gemma,s13,scene_09_ball,blocked,alternate,alternate,orange,(not boxed)
+gemma,s13,scene_09_ball,blocked,obstacle_1,obstacle,gray,grey
+gemma,s14,scene_09_ball,blocked,target,target,red,pink
+gemma,s14,scene_09_ball,blocked,primary,primary,cyan,teal
+gemma,s14,scene_09_ball,blocked,alternate,alternate,orange,(not boxed)
+gemma,s14,scene_09_ball,blocked,obstacle_1,obstacle,gray,grey
+gemma,o3,scene_09_ball,blocked,target,target,red,red
+gemma,o3,scene_09_ball,blocked,primary,primary,cyan,cyan
+gemma,o3,scene_09_ball,blocked,alternate,alternate,orange,(not boxed)
+gemma,o3,scene_09_ball,blocked,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_09_ball,blocked,target,target,red,red
+gemma,c4,scene_09_ball,blocked,primary,primary,cyan,cyan
+gemma,c4,scene_09_ball,blocked,alternate,alternate,orange,(not boxed)
+gemma,c4,scene_09_ball,blocked,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_10,blocked,target,target,red,red
+gemma,s13,scene_10,blocked,primary,primary,orange,orange
+gemma,s13,scene_10,blocked,alternate,alternate,cyan,cyan
+gemma,s13,scene_10,blocked,obstacle_1,obstacle,gray,gray
+gemma,s14,scene_10,blocked,target,target,red,(not boxed)
+gemma,s14,scene_10,blocked,primary,primary,orange,orange
+gemma,s14,scene_10,blocked,alternate,alternate,cyan,teal
+gemma,s14,scene_10,blocked,obstacle_1,obstacle,gray,gray
+gemma,o3,scene_10,blocked,target,target,red,(not boxed)
+gemma,o3,scene_10,blocked,primary,primary,orange,orange
+gemma,o3,scene_10,blocked,alternate,alternate,cyan,cyan
+gemma,o3,scene_10,blocked,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_10,blocked,target,target,red,(not boxed)
+gemma,c4,scene_10,blocked,primary,primary,orange,orange
+gemma,c4,scene_10,blocked,alternate,alternate,cyan,cyan
+gemma,c4,scene_10,blocked,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_10_ball,blocked,target,target,red,(not boxed)
+gemma,s13,scene_10_ball,blocked,primary,primary,orange,orange
+gemma,s13,scene_10_ball,blocked,alternate,alternate,cyan,cyan
+gemma,s13,scene_10_ball,blocked,obstacle_1,obstacle,gray,gray
+gemma,s14,scene_10_ball,blocked,target,target,red,(not boxed)
+gemma,s14,scene_10_ball,blocked,primary,primary,orange,orange
+gemma,s14,scene_10_ball,blocked,alternate,alternate,cyan,teal
+gemma,s14,scene_10_ball,blocked,obstacle_1,obstacle,gray,gray
+gemma,o3,scene_10_ball,blocked,target,target,red,(not boxed)
+gemma,o3,scene_10_ball,blocked,primary,primary,orange,orange
+gemma,o3,scene_10_ball,blocked,alternate,alternate,cyan,cyan
+gemma,o3,scene_10_ball,blocked,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_10_ball,blocked,target,target,red,(not boxed)
+gemma,c4,scene_10_ball,blocked,primary,primary,orange,orange
+gemma,c4,scene_10_ball,blocked,alternate,alternate,cyan,cyan
+gemma,c4,scene_10_ball,blocked,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_01,irrelevant_blocker,target,target,red,red
+gemma,s13,scene_01,irrelevant_blocker,primary,primary,cyan,cyan
+gemma,s13,scene_01,irrelevant_blocker,alternate,alternate,orange,orange
+gemma,s13,scene_01,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+gemma,s14,scene_01,irrelevant_blocker,target,target,red,coral
+gemma,s14,scene_01,irrelevant_blocker,primary,primary,cyan,teal
+gemma,s14,scene_01,irrelevant_blocker,alternate,alternate,orange,orange
+gemma,s14,scene_01,irrelevant_blocker,obstacle_1,obstacle,gray,grey
+gemma,o3,scene_01,irrelevant_blocker,target,target,red,red
+gemma,o3,scene_01,irrelevant_blocker,primary,primary,cyan,cyan
+gemma,o3,scene_01,irrelevant_blocker,alternate,alternate,orange,orange
+gemma,o3,scene_01,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_01,irrelevant_blocker,target,target,red,red
+gemma,c4,scene_01,irrelevant_blocker,primary,primary,cyan,cyan
+gemma,c4,scene_01,irrelevant_blocker,alternate,alternate,orange,orange
+gemma,c4,scene_01,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_02,irrelevant_blocker,target,target,red,red
+gemma,s13,scene_02,irrelevant_blocker,primary,primary,orange,orange
+gemma,s13,scene_02,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,s13,scene_02,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,s14,scene_02,irrelevant_blocker,target,target,red,coral
+gemma,s14,scene_02,irrelevant_blocker,primary,primary,orange,orange
+gemma,s14,scene_02,irrelevant_blocker,alternate,alternate,cyan,teal
+gemma,s14,scene_02,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+gemma,o3,scene_02,irrelevant_blocker,target,target,red,red
+gemma,o3,scene_02,irrelevant_blocker,primary,primary,orange,orange
+gemma,o3,scene_02,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,o3,scene_02,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_02,irrelevant_blocker,target,target,red,red
+gemma,c4,scene_02,irrelevant_blocker,primary,primary,orange,orange
+gemma,c4,scene_02,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,c4,scene_02,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_03,irrelevant_blocker,target,target,red,red
+gemma,s13,scene_03,irrelevant_blocker,primary,primary,cyan,cyan
+gemma,s13,scene_03,irrelevant_blocker,alternate,alternate,orange,orange
+gemma,s13,scene_03,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+gemma,s14,scene_03,irrelevant_blocker,target,target,red,coral
+gemma,s14,scene_03,irrelevant_blocker,primary,primary,cyan,teal
+gemma,s14,scene_03,irrelevant_blocker,alternate,alternate,orange,peach
+gemma,s14,scene_03,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+gemma,o3,scene_03,irrelevant_blocker,target,target,red,red
+gemma,o3,scene_03,irrelevant_blocker,primary,primary,cyan,cyan
+gemma,o3,scene_03,irrelevant_blocker,alternate,alternate,orange,orange
+gemma,o3,scene_03,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+gemma,c4,scene_03,irrelevant_blocker,target,target,red,red
+gemma,c4,scene_03,irrelevant_blocker,primary,primary,cyan,cyan
+gemma,c4,scene_03,irrelevant_blocker,alternate,alternate,orange,orange
+gemma,c4,scene_03,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+gemma,s13,scene_04,irrelevant_blocker,target,target,red,red
+gemma,s13,scene_04,irrelevant_blocker,primary,primary,orange,orange
+gemma,s13,scene_04,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,s13,scene_04,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,s14,scene_04,irrelevant_blocker,target,target,red,reddish pink
+gemma,s14,scene_04,irrelevant_blocker,primary,primary,orange,peach
+gemma,s14,scene_04,irrelevant_blocker,alternate,alternate,cyan,teal
+gemma,s14,scene_04,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,o3,scene_04,irrelevant_blocker,target,target,red,red
+gemma,o3,scene_04,irrelevant_blocker,primary,primary,orange,orange
+gemma,o3,scene_04,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,o3,scene_04,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_04,irrelevant_blocker,target,target,red,red
+gemma,c4,scene_04,irrelevant_blocker,primary,primary,orange,orange
+gemma,c4,scene_04,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,c4,scene_04,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_05,irrelevant_blocker,target,target,red,red
+gemma,s13,scene_05,irrelevant_blocker,primary,primary,cyan,cyan
+gemma,s13,scene_05,irrelevant_blocker,alternate,alternate,orange,(not boxed)
+gemma,s13,scene_05,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+gemma,s14,scene_05,irrelevant_blocker,target,target,red,red pink
+gemma,s14,scene_05,irrelevant_blocker,primary,primary,cyan,teal blue
+gemma,s14,scene_05,irrelevant_blocker,alternate,alternate,orange,(not boxed)
+gemma,s14,scene_05,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+gemma,o3,scene_05,irrelevant_blocker,target,target,red,red
+gemma,o3,scene_05,irrelevant_blocker,primary,primary,cyan,cyan
+gemma,o3,scene_05,irrelevant_blocker,alternate,alternate,orange,(not boxed)
+gemma,o3,scene_05,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_05,irrelevant_blocker,target,target,red,red
+gemma,c4,scene_05,irrelevant_blocker,primary,primary,cyan,cyan
+gemma,c4,scene_05,irrelevant_blocker,alternate,alternate,orange,(not boxed)
+gemma,c4,scene_05,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+gemma,s13,scene_06,irrelevant_blocker,target,target,red,red
+gemma,s13,scene_06,irrelevant_blocker,primary,primary,orange,orange
+gemma,s13,scene_06,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,s13,scene_06,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,s14,scene_06,irrelevant_blocker,target,target,red,pink
+gemma,s14,scene_06,irrelevant_blocker,primary,primary,orange,orange
+gemma,s14,scene_06,irrelevant_blocker,alternate,alternate,cyan,teal
+gemma,s14,scene_06,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,o3,scene_06,irrelevant_blocker,target,target,red,red
+gemma,o3,scene_06,irrelevant_blocker,primary,primary,orange,orange
+gemma,o3,scene_06,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,o3,scene_06,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_06,irrelevant_blocker,target,target,red,red
+gemma,c4,scene_06,irrelevant_blocker,primary,primary,orange,orange
+gemma,c4,scene_06,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,c4,scene_06,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_07,irrelevant_blocker,target,target,red,(not boxed)
+gemma,s13,scene_07,irrelevant_blocker,primary,primary,cyan,(not boxed)
+gemma,s13,scene_07,irrelevant_blocker,alternate,alternate,orange,orange
+gemma,s13,scene_07,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,s14,scene_07,irrelevant_blocker,target,target,red,pink
+gemma,s14,scene_07,irrelevant_blocker,primary,primary,cyan,teal
+gemma,s14,scene_07,irrelevant_blocker,alternate,alternate,orange,orange
+gemma,s14,scene_07,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,o3,scene_07,irrelevant_blocker,target,target,red,(not boxed)
+gemma,o3,scene_07,irrelevant_blocker,primary,primary,cyan,(not boxed)
+gemma,o3,scene_07,irrelevant_blocker,alternate,alternate,orange,orange
+gemma,o3,scene_07,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_07,irrelevant_blocker,target,target,red,(not boxed)
+gemma,c4,scene_07,irrelevant_blocker,primary,primary,cyan,(not boxed)
+gemma,c4,scene_07,irrelevant_blocker,alternate,alternate,orange,orange
+gemma,c4,scene_07,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_08,irrelevant_blocker,target,target,red,red
+gemma,s13,scene_08,irrelevant_blocker,primary,primary,orange,orange
+gemma,s13,scene_08,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,s13,scene_08,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,s14,scene_08,irrelevant_blocker,target,target,red,pink
+gemma,s14,scene_08,irrelevant_blocker,primary,primary,orange,orange
+gemma,s14,scene_08,irrelevant_blocker,alternate,alternate,cyan,light blue
+gemma,s14,scene_08,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,o3,scene_08,irrelevant_blocker,target,target,red,red
+gemma,o3,scene_08,irrelevant_blocker,primary,primary,orange,orange
+gemma,o3,scene_08,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,o3,scene_08,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_08,irrelevant_blocker,target,target,red,red
+gemma,c4,scene_08,irrelevant_blocker,primary,primary,orange,orange
+gemma,c4,scene_08,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,c4,scene_08,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_08_ball,irrelevant_blocker,target,target,red,red
+gemma,s13,scene_08_ball,irrelevant_blocker,primary,primary,orange,orange
+gemma,s13,scene_08_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,s13,scene_08_ball,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+gemma,s14,scene_08_ball,irrelevant_blocker,target,target,red,pink
+gemma,s14,scene_08_ball,irrelevant_blocker,primary,primary,orange,orange
+gemma,s14,scene_08_ball,irrelevant_blocker,alternate,alternate,cyan,light blue
+gemma,s14,scene_08_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,o3,scene_08_ball,irrelevant_blocker,target,target,red,red
+gemma,o3,scene_08_ball,irrelevant_blocker,primary,primary,orange,orange
+gemma,o3,scene_08_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,o3,scene_08_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_08_ball,irrelevant_blocker,target,target,red,red
+gemma,c4,scene_08_ball,irrelevant_blocker,primary,primary,orange,orange
+gemma,c4,scene_08_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,c4,scene_08_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_09,irrelevant_blocker,target,target,red,red
+gemma,s13,scene_09,irrelevant_blocker,primary,primary,cyan,cyan
+gemma,s13,scene_09,irrelevant_blocker,alternate,alternate,orange,(not boxed)
+gemma,s13,scene_09,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,s14,scene_09,irrelevant_blocker,target,target,red,pink
+gemma,s14,scene_09,irrelevant_blocker,primary,primary,cyan,blue green
+gemma,s14,scene_09,irrelevant_blocker,alternate,alternate,orange,(not boxed)
+gemma,s14,scene_09,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,o3,scene_09,irrelevant_blocker,target,target,red,red
+gemma,o3,scene_09,irrelevant_blocker,primary,primary,cyan,cyan
+gemma,o3,scene_09,irrelevant_blocker,alternate,alternate,orange,(not boxed)
+gemma,o3,scene_09,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_09,irrelevant_blocker,target,target,red,red
+gemma,c4,scene_09,irrelevant_blocker,primary,primary,cyan,cyan
+gemma,c4,scene_09,irrelevant_blocker,alternate,alternate,orange,(not boxed)
+gemma,c4,scene_09,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_09_ball,irrelevant_blocker,target,target,red,red
+gemma,s13,scene_09_ball,irrelevant_blocker,primary,primary,cyan,cyan
+gemma,s13,scene_09_ball,irrelevant_blocker,alternate,alternate,orange,(not boxed)
+gemma,s13,scene_09_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,s14,scene_09_ball,irrelevant_blocker,target,target,red,pink
+gemma,s14,scene_09_ball,irrelevant_blocker,primary,primary,cyan,cyan
+gemma,s14,scene_09_ball,irrelevant_blocker,alternate,alternate,orange,(not boxed)
+gemma,s14,scene_09_ball,irrelevant_blocker,obstacle_1,obstacle,gray,dark gray
+gemma,o3,scene_09_ball,irrelevant_blocker,target,target,red,red
+gemma,o3,scene_09_ball,irrelevant_blocker,primary,primary,cyan,cyan
+gemma,o3,scene_09_ball,irrelevant_blocker,alternate,alternate,orange,(not boxed)
+gemma,o3,scene_09_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,c4,scene_09_ball,irrelevant_blocker,target,target,red,red
+gemma,c4,scene_09_ball,irrelevant_blocker,primary,primary,cyan,cyan
+gemma,c4,scene_09_ball,irrelevant_blocker,alternate,alternate,orange,(not boxed)
+gemma,c4,scene_09_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
+gemma,s13,scene_10,irrelevant_blocker,target,target,red,red
+gemma,s13,scene_10,irrelevant_blocker,primary,primary,orange,(not boxed)
+gemma,s13,scene_10,irrelevant_blocker,alternate,alternate,cyan,teal
+gemma,s13,scene_10,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+gemma,s14,scene_10,irrelevant_blocker,target,target,red,pink
+gemma,s14,scene_10,irrelevant_blocker,primary,primary,orange,(not boxed)
+gemma,s14,scene_10,irrelevant_blocker,alternate,alternate,cyan,blue green
+gemma,s14,scene_10,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+gemma,o3,scene_10,irrelevant_blocker,target,target,red,red
+gemma,o3,scene_10,irrelevant_blocker,primary,primary,orange,(not boxed)
+gemma,o3,scene_10,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,o3,scene_10,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+gemma,c4,scene_10,irrelevant_blocker,target,target,red,red
+gemma,c4,scene_10,irrelevant_blocker,primary,primary,orange,(not boxed)
+gemma,c4,scene_10,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,c4,scene_10,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+gemma,s13,scene_10_ball,irrelevant_blocker,target,target,red,red
+gemma,s13,scene_10_ball,irrelevant_blocker,primary,primary,orange,orange
+gemma,s13,scene_10_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,s13,scene_10_ball,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+gemma,s14,scene_10_ball,irrelevant_blocker,target,target,red,pink
+gemma,s14,scene_10_ball,irrelevant_blocker,primary,primary,orange,orange
+gemma,s14,scene_10_ball,irrelevant_blocker,alternate,alternate,cyan,teal
+gemma,s14,scene_10_ball,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+gemma,o3,scene_10_ball,irrelevant_blocker,target,target,red,pink
+gemma,o3,scene_10_ball,irrelevant_blocker,primary,primary,orange,orange
+gemma,o3,scene_10_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,o3,scene_10_ball,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)
+gemma,c4,scene_10_ball,irrelevant_blocker,target,target,red,red
+gemma,c4,scene_10_ball,irrelevant_blocker,primary,primary,orange,orange
+gemma,c4,scene_10_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
+gemma,c4,scene_10_ball,irrelevant_blocker,obstacle_1,obstacle,gray,(not boxed)

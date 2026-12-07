@@ -1,6 +1,6 @@
 # VLM question-answering study: design and pre-registration (2026-12-04, fixed before any model was run)
 
-> **Translation note (2026-12-06).** This is an English translation of D's Chinese pre-registration. The Chinese original is the binding version; it is in the history of branch `part-d-vlm` (commit `6ff55f8`, `experiments/member_d/vlm_qa/DESIGN.md`). Each section states when it was fixed (the section's own date and time, and what had or had not been run by then); the translation keeps these statements as they are and changes no number, decision rule or date. Text in square brackets starting with "translation:" is added by the translator.
+> **Translation note (2026-12-06; §19–§23 added and translated on 2026-12-07).** This is an English translation of D's Chinese pre-registration. The Chinese original is the binding version. For §0–§18 it is in the history of branch `part-d-vlm` (commit `6ff55f8`, `experiments/member_d/vlm_qa/DESIGN.md`); for §19–§23 it is available from D. Each section states when it was fixed (the section's own date and time, and what had or had not been run by then); the translation keeps these statements as they are and changes no number, decision rule or date. Text in square brackets starting with "translation:" is added by the translator.
 
 ## 0. In one sentence
 Use a vision-language model (VLM) as a "VLA-style planner" that outputs only high-level actions: give it a first frame and a goal, and ask which object to push and in which direction.
@@ -871,3 +871,321 @@ Fixed: 2026-12-05 23:40 (US Eastern), before any run of this experiment. §11's 
 **Limits of interpretation**:
 - The two seeds still share the model, the prompt and the budget; only sampling variation is tested, not variation in wording or budget.
 - One sample per item per seed, n = 13. The classification of the reasoning texts is still non-blind and descriptive only.
+
+## 19. Robustness experiment: the detection pipeline with 5 sampling seeds (delivery checklist P1-3)
+Fixed: 2026-12-07 01:45 (US Eastern). After all results of §13–§18, before any run of this experiment on the test items. The user's instruction on 12-07 was "start the P1 hardening". Machine time about 2 hours (4B 260 items, 0.8B 260 items).
+
+**Motivation**:
+- The modular-baseline numbers in conclusion 3 (VLM detection + colour words + code geometry) all come from one greedy sample per item:
+  - 4B blocked execution 13/13 (§15);
+  - in the other three variants, original ball chosen 39/39, execution 39/39 (§17 M2);
+  - relations extracted automatically from the same boxes 104/104 (the c4 / c4v rows of §17 M1).
+- Reviewers will ask: greedy decoding is only one way of decoding. With the sampling recommended on the model card and a few seeds, do the results still hold (`D_DELIVERY_PLAN.md` P1-3)?
+- Greedy output is deterministic, and running it again gives no new information, so this time sampling is used.
+
+**Items**: `code/detect_seeds.py items` generates `items/detect_seeds_items.jsonl`, 52 items, i.e. A's 13 families × 4 variants.
+- factual, blocked and irrelevant_blocker use c4; visual_change uses c4v (all as in §17).
+- A code assertion: the prompts, images and palettes are identical, character for character, to the 104 greedy items of §15–§17.
+
+**Settings**:
+- Models: Qwen3.5-4B (main) and Qwen3.5-0.8B (secondary); bf16, MPS.
+- Thinking off, at most 400 new tokens, prefill ```` ```json\n[ ````, boxes read on 0–1000.
+- Decoding: the sampling the Qwen3.5 README recommends for instruct (non-thinking) mode on general tasks, i.e. temperature 0.7, top_p 0.8, top_k 20, min_p 0, presence_penalty 1.5, repetition_penalty 1.0.
+  - Implemented as `run_vlm.py --sampling qwen-instruct`, newly added on 12-07.
+  - The processing order is penalty → temperature → top-k → top-p, the same as in vLLM.
+  - On 200 sets of random logits it agrees with a reference implementation written from the definitions; the original thinking sampling path is unchanged item by item (unit test `code/test_sampler.py`).
+- Seeds: 1207, 1208, 1209, 1210, 1211. Each item's seed = sha256(f"{seed}:{item_id}").
+- Command (once per model × seed): `run_vlm.py --model-dir vlm_qa/models/<model> --name <name> --items vlm_qa/items/detect_seeds_items.jsonl --out vlm_qa/results/1207 --max-new-tokens 400 --prefill '```json\n[' --parse-prefill --sampling qwen-instruct --seed <seed> --tag s1_detect_seed<seed>`.
+- Outputs: `results/1207/<model>/raw_s1_detect_seed<seed>.jsonl`; the analysis writes to `results/1207/detect_seeds/`.
+- Smoke test (done before this section was fixed):
+  - on a depth2d image that is not in the test set (`cwm_d/depth2d/results/1203/human_baseline/images/q01.png`); two seeds for the 0.8B, one seed for the 4B.
+  - All outputs parse, and the two seeds' outputs differ; about 7 seconds per item for the 0.8B, about 15 seconds for the 4B.
+  - Outputs in `results/smoke_1207_seeds/`.
+- The analysis code `code/detect_seeds.py analyze` was written before the run and self-tested: feeding the greedy outputs in as each seed's outputs gives §17's numbers item by item.
+  - 4B: blocked execution 13/13, original ball chosen 39/39, execution 39/39, relations 104/104;
+  - 0.8B: 12/13, 39/39, 38/39, 89/104.
+
+**Greedy reference** (computed with `detect_seeds.py baseline` before this section was fixed; the same as §17):
+
+| Model | blocked alternate chosen | blocked execution T=20° / 30° / 45° | other three: original ball chosen | other three: execution | relation extraction | blocked rows | errors on clear rows | obstacle label (blocked / irrelevant) | all three balls named right | median box error |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 4B | 13/13 | 13 / 13 / 13 | 39/39 | 39/39 | 104/104 | 13/13 | 0/91 | 13/13 / 13/13 | 52/52 | 0.96 px |
+| 0.8B | 13/13 | 11 / 12 / 12 | 39/39 | 38/39 | 89/104 | 12/13 | 14/91 | 13/13 / 13/13 | 41/52 | 1.98 px |
+
+**Main metric**: the 4B's execution success on blocked (rule r17, scan planner, T = 30°), 5 seeds pooled, n = 65.
+- **Verdicts**:
+  - ≥ 59/65: "still robust under sampling: the greedy 13/13 is not a lucky single decoding".
+  - ≤ 45/65: "the greedy 13/13 overestimates the performance under sampling".
+  - Otherwise: "partial: execution drops somewhat under sampling".
+- Discriminating power, treating the 65 runs as independent with the same true success rate p:
+  - probability of "robust": 0.96 at p = 0.95, 0.74 at p = 0.92, 0.52 at p = 0.9, 0.13 at p = 0.85;
+  - probability of "overestimates": 0.03 at p = 0.8, 0.17 at p = 0.75, 0.49 at p = 0.7.
+- A family appears 5 times over the 5 seeds, and these are not independent samples. So per-family stability is reported as well: how many times each family succeeds over the 5 seeds.
+
+**Secondary metrics** (pre-registered, mainly descriptive):
+1. Per seed: blocked alternate chosen, execution (T = 20°, 30°, 45°); in the other three variants, original ball chosen (Preserve) and execution. §17's M2 decision rule is given seed by seed.
+2. Relation extraction: from the c4 / c4v boxes, by §17 M1's rule (labels not used). Each seed reports the total /104, blocked rows /13, errors on clear rows /91; §17's M1 decision rule is given seed by seed. Greedy is 104/104.
+3. Labels: obstacle label correct in blocked and irrelevant; all three balls called by the item's colour words.
+4. Boxes: the number of outputs with no boxes parsed; the median localisation error.
+5. Failure types:
+   - label: succeeds with the model's own boxes when the identities are swapped for oracle ones;
+   - box: fails even with oracle identities;
+   - no_boxes: no boxes parsed.
+   - Also reported: whether a failure chose the wrong ball, or chose the right ball but did not push accurately.
+6. Each seed vs greedy: blocked execution paired by family, exact McNemar.
+7. The share of outputs identical, character for character, to the greedy output, i.e. how much sampling actually changed.
+8. The same metrics for the 0.8B; the main verdict's thresholds are also applied to the 0.8B, as a secondary result (greedy is 12/13).
+
+**Branches**:
+- **Robust**: the paper and D_CONCLUSIONS say "greedy 13/13; with the sampling recommended on the model card and 5 seeds, x/65". The limitation "one greedy sample per item" is changed to "sampling variation tested".
+- **Partial or overestimates**: the headline number becomes the pooled share under sampling, with the reasons given by failure type.
+  - If the failures are mainly of the label or box type, one more pre-registered diagnostic is run: the same 13 blocked items × 5 seeds with presence_penalty set to 0, everything else unchanged (about 25 minutes). This separates the effect of the sampling temperature from that of the presence penalty. presence_penalty lowers tokens that have already appeared, including the digits in coordinates and repeated colour words.
+  - The diagnostic runs only in this branch.
+- The 0.8B's result affects only the sentence on "how large a VLM the modular baseline needs".
+
+**Limits of interpretation**:
+- Only sampling variation is tested. The prompt wording, the images and the model family are unchanged; cross-family is P1-4.
+- presence_penalty 1.5 is the model card's recommendation for instruct mode, so it is used as is. Its separate effect on detection outputs is not tested in this experiment (unless the diagnostic branch above is reached).
+- Planner and scoring limits as in §13: the straight-line disc model. Real physics is P1-2.
+- Only 13 families; the 5 runs of a family are not independent.
+
+**Running**:
+- Laptop on mains power, lid open. The 4B runs first (5 seeds in turn), then the 0.8B.
+- No other MPS job during the run. P1-2's Blender rigid-body simulation uses only the CPU and will be developed in parallel, which may slow this experiment slightly.
+
+## 20. Validation experiment: aiming windows under real rigid-body physics (delivery checklist P1-2)
+Fixed: 2026-12-07 01:54 (US Eastern; corrected at 02:13 on 12-07: originally written as 01:55, but by the file time it was actually 01:54; the main run started at 01:54:50). After FINDINGS §2.6's geometric analysis, before the main run of this experiment. Before this section was fixed, a prototype was run on one candidate of the test set (scene_01 blocked's alternate); see "Known before this section was fixed" below. The user's instruction on 12-07 was "start the P1 hardening". Machine time about 10 minutes: 4 settings in parallel, about 88,000 pushes in total.
+
+**Motivation**:
+- Conclusion 3 (D_CONCLUSIONS §4, FINDINGS §2.6, the paper's Fig. C) makes four claims:
+  - the alternate in blocked items has a success window only 1.6–5.8° wide (median 4.9°);
+  - this is about half the factual original ball's window (9.2–15.3°);
+  - with 8-direction actions, nothing succeeds in blocked;
+  - the blocked original ball has no straight push that hits the red ball first.
+- These all come from the straight-line disc model (`make_fp_handoff.straight_push`, margin 0): the pushed ball moves in a straight line, and the red ball leaves along the line joining the two centres; friction, rolling, restitution and 3D contact are ignored.
+- Reviewers will ask: are the windows still this narrow under real physics (`D_DELIVERY_PLAN.md` P1-2)?
+- A's 52 .blend files already have rigid-body parameters set (A's `build_blender_scene.py`):
+  - balls and pucks: mass 1, friction 0.55, restitution 0.65;
+  - table: friction 0.8;
+  - obstacles: fixed cylinders, friction 0.5;
+  - Bullet at 240 steps per second (24 fps × 10 substeps).
+- A's script itself notes that these files are "a bridge for rendering, not validated physics". This experiment uses these parameters without tuning them.
+
+**Known before this section was fixed** (prototype: scene_01 blocked's alternate, geometric window 13.5–18.8°):
+- The same push run twice gives bit-identical results (Bullet is deterministic).
+- With all friction set to 0, Bullet's red-ball direction differs from the geometric model's by only 0.3–0.4°: aiming at the window centre 16.15° gives 4.40° vs 4.66°; aiming at 12.5° gives 40.17° vs 39.81°.
+- With A's friction at speed 8, pushing 1° outside the window (12.5°), the red ball's direction is 28.4°, against 39.8° in the geometric model.
+  - Friction between the balls drags the red ball about 11° toward the direction in which the pushed ball travels, i.e. "collision-induced throw" (throw).
+  - At speed 12 it is 33.5°; at speed 4, 29.9°.
+- So the windows are expected to widen and shift under A's settings. By how much is what this experiment measures.
+- About 0.02 seconds per push.
+
+**Method**: `code/bullet_push.py`, run in the bpy environment (`cwm_d/.venv_bpy`, bpy 5.0.1).
+- Open A's .blend with embedded scripts disabled.
+- Keep A's Bullet step (1/240 s), but read the state at every step: fps changed to 240, substeps to 1.
+- Put the dynamic objects on the table surface. A's script leaves them floating 3 px above it; only the height is changed here.
+- The pushed object is first an animated (kinematic) object, moving 2 steps in direction θ at speed v, then released; Bullet keeps its velocity. θ follows the geometric model's convention: 0 = right, 90 = up.
+- Recorded:
+  - the object hit first: the horizontal distance between centres ≤ the sum of the two radii + 1 px, or (for a dynamic object) a horizontal movement of more than 0.5 px;
+  - the direction of the red ball's displacement when it is 20 px from its start (dir_020, main metric), and at 50 px (dir_050, secondary);
+  - the pushed object's direction deviation and speed before contact.
+- Success (tolerance T): the object hit first is the red ball, and dir_020 is within T of the target direction. The definition is the same as in the geometric model, except that the direction comes from the physics simulation.
+
+**Four settings**:
+
+| Setting | Friction | Speed (units/s; 1 unit = 100 px) | Purpose |
+|---|---|---|---|
+| A8 | A's parameters | 8 | Main verdict |
+| F0 | All set to 0 | 8 | Pipeline check: should reproduce the geometric model |
+| A4 | A's parameters | 4 | Speed sensitivity. A puck may not reach the red ball; counted as a failure as it is |
+| A12 | A's parameters | 12 | Speed sensitivity |
+
+- Why speed 8 for the main setting: a puck sliding on the table decelerates at about 4.3 units/s² (friction 0.55 × 0.8), so at speed 8 it slides about 7.4 units, farther than any candidate's distance to the red ball in the frame. A ball slides first and then rolls, at about 5.7 units/s once rolling.
+
+**Pushes**: generated by `code/bullet_windows.py jobs`, about 22,000 per setting.
+- **Scan**: the blocked alternate and original ball, and the factual original ball and alternate; 13 families × 4 = 52 candidates.
+  - For each candidate, take the geometric model's range of angles that "hit the red ball first", widen it by 3° on each side, in steps of 0.05°.
+  - For candidates without such a range (the blocked original ball), use the range with the obstacle removed.
+  - Checked: the geometric windows recomputed on these scan ranges are identical, one by one, to the 52 × 3 numbers from `action_precision.py`; no geometric window touches the edge of its scan range.
+- **8 directions**: 8 pushes for each of the 52 candidates above.
+- **The planners' pushes** (only in A8 and F0):
+  - oracle scan planner, 52 pushes;
+  - the 4B's and the 0.8B's modular baseline (greedy, §15–§17), 52 pushes each;
+  - §12's numeric angles: thinking 26, direct answer 26, greedy without thinking 10.
+- **Self-test of the analysis code**: feeding the geometric model's results to `analyze` disguised as Bullet output, every item agrees with the geometric model, and the verdicts are correct.
+
+**Main metric**: under A8, the width of the blocked alternate's largest contiguous success interval (T = 30°), median over the 13 families. The geometric model gives 4.9° (1.6–5.8°).
+- **Verdicts** (claim A: blocked items need aiming precision of a few degrees):
+  - median ≤ 8°: "holds: under rigid-body physics, aiming precision of a few degrees is still needed".
+  - median > 12°: "does not hold: under rigid-body physics the windows are clearly wider".
+  - Otherwise: "partial: the windows widen, but are still around ten degrees".
+
+**Other pre-registered verdicts** (given for every setting; A8 decides):
+- Claim B (the alternate's window is narrower than the original ball's): families in factual where the alternate's window is smaller than the original's ≥ 11/13, "holds"; ≤ 7/13, "does not hold"; otherwise "partial". The geometric model gives 13/13.
+- Claim C (the 8-direction grid cannot succeed in blocked): families where any direction succeeds for the blocked alternate 0/13, "holds"; ≥ 3/13, "does not hold"; otherwise "partial". The geometric model gives 0/13.
+- Claim D (design check: the blocked original ball has no push that hits the red ball first): 0/13, "holds"; otherwise "does not hold".
+- Pipeline check (F0): the blocked alternate and the factual original ball and alternate, 39 windows in total.
+  - Median difference in window width between Bullet and the geometric model ≤ 0.5°, and aiming at the geometric window's centre succeeds under Bullet ≥ 38/39: "passed".
+  - If it does not pass, A8's results are discounted as "the simulation pipeline differs systematically from the geometric model".
+
+**Secondary metrics** (mainly descriptive):
+1. For each setting and candidate: window width (T = 20°, 30°, 45°), total successful width, IoU with the geometric window, centre shift; whether aiming at the geometric window's centre succeeds under Bullet.
+2. Collision-induced throw: the distribution of the difference in red-ball direction for the same push, when both hit the red ball first.
+3. Window widths with dir_050 instead of dir_020.
+4. Execution of the planners' pushes under Bullet (T = 30°), paired by push with the geometric scoring, exact McNemar. In particular: the 4B modular baseline's blocked 13/13 and other three variants 39/39; §12 thinking's blocked 2/13.
+5. Claims A–D under A4 and A12.
+
+**Branches**:
+- **Claim A holds and the pipeline check passes**: conclusion 3's claims stand. The caption of the paper's Fig. C and X.4 get one sentence: "re-checked under A's Bullet settings: median window x°".
+- **Partial or does not hold**: conclusion 3's numbers switch to the Bullet windows, stating that the straight-line disc model underestimates the windows because of collision-induced throw; the "±1–3°" claim is rewritten from the Bullet results.
+- **The planners' execution changes under Bullet**: the pre-registered verdicts of §12–§17 were fixed with the geometric model and are not changed; the paper reports both scorings, with Bullet's as a robustness check.
+
+**Limits of interpretation**:
+- A's physical parameters (friction, restitution, mass) were set by A for rendering, not measured; nor need the "physics" followed by GF's generated videos be these parameters. So this experiment answers whether the geometric conclusions still hold under one concrete, reasonable rigid-body setting. It does not answer how wide the windows are in the real world.
+- The pushes are pure translations, with no spin, at only three speeds. With a step of 1/240 s, the contact time is resolved to about 3 px at speed 8.
+- The table has no rim. Objects may roll off the table, but this affects neither "what is hit first" nor the red ball's direction over its first 20 px.
+- In the prototype stage, 4 angles of scene_01 blocked's alternate were looked at (see above).
+
+**Running**:
+- One process per setting, 4 in parallel, CPU only. §19's MPS job runs at the same time; Bullet is light, so the impact is expected to be small.
+- Output: `results/1207/bullet/out_<setting>.jsonl`.
+- Analysis: `code/bullet_windows.py analyze`, written to `results/1207/bullet/RESULTS_BULLET.md`.
+
+## 21. Cross-family validation: the detection prompts compared on Gemma-4-E2B (delivery checklist P1-4)
+Fixed: 2026-12-07 02:12 (US Eastern). After all results of §16; before any detection output from Gemma (neither the smoke test nor the main run had been run). Before this section was fixed, only two things were done that do not look at model outputs: checking the image resizing with Gemma's processor on the CPU, and the two items under "Self-tests" below. The user's instruction on 12-07 was "start the P1 hardening".
+
+**Motivation**:
+- Conclusion 2 (the prompt determines the labels) has so far been tested only on the Qwen family:
+  - 4B: when the prompt lists the objects (s13), the blocked obstacle label is right 4/13; without the list, given only three colour words (o3), 13/13 (9 vs 0, p = 0.004).
+  - 0.8B (§16): the main metric did not replicate, o3 and s13 both 0/13; the 0.8B labels the obstacle right (13/13) only with gray in the vocabulary as well (c4), and c4's blocked execution is 12/13.
+- Reviewers will ask: is this specific to Qwen (`D_DELIVERY_PLAN.md` P1-4)? The only other family available locally is Gemma-4-E2B-it (downloaded on 12-04 with the user's approval).
+
+**Items and settings**:
+- Exactly the same 104 items as in §16: 26 test first frames (13 families × blocked / irrelevant_blocker) × 4 prompts (s13, s14, o3, c4).
+  - The prompts, images and order are identical, character for character, to `items/detect_xmodel_items.jsonl`; `detect_gemma.py items` asserts this.
+  - The delivery checklist originally said "run c4 and s13"; all four are run here, so that the results can be compared row by row with §16's two models. The extra 52 items take about 15 minutes.
+- Decoding as in §13–§16: greedy, prefill "```json\n[", at most 400 new tokens, thinking off.
+  - Gemma's `generation_config` defaults to `do_sample: true`, but `run_vlm.py` explicitly passes `do_sample=False` when decoding greedily.
+- Images: Gemma's processor resizes 832×480 to 1056×576 (66×36 patches of 16 px, 264 visual tokens).
+
+**Box coordinate convention** (Gemma's model card says only that it can do object detection, without giving a format):
+- 8 candidates: coordinate system {0–1000, original-image pixels 832×480, model-input pixels 1056×576, 0–1} × order {[x1, y1, x2, y2], [y1, x1, y2, x2]}.
+- Smoke test: 2 factual first frames that are not in the test set (scene_01, scene_06, as in §16) × {s13, o3, c4}, 6 items in total.
+- Rule (`detect_gemma.pick_convention`):
+  - for each convention, compute the distance from each smoke-test box's centre to the nearest true object's centre, and take the median over all smoke-test boxes;
+  - the convention with the smallest median is chosen, provided there are ≥ 8 boxes, the median is ≤ 15 px, and the second-best convention's median is ≥ 2 times it.
+- Once a convention is chosen, every box is converted to Qwen's 0–1000 [x1, y1, x2, y2] and then goes through §15's pipeline (parsing, rules r15 / r14, planner, scoring), without changing a line of code.
+- If no convention satisfies the rule: no main run. P1-4 is recorded as "Gemma-4-E2B's boxes cannot be read in this setting, so the cross-family check cannot be done", and this goes into the paper's limitations.
+- In the main run, the distribution of the best convention per item is also reported, to check that the convention is consistent.
+
+**Self-tests** (done before this section was fixed):
+- Rule: rewriting the 0.8B's smoke-test boxes in each of the 8 conventions, the rule picks the original convention back every time, with the runner-up's median always ≥ 90 px.
+- Pipeline: `analyze --selftest` runs the 0.8B's §16 outputs as if they were Gemma's (convention 0–1000 xyxy); the per-item rows, audit, naming and summary are all identical to §16's 0.8B.
+
+**Main metric** (as in §16): Gemma, blocked obstacle label correct (r15 audit), o3 vs s13, paired by family, exact McNemar.
+- More families right with o3 and p < 0.05: "replicated on Gemma"; more families right with s13 and p < 0.05: "opposite direction"; otherwise "not replicated".
+- Pre-registered notes (as in §16):
+  - fewer than 9 families with a box on the obstacle under one of the two prompts: the verdict carries limited information;
+  - not significant and both ≥ 10/13: the effect may be specific to Qwen3.5-4B;
+  - not significant and both ≤ 3/13: Gemma cannot label the obstacle right under either prompt.
+- Power: p < 0.05 is possible only with at least 6 discordant pairs out of 13, all in the same direction (p = 0.031 at 6 vs 0).
+
+**Secondary metrics**:
+1. §15's four-way verdicts: o3 vs s13, o3 vs s14.
+2. Practical: c4's blocked execution (r15, scan planner, T = 30°). ≥ 10/13 "can execute", ≤ 4/13 "cannot execute", otherwise "partial". The 4B gets 13/13, the 0.8B 12/13.
+3. A table comparing the three models; Gemma's boxes and labels, what each object is called, and execution at each tolerance.
+
+**Branches**:
+- c4 can execute: the conclusion "given a colour vocabulary, with the geometry done by code" generalises to a second family. The paper's X.4 says "three models, two families".
+- c4 partial or cannot execute: state by failure type (missed boxes, labels, localisation) that this recipe depends on the model's detection ability.
+- Main metric replicated: conclusion 2's mechanism generalises to another family. Not replicated: "listing objects induces mislabels" in conclusion 2 is restricted to a result on Qwen3.5-4B (9 vs 0 unchanged).
+
+**Limits of interpretation**:
+- E2B is one of the smallest Gemma 4 models, and one model cannot stand for a family.
+- The prompts were written for Qwen's bbox_2d format, which is not Gemma's native format. If Gemma does badly, it may be a format problem rather than a perception problem; the smoke-test convention rule can handle only the coordinate system and the order.
+- The factual first frames used in the smoke test have no obstacle, so only the balls' boxes can be checked.
+
+**Running**:
+- Starts only after §19's queue writes "queue done" (§19 pre-registered that no other MPS job runs during it).
+- `code/run_detect_gemma.sh`: first the smoke test, then smoke-check; the 104 main items run only after the rule has chosen a convention.
+- Outputs:
+  - smoke test: `results/smoke_1207_gemma/gemma-4-e2b/` (`SMOKE_CHECK.md`, `convention.txt`);
+  - main run: `results/1207/gemma-4-e2b/raw_s1_detect_gemma.jsonl`;
+  - analysis: `code/detect_gemma.py analyze`, written to `results/1207/detect_gemma/RESULTS_DETECT_GEMMA.md`.
+
+## 22. Robustness experiment: the detection prompts in two other wordings (delivery checklist P2-4)
+Fixed: 2026-12-07 02:46 (US Eastern). After all results of §13–§17; before any run of this experiment. In the early hours of 12-07 the user said "arrange the experiments yourself"; following the delivery checklist, I chose P2-4 and P2-2 (§23), which need neither teammates nor downloads, and queued them after §19–§21.
+
+**Motivation**:
+- In §13–§16 each prompt arm has only one wording. Two of the paper's claims rest on these wordings:
+  - Mechanism (holds only on the 4B): when the prompt lists the objects, the blocked obstacle is labelled right only 4/13 (s13); without the list, given only three colour words, 13/13 (o3; 9 vs 0, p = 0.004).
+  - Recipe: without listing objects, with a closed vocabulary covering the colours of all objects (c4), blocked execution is 13/13 on the 4B and 12/13 on the 0.8B.
+- Reviewers will ask: does it still hold with a different phrasing? The limitations say "one wording per arm".
+
+**Items and settings**:
+- Two new wordings, w1 and w2, each with three arms:
+  - list: lists the three balls ("a red ball, a cyan ball and an orange ball"), corresponding to s13;
+  - o3: no list, colours red / cyan / orange, other colours may use other words, corresponding to §15's o3;
+  - c4: no list, colours only red / cyan / orange / gray, corresponding to §15's c4.
+- The full texts are in TEMPLATES in `code/detect_wording.py`. w1 starts with "The image shows a flat table seen from directly above." and uses "Find every object"; w2 starts with "Top-down photo of a tabletop." and uses "Locate all items". The JSON-format sentence is identical to the original, character for character.
+- The same 26 test first frames (13 families × blocked / irrelevant_blocker); the same decoding (greedy, prefill, at most 400 tokens); the same pipeline (§15's collect: parsing, rules r15 / r14, planner, scoring).
+- The 4B runs 6 arms, 156 items; the 0.8B runs only c4 in the two new wordings, 52 items.
+- Self-test (done before this section was fixed): feeding the original wording's outputs in as the new wordings' outputs, every number is identical to the original wording's.
+
+**Main metric**: 4B, blocked obstacle label correct (r15 audit). Within each new wording, o3 vs list, paired by family, exact McNemar.
+- Per wording: more families right with o3 and p < 0.05, "replicated"; more families right with list and p < 0.05, "opposite direction"; otherwise "not replicated", with notes by §16's rule.
+- Together: replicated under both new wordings, "robust to wording"; under only one, "partial"; under neither, "not robust: §15's mechanism conclusion depends on the original wording".
+
+**Secondary metrics**:
+1. Practical: c4's blocked execution (r15, scan planner, T = 30°), for the 4B and the 0.8B under each new wording. ≥ 10/13 "can execute", ≤ 4/13 "cannot execute", otherwise "partial".
+2. For each arm: obstacle boxed, all three balls called by the original words, all boxes with the same label, r14 execution, ceiling with oracle identities; the same metrics on irrelevant.
+3. The numbers for the three wordings together (39 items each).
+
+**Branches**:
+- Robust to wording: the paper says "holds under all three wordings", and "one wording per arm" is removed from the limitations.
+- Partial or not robust: the mechanism claim is restricted to the original wording, stating which arm failed (listing objects no longer induces mislabels, or mislabels occur even without the list).
+- c4 cannot execute under the new wordings: the recipe is stated to depend on the wording.
+
+**Limits of interpretation**: the two new wordings were written by me, not sampled at random from some distribution of wordings; they can only show whether the results are robust to these two phrasings.
+
+**Running**: starts only after §21's queue writes its last line, "queue done". `code/run_night_p2.sh` runs the 4B's 156 items first, then the 0.8B's 52 items, about 70 minutes. Analysis: `code/detect_wording.py analyze`, written to `results/1207/detect_wording/`.
+
+## 23. Validation experiment: §12's thinking budget raised from 4096 to 8192 (delivery checklist P2-2)
+Fixed: 2026-12-07 02:46 (US Eastern). After all results of §12; before any run of this experiment.
+
+**Motivation**:
+- §12: with the 4B thinking and outputting a numeric angle, blocked execution is 2/13, verdict "reasoning does not make up for execution"; alternate chosen 7/13 (§11 with 8 directions: 12/13).
+- But all 13 blocked items were forced to stop at 4096 tokens, before the reasoning had finished. Reviewers will ask: is the budget too small, or does the reasoning itself not compute accurately?
+
+**Design: continue the same reasoning** (`code/continue_think.py`):
+- For the 13 blocked items, take the reasoning in §12's output before the stop sentence was inserted (the first 4096 tokens), append it unchanged after the same prompt, and let the same model (Qwen3.5-4B, bf16, MPS) continue, writing at most another 4096 tokens, 8192 in total.
+- Sampling as in §12 (the README's recommendation for thinking mode; the presence penalty also counts the appended prefix as generated, consistent with §12). Seed sha256("1204:<item>:cont").
+- If not finished at 8192: insert the same stop sentence, then give 128 tokens to answer (§12's procedure).
+- So the first 4096 tokens of the two runs are identical, and they differ only in budget. Items in §12 that were not forced to stop would be kept as they are; all 13 blocked items were forced to stop, so all 13 are continued.
+- Smoke test (0.8B on the CPU, testing only the pipeline, outputs not used): after re-tokenisation the prefix is exactly 4096 tokens and decodes back to the original text character for character; the prompt length is 628, the same as in §12; the procedure of inserting the stop sentence at the budget and then answering works.
+- Self-test: feeding §12's own outputs in as the 8192 outputs, `code/angle_budget.py --selftest` gives §12's numbers (execution 2/13, alternate chosen 7/13, median angle error 5.8°).
+
+**Main metric**: blocked execution success (T = 30°). Decision rule as in §12:
+- ≥ 9/13: "with the budget doubled, reasoning can make up for execution";
+- ≤ 3/13: "with the budget doubled, reasoning still does not make up for execution";
+- otherwise "partial".
+- Paired by item with §12, exact McNemar.
+- Notes: if more than half the items are again forced to stop at 8192, annotate "8192 tokens are still not enough for the reasoning to finish"; if more than 3 items fail to parse, annotate "format problem".
+
+**Secondary metrics**:
+1. Alternate chosen, paired with §12's 7/13.
+2. The number of items that hit the red ball first; execution at T = 20° and 45°.
+3. Angle error (the difference from "the chosen ball pointed straight at the red ball's centre"), paired with §12, exact Wilcoxon.
+4. Reasoning length; how many items finish naturally within 8192.
+
+**Branches**:
+- Still does not make up: conclusion 3b gets the added sentence "the same with the budget doubled to 8192", and "what a larger budget would do was not tested" is removed from the limitations.
+- Partial or makes up: conclusion 3b is rewritten as "reasoning can partly or fully make up for execution, but needs a budget above 8192 tokens", with the time per item reported; still compared with the modular baseline (13/13, tens of seconds per item).
+- Alternate chosen recovers to ≥ 11/13: §12's "drop in choice" is attributed to the budget rather than the output format.
+
+**Limits of interpretation**:
+- One sample per item, only the 13 blocked items.
+- The 8192 result builds on §12's same reasoning and is not independent of §12; that is exactly what is compared.
+- Only one larger budget is tested.
+
+**Running**: after §22, in `code/run_night_p2.sh`. About 25 minutes per item, about 5.5 hours in total. Output `results/1207/qwen3.5-4b/raw_s1_angle_think8192.jsonl`; analysis `code/angle_budget.py`, written to `results/1207/angle_budget/`.

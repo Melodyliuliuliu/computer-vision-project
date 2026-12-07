@@ -1,0 +1,50 @@
+{
+ "model_dir": "vlm_qa/models/Qwen3.5-4B",
+ "name": "qwen3.5-4b",
+ "thinking": false,
+ "max_new_tokens": 400,
+ "device": "mps",
+ "prefill": "```json\n[",
+ "torch": "2.7.1",
+ "option_token_ids": {
+  "A": [
+   32,
+   357
+  ],
+  "B": [
+   33,
+   417
+  ],
+  "C": [
+   34,
+   351
+  ],
+  "Yes": [
+   7179,
+   9175,
+   9405,
+   9542,
+   13602
+  ],
+  "No": [
+   874,
+   2083,
+   2233,
+   2665,
+   8725
+  ]
+ },
+ "tag": "s1_detect_seed1209",
+ "items": [
+  "vlm_qa/items/detect_seeds_items.jsonl"
+ ],
+ "think_budget": 1024,
+ "answer_budget": 128,
+ "sampling": "qwen-instruct",
+ "seed": 1209,
+ "force_answer": false,
+ "force_text": "\n\nConsidering the limited time by the user, I have to give the solution based on the thinking directly now.\n</think>\n\n",
+ "transformers": "5.8.1",
+ "parse_prefill": true,
+ "started": "2026-12-07 02:34:21"
+}

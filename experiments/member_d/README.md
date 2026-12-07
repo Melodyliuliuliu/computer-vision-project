@@ -19,7 +19,7 @@ This README and the four `D_*.md` documents are kept identical on both branches,
 
 Each experiment's hypotheses and decision rules were written down before it ran (`cwm_d/depth2d/DESIGN.md`, `vlm_qa/DESIGN.md`). Exploratory and post hoc analyses are marked as such.
 
-**Language.** D's working copies are in Chinese. Everything on these branches (documents, result files, code comments and output strings) is an English translation made on 2026-12-06. Translated code differs from the original only in strings and comments, and every translated document was checked to contain the same numbers as the original. The pre-registrations were written in Chinese before the experiments ran; if a translated DESIGN.md and the Chinese original ever disagree, the Chinese original is binding (available from D).
+**Language.** D's working copies are in Chinese. Everything on these branches (documents, result files, code comments and output strings) is an English translation made on 2026-12-06 (the additions of 2026-12-07 were translated on 2026-12-07). Translated code differs from the original only in strings and comments, and every translated document was checked to contain the same numbers as the original. The pre-registrations were written in Chinese before the experiments ran; if a translated DESIGN.md and the Chinese original ever disagree, the Chinese original is binding (available from D).
 
 ## Start here
 | File | What it is |
@@ -43,9 +43,10 @@ cwm_d/                      branch part-d-cwm
   results/1206/             post hoc check of Goal Force edit effects; presentation GIFs
 vlm_qa/                     branch part-d-vlm
   README.md                 setup and how to run
-  DESIGN.md                 pre-registrations §1–§18
+  DESIGN.md                 pre-registrations §1–§23
   FINDINGS.md               results and interpretation
-  code/  items/  results/1204/  results/1205/
+  code/  items/  results/1204/  results/1205/  results/1207/
+  results/smoke_1207_gemma/ Gemma smoke test (the box convention used by DESIGN §21)
   handoff_1204_fp/          optional input CSVs for running Goal Force on the VLM-chosen actions
 ```
 
@@ -57,6 +58,7 @@ vlm_qa/                     branch part-d-vlm
   - C's per-object labels: `object_frames.csv` on part-c-probing @ ce6f4c0.
   - The cross-model code expects the labels at `cwm_d/data/causalcascade_inputs_main/object_frames_c.csv`.
 - **VLM weights**: `vlm_qa/code/download_models.py`; versions in `vlm_qa/models/MODELS.md`.
+- **Bullet job lists, raw outputs and run logs** (`vlm_qa/results/1207/bullet/jobs_*.jsonl`, `out_*.jsonl`, `run_*.log`; 4–8 MB each): `bullet_windows.py jobs` regenerates the job lists, and `run_bullet.sh` reruns the pushes in about 30 minutes on a CPU. The summary tables (`bullet_*.csv`, `RESULTS_BULLET.md`) are included.
 - **Item images**: A's first frames from A's scene package, and the depth2d renders.
 - **Human-baseline images and answer key**: ask D. The answer key must not reach the raters.
 

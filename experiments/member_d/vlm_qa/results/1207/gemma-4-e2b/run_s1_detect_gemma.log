@@ -1,0 +1,10 @@
+
+Loading weights:   0%|          | 0/1951 [00:00<?, ?it/s]
+Loading weights:  48%|████▊     | 938/1951 [00:00<00:00, 9370.36it/s]
+Loading weights: 100%|██████████| 1951/1951 [00:00<00:00, 10234.44it/s]
+loaded gemma-4-e2b in 33s
+[gemma-4-e2b] raw_s1_detect_gemma.jsonl: 25 new items, 20.54 s/item
+[gemma-4-e2b] raw_s1_detect_gemma.jsonl: 50 new items, 20.78 s/item
+[gemma-4-e2b] raw_s1_detect_gemma.jsonl: 75 new items, 21.06 s/item
+[gemma-4-e2b] raw_s1_detect_gemma.jsonl: 100 new items, 20.93 s/item
+[gemma-4-e2b] raw_s1_detect_gemma.jsonl: done, 104 new items in 2176s

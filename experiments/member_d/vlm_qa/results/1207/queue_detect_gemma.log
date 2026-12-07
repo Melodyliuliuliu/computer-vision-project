@@ -1,0 +1,7 @@
+[02:13:12] waiting for the §19 queue (queue_detect_seeds.log: queue done)
+[04:20:14] §19 queue done; start smoke
+[04:22:56] smoke exit code 0
+[04:22:56] smoke-check exit code 0
+[04:22:56] convention q1000_yxyx; start the 104 test items
+[04:59:54] main run exit code 0
+[04:59:54] queue done

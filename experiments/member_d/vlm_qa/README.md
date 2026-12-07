@@ -32,6 +32,18 @@ The pre-registration (hypotheses, decision rules, statistical methods) is in [DE
 | `code/run_think_rep.sh` | §18's run script (4B, thinking, `--seed 1205`, everything else as in §11); start and end times and the exit code are logged in `results/1205/queue_think_rep.log`; finished at 06:01 on 12-06 with exit code 0; results in FINDINGS §2.13 |
 | `code/detect_rel_selftest.py` | Negative control for the §17 extractor (a code self-test, not an experiment): on the same outputs, shift every box by about 50 px (everything should become no_target), or delete the obstacle's box (blocked rows should all become missed_block, clear rows unchanged) |
 | `code/fig_precision.py` | Figure for conclusion 3: the paired success windows of the 13 families (factual original ball vs blocked alternate) and the ceilings of discrete directions; output `results/1205/precision_windows.png` (data from `results/1204/action_precision/precision_rows.csv`) |
+| `code/test_sampler.py` | Self-test after §19's change to the sampler in `run_vlm.py`: on 200 random sets of logits, the default path matches the pre-change formula item by item; the instruct preset equals "presence penalty → divide by 0.7 → top-20 → top-p 0.8" |
+| `code/detect_seeds.py` | DESIGN §19 (delivery checklist P1-3): §17's 52 c4 detection items (13 families × 4 variants) re-run with 5 seeds under Qwen's instruct sampling, once each for the 4B and the 0.8B. Subcommand `items` writes `items/detect_seeds_items.jsonl` (asserting that the items are identical, character for character, to the greedy version); `analyze` writes `results/1207/detect_seeds/`; `--selftest` feeds the greedy outputs in as each seed's outputs, which should give §17's numbers (written to `detect_seeds_selftest/`) |
+| `code/run_detect_seeds.sh` | §19's run queue: first the 4B's 5 seeds, then the 0.8B's 5 seeds; start and end times and exit codes are logged in `results/1207/queue_detect_seeds.log` |
+| `code/bullet_push.py` | DESIGN §20 (delivery checklist P1-2): one straight push in A's `.blend` with Blender's rigid-body engine (Bullet) and A's physical parameters, recording what is hit first and in which direction the red ball moves. Runs in `cwm_d/.venv_bpy`; the scripts embedded in the `.blend` are not executed |
+| `code/bullet_windows.py` | §20's job generation and analysis. `jobs` writes 4 sets of jobs (A8 main setting, F0 frictionless check, A4 and A12 at other speeds); `analyze` computes the success windows under Bullet, compares them with the straight-line disc model, gives the pre-registered verdicts on claims A–D, and re-scores each planner's pushes under Bullet; output `results/1207/bullet/` |
+| `code/run_bullet.sh` | §20's run script: the 4 sets in parallel, CPU only; start and end times and exit codes are logged in `results/1207/bullet/queue_bullet.log` |
+| `code/detect_gemma.py` | DESIGN §21 (delivery checklist P1-4): §16's four detection prompts run unchanged on Gemma-4-E2B. Subcommands `smoke-items` / `smoke-check` (2 factual first frames; one of 8 coordinate conventions is chosen by a fixed rule, results written to `SMOKE_CHECK.md` and `convention.txt`); `items` writes `items/detect_gemma_items.jsonl` (104 items, asserted identical, character for character, to §16); `analyze` converts the boxes to Qwen's 0–1000 coordinates and then runs §15's pipeline, output `results/1207/detect_gemma/`; `analyze --selftest` checks itself with the 0.8B's §16 outputs |
+| `code/run_detect_gemma.sh` | §21's queue: waits for §19 to finish, then runs the smoke test and picks the convention; only if that passes does it run the 104 main items; logged in `results/1207/queue_detect_gemma.log` |
+| `code/detect_wording.py` | DESIGN §22 (delivery checklist P2-4): the detection prompts in two other wordings (w1, w2), 3 arms each (listing objects, o3, c4), with the JSON-format sentence as in the original. Subcommand `items` writes `items/detect_wording_items_4b.jsonl` (156 items) and `_08b.jsonl` (52 items, c4 only); `analyze` runs §15's pipeline, output `results/1207/detect_wording/`; `analyze --selftest` feeds the original wording's outputs in as the new wordings', which must reproduce the original numbers item by item |
+| `code/continue_think.py` | DESIGN §23 (P2-2): for §12's 13 blocked items, §12's own first 4096 tokens of reasoning are appended unchanged after the prompt, and the model continues with the same sampling up to 8192 tokens; if it has not finished at the budget, the stop sentence is inserted as in §12 and the model answers. Records the length of the re-tokenised prefix and whether it decodes back to the original text exactly. Can resume after an interruption |
+| `code/angle_budget.py` | §23's analysis: 8192 paired by item with §12 (4096), decision rules as in §12, output `results/1207/angle_budget/`; `--selftest` feeds §12's own outputs in as the 8192 run, which must give §12's numbers with 0 mismatches |
+| `code/run_night_p2.sh` | Queue for §22 and §23 (overnight on 12-07): waits for §21 to finish, then runs the 4B's and the 0.8B's wording items and §23's continuation in turn; logged in `results/1207/queue_night_p2.log` |
 | `code/detect_plan.py` | DESIGN §13: the 4B only detects (no thinking), and code computes the geometry. Subcommand `items` writes `items/detect_items.jsonl`; `oracle` computes the ceiling of two planners with oracle geometry; `analyze` parses the detection boxes, plans, and scores with oracle geometry; output `results/1204/detect/` |
 | `code/detect_neutral.py` | DESIGN §14: §13's detection prompt with the object list removed (neutral prompt), everything else unchanged. Subcommand `items` writes `items/detect_neutral_items.jsonl`; `baseline` re-scores §13's outputs with §14's label rules (synonym table, grey shades count as the obstacle, the table top and shadows ignored); `analyze` writes `results/1205/detect_neutral/` (main metrics, mechanism checks, label audit, per item) |
 | `code/detect_neutral_posthoc.py` | Post hoc diagnosis of §14 (written after reading the results): what each true object is called (§13 vs §14), whether the 4B's colour words are faithful to the rendered colours, and the sensitivity to the synonym table's tiers; outputs `results/1205/detect_neutral/POSTHOC_NEUTRAL.md`, `posthoc_neutral_balls.csv` |
@@ -156,6 +168,48 @@ The pre-registration (hypotheses, decision rules, statistical methods) is in [DE
    ```bash
    python -I vlm_qa/code/analyze_vlm.py --results vlm_qa/results/1204 --items vlm_qa/items --cwm cwm_d/depth2d/results/1203/cwm cwm_d/depth2d/results/1203/r2/cwm
    ```
+17. Detection pipeline with 5 sampling seeds (DESIGN §19; 52 items × 5 seeds each for the 4B and the 0.8B; measured on 12-07, about 25 minutes per seed for the 4B):
+   ```bash
+   python -I vlm_qa/code/test_sampler.py
+   python -I vlm_qa/code/detect_seeds.py items
+   python -I vlm_qa/code/detect_seeds.py analyze --selftest
+   nohup caffeinate -is bash vlm_qa/code/run_detect_seeds.sh &
+   python -I vlm_qa/code/detect_seeds.py analyze
+   ```
+18. Aiming windows under real rigid-body physics (DESIGN §20; CPU only, about 30 minutes with the 4 sets in parallel; needs bpy in `cwm_d/.venv_bpy`):
+   ```bash
+   python -I vlm_qa/code/bullet_windows.py jobs
+   nohup caffeinate -is bash vlm_qa/code/run_bullet.sh &
+   python -I vlm_qa/code/bullet_windows.py analyze
+   ```
+19. A third model, Gemma-4-E2B (DESIGN §21; smoke test 6 items, main run 104 items):
+   ```bash
+   python -I vlm_qa/code/detect_gemma.py smoke-items
+   python -I vlm_qa/code/detect_gemma.py items
+   python -I vlm_qa/code/detect_gemma.py analyze --selftest
+   nohup caffeinate -is bash vlm_qa/code/run_detect_gemma.sh &
+   python -I vlm_qa/code/detect_gemma.py analyze
+   ```
+20. The detection prompts in two other wordings (DESIGN §22; 4B 156 items, 0.8B 52 items):
+   ```bash
+   python -I vlm_qa/code/detect_wording.py items
+   python -I vlm_qa/code/detect_wording.py analyze --selftest
+   ```
+   The model runs are in `run_night_p2.sh`, together with step 21; after they finish:
+   ```bash
+   python -I vlm_qa/code/detect_wording.py analyze
+   ```
+21. §12's thinking budget continued from 4096 to 8192 (DESIGN §23; 13 blocked items):
+   ```bash
+   python -I vlm_qa/code/angle_budget.py --selftest
+   nohup caffeinate -is bash vlm_qa/code/run_night_p2.sh &
+   python -I vlm_qa/code/angle_budget.py
+   ```
+22. One command recomputes all of part D's tables and figures (VQA and CWM) and compares them with the files in the project (delivery checklist P1-5; about 4 minutes; no model inference, nothing written to the project's results):
+   ```bash
+   python -I tools/reproduce_d.py --with-1207
+   ```
+   The report goes to `repro_d/<MMDD>/REPORT.md` by default; `--out` picks another directory, so that an earlier report from the same day is not overwritten. Without `--with-1207`, §19–§23 are not included. The two runs of 12-07: `repro_d/1207/` (without §19–§23) and `repro_d/1207_with1207/` (with them). This script and the reports under `repro_d/` are local only and are not part of the export to the team repository.
 
 ## Safety conventions
 Downloaded weights are treated as data only. They are loaded with `local_files_only=True` and `trust_remote_code=False`; no `.py` file in the model repositories is downloaded or executed; Python is always run with `-I`.

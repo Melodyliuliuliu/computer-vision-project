@@ -1,0 +1,17 @@
+{
+ "model_dir": "vlm_qa/models/Qwen3.5-4B",
+ "name": "qwen3.5-4b",
+ "prev": "vlm_qa/results/1204/qwen3.5-4b/raw_s1_angle_think4096.jsonl",
+ "items": "vlm_qa/items/angle_items.jsonl",
+ "limit": 13,
+ "budget": 8192,
+ "answer_budget": 128,
+ "seed": 1204,
+ "device": "mps",
+ "dtype": "bfloat16",
+ "sampling": "qwen-think (README thinking mode), presence penalty counts the carried-over prefix",
+ "force_text": "\n\nConsidering the limited time by the user, I have to give the solution based on the thinking directly now.\n</think>\n\n",
+ "torch": "2.7.1",
+ "transformers": "5.8.1",
+ "started": "2026-12-07 06:21:52"
+}

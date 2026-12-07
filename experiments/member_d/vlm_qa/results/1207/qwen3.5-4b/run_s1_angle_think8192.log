@@ -1,0 +1,43 @@
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 723/723 [00:00<00:00, 8434.43it/s]
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-4b] s1_angle_scene_01_blocked: carried=False n_gen=8240 forced=insert_stop parsed={'object': 'cyan', 'direction': '', 'angle_raw': '348', 'angle_deg': 348.0} 1850.6 s
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-4b] s1_angle_scene_02_blocked: carried=False n_gen=8239 forced=insert_stop parsed={'object': 'orange', 'direction': '', 'angle_raw': '13', 'angle_deg': 13.0} 1256.36 s
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-4b] s1_angle_scene_03_blocked: carried=False n_gen=8240 forced=insert_stop parsed={'object': 'cyan', 'direction': '', 'angle_raw': '284', 'angle_deg': 284.0} 1241.39 s
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-4b] s1_angle_scene_04_blocked: carried=False n_gen=8240 forced=insert_stop parsed={'object': 'cyan', 'direction': '', 'angle_raw': '350', 'angle_deg': 350.0} 1188.48 s
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-4b] s1_angle_scene_05_blocked: carried=False n_gen=8240 forced=insert_stop parsed={'object': 'orange', 'direction': '', 'angle_raw': '345', 'angle_deg': 345.0} 1530.19 s
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-4b] s1_angle_scene_06_blocked: carried=False n_gen=8240 forced=insert_stop parsed={'object': 'cyan', 'direction': '', 'angle_raw': '175', 'angle_deg': 175.0} 1240.45 s
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-4b] s1_angle_scene_07_blocked: carried=False n_gen=8240 forced=insert_stop parsed={'object': 'cyan', 'direction': '', 'angle_raw': '215', 'angle_deg': 215.0} 1218.05 s
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-4b] s1_angle_scene_08_blocked: carried=False n_gen=7229 forced=None parsed={'object': 'cyan', 'direction': '', 'angle_raw': '314', 'angle_deg': 314.0} 866.4 s
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-4b] s1_angle_scene_08_ball_blocked: carried=False n_gen=8240 forced=insert_stop parsed={'object': 'cyan', 'direction': '', 'angle_raw': '329', 'angle_deg': 329.0} 1243.11 s
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-4b] s1_angle_scene_09_blocked: carried=False n_gen=8240 forced=insert_stop parsed={'object': 'orange', 'direction': '', 'angle_raw': '170', 'angle_deg': 170.0} 1216.57 s
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-4b] s1_angle_scene_09_ball_blocked: carried=False n_gen=8240 forced=insert_stop parsed={'object': 'cyan', 'direction': '', 'angle_raw': '183', 'angle_deg': 183.0} 1458.0 s
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-4b] s1_angle_scene_10_blocked: carried=False n_gen=8240 forced=insert_stop parsed={'object': 'cyan', 'direction': '', 'angle_raw': '135', 'angle_deg': 135.0} 1141.19 s
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[transformers] Setting `pad_token_id` to `eos_token_id`:248044 for open-end generation.
+[qwen3.5-4b] s1_angle_scene_10_ball_blocked: carried=False n_gen=8240 forced=insert_stop parsed={'object': 'cyan', 'direction': '', 'angle_raw': '336', 'angle_deg': 336.0} 1096.44 s
+[qwen3.5-4b] raw_s1_angle_think8192.jsonl: done, 13 new items in 16547s

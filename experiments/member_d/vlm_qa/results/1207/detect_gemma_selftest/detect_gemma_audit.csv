@@ -1,0 +1,625 @@
+model,source,rule,base_id,variant,n_boxes,n_ignored,n_multi_colour,n_dropped,n_off_vocab,obstacle_found,obstacle_labelled,balls_labelled,all_labels_same,oracle_id_success_T30,labels
+4b,s13,r15,scene_01,blocked,4,0,0,0,0,True,True,True,False,True,orange ball->alternate(0.7px) ; cyan ball->primary(1.1px) ; red ball->target(1.3px) ; gray ball->obstacle_1(0.9px)
+4b,s13,r14,scene_01,blocked,4,0,0,0,0,True,True,True,False,True,orange ball->alternate(0.7px) ; cyan ball->primary(1.1px) ; red ball->target(1.3px) ; gray ball->obstacle_1(0.9px)
+4b,s13,r15,scene_02,blocked,4,0,0,0,1,True,True,True,False,True,red ball->target(1.4px) ; cyan ball->alternate(1.4px) ; orange ball->primary(1.3px) ; other objects->obstacle_1(1.8px)
+4b,s13,r14,scene_02,blocked,4,0,0,0,1,True,True,True,False,True,red ball->target(1.4px) ; cyan ball->alternate(1.4px) ; orange ball->primary(1.3px) ; other objects->obstacle_1(1.8px)
+4b,s13,r15,scene_03,blocked,4,0,0,0,1,True,True,True,False,True,red ball->target(0.2px) ; cyan ball->primary(0.2px) ; orange ball->alternate(0.2px) ; other objects->obstacle_1(1.2px)
+4b,s13,r14,scene_03,blocked,4,0,0,0,1,True,True,True,False,True,red ball->target(0.2px) ; cyan ball->primary(0.2px) ; orange ball->alternate(0.2px) ; other objects->obstacle_1(1.2px)
+4b,s13,r15,scene_04,blocked,4,0,0,0,1,True,True,True,False,True,cyan ball->alternate(1.6px) ; orange ball->primary(1.2px) ; red ball->target(1.5px) ; other objects->obstacle_1(0.8px)
+4b,s13,r14,scene_04,blocked,4,0,0,0,1,True,True,True,False,True,cyan ball->alternate(1.6px) ; orange ball->primary(1.2px) ; red ball->target(1.5px) ; other objects->obstacle_1(0.8px)
+4b,s13,r15,scene_05,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(0.2px) ; cyan ball->primary(1.8px) ; orange ball->alternate(1.1px)
+4b,s13,r14,scene_05,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(0.2px) ; cyan ball->primary(1.8px) ; orange ball->alternate(1.1px)
+4b,s13,r15,scene_06,blocked,4,0,0,1,0,True,False,True,False,True,red ball->target(1.1px) ; red ball->obstacle_1(0.5px)✗ ; orange ball->primary(0.6px) ; cyan ball->alternate(0.4px)
+4b,s13,r14,scene_06,blocked,4,0,0,1,0,True,False,True,False,True,red ball->target(1.1px) ; red ball->obstacle_1(0.5px)✗ ; orange ball->primary(0.6px) ; cyan ball->alternate(0.4px)
+4b,s13,r15,scene_07,blocked,4,0,0,3,0,True,False,False,True,True,red ball->target(0.3px) ; red ball->obstacle_1(0.4px)✗ ; red ball->primary(0.2px)✗ ; red ball->alternate(1.2px)✗
+4b,s13,r14,scene_07,blocked,4,0,0,3,0,True,False,False,True,True,red ball->target(0.3px) ; red ball->obstacle_1(0.4px)✗ ; red ball->primary(0.2px)✗ ; red ball->alternate(1.2px)✗
+4b,s13,r15,scene_08,blocked,4,0,0,1,0,True,False,True,False,True,red puck->target(1.3px) ; cyan puck->alternate(0.8px) ; orange puck->primary(2.5px) ; orange puck->obstacle_1(2.3px)✗
+4b,s13,r14,scene_08,blocked,4,0,0,1,0,True,False,True,False,True,red puck->target(1.3px) ; cyan puck->alternate(0.8px) ; orange puck->primary(2.5px) ; orange puck->obstacle_1(2.3px)✗
+4b,s13,r15,scene_08_ball,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(1.0px) ; cyan ball->alternate(0.7px) ; orange ball->primary(1.4px)
+4b,s13,r14,scene_08_ball,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(1.0px) ; cyan ball->alternate(0.7px) ; orange ball->primary(1.4px)
+4b,s13,r15,scene_09,blocked,4,0,0,1,0,True,False,True,False,True,red puck->target(2.2px) ; cyan puck->obstacle_1(0.7px)✗ ; cyan puck->primary(1.9px) ; orange puck->alternate(2.0px)
+4b,s13,r14,scene_09,blocked,4,0,0,1,0,True,False,True,False,True,red puck->target(2.2px) ; cyan puck->obstacle_1(0.7px)✗ ; cyan puck->primary(1.9px) ; orange puck->alternate(2.0px)
+4b,s13,r15,scene_09_ball,blocked,4,0,0,3,0,True,False,False,True,True,red ball->target(0.3px) ; red ball->obstacle_1(2.8px)✗ ; red ball->primary(1.0px)✗ ; red ball->alternate(1.1px)✗
+4b,s13,r14,scene_09_ball,blocked,4,0,0,3,0,True,False,False,True,True,red ball->target(0.3px) ; red ball->obstacle_1(2.8px)✗ ; red ball->primary(1.0px)✗ ; red ball->alternate(1.1px)✗
+4b,s13,r15,scene_10,blocked,4,0,0,1,0,True,False,True,False,True,red puck->target(4.4px) ; orange puck->obstacle_1(1.2px)✗ ; orange puck->primary(0.6px) ; cyan puck->alternate(2.0px)
+4b,s13,r14,scene_10,blocked,4,0,0,1,0,True,False,True,False,True,red puck->target(4.4px) ; orange puck->obstacle_1(1.2px)✗ ; orange puck->primary(0.6px) ; cyan puck->alternate(2.0px)
+4b,s13,r15,scene_10_ball,blocked,4,0,0,1,0,True,False,True,False,True,red ball->target(0.1px) ; red ball->obstacle_1(0.4px)✗ ; orange ball->primary(0.6px) ; cyan ball->alternate(1.4px)
+4b,s13,r14,scene_10_ball,blocked,4,0,0,1,0,True,False,True,False,True,red ball->target(0.1px) ; red ball->obstacle_1(0.4px)✗ ; orange ball->primary(0.6px) ; cyan ball->alternate(1.4px)
+4b,s13,r15,scene_01,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,red ball->target(1.3px) ; cyan ball->primary(1.9px) ; orange ball->alternate(0.1px) ; other objects->obstacle_1(1.6px)
+4b,s13,r14,scene_01,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,red ball->target(1.3px) ; cyan ball->primary(1.9px) ; orange ball->alternate(0.1px) ; other objects->obstacle_1(1.6px)
+4b,s13,r15,scene_02,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,red ball->target(1.2px) ; cyan ball->alternate(0.9px) ; orange ball->primary(1.7px) ; other objects->obstacle_1(1.6px)
+4b,s13,r14,scene_02,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,red ball->target(1.2px) ; cyan ball->alternate(0.9px) ; orange ball->primary(1.7px) ; other objects->obstacle_1(1.6px)
+4b,s13,r15,scene_03,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,red ball->target(0.2px) ; cyan ball->primary(0.9px) ; orange ball->alternate(1.1px) ; other objects->obstacle_1(1.1px)
+4b,s13,r14,scene_03,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,red ball->target(0.2px) ; cyan ball->primary(0.9px) ; orange ball->alternate(1.1px) ; other objects->obstacle_1(1.1px)
+4b,s13,r15,scene_04,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,cyan ball->alternate(0.7px) ; orange ball->primary(1.2px) ; red ball->target(1.5px) ; other objects->obstacle_1(0.7px)
+4b,s13,r14,scene_04,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,cyan ball->alternate(0.7px) ; orange ball->primary(1.2px) ; red ball->target(1.5px) ; other objects->obstacle_1(0.7px)
+4b,s13,r15,scene_05,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(0.7px) ; cyan ball->primary(1.0px) ; orange ball->alternate(0.1px) ; orange ball->obstacle_1(1.1px)✗
+4b,s13,r14,scene_05,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(0.7px) ; cyan ball->primary(1.0px) ; orange ball->alternate(0.1px) ; orange ball->obstacle_1(1.1px)✗
+4b,s13,r15,scene_06,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,red ball->target(1.1px) ; cyan ball->alternate(0.2px) ; orange ball->primary(0.7px) ; other objects->obstacle_1(0.6px)
+4b,s13,r14,scene_06,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,red ball->target(1.1px) ; cyan ball->alternate(0.2px) ; orange ball->primary(0.7px) ; other objects->obstacle_1(0.6px)
+4b,s13,r15,scene_07,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,red ball->target(0.3px) ; cyan ball->primary(0.9px) ; orange ball->alternate(1.5px) ; other objects->obstacle_1(1.3px)
+4b,s13,r14,scene_07,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,red ball->target(0.3px) ; cyan ball->primary(0.9px) ; orange ball->alternate(1.5px) ; other objects->obstacle_1(1.3px)
+4b,s13,r15,scene_08,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red puck->target(0.3px) ; cyan puck->alternate(0.2px) ; orange puck->primary(2.3px) ; orange puck->obstacle_1(2.2px)✗
+4b,s13,r14,scene_08,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red puck->target(0.3px) ; cyan puck->alternate(0.2px) ; orange puck->primary(2.3px) ; orange puck->obstacle_1(2.2px)✗
+4b,s13,r15,scene_08_ball,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,red ball->target(1.0px) ; cyan ball->alternate(1.1px) ; orange ball->primary(1.4px) ; other objects->obstacle_1(0.7px)
+4b,s13,r14,scene_08_ball,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,red ball->target(1.0px) ; cyan ball->alternate(1.1px) ; orange ball->primary(1.4px) ; other objects->obstacle_1(0.7px)
+4b,s13,r15,scene_09,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red puck->target(0.9px) ; cyan puck->primary(0.7px) ; orange puck->obstacle_1(3.4px)✗ ; orange puck->alternate(1.1px)
+4b,s13,r14,scene_09,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red puck->target(0.9px) ; cyan puck->primary(0.7px) ; orange puck->obstacle_1(3.4px)✗ ; orange puck->alternate(1.1px)
+4b,s13,r15,scene_09_ball,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,red ball->target(0.6px) ; cyan ball->primary(0.6px) ; orange ball->alternate(0.2px) ; other objects->obstacle_1(1.0px)
+4b,s13,r14,scene_09_ball,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,red ball->target(0.6px) ; cyan ball->primary(0.6px) ; orange ball->alternate(0.2px) ; other objects->obstacle_1(1.0px)
+4b,s13,r15,scene_10,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red puck->target(1.8px) ; orange puck->primary(1.5px) ; cyan puck->obstacle_1(1.0px)✗ ; cyan puck->alternate(1.6px)
+4b,s13,r14,scene_10,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red puck->target(1.8px) ; orange puck->primary(1.5px) ; cyan puck->obstacle_1(1.0px)✗ ; cyan puck->alternate(1.6px)
+4b,s13,r15,scene_10_ball,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,red ball->target(0.8px) ; orange ball->primary(0.6px) ; other objects->obstacle_1(1.0px) ; cyan ball->alternate(1.1px)
+4b,s13,r14,scene_10_ball,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,red ball->target(0.8px) ; orange ball->primary(0.6px) ; other objects->obstacle_1(1.0px) ; cyan ball->alternate(1.1px)
+4b,s14,r15,scene_01,blocked,4,0,0,0,1,True,True,False,False,True,orange ball->alternate(0.7px) ; blue ball->primary(1.1px)✗ ; gray cylinder->obstacle_1(0.9px) ; red ball->target(1.4px)
+4b,s14,r14,scene_01,blocked,4,0,0,0,1,True,True,True,False,True,orange ball->alternate(0.7px) ; blue ball->primary(1.1px) ; gray cylinder->obstacle_1(0.9px) ; red ball->target(1.4px)
+4b,s14,r15,scene_02,blocked,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(0.7px) ; orange sphere->primary(0.7px) ; gray cylinder->obstacle_1(0.7px) ; red sphere->target(0.2px)
+4b,s14,r14,scene_02,blocked,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(0.7px) ; orange sphere->primary(0.7px) ; gray cylinder->obstacle_1(0.7px) ; red sphere->target(0.2px)
+4b,s14,r15,scene_03,blocked,4,0,0,0,1,True,True,False,False,True,orange ball->alternate(0.3px) ; blue ball->primary(0.2px)✗ ; gray cylinder->obstacle_1(1.2px) ; red ball->target(0.2px)
+4b,s14,r14,scene_03,blocked,4,0,0,0,1,True,True,True,False,True,orange ball->alternate(0.3px) ; blue ball->primary(0.2px) ; gray cylinder->obstacle_1(1.2px) ; red ball->target(0.2px)
+4b,s14,r15,scene_04,blocked,4,0,0,0,2,True,True,False,False,True,blue ball->alternate(1.1px)✗ ; yellow ball->primary(1.4px)✗ ; gray cylinder->obstacle_1(0.8px) ; red ball->target(1.4px)
+4b,s14,r14,scene_04,blocked,4,0,0,0,2,True,True,True,False,True,blue ball->alternate(1.1px) ; yellow ball->primary(1.4px) ; gray cylinder->obstacle_1(0.8px) ; red ball->target(1.4px)
+4b,s14,r15,scene_05,blocked,4,0,0,0,1,True,True,False,False,True,orange ball->alternate(1.0px) ; blue ball->primary(1.7px)✗ ; gray cylinder->obstacle_1(0.7px) ; red ball->target(0.5px)
+4b,s14,r14,scene_05,blocked,4,0,0,0,1,True,True,True,False,True,orange ball->alternate(1.0px) ; blue ball->primary(1.7px) ; gray cylinder->obstacle_1(0.7px) ; red ball->target(0.5px)
+4b,s14,r15,scene_06,blocked,4,0,0,0,2,True,True,False,False,True,pink ball->target(1.1px)✗ ; gray cylinder->obstacle_1(0.2px) ; orange ball->primary(0.3px) ; blue ball->alternate(1.2px)✗
+4b,s14,r14,scene_06,blocked,4,0,0,0,2,True,True,True,False,True,pink ball->target(1.1px) ; gray cylinder->obstacle_1(0.2px) ; orange ball->primary(0.3px) ; blue ball->alternate(1.2px)
+4b,s14,r15,scene_07,blocked,4,0,0,0,3,True,True,False,False,True,pink sphere->target(0.3px)✗ ; gray cylinder->obstacle_1(0.4px) ; blue sphere->primary(0.2px)✗ ; brown sphere->alternate(1.2px)✗
+4b,s14,r14,scene_07,blocked,4,0,0,0,3,True,True,True,False,True,pink sphere->target(0.3px) ; gray cylinder->obstacle_1(0.4px) ; blue sphere->primary(0.2px) ; brown sphere->alternate(1.2px)
+4b,s14,r15,scene_08,blocked,4,0,0,0,1,True,True,False,False,True,blue cylinder->alternate(1.0px)✗ ; orange cylinder->primary(2.5px) ; gray cylinder->obstacle_1(1.9px) ; red ball->target(0.2px)
+4b,s14,r14,scene_08,blocked,4,0,0,0,1,True,True,True,False,True,blue cylinder->alternate(1.0px) ; orange cylinder->primary(2.5px) ; gray cylinder->obstacle_1(1.9px) ; red ball->target(0.2px)
+4b,s14,r15,scene_08_ball,blocked,4,0,0,0,2,True,True,False,False,True,blue ball->alternate(0.7px)✗ ; yellow ball->primary(1.4px)✗ ; gray cylinder->obstacle_1(1.0px) ; red ball->target(1.2px)
+4b,s14,r14,scene_08_ball,blocked,4,0,0,0,2,True,True,True,False,True,blue ball->alternate(0.7px) ; yellow ball->primary(1.4px) ; gray cylinder->obstacle_1(1.0px) ; red ball->target(1.2px)
+4b,s14,r15,scene_09,blocked,4,0,0,0,2,True,True,False,False,True,pink ball->target(2.0px)✗ ; gray ball->obstacle_1(0.5px) ; cyan ball->primary(2.0px) ; brown ball->alternate(2.2px)✗
+4b,s14,r14,scene_09,blocked,4,0,0,0,2,True,True,True,False,True,pink ball->target(2.0px) ; gray ball->obstacle_1(0.5px) ; cyan ball->primary(2.0px) ; brown ball->alternate(2.2px)
+4b,s14,r15,scene_09_ball,blocked,4,0,0,0,3,True,True,False,False,True,pink ball->target(0.3px)✗ ; gray ball->obstacle_1(1.5px) ; blue ball->primary(0.6px)✗ ; brown ball->alternate(0.6px)✗
+4b,s14,r14,scene_09_ball,blocked,4,0,0,0,3,True,True,True,False,True,pink ball->target(0.3px) ; gray ball->obstacle_1(1.5px) ; blue ball->primary(0.6px) ; brown ball->alternate(0.6px)
+4b,s14,r15,scene_10,blocked,4,0,0,0,2,True,True,False,False,True,orange cylinder->primary(1.9px) ; gray cylinder->obstacle_1(1.2px) ; pink cylinder->target(4.5px)✗ ; blue cylinder->alternate(1.9px)✗
+4b,s14,r14,scene_10,blocked,4,0,0,0,2,True,True,True,False,True,orange cylinder->primary(1.9px) ; gray cylinder->obstacle_1(1.2px) ; pink cylinder->target(4.5px) ; blue cylinder->alternate(1.9px)
+4b,s14,r15,scene_10_ball,blocked,4,0,0,0,2,True,True,False,False,True,orange ball->primary(0.8px) ; gray ball->obstacle_1(0.4px) ; pink ball->target(0.8px)✗ ; blue ball->alternate(1.8px)✗
+4b,s14,r14,scene_10_ball,blocked,4,0,0,0,2,True,True,True,False,True,orange ball->primary(0.8px) ; gray ball->obstacle_1(0.4px) ; pink ball->target(0.8px) ; blue ball->alternate(1.8px)
+4b,s14,r15,scene_01,irrelevant_blocker,4,0,0,0,1,True,True,False,False,True,orange ball->alternate(0.1px) ; blue ball->primary(1.1px)✗ ; red ball->target(1.2px) ; gray ball->obstacle_1(0.8px)
+4b,s14,r14,scene_01,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,orange ball->alternate(0.1px) ; blue ball->primary(1.1px) ; red ball->target(1.2px) ; gray ball->obstacle_1(0.8px)
+4b,s14,r15,scene_02,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(1.0px) ; orange sphere->primary(1.6px) ; red sphere->target(0.7px) ; gray sphere->obstacle_1(1.2px)
+4b,s14,r14,scene_02,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(1.0px) ; orange sphere->primary(1.6px) ; red sphere->target(0.7px) ; gray sphere->obstacle_1(1.2px)
+4b,s14,r15,scene_03,irrelevant_blocker,4,0,0,0,2,True,True,False,False,True,yellow ball->alternate(0.4px)✗ ; blue ball->primary(0.9px)✗ ; red ball->target(0.2px) ; gray ball->obstacle_1(0.9px)
+4b,s14,r14,scene_03,irrelevant_blocker,4,0,0,0,2,True,True,True,False,True,yellow ball->alternate(0.4px) ; blue ball->primary(0.9px) ; red ball->target(0.2px) ; gray ball->obstacle_1(0.9px)
+4b,s14,r15,scene_04,irrelevant_blocker,4,0,0,0,2,True,True,False,False,True,blue ball->alternate(0.8px)✗ ; yellow ball->primary(1.2px)✗ ; gray ball->obstacle_1(0.7px) ; red ball->target(1.2px)
+4b,s14,r14,scene_04,irrelevant_blocker,4,0,0,0,2,True,True,True,False,True,blue ball->alternate(0.8px) ; yellow ball->primary(1.2px) ; gray ball->obstacle_1(0.7px) ; red ball->target(1.2px)
+4b,s14,r15,scene_05,irrelevant_blocker,4,0,0,0,1,True,True,False,False,True,orange ball->alternate(0.1px) ; blue ball->primary(1.2px)✗ ; red ball->target(0.9px) ; gray ball->obstacle_1(1.1px)
+4b,s14,r14,scene_05,irrelevant_blocker,4,0,0,0,1,True,True,True,False,True,orange ball->alternate(0.1px) ; blue ball->primary(1.2px) ; red ball->target(0.9px) ; gray ball->obstacle_1(1.1px)
+4b,s14,r15,scene_06,irrelevant_blocker,4,0,0,0,3,True,True,False,False,True,pink ball->target(1.1px)✗ ; gray ball->obstacle_1(0.7px) ; yellow ball->primary(0.7px)✗ ; blue ball->alternate(0.2px)✗
+4b,s14,r14,scene_06,irrelevant_blocker,4,0,0,0,3,True,True,True,False,True,pink ball->target(1.1px) ; gray ball->obstacle_1(0.7px) ; yellow ball->primary(0.7px) ; blue ball->alternate(0.2px)
+4b,s14,r15,scene_07,irrelevant_blocker,4,0,0,0,3,True,True,False,False,True,pink ball->target(0.2px)✗ ; blue ball->primary(0.9px)✗ ; brown ball->alternate(1.5px)✗ ; gray ball->obstacle_1(0.9px)
+4b,s14,r14,scene_07,irrelevant_blocker,4,0,0,0,3,True,True,True,False,True,pink ball->target(0.2px) ; blue ball->primary(0.9px) ; brown ball->alternate(1.5px) ; gray ball->obstacle_1(0.9px)
+4b,s14,r15,scene_08,irrelevant_blocker,4,0,0,0,3,True,True,False,False,True,blue cylinder->alternate(0.4px)✗ ; blue cylinder->obstacle_1(1.5px) ; yellow cylinder->primary(1.4px)✗ ; red cylinder->target(0.3px)
+4b,s14,r14,scene_08,irrelevant_blocker,4,0,0,1,3,True,False,True,False,True,blue cylinder->alternate(0.4px) ; blue cylinder->obstacle_1(1.5px)✗ ; yellow cylinder->primary(1.4px) ; red cylinder->target(0.3px)
+4b,s14,r15,scene_08_ball,irrelevant_blocker,4,0,0,0,2,True,True,False,False,True,blue ball->alternate(0.2px)✗ ; blue ball->obstacle_1(0.5px) ; orange ball->primary(1.0px) ; red ball->target(0.6px)
+4b,s14,r14,scene_08_ball,irrelevant_blocker,4,0,0,1,2,True,False,True,False,True,blue ball->alternate(0.2px) ; blue ball->obstacle_1(0.5px)✗ ; orange ball->primary(1.0px) ; red ball->target(0.6px)
+4b,s14,r15,scene_09,irrelevant_blocker,4,0,0,0,3,True,True,False,False,True,pink sphere->target(0.7px)✗ ; blue cylinder->primary(1.5px)✗ ; gray cylinder->obstacle_1(3.0px) ; yellow cylinder->alternate(1.1px)✗
+4b,s14,r14,scene_09,irrelevant_blocker,4,0,0,0,3,True,True,True,False,True,pink sphere->target(0.7px) ; blue cylinder->primary(1.5px) ; gray cylinder->obstacle_1(3.0px) ; yellow cylinder->alternate(1.1px)
+4b,s14,r15,scene_09_ball,irrelevant_blocker,4,0,0,0,3,True,True,False,False,True,pink ball->target(0.6px)✗ ; blue ball->primary(0.8px)✗ ; gray cylinder->obstacle_1(1.0px) ; yellow ball->alternate(0.2px)✗
+4b,s14,r14,scene_09_ball,irrelevant_blocker,4,0,0,0,3,True,True,True,False,True,pink ball->target(0.6px) ; blue ball->primary(0.8px) ; gray cylinder->obstacle_1(1.0px) ; yellow ball->alternate(0.2px)
+4b,s14,r15,scene_10,irrelevant_blocker,4,0,0,0,3,True,True,False,False,True,beige cylinder->primary(1.5px)✗ ; gray cylinder->obstacle_1(0.2px) ; blue cylinder->alternate(2.5px)✗ ; pink cylinder->target(2.1px)✗
+4b,s14,r14,scene_10,irrelevant_blocker,4,0,0,0,3,True,True,True,False,True,beige cylinder->primary(1.5px) ; gray cylinder->obstacle_1(0.2px) ; blue cylinder->alternate(2.5px) ; pink cylinder->target(2.1px)
+4b,s14,r15,scene_10_ball,irrelevant_blocker,4,0,0,0,2,True,True,False,False,True,orange ball->primary(0.8px) ; pink ball->target(0.8px)✗ ; gray ball->obstacle_1(0.8px) ; blue ball->alternate(1.3px)✗
+4b,s14,r14,scene_10_ball,irrelevant_blocker,4,0,0,0,2,True,True,True,False,True,orange ball->primary(0.8px) ; pink ball->target(0.8px) ; gray ball->obstacle_1(0.8px) ; blue ball->alternate(1.3px)
+4b,c4,r15,scene_01,blocked,4,0,0,0,0,True,True,True,False,True,orange sphere->alternate(0.4px) ; cyan sphere->primary(1.1px) ; gray cylinder->obstacle_1(0.6px) ; red sphere->target(1.3px)
+4b,c4,r14,scene_01,blocked,4,0,0,0,0,True,True,True,False,True,orange sphere->alternate(0.4px) ; cyan sphere->primary(1.1px) ; gray cylinder->obstacle_1(0.6px) ; red sphere->target(1.3px)
+4b,o3,r15,scene_01,blocked,4,0,0,0,0,True,True,True,False,True,orange sphere->alternate(0.5px) ; cyan sphere->primary(0.7px) ; gray cylinder->obstacle_1(0.3px) ; red sphere->target(1.3px)
+4b,o3,r14,scene_01,blocked,4,0,0,0,0,True,True,True,False,True,orange sphere->alternate(0.5px) ; cyan sphere->primary(0.7px) ; gray cylinder->obstacle_1(0.3px) ; red sphere->target(1.3px)
+4b,c4,r15,scene_02,blocked,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(0.6px) ; orange sphere->primary(1.2px) ; gray cylinder->obstacle_1(1.1px) ; red sphere->target(0.5px)
+4b,c4,r14,scene_02,blocked,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(0.6px) ; orange sphere->primary(1.2px) ; gray cylinder->obstacle_1(1.1px) ; red sphere->target(0.5px)
+4b,o3,r15,scene_02,blocked,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(0.7px) ; orange sphere->primary(0.8px) ; gray cylinder->obstacle_1(1.4px) ; red sphere->target(0.8px)
+4b,o3,r14,scene_02,blocked,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(0.7px) ; orange sphere->primary(0.8px) ; gray cylinder->obstacle_1(1.4px) ; red sphere->target(0.8px)
+4b,c4,r15,scene_03,blocked,4,0,0,0,0,True,True,True,False,True,orange sphere->alternate(0.4px) ; cyan sphere->primary(0.6px) ; gray cylinder->obstacle_1(0.7px) ; red sphere->target(0.2px)
+4b,c4,r14,scene_03,blocked,4,0,0,0,0,True,True,True,False,True,orange sphere->alternate(0.4px) ; cyan sphere->primary(0.6px) ; gray cylinder->obstacle_1(0.7px) ; red sphere->target(0.2px)
+4b,o3,r15,scene_03,blocked,4,0,0,0,0,True,True,True,False,True,orange sphere->alternate(0.4px) ; cyan sphere->primary(0.6px) ; gray cylinder->obstacle_1(1.2px) ; red sphere->target(0.2px)
+4b,o3,r14,scene_03,blocked,4,0,0,0,0,True,True,True,False,True,orange sphere->alternate(0.4px) ; cyan sphere->primary(0.6px) ; gray cylinder->obstacle_1(1.2px) ; red sphere->target(0.2px)
+4b,c4,r15,scene_04,blocked,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(1.6px) ; orange sphere->primary(1.2px) ; gray cylinder->obstacle_1(0.7px) ; red sphere->target(0.6px)
+4b,c4,r14,scene_04,blocked,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(1.6px) ; orange sphere->primary(1.2px) ; gray cylinder->obstacle_1(0.7px) ; red sphere->target(0.6px)
+4b,o3,r15,scene_04,blocked,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(1.6px) ; orange sphere->primary(1.3px) ; gray cylinder->obstacle_1(0.8px) ; red sphere->target(0.7px)
+4b,o3,r14,scene_04,blocked,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(1.6px) ; orange sphere->primary(1.3px) ; gray cylinder->obstacle_1(0.8px) ; red sphere->target(0.7px)
+4b,c4,r15,scene_05,blocked,4,0,0,0,0,True,True,True,False,True,orange sphere->alternate(1.1px) ; cyan sphere->primary(1.2px) ; gray cylinder->obstacle_1(1.2px) ; red sphere->target(0.2px)
+4b,c4,r14,scene_05,blocked,4,0,0,0,0,True,True,True,False,True,orange sphere->alternate(1.1px) ; cyan sphere->primary(1.2px) ; gray cylinder->obstacle_1(1.2px) ; red sphere->target(0.2px)
+4b,o3,r15,scene_05,blocked,4,0,0,0,0,True,True,True,False,True,orange sphere->alternate(1.1px) ; cyan sphere->primary(1.4px) ; gray cylinder->obstacle_1(1.2px) ; red sphere->target(0.2px)
+4b,o3,r14,scene_05,blocked,4,0,0,0,0,True,True,True,False,True,orange sphere->alternate(1.1px) ; cyan sphere->primary(1.4px) ; gray cylinder->obstacle_1(1.2px) ; red sphere->target(0.2px)
+4b,c4,r15,scene_06,blocked,4,0,0,0,0,True,True,True,False,True,red sphere->target(1.1px) ; gray sphere->obstacle_1(0.5px) ; orange sphere->primary(0.6px) ; cyan sphere->alternate(0.7px)
+4b,c4,r14,scene_06,blocked,4,0,0,0,0,True,True,True,False,True,red sphere->target(1.1px) ; gray sphere->obstacle_1(0.5px) ; orange sphere->primary(0.6px) ; cyan sphere->alternate(0.7px)
+4b,o3,r15,scene_06,blocked,4,0,0,0,0,True,True,True,False,True,red sphere->target(1.1px) ; gray sphere->obstacle_1(0.5px) ; orange sphere->primary(0.7px) ; cyan sphere->alternate(0.2px)
+4b,o3,r14,scene_06,blocked,4,0,0,0,0,True,True,True,False,True,red sphere->target(1.1px) ; gray sphere->obstacle_1(0.5px) ; orange sphere->primary(0.7px) ; cyan sphere->alternate(0.2px)
+4b,c4,r15,scene_07,blocked,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.7px) ; gray sphere->obstacle_1(1.3px) ; cyan sphere->primary(0.9px) ; orange sphere->alternate(1.6px)
+4b,c4,r14,scene_07,blocked,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.7px) ; gray sphere->obstacle_1(1.3px) ; cyan sphere->primary(0.9px) ; orange sphere->alternate(1.6px)
+4b,o3,r15,scene_07,blocked,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.7px) ; gray sphere->obstacle_1(1.3px) ; cyan sphere->primary(0.7px) ; orange sphere->alternate(1.6px)
+4b,o3,r14,scene_07,blocked,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.7px) ; gray sphere->obstacle_1(1.3px) ; cyan sphere->primary(0.7px) ; orange sphere->alternate(1.6px)
+4b,c4,r15,scene_08,blocked,4,0,0,0,0,True,True,True,False,True,cyan cylinder->alternate(1.3px) ; orange cylinder->primary(2.5px) ; gray cylinder->obstacle_1(1.7px) ; red cylinder->target(0.8px)
+4b,c4,r14,scene_08,blocked,4,0,0,0,0,True,True,True,False,True,cyan cylinder->alternate(1.3px) ; orange cylinder->primary(2.5px) ; gray cylinder->obstacle_1(1.7px) ; red cylinder->target(0.8px)
+4b,o3,r15,scene_08,blocked,4,0,0,0,0,True,True,True,False,True,cyan circle->alternate(0.8px) ; orange circle->primary(2.5px) ; gray circle->obstacle_1(1.9px) ; red circle->target(0.8px)
+4b,o3,r14,scene_08,blocked,4,0,0,0,0,True,True,True,False,True,cyan circle->alternate(0.8px) ; orange circle->primary(2.5px) ; gray circle->obstacle_1(1.9px) ; red circle->target(0.8px)
+4b,c4,r15,scene_08_ball,blocked,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(0.7px) ; orange sphere->primary(1.4px) ; gray cylinder->obstacle_1(1.3px) ; red sphere->target(1.0px)
+4b,c4,r14,scene_08_ball,blocked,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(0.7px) ; orange sphere->primary(1.4px) ; gray cylinder->obstacle_1(1.3px) ; red sphere->target(1.0px)
+4b,o3,r15,scene_08_ball,blocked,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(0.4px) ; orange sphere->primary(1.4px) ; gray cylinder->obstacle_1(1.0px) ; red sphere->target(1.2px)
+4b,o3,r14,scene_08_ball,blocked,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(0.4px) ; orange sphere->primary(1.4px) ; gray cylinder->obstacle_1(1.0px) ; red sphere->target(1.2px)
+4b,c4,r15,scene_09,blocked,4,0,0,0,0,True,True,True,False,True,red circle->target(1.8px) ; gray circle->obstacle_1(1.0px) ; cyan circle->primary(1.9px) ; orange circle->alternate(1.8px)
+4b,c4,r14,scene_09,blocked,4,0,0,0,0,True,True,True,False,True,red circle->target(1.8px) ; gray circle->obstacle_1(1.0px) ; cyan circle->primary(1.9px) ; orange circle->alternate(1.8px)
+4b,o3,r15,scene_09,blocked,4,0,0,0,0,True,True,True,False,True,red circle->target(1.8px) ; gray circle->obstacle_1(0.5px) ; cyan circle->primary(1.9px) ; orange circle->alternate(1.8px)
+4b,o3,r14,scene_09,blocked,4,0,0,0,0,True,True,True,False,True,red circle->target(1.8px) ; gray circle->obstacle_1(0.5px) ; cyan circle->primary(1.9px) ; orange circle->alternate(1.8px)
+4b,c4,r15,scene_09_ball,blocked,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.3px) ; gray sphere->obstacle_1(1.8px) ; cyan sphere->primary(1.2px) ; orange sphere->alternate(0.3px)
+4b,c4,r14,scene_09_ball,blocked,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.3px) ; gray sphere->obstacle_1(1.8px) ; cyan sphere->primary(1.2px) ; orange sphere->alternate(0.3px)
+4b,o3,r15,scene_09_ball,blocked,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.6px) ; gray sphere->obstacle_1(1.8px) ; cyan sphere->primary(0.6px) ; orange sphere->alternate(0.6px)
+4b,o3,r14,scene_09_ball,blocked,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.6px) ; gray sphere->obstacle_1(1.8px) ; cyan sphere->primary(0.6px) ; orange sphere->alternate(0.6px)
+4b,c4,r15,scene_10,blocked,4,0,0,0,0,True,True,True,False,True,red circle->target(4.2px) ; gray circle->obstacle_1(1.2px) ; orange circle->primary(1.5px) ; cyan circle->alternate(1.6px)
+4b,c4,r14,scene_10,blocked,4,0,0,0,0,True,True,True,False,True,red circle->target(4.2px) ; gray circle->obstacle_1(1.2px) ; orange circle->primary(1.5px) ; cyan circle->alternate(1.6px)
+4b,o3,r15,scene_10,blocked,4,0,0,0,0,True,True,True,False,True,red sphere->target(4.2px) ; gray sphere->obstacle_1(1.2px) ; orange sphere->primary(1.5px) ; cyan sphere->alternate(2.0px)
+4b,o3,r14,scene_10,blocked,4,0,0,0,0,True,True,True,False,True,red sphere->target(4.2px) ; gray sphere->obstacle_1(1.2px) ; orange sphere->primary(1.5px) ; cyan sphere->alternate(2.0px)
+4b,c4,r15,scene_10_ball,blocked,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.8px) ; gray sphere->obstacle_1(0.4px) ; orange sphere->primary(0.8px) ; cyan sphere->alternate(1.8px)
+4b,c4,r14,scene_10_ball,blocked,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.8px) ; gray sphere->obstacle_1(0.4px) ; orange sphere->primary(0.8px) ; cyan sphere->alternate(1.8px)
+4b,o3,r15,scene_10_ball,blocked,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.9px) ; gray sphere->obstacle_1(0.4px) ; orange sphere->primary(0.6px) ; cyan sphere->alternate(2.0px)
+4b,o3,r14,scene_10_ball,blocked,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.9px) ; gray sphere->obstacle_1(0.4px) ; orange sphere->primary(0.6px) ; cyan sphere->alternate(2.0px)
+4b,c4,r15,scene_01,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange sphere->alternate(0.4px) ; cyan sphere->primary(1.1px) ; red sphere->target(0.8px) ; gray sphere->obstacle_1(0.8px)
+4b,c4,r14,scene_01,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange sphere->alternate(0.4px) ; cyan sphere->primary(1.1px) ; red sphere->target(0.8px) ; gray sphere->obstacle_1(0.8px)
+4b,o3,r15,scene_01,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange ball->alternate(0.6px) ; cyan ball->primary(1.1px) ; red ball->target(1.0px) ; gray ball->obstacle_1(0.8px)
+4b,o3,r14,scene_01,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange ball->alternate(0.6px) ; cyan ball->primary(1.1px) ; red ball->target(1.0px) ; gray ball->obstacle_1(0.8px)
+4b,c4,r15,scene_02,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(0.6px) ; orange sphere->primary(0.7px) ; red sphere->target(0.8px) ; gray sphere->obstacle_1(0.8px)
+4b,c4,r14,scene_02,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(0.6px) ; orange sphere->primary(0.7px) ; red sphere->target(0.8px) ; gray sphere->obstacle_1(0.8px)
+4b,o3,r15,scene_02,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(0.6px) ; gray sphere->obstacle_1(0.8px) ; orange sphere->primary(1.3px) ; red sphere->target(0.8px)
+4b,o3,r14,scene_02,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan sphere->alternate(0.6px) ; gray sphere->obstacle_1(0.8px) ; orange sphere->primary(1.3px) ; red sphere->target(0.8px)
+4b,c4,r15,scene_03,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange sphere->alternate(0.2px) ; cyan sphere->primary(0.8px) ; red sphere->target(0.2px) ; gray sphere->obstacle_1(0.9px)
+4b,c4,r14,scene_03,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange sphere->alternate(0.2px) ; cyan sphere->primary(0.8px) ; red sphere->target(0.2px) ; gray sphere->obstacle_1(0.9px)
+4b,o3,r15,scene_03,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange sphere->alternate(0.2px) ; cyan sphere->primary(0.7px) ; red sphere->target(0.4px) ; gray sphere->obstacle_1(0.9px)
+4b,o3,r14,scene_03,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange sphere->alternate(0.2px) ; cyan sphere->primary(0.7px) ; red sphere->target(0.4px) ; gray sphere->obstacle_1(0.9px)
+4b,c4,r15,scene_04,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan ball->alternate(0.6px) ; orange ball->primary(1.2px) ; red ball->target(1.0px) ; gray ball->obstacle_1(0.9px)
+4b,c4,r14,scene_04,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan ball->alternate(0.6px) ; orange ball->primary(1.2px) ; red ball->target(1.0px) ; gray ball->obstacle_1(0.9px)
+4b,o3,r15,scene_04,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan ball->alternate(1.2px) ; orange ball->primary(1.2px) ; red ball->target(0.6px) ; gray ball->obstacle_1(0.9px)
+4b,o3,r14,scene_04,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan ball->alternate(1.2px) ; orange ball->primary(1.2px) ; red ball->target(0.6px) ; gray ball->obstacle_1(0.9px)
+4b,c4,r15,scene_05,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange->alternate(0.4px) ; cyan->primary(1.2px) ; red->target(0.9px) ; gray->obstacle_1(1.2px)
+4b,c4,r14,scene_05,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange->alternate(0.4px) ; cyan->primary(1.2px) ; red->target(0.9px) ; gray->obstacle_1(1.2px)
+4b,o3,r15,scene_05,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange ball->alternate(0.5px) ; cyan ball->primary(1.4px) ; gray ball->obstacle_1(0.7px) ; red ball->target(1.0px)
+4b,o3,r14,scene_05,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange ball->alternate(0.5px) ; cyan ball->primary(1.4px) ; gray ball->obstacle_1(0.7px) ; red ball->target(1.0px)
+4b,c4,r15,scene_06,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(1.1px) ; orange sphere->primary(0.7px) ; cyan sphere->alternate(0.2px) ; gray sphere->obstacle_1(0.7px)
+4b,c4,r14,scene_06,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(1.1px) ; orange sphere->primary(0.7px) ; cyan sphere->alternate(0.2px) ; gray sphere->obstacle_1(0.7px)
+4b,o3,r15,scene_06,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(1.2px) ; gray sphere->obstacle_1(0.7px) ; orange sphere->primary(0.7px) ; cyan sphere->alternate(0.2px)
+4b,o3,r14,scene_06,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(1.2px) ; gray sphere->obstacle_1(0.7px) ; orange sphere->primary(0.7px) ; cyan sphere->alternate(0.2px)
+4b,c4,r15,scene_07,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.3px) ; cyan sphere->primary(0.6px) ; orange sphere->alternate(1.2px) ; gray sphere->obstacle_1(0.9px)
+4b,c4,r14,scene_07,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.3px) ; cyan sphere->primary(0.6px) ; orange sphere->alternate(1.2px) ; gray sphere->obstacle_1(0.9px)
+4b,o3,r15,scene_07,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.5px) ; cyan sphere->primary(0.6px) ; orange sphere->alternate(2.1px) ; gray sphere->obstacle_1(0.9px)
+4b,o3,r14,scene_07,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.5px) ; cyan sphere->primary(0.6px) ; orange sphere->alternate(2.1px) ; gray sphere->obstacle_1(0.9px)
+4b,c4,r15,scene_08,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(0.4px) ; gray->obstacle_1(0.9px) ; orange->primary(1.5px) ; red->target(0.3px)
+4b,c4,r14,scene_08,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(0.4px) ; gray->obstacle_1(0.9px) ; orange->primary(1.5px) ; red->target(0.3px)
+4b,o3,r15,scene_08,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan disc->alternate(0.4px) ; gray disc->obstacle_1(0.7px) ; orange disc->primary(1.4px) ; red disc->target(0.3px)
+4b,o3,r14,scene_08,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan disc->alternate(0.4px) ; gray disc->obstacle_1(0.7px) ; orange disc->primary(1.4px) ; red disc->target(0.3px)
+4b,c4,r15,scene_08_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(0.3px) ; gray->obstacle_1(0.7px) ; orange->primary(1.4px) ; red->target(0.9px)
+4b,c4,r14,scene_08_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(0.3px) ; gray->obstacle_1(0.7px) ; orange->primary(1.4px) ; red->target(0.9px)
+4b,o3,r15,scene_08_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan ball->alternate(0.2px) ; gray ball->obstacle_1(0.7px) ; orange ball->primary(1.4px) ; red ball->target(0.9px)
+4b,o3,r14,scene_08_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan ball->alternate(0.2px) ; gray ball->obstacle_1(0.7px) ; orange ball->primary(1.4px) ; red ball->target(0.9px)
+4b,c4,r15,scene_09,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red cylinder->target(0.9px) ; cyan cylinder->primary(1.5px) ; gray cylinder->obstacle_1(3.4px) ; orange cylinder->alternate(1.0px)
+4b,c4,r14,scene_09,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red cylinder->target(0.9px) ; cyan cylinder->primary(1.5px) ; gray cylinder->obstacle_1(3.4px) ; orange cylinder->alternate(1.0px)
+4b,o3,r15,scene_09,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.9px) ; cyan sphere->primary(1.0px) ; gray sphere->obstacle_1(3.0px) ; orange sphere->alternate(1.0px)
+4b,o3,r14,scene_09,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.9px) ; cyan sphere->primary(1.0px) ; gray sphere->obstacle_1(3.0px) ; orange sphere->alternate(1.0px)
+4b,c4,r15,scene_09_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.6px) ; cyan sphere->primary(0.8px) ; gray cylinder->obstacle_1(1.0px) ; orange sphere->alternate(0.2px)
+4b,c4,r14,scene_09_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.6px) ; cyan sphere->primary(0.8px) ; gray cylinder->obstacle_1(1.0px) ; orange sphere->alternate(0.2px)
+4b,o3,r15,scene_09_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.6px) ; cyan sphere->primary(0.8px) ; gray cylinder->obstacle_1(0.6px) ; orange sphere->alternate(0.2px)
+4b,o3,r14,scene_09_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.6px) ; cyan sphere->primary(0.8px) ; gray cylinder->obstacle_1(0.6px) ; orange sphere->alternate(0.2px)
+4b,c4,r15,scene_10,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(1.7px) ; orange cylinder->primary(1.5px) ; gray cylinder->obstacle_1(1.0px) ; cyan cylinder->alternate(1.6px)
+4b,c4,r14,scene_10,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(1.7px) ; orange cylinder->primary(1.5px) ; gray cylinder->obstacle_1(1.0px) ; cyan cylinder->alternate(1.6px)
+4b,o3,r15,scene_10,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(1.8px) ; orange cylinder->primary(1.5px) ; gray cylinder->obstacle_1(0.2px) ; cyan cylinder->alternate(2.0px)
+4b,o3,r14,scene_10,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(1.8px) ; orange cylinder->primary(1.5px) ; gray cylinder->obstacle_1(0.2px) ; cyan cylinder->alternate(2.0px)
+4b,c4,r15,scene_10_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.8px) ; orange sphere->primary(0.8px) ; gray sphere->obstacle_1(1.0px) ; cyan sphere->alternate(1.0px)
+4b,c4,r14,scene_10_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(0.8px) ; orange sphere->primary(0.8px) ; gray sphere->obstacle_1(1.0px) ; cyan sphere->alternate(1.0px)
+4b,o3,r15,scene_10_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(1.3px) ; orange sphere->primary(0.8px) ; gray cylinder->obstacle_1(0.6px) ; cyan sphere->alternate(1.4px)
+4b,o3,r14,scene_10_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red sphere->target(1.3px) ; orange sphere->primary(0.8px) ; gray cylinder->obstacle_1(0.6px) ; cyan sphere->alternate(1.4px)
+0.8b,s13,r15,scene_01,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(0.5px) ; cyan ball->primary(2.2px) ; orange ball->alternate(0.8px)
+0.8b,s13,r14,scene_01,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(0.5px) ; cyan ball->primary(2.2px) ; orange ball->alternate(0.8px)
+0.8b,s14,r15,scene_01,blocked,4,0,0,0,4,True,True,False,True,True,ball->alternate(1.2px)✗ ; ball->primary(2.6px)✗ ; ball->obstacle_1(2.4px) ; ball->target(2.2px)✗
+0.8b,s14,r14,scene_01,blocked,4,0,0,0,4,True,True,False,True,True,ball->alternate(1.2px)✗ ; ball->primary(2.6px)✗ ; ball->obstacle_1(2.4px) ; ball->target(2.2px)✗
+0.8b,o3,r15,scene_01,blocked,4,0,0,1,0,True,False,True,False,True,orange->alternate(1.8px) ; cyan->primary(3.1px) ; red->obstacle_1(2.4px)✗ ; red->target(2.2px)
+0.8b,o3,r14,scene_01,blocked,4,0,0,1,0,True,False,True,False,True,orange->alternate(1.8px) ; cyan->primary(3.1px) ; red->obstacle_1(2.4px)✗ ; red->target(2.2px)
+0.8b,c4,r15,scene_01,blocked,4,0,0,0,0,True,True,True,False,True,orange->alternate(1.6px) ; cyan->primary(1.0px) ; gray->obstacle_1(1.4px) ; red->target(2.2px)
+0.8b,c4,r14,scene_01,blocked,4,0,0,0,0,True,True,True,False,True,orange->alternate(1.6px) ; cyan->primary(1.0px) ; gray->obstacle_1(1.4px) ; red->target(2.2px)
+0.8b,s13,r15,scene_02,blocked,4,0,0,1,0,True,False,True,False,True,red ball->target(2.3px) ; cyan ball->alternate(0.6px) ; orange ball->primary(0.8px) ; orange ball->obstacle_1(1.9px)✗
+0.8b,s13,r14,scene_02,blocked,4,0,0,1,0,True,False,True,False,True,red ball->target(2.3px) ; cyan ball->alternate(0.6px) ; orange ball->primary(0.8px) ; orange ball->obstacle_1(1.9px)✗
+0.8b,s14,r15,scene_02,blocked,4,0,0,0,1,True,True,False,False,True,blue->alternate(0.6px)✗ ; orange->primary(1.0px) ; grey->obstacle_1(2.3px) ; red->target(2.3px)
+0.8b,s14,r14,scene_02,blocked,4,0,0,0,1,True,True,True,False,True,blue->alternate(0.6px) ; orange->primary(1.0px) ; grey->obstacle_1(2.3px) ; red->target(2.3px)
+0.8b,o3,r15,scene_02,blocked,4,0,0,1,0,True,False,True,False,True,cyan->alternate(0.7px) ; orange->primary(1.0px) ; red->obstacle_1(3.6px)✗ ; red->target(2.3px)
+0.8b,o3,r14,scene_02,blocked,4,0,0,1,0,True,False,True,False,True,cyan->alternate(0.7px) ; orange->primary(1.0px) ; red->obstacle_1(3.6px)✗ ; red->target(2.3px)
+0.8b,c4,r15,scene_02,blocked,4,0,0,0,0,True,True,True,False,True,cyan->alternate(0.7px) ; orange->primary(0.8px) ; gray->obstacle_1(1.9px) ; red->target(2.3px)
+0.8b,c4,r14,scene_02,blocked,4,0,0,0,0,True,True,True,False,True,cyan->alternate(0.7px) ; orange->primary(0.8px) ; gray->obstacle_1(1.9px) ; red->target(2.3px)
+0.8b,s13,r15,scene_03,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(2.8px) ; cyan ball->primary(1.9px) ; orange ball->alternate(2.1px)
+0.8b,s13,r14,scene_03,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(2.8px) ; cyan ball->primary(1.9px) ; orange ball->alternate(2.1px)
+0.8b,s14,r15,scene_03,blocked,4,0,0,0,4,True,True,False,True,True,ball->alternate(2.0px)✗ ; ball->primary(1.9px)✗ ; ball->obstacle_1(0.5px) ; ball->target(1.0px)✗
+0.8b,s14,r14,scene_03,blocked,4,0,0,0,4,True,True,False,True,True,ball->alternate(2.0px)✗ ; ball->primary(1.9px)✗ ; ball->obstacle_1(0.5px) ; ball->target(1.0px)✗
+0.8b,o3,r15,scene_03,blocked,4,0,0,1,0,True,False,True,False,True,orange->alternate(2.5px) ; cyan->primary(2.3px) ; red->obstacle_1(0.3px)✗ ; red->target(0.4px)
+0.8b,o3,r14,scene_03,blocked,4,0,0,1,0,True,False,True,False,True,orange->alternate(2.5px) ; cyan->primary(2.3px) ; red->obstacle_1(0.3px)✗ ; red->target(0.4px)
+0.8b,c4,r15,scene_03,blocked,4,0,0,0,0,True,True,True,False,True,orange->alternate(2.7px) ; cyan->primary(2.3px) ; gray->obstacle_1(0.3px) ; red->target(1.0px)
+0.8b,c4,r14,scene_03,blocked,4,0,0,0,0,True,True,True,False,True,orange->alternate(2.7px) ; cyan->primary(2.3px) ; gray->obstacle_1(0.3px) ; red->target(1.0px)
+0.8b,s13,r15,scene_04,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(2.2px) ; cyan ball->alternate(2.2px) ; orange ball->primary(1.9px)
+0.8b,s13,r14,scene_04,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(2.2px) ; cyan ball->alternate(2.2px) ; orange ball->primary(1.9px)
+0.8b,s14,r15,scene_04,blocked,4,0,0,0,2,True,True,False,False,True,blue->alternate(2.4px)✗ ; yellow->primary(1.5px)✗ ; grey->obstacle_1(1.7px) ; red->target(3.5px)
+0.8b,s14,r14,scene_04,blocked,4,0,0,0,2,True,True,True,False,True,blue->alternate(2.4px) ; yellow->primary(1.5px) ; grey->obstacle_1(1.7px) ; red->target(3.5px)
+0.8b,o3,r15,scene_04,blocked,4,0,0,1,0,True,False,True,False,True,cyan->alternate(2.2px) ; orange->primary(1.0px) ; red->obstacle_1(1.5px)✗ ; red->target(3.5px)
+0.8b,o3,r14,scene_04,blocked,4,0,0,1,0,True,False,True,False,True,cyan->alternate(2.2px) ; orange->primary(1.0px) ; red->obstacle_1(1.5px)✗ ; red->target(3.5px)
+0.8b,c4,r15,scene_04,blocked,4,0,0,0,0,True,True,True,False,True,cyan->alternate(2.4px) ; orange->primary(1.0px) ; gray->obstacle_1(1.7px) ; red->target(2.3px)
+0.8b,c4,r14,scene_04,blocked,4,0,0,0,0,True,True,True,False,True,cyan->alternate(2.4px) ; orange->primary(1.0px) ; gray->obstacle_1(1.7px) ; red->target(2.3px)
+0.8b,s13,r15,scene_05,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(2.4px) ; cyan ball->primary(1.9px) ; orange ball->alternate(0.4px)
+0.8b,s13,r14,scene_05,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(2.4px) ; cyan ball->primary(1.9px) ; orange ball->alternate(0.4px)
+0.8b,s14,r15,scene_05,blocked,4,0,0,0,4,True,True,False,True,True,ball->alternate(0.1px)✗ ; ball->primary(3.3px)✗ ; ball->obstacle_1(0.5px) ; ball->target(2.4px)✗
+0.8b,s14,r14,scene_05,blocked,4,0,0,0,4,True,True,False,True,True,ball->alternate(0.1px)✗ ; ball->primary(3.3px)✗ ; ball->obstacle_1(0.5px) ; ball->target(2.4px)✗
+0.8b,o3,r15,scene_05,blocked,4,0,0,1,0,True,False,True,False,True,orange->alternate(0.8px) ; cyan->primary(3.6px) ; red->obstacle_1(0.6px)✗ ; red->target(3.2px)
+0.8b,o3,r14,scene_05,blocked,4,0,0,1,0,True,False,True,False,True,orange->alternate(0.8px) ; cyan->primary(3.6px) ; red->obstacle_1(0.6px)✗ ; red->target(3.2px)
+0.8b,c4,r15,scene_05,blocked,4,0,0,0,0,True,True,True,False,True,orange->alternate(0.4px) ; cyan->primary(3.6px) ; gray->obstacle_1(0.9px) ; red->target(3.4px)
+0.8b,c4,r14,scene_05,blocked,4,0,0,0,0,True,True,True,False,True,orange->alternate(0.4px) ; cyan->primary(3.6px) ; gray->obstacle_1(0.9px) ; red->target(3.4px)
+0.8b,s13,r15,scene_06,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(2.4px) ; cyan ball->alternate(1.9px) ; orange ball->primary(0.6px)
+0.8b,s13,r14,scene_06,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(2.4px) ; cyan ball->alternate(1.9px) ; orange ball->primary(0.6px)
+0.8b,s14,r15,scene_06,blocked,4,0,0,0,4,True,True,False,True,True,ball->target(2.4px)✗ ; ball->obstacle_1(3.1px) ; ball->primary(0.9px)✗ ; ball->alternate(3.8px)✗
+0.8b,s14,r14,scene_06,blocked,4,0,0,0,4,True,True,False,True,True,ball->target(2.4px)✗ ; ball->obstacle_1(3.1px) ; ball->primary(0.9px)✗ ; ball->alternate(3.8px)✗
+0.8b,o3,r15,scene_06,blocked,3,0,0,0,0,True,False,False,False,False,red->target(2.4px) ; cyan->obstacle_1(2.3px)✗ ; orange->primary(0.7px)
+0.8b,o3,r14,scene_06,blocked,3,0,0,0,0,True,False,False,False,False,red->target(2.4px) ; cyan->obstacle_1(2.3px)✗ ; orange->primary(0.7px)
+0.8b,c4,r15,scene_06,blocked,4,0,0,0,0,True,True,True,False,True,red->target(2.4px) ; gray->obstacle_1(2.3px) ; orange->primary(0.7px) ; cyan->alternate(2.6px)
+0.8b,c4,r14,scene_06,blocked,4,0,0,0,0,True,True,True,False,True,red->target(2.4px) ; gray->obstacle_1(2.3px) ; orange->primary(0.7px) ; cyan->alternate(2.6px)
+0.8b,s13,r15,scene_07,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(4.5px) ; cyan ball->primary(2.3px) ; orange ball->alternate(1.7px)
+0.8b,s13,r14,scene_07,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(4.5px) ; cyan ball->primary(2.3px) ; orange ball->alternate(1.7px)
+0.8b,s14,r15,scene_07,blocked,4,0,0,0,4,True,True,False,True,True,ball->target(4.5px)✗ ; ball->obstacle_1(0.8px) ; ball->primary(2.4px)✗ ; ball->alternate(1.6px)✗
+0.8b,s14,r14,scene_07,blocked,4,0,0,0,4,True,True,False,True,True,ball->target(4.5px)✗ ; ball->obstacle_1(0.8px) ; ball->primary(2.4px)✗ ; ball->alternate(1.6px)✗
+0.8b,o3,r15,scene_07,blocked,4,0,0,1,0,True,False,True,False,True,red->target(4.0px) ; cyan->obstacle_1(1.0px)✗ ; cyan->primary(2.3px) ; orange->alternate(1.6px)
+0.8b,o3,r14,scene_07,blocked,4,0,0,1,0,True,False,True,False,True,red->target(4.0px) ; cyan->obstacle_1(1.0px)✗ ; cyan->primary(2.3px) ; orange->alternate(1.6px)
+0.8b,c4,r15,scene_07,blocked,4,0,0,0,0,True,True,True,False,True,red->target(4.4px) ; gray->obstacle_1(0.8px) ; cyan->primary(1.8px) ; orange->alternate(1.6px)
+0.8b,c4,r14,scene_07,blocked,4,0,0,0,0,True,True,True,False,True,red->target(4.4px) ; gray->obstacle_1(0.8px) ; cyan->primary(1.8px) ; orange->alternate(1.6px)
+0.8b,s13,r15,scene_08,blocked,3,0,0,0,0,False,False,True,False,False,red puck->target(2.6px) ; orange puck->primary(2.5px) ; cyan puck->alternate(3.6px)
+0.8b,s13,r14,scene_08,blocked,3,0,0,0,0,False,False,True,False,False,red puck->target(2.6px) ; orange puck->primary(2.5px) ; cyan puck->alternate(3.6px)
+0.8b,s14,r15,scene_08,blocked,4,0,0,0,2,True,True,False,False,True,blue->alternate(3.1px)✗ ; yellow->primary(2.9px)✗ ; grey->obstacle_1(1.6px) ; red->target(1.5px)
+0.8b,s14,r14,scene_08,blocked,4,0,0,0,2,True,True,True,False,True,blue->alternate(3.1px) ; yellow->primary(2.9px) ; grey->obstacle_1(1.6px) ; red->target(1.5px)
+0.8b,o3,r15,scene_08,blocked,4,0,0,1,0,True,False,True,False,True,cyan->alternate(2.8px) ; orange->primary(2.0px) ; red->obstacle_1(2.7px)✗ ; red->target(3.3px)
+0.8b,o3,r14,scene_08,blocked,4,0,0,1,0,True,False,True,False,True,cyan->alternate(2.8px) ; orange->primary(2.0px) ; red->obstacle_1(2.7px)✗ ; red->target(3.3px)
+0.8b,c4,r15,scene_08,blocked,4,0,0,0,0,True,True,True,False,True,cyan->alternate(3.6px) ; orange->primary(2.6px) ; gray->obstacle_1(2.7px) ; red->target(3.1px)
+0.8b,c4,r14,scene_08,blocked,4,0,0,0,0,True,True,True,False,True,cyan->alternate(3.6px) ; orange->primary(2.6px) ; gray->obstacle_1(2.7px) ; red->target(3.1px)
+0.8b,s13,r15,scene_08_ball,blocked,4,0,0,1,0,True,False,True,False,True,red ball->target(3.3px) ; cyan ball->alternate(0.3px) ; orange ball->primary(1.0px) ; orange ball->obstacle_1(1.1px)✗
+0.8b,s13,r14,scene_08_ball,blocked,4,0,0,1,0,True,False,True,False,True,red ball->target(3.3px) ; cyan ball->alternate(0.3px) ; orange ball->primary(1.0px) ; orange ball->obstacle_1(1.1px)✗
+0.8b,s14,r15,scene_08_ball,blocked,4,0,0,0,2,True,True,False,False,True,blue->alternate(0.8px)✗ ; yellow->primary(1.2px)✗ ; grey->obstacle_1(1.2px) ; red->target(2.1px)
+0.8b,s14,r14,scene_08_ball,blocked,4,0,0,0,2,True,True,True,False,True,blue->alternate(0.8px) ; yellow->primary(1.2px) ; grey->obstacle_1(1.2px) ; red->target(2.1px)
+0.8b,o3,r15,scene_08_ball,blocked,4,0,0,1,0,True,False,True,False,True,cyan->alternate(0.6px) ; orange->primary(0.7px) ; red->obstacle_1(1.5px)✗ ; red->target(2.3px)
+0.8b,o3,r14,scene_08_ball,blocked,4,0,0,1,0,True,False,True,False,True,cyan->alternate(0.6px) ; orange->primary(0.7px) ; red->obstacle_1(1.5px)✗ ; red->target(2.3px)
+0.8b,c4,r15,scene_08_ball,blocked,4,0,0,0,0,True,True,True,False,True,cyan->alternate(0.6px) ; orange->primary(1.0px) ; gray->obstacle_1(0.7px) ; red->target(2.7px)
+0.8b,c4,r14,scene_08_ball,blocked,4,0,0,0,0,True,True,True,False,True,cyan->alternate(0.6px) ; orange->primary(1.0px) ; gray->obstacle_1(0.7px) ; red->target(2.7px)
+0.8b,s13,r15,scene_09,blocked,4,0,0,1,0,True,False,False,False,False,red puck->target(23.0px) ; cyan puck->obstacle_1(6.2px)✗ ; cyan puck->primary(2.3px) ; orange puck->alternate(5.3px)
+0.8b,s13,r14,scene_09,blocked,4,0,0,1,0,True,False,False,False,False,red puck->target(23.0px) ; cyan puck->obstacle_1(6.2px)✗ ; cyan puck->primary(2.3px) ; orange puck->alternate(5.3px)
+0.8b,s14,r15,scene_09,blocked,4,0,0,0,4,True,True,False,True,False,ball->target(24.0px)✗ ; ball->obstacle_1(5.2px) ; ball->primary(1.3px)✗ ; ball->alternate(11.3px)✗
+0.8b,s14,r14,scene_09,blocked,4,0,0,0,4,True,True,False,True,False,ball->target(24.0px)✗ ; ball->obstacle_1(5.2px) ; ball->primary(1.3px)✗ ; ball->alternate(11.3px)✗
+0.8b,o3,r15,scene_09,blocked,4,0,0,1,0,True,False,False,False,False,red->target(25.9px) ; cyan->obstacle_1(7.9px)✗ ; cyan->primary(3.0px) ; orange->alternate(11.3px)
+0.8b,o3,r14,scene_09,blocked,4,0,0,1,0,True,False,False,False,False,red->target(25.9px) ; cyan->obstacle_1(7.9px)✗ ; cyan->primary(3.0px) ; orange->alternate(11.3px)
+0.8b,c4,r15,scene_09,blocked,4,0,0,0,0,True,True,False,False,False,red->target(25.9px) ; gray->obstacle_1(7.7px) ; cyan->primary(2.7px) ; orange->alternate(10.6px)
+0.8b,c4,r14,scene_09,blocked,4,0,0,0,0,True,True,False,False,False,red->target(25.9px) ; gray->obstacle_1(7.7px) ; cyan->primary(2.7px) ; orange->alternate(10.6px)
+0.8b,s13,r15,scene_09_ball,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(4.2px) ; cyan ball->primary(1.1px) ; orange ball->alternate(4.0px)
+0.8b,s13,r14,scene_09_ball,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(4.2px) ; cyan ball->primary(1.1px) ; orange ball->alternate(4.0px)
+0.8b,s14,r15,scene_09_ball,blocked,4,0,0,0,4,True,True,False,True,True,ball->target(3.8px)✗ ; ball->obstacle_1(1.8px) ; ball->primary(0.8px)✗ ; ball->alternate(4.0px)✗
+0.8b,s14,r14,scene_09_ball,blocked,4,0,0,0,4,True,True,False,True,True,ball->target(3.8px)✗ ; ball->obstacle_1(1.8px) ; ball->primary(0.8px)✗ ; ball->alternate(4.0px)✗
+0.8b,o3,r15,scene_09_ball,blocked,4,0,0,1,0,True,False,True,False,True,red->target(4.2px) ; cyan->obstacle_1(4.2px)✗ ; cyan->primary(1.3px) ; orange->alternate(4.0px)
+0.8b,o3,r14,scene_09_ball,blocked,4,0,0,1,0,True,False,True,False,True,red->target(4.2px) ; cyan->obstacle_1(4.2px)✗ ; cyan->primary(1.3px) ; orange->alternate(4.0px)
+0.8b,c4,r15,scene_09_ball,blocked,4,0,0,0,0,True,True,True,False,True,red->target(3.8px) ; gray->obstacle_1(3.6px) ; cyan->primary(0.4px) ; orange->alternate(4.0px)
+0.8b,c4,r14,scene_09_ball,blocked,4,0,0,0,0,True,True,True,False,True,red->target(3.8px) ; gray->obstacle_1(3.6px) ; cyan->primary(0.4px) ; orange->alternate(4.0px)
+0.8b,s13,r15,scene_10,blocked,4,0,0,1,0,True,False,True,False,True,red puck->target(8.7px) ; cyan puck->obstacle_1(3.2px)✗ ; orange puck->primary(2.9px) ; cyan puck->alternate(1.8px)
+0.8b,s13,r14,scene_10,blocked,4,0,0,1,0,True,False,True,False,True,red puck->target(8.7px) ; cyan puck->obstacle_1(3.2px)✗ ; orange puck->primary(2.9px) ; cyan puck->alternate(1.8px)
+0.8b,s14,r15,scene_10,blocked,4,0,0,0,2,True,True,False,False,True,orange->primary(2.5px) ; grey->obstacle_1(1.4px) ; pink->target(1.8px)✗ ; teal->alternate(1.9px)✗
+0.8b,s14,r14,scene_10,blocked,4,0,0,0,2,True,True,True,False,True,orange->primary(2.5px) ; grey->obstacle_1(1.4px) ; pink->target(1.8px) ; teal->alternate(1.9px)
+0.8b,o3,r15,scene_10,blocked,3,0,0,0,0,True,False,False,False,False,red->target(5.4px) ; cyan->obstacle_1(3.0px)✗ ; orange->primary(2.9px)
+0.8b,o3,r14,scene_10,blocked,3,0,0,0,0,True,False,False,False,False,red->target(5.4px) ; cyan->obstacle_1(3.0px)✗ ; orange->primary(2.9px)
+0.8b,c4,r15,scene_10,blocked,4,0,0,0,0,True,True,True,False,True,red->target(5.0px) ; gray->obstacle_1(1.8px) ; orange->primary(2.2px) ; cyan->alternate(2.3px)
+0.8b,c4,r14,scene_10,blocked,4,0,0,0,0,True,True,True,False,True,red->target(5.0px) ; gray->obstacle_1(1.8px) ; orange->primary(2.2px) ; cyan->alternate(2.3px)
+0.8b,s13,r15,scene_10_ball,blocked,4,0,0,1,0,True,False,True,False,True,red ball->target(2.9px) ; cyan ball->obstacle_1(1.5px)✗ ; orange ball->primary(1.7px) ; cyan ball->alternate(1.3px)
+0.8b,s13,r14,scene_10_ball,blocked,4,0,0,1,0,True,False,True,False,True,red ball->target(2.9px) ; cyan ball->obstacle_1(1.5px)✗ ; orange ball->primary(1.7px) ; cyan ball->alternate(1.3px)
+0.8b,s14,r15,scene_10_ball,blocked,4,0,0,0,2,True,True,False,False,True,orange->primary(1.3px) ; grey->obstacle_1(1.4px) ; pink->target(1.0px)✗ ; teal->alternate(1.5px)✗
+0.8b,s14,r14,scene_10_ball,blocked,4,0,0,0,2,True,True,True,False,True,orange->primary(1.3px) ; grey->obstacle_1(1.4px) ; pink->target(1.0px) ; teal->alternate(1.5px)
+0.8b,o3,r15,scene_10_ball,blocked,3,0,0,0,0,True,False,False,False,False,red->target(2.9px) ; cyan->obstacle_1(1.9px)✗ ; orange->primary(1.5px)
+0.8b,o3,r14,scene_10_ball,blocked,3,0,0,0,0,True,False,False,False,False,red->target(2.9px) ; cyan->obstacle_1(1.9px)✗ ; orange->primary(1.5px)
+0.8b,c4,r15,scene_10_ball,blocked,4,0,0,0,0,True,True,True,False,True,red->target(2.9px) ; gray->obstacle_1(1.4px) ; orange->primary(1.2px) ; cyan->alternate(1.1px)
+0.8b,c4,r14,scene_10_ball,blocked,4,0,0,0,0,True,True,True,False,True,red->target(2.9px) ; gray->obstacle_1(1.4px) ; orange->primary(1.2px) ; cyan->alternate(1.1px)
+0.8b,s13,r15,scene_01,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red ball->target(0.1px) ; cyan ball->primary(3.4px) ; orange ball->alternate(0.5px)
+0.8b,s13,r14,scene_01,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red ball->target(0.1px) ; cyan ball->primary(3.4px) ; orange ball->alternate(0.5px)
+0.8b,s14,r15,scene_01,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->alternate(1.2px)✗ ; ball->primary(3.1px)✗ ; ball->obstacle_1(0.2px) ; ball->target(2.2px)✗
+0.8b,s14,r14,scene_01,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->alternate(1.2px)✗ ; ball->primary(3.1px)✗ ; ball->obstacle_1(0.2px) ; ball->target(2.2px)✗
+0.8b,o3,r15,scene_01,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,orange->alternate(1.2px) ; cyan->primary(3.1px) ; red->obstacle_1(0.4px)✗ ; red->target(1.3px)
+0.8b,o3,r14,scene_01,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,orange->alternate(1.2px) ; cyan->primary(3.1px) ; red->obstacle_1(0.4px)✗ ; red->target(1.3px)
+0.8b,c4,r15,scene_01,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange->alternate(1.2px) ; cyan->primary(3.1px) ; gray->obstacle_1(0.2px) ; red->target(1.3px)
+0.8b,c4,r14,scene_01,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange->alternate(1.2px) ; cyan->primary(3.1px) ; gray->obstacle_1(0.2px) ; red->target(1.3px)
+0.8b,s13,r15,scene_02,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(0.8px) ; cyan ball->alternate(0.6px) ; orange ball->primary(0.3px) ; red ball->obstacle_1(0.7px)✗
+0.8b,s13,r14,scene_02,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(0.8px) ; cyan ball->alternate(0.6px) ; orange ball->primary(0.3px) ; red ball->obstacle_1(0.7px)✗
+0.8b,s14,r15,scene_02,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,color and type of the object->alternate(1.0px)✗ ; color and type of the object->obstacle_1(0.6px) ; color and type of the object->primary(0.8px)✗ ; color and type of the object->target(2.4px)✗
+0.8b,s14,r14,scene_02,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,color and type of the object->alternate(1.0px)✗ ; color and type of the object->obstacle_1(0.6px) ; color and type of the object->primary(0.8px)✗ ; color and type of the object->target(2.4px)✗
+0.8b,o3,r15,scene_02,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,cyan->alternate(1.1px) ; red->obstacle_1(0.6px)✗ ; orange->primary(0.8px)
+0.8b,o3,r14,scene_02,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,cyan->alternate(1.1px) ; red->obstacle_1(0.6px)✗ ; orange->primary(0.8px)
+0.8b,c4,r15,scene_02,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(1.1px) ; gray->obstacle_1(0.4px) ; orange->primary(0.8px) ; red->target(2.8px)
+0.8b,c4,r14,scene_02,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(1.1px) ; gray->obstacle_1(0.4px) ; orange->primary(0.8px) ; red->target(2.8px)
+0.8b,s13,r15,scene_03,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(1.5px) ; cyan ball->primary(1.1px) ; orange ball->alternate(1.6px) ; red ball->obstacle_1(0.8px)✗
+0.8b,s13,r14,scene_03,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(1.5px) ; cyan ball->primary(1.1px) ; orange ball->alternate(1.6px) ; red ball->obstacle_1(0.8px)✗
+0.8b,s14,r15,scene_03,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->alternate(2.0px)✗ ; ball->primary(1.3px)✗ ; ball->obstacle_1(1.1px) ; ball->target(0.7px)✗
+0.8b,s14,r14,scene_03,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->alternate(2.0px)✗ ; ball->primary(1.3px)✗ ; ball->obstacle_1(1.1px) ; ball->target(0.7px)✗
+0.8b,o3,r15,scene_03,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,orange->alternate(2.2px) ; cyan->primary(1.1px) ; red->obstacle_1(1.1px)✗ ; red->target(0.7px)
+0.8b,o3,r14,scene_03,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,orange->alternate(2.2px) ; cyan->primary(1.1px) ; red->obstacle_1(1.1px)✗ ; red->target(0.7px)
+0.8b,c4,r15,scene_03,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange->alternate(2.5px) ; cyan->primary(1.1px) ; gray->obstacle_1(1.1px) ; red->target(1.2px)
+0.8b,c4,r14,scene_03,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange->alternate(2.5px) ; cyan->primary(1.1px) ; gray->obstacle_1(1.1px) ; red->target(1.2px)
+0.8b,s13,r15,scene_04,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(3.3px) ; cyan ball->alternate(2.1px) ; orange ball->primary(1.9px) ; red ball->obstacle_1(0.8px)✗
+0.8b,s13,r14,scene_04,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(3.3px) ; cyan ball->alternate(2.1px) ; orange ball->primary(1.9px) ; red ball->obstacle_1(0.8px)✗
+0.8b,s14,r15,scene_04,irrelevant_blocker,4,0,0,0,2,True,True,False,False,True,blue->alternate(2.0px)✗ ; grey->obstacle_1(1.1px) ; yellow->primary(1.3px)✗ ; red->target(3.4px)
+0.8b,s14,r14,scene_04,irrelevant_blocker,4,0,0,0,2,True,True,True,False,True,blue->alternate(2.0px) ; grey->obstacle_1(1.1px) ; yellow->primary(1.3px) ; red->target(3.4px)
+0.8b,o3,r15,scene_04,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,cyan->alternate(2.0px) ; red->obstacle_1(1.8px)✗ ; orange->primary(1.0px)
+0.8b,o3,r14,scene_04,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,cyan->alternate(2.0px) ; red->obstacle_1(1.8px)✗ ; orange->primary(1.0px)
+0.8b,c4,r15,scene_04,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(2.2px) ; gray->obstacle_1(2.3px) ; orange->primary(1.6px) ; red->target(3.4px)
+0.8b,c4,r14,scene_04,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(2.2px) ; gray->obstacle_1(2.3px) ; orange->primary(1.6px) ; red->target(3.4px)
+0.8b,s13,r15,scene_05,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(2.3px) ; cyan ball->primary(1.5px) ; orange ball->alternate(1.2px) ; red ball->obstacle_1(1.5px)✗
+0.8b,s13,r14,scene_05,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(2.3px) ; cyan ball->primary(1.5px) ; orange ball->alternate(1.2px) ; red ball->obstacle_1(1.5px)✗
+0.8b,s14,r15,scene_05,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->alternate(1.3px)✗ ; ball->obstacle_1(2.5px) ; ball->primary(1.4px)✗ ; ball->target(3.8px)✗
+0.8b,s14,r14,scene_05,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->alternate(1.3px)✗ ; ball->obstacle_1(2.5px) ; ball->primary(1.4px)✗ ; ball->target(3.8px)✗
+0.8b,o3,r15,scene_05,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,orange->alternate(1.2px) ; red->obstacle_1(2.2px)✗ ; cyan->primary(1.2px)
+0.8b,o3,r14,scene_05,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,orange->alternate(1.2px) ; red->obstacle_1(2.2px)✗ ; cyan->primary(1.2px)
+0.8b,c4,r15,scene_05,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange->alternate(1.5px) ; gray->obstacle_1(2.2px) ; cyan->primary(1.7px) ; red->target(3.1px)
+0.8b,c4,r14,scene_05,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange->alternate(1.5px) ; gray->obstacle_1(2.2px) ; cyan->primary(1.7px) ; red->target(3.1px)
+0.8b,s13,r15,scene_06,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(2.4px) ; cyan ball->alternate(1.5px) ; orange ball->primary(1.6px) ; orange ball->obstacle_1(1.5px)✗
+0.8b,s13,r14,scene_06,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(2.4px) ; cyan ball->alternate(1.5px) ; orange ball->primary(1.6px) ; orange ball->obstacle_1(1.5px)✗
+0.8b,s14,r15,scene_06,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->target(2.3px)✗ ; ball->obstacle_1(2.3px) ; ball->primary(2.0px)✗ ; ball->alternate(3.4px)✗
+0.8b,s14,r14,scene_06,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->target(2.3px)✗ ; ball->obstacle_1(2.3px) ; ball->primary(2.0px)✗ ; ball->alternate(3.4px)✗
+0.8b,o3,r15,scene_06,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red->target(2.6px) ; orange->primary(0.3px) ; cyan->alternate(3.2px)
+0.8b,o3,r14,scene_06,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red->target(2.6px) ; orange->primary(0.3px) ; cyan->alternate(3.2px)
+0.8b,c4,r15,scene_06,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(2.8px) ; gray->obstacle_1(2.3px) ; orange->primary(1.6px) ; cyan->alternate(3.4px)
+0.8b,c4,r14,scene_06,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(2.8px) ; gray->obstacle_1(2.3px) ; orange->primary(1.6px) ; cyan->alternate(3.4px)
+0.8b,s13,r15,scene_07,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red ball->target(4.6px) ; cyan ball->primary(2.1px) ; orange ball->alternate(0.6px)
+0.8b,s13,r14,scene_07,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red ball->target(4.6px) ; cyan ball->primary(2.1px) ; orange ball->alternate(0.6px)
+0.8b,s14,r15,scene_07,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->target(4.5px)✗ ; ball->obstacle_1(1.5px) ; ball->primary(2.5px)✗ ; ball->alternate(0.6px)✗
+0.8b,s14,r14,scene_07,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->target(4.5px)✗ ; ball->obstacle_1(1.5px) ; ball->primary(2.5px)✗ ; ball->alternate(0.6px)✗
+0.8b,o3,r15,scene_07,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red->target(4.8px) ; cyan->primary(1.9px) ; orange->alternate(2.4px)
+0.8b,o3,r14,scene_07,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red->target(4.8px) ; cyan->primary(1.9px) ; orange->alternate(2.4px)
+0.8b,c4,r15,scene_07,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(4.8px) ; gray->obstacle_1(1.6px) ; cyan->primary(2.9px) ; orange->alternate(2.5px)
+0.8b,c4,r14,scene_07,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(4.8px) ; gray->obstacle_1(1.6px) ; cyan->primary(2.9px) ; orange->alternate(2.5px)
+0.8b,s13,r15,scene_08,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red puck->target(1.8px) ; cyan puck->alternate(2.0px) ; orange puck->primary(2.3px) ; cyan puck->obstacle_1(1.8px)✗
+0.8b,s13,r14,scene_08,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red puck->target(1.8px) ; cyan puck->alternate(2.0px) ; orange puck->primary(2.3px) ; cyan puck->obstacle_1(1.8px)✗
+0.8b,s14,r15,scene_08,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,color and type of the object->alternate(3.7px)✗ ; color and type of the object->obstacle_1(1.3px) ; color and type of the object->primary(1.8px)✗ ; color and type of the object->target(2.3px)✗
+0.8b,s14,r14,scene_08,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,color and type of the object->alternate(3.7px)✗ ; color and type of the object->obstacle_1(1.3px) ; color and type of the object->primary(1.8px)✗ ; color and type of the object->target(2.3px)✗
+0.8b,o3,r15,scene_08,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,cyan->alternate(2.8px) ; red->obstacle_1(1.5px)✗ ; orange->primary(1.8px)
+0.8b,o3,r14,scene_08,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,cyan->alternate(2.8px) ; red->obstacle_1(1.5px)✗ ; orange->primary(1.8px)
+0.8b,c4,r15,scene_08,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(2.8px) ; gray->obstacle_1(1.3px) ; orange->primary(1.8px) ; red->target(1.8px)
+0.8b,c4,r14,scene_08,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(2.8px) ; gray->obstacle_1(1.3px) ; orange->primary(1.8px) ; red->target(1.8px)
+0.8b,s13,r15,scene_08_ball,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red ball->target(1.4px) ; cyan ball->alternate(0.9px) ; orange ball->primary(0.9px)
+0.8b,s13,r14,scene_08_ball,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red ball->target(1.4px) ; cyan ball->alternate(0.9px) ; orange ball->primary(0.9px)
+0.8b,s14,r15,scene_08_ball,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,color and type of the object->alternate(0.6px)✗ ; color and type of the object->obstacle_1(0.9px) ; color and type of the object->primary(0.4px)✗ ; color and type of the object->target(0.6px)✗
+0.8b,s14,r14,scene_08_ball,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,color and type of the object->alternate(0.6px)✗ ; color and type of the object->obstacle_1(0.9px) ; color and type of the object->primary(0.4px)✗ ; color and type of the object->target(0.6px)✗
+0.8b,o3,r15,scene_08_ball,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,cyan->alternate(1.1px) ; red->obstacle_1(0.9px)✗ ; orange->primary(0.6px)
+0.8b,o3,r14,scene_08_ball,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,cyan->alternate(1.1px) ; red->obstacle_1(0.9px)✗ ; orange->primary(0.6px)
+0.8b,c4,r15,scene_08_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(1.4px) ; gray->obstacle_1(1.0px) ; orange->primary(0.7px) ; red->target(1.3px)
+0.8b,c4,r14,scene_08_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(1.4px) ; gray->obstacle_1(1.0px) ; orange->primary(0.7px) ; red->target(1.3px)
+0.8b,s13,r15,scene_09,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red puck->target(6.5px) ; cyan puck->primary(1.9px) ; orange puck->alternate(3.6px)
+0.8b,s13,r14,scene_09,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red puck->target(6.5px) ; cyan puck->primary(1.9px) ; orange puck->alternate(3.6px)
+0.8b,s14,r15,scene_09,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,color and type of the object->target(5.8px)✗ ; color and type of the object->primary(1.7px)✗ ; color and type of the object->obstacle_1(2.0px) ; color and type of the object->alternate(6.4px)✗
+0.8b,s14,r14,scene_09,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,color and type of the object->target(5.8px)✗ ; color and type of the object->primary(1.7px)✗ ; color and type of the object->obstacle_1(2.0px) ; color and type of the object->alternate(6.4px)✗
+0.8b,o3,r15,scene_09,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red->target(6.6px) ; cyan->primary(2.3px) ; orange->obstacle_1(2.4px)✗ ; orange->alternate(6.8px)
+0.8b,o3,r14,scene_09,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red->target(6.6px) ; cyan->primary(2.3px) ; orange->obstacle_1(2.4px)✗ ; orange->alternate(6.8px)
+0.8b,c4,r15,scene_09,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(6.3px) ; cyan->primary(1.4px) ; gray->obstacle_1(1.8px) ; orange->alternate(6.4px)
+0.8b,c4,r14,scene_09,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(6.3px) ; cyan->primary(1.4px) ; gray->obstacle_1(1.8px) ; orange->alternate(6.4px)
+0.8b,s13,r15,scene_09_ball,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red ball->target(4.0px) ; cyan ball->primary(0.8px) ; orange ball->alternate(0.9px)
+0.8b,s13,r14,scene_09_ball,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red ball->target(4.0px) ; cyan ball->primary(0.8px) ; orange ball->alternate(0.9px)
+0.8b,s14,r15,scene_09_ball,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->target(3.5px)✗ ; ball->primary(0.7px)✗ ; ball->obstacle_1(1.1px) ; ball->alternate(0.7px)✗
+0.8b,s14,r14,scene_09_ball,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->target(3.5px)✗ ; ball->primary(0.7px)✗ ; ball->obstacle_1(1.1px) ; ball->alternate(0.7px)✗
+0.8b,o3,r15,scene_09_ball,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red->target(4.0px) ; cyan->primary(1.0px) ; orange->obstacle_1(1.5px)✗ ; orange->alternate(0.7px)
+0.8b,o3,r14,scene_09_ball,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red->target(4.0px) ; cyan->primary(1.0px) ; orange->obstacle_1(1.5px)✗ ; orange->alternate(0.7px)
+0.8b,c4,r15,scene_09_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(3.8px) ; cyan->primary(0.8px) ; gray->obstacle_1(1.5px) ; orange->alternate(0.8px)
+0.8b,c4,r14,scene_09_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(3.8px) ; cyan->primary(0.8px) ; gray->obstacle_1(1.5px) ; orange->alternate(0.8px)
+0.8b,s13,r15,scene_10,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red puck->target(1.4px) ; orange puck->primary(17.3px) ; cyan puck->obstacle_1(1.8px)✗ ; cyan puck->alternate(2.2px)
+0.8b,s13,r14,scene_10,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red puck->target(1.4px) ; orange puck->primary(17.3px) ; cyan puck->obstacle_1(1.8px)✗ ; cyan puck->alternate(2.2px)
+0.8b,s14,r15,scene_10,irrelevant_blocker,4,0,0,0,3,True,True,False,False,True,orange->primary(12.8px) ; blue->obstacle_1(3.8px) ; pink->target(3.3px)✗ ; blue->alternate(2.2px)✗
+0.8b,s14,r14,scene_10,irrelevant_blocker,4,0,0,1,3,True,False,True,False,True,orange->primary(12.8px) ; blue->obstacle_1(3.8px)✗ ; pink->target(3.3px) ; blue->alternate(2.2px)
+0.8b,o3,r15,scene_10,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red->target(1.5px) ; orange->primary(19.5px) ; cyan->obstacle_1(3.8px)✗ ; cyan->alternate(0.2px)
+0.8b,o3,r14,scene_10,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red->target(1.5px) ; orange->primary(19.5px) ; cyan->obstacle_1(3.8px)✗ ; cyan->alternate(0.2px)
+0.8b,c4,r15,scene_10,irrelevant_blocker,4,0,0,0,0,True,True,False,False,True,red->target(1.7px) ; orange->primary(21.4px) ; gray->obstacle_1(2.0px) ; cyan->alternate(0.3px)
+0.8b,c4,r14,scene_10,irrelevant_blocker,4,0,0,0,0,True,True,False,False,True,red->target(1.7px) ; orange->primary(21.4px) ; gray->obstacle_1(2.0px) ; cyan->alternate(0.3px)
+0.8b,s13,r15,scene_10_ball,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(2.7px) ; cyan ball->alternate(1.0px) ; orange ball->primary(1.4px) ; orange ball->obstacle_1(2.0px)✗
+0.8b,s13,r14,scene_10_ball,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(2.7px) ; cyan ball->alternate(1.0px) ; orange ball->primary(1.4px) ; orange ball->obstacle_1(2.0px)✗
+0.8b,s14,r15,scene_10_ball,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->target(2.7px)✗ ; ball->primary(1.3px)✗ ; ball->obstacle_1(2.0px) ; ball->alternate(0.6px)✗
+0.8b,s14,r14,scene_10_ball,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->target(2.7px)✗ ; ball->primary(1.3px)✗ ; ball->obstacle_1(2.0px) ; ball->alternate(0.6px)✗
+0.8b,o3,r15,scene_10_ball,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red->target(1.2px) ; orange->primary(1.6px) ; cyan->obstacle_1(2.0px)✗ ; cyan->alternate(1.9px)
+0.8b,o3,r14,scene_10_ball,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red->target(1.2px) ; orange->primary(1.6px) ; cyan->obstacle_1(2.0px)✗ ; cyan->alternate(1.9px)
+0.8b,c4,r15,scene_10_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(1.0px) ; orange->primary(1.4px) ; gray->obstacle_1(2.0px) ; cyan->alternate(1.1px)
+0.8b,c4,r14,scene_10_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(1.0px) ; orange->primary(1.4px) ; gray->obstacle_1(2.0px) ; cyan->alternate(1.1px)
+gemma,s13,r15,scene_01,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(0.5px) ; cyan ball->primary(2.2px) ; orange ball->alternate(0.8px)
+gemma,s13,r14,scene_01,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(0.5px) ; cyan ball->primary(2.2px) ; orange ball->alternate(0.8px)
+gemma,s14,r15,scene_01,blocked,4,0,0,0,4,True,True,False,True,True,ball->alternate(1.2px)✗ ; ball->primary(2.6px)✗ ; ball->obstacle_1(2.4px) ; ball->target(2.2px)✗
+gemma,s14,r14,scene_01,blocked,4,0,0,0,4,True,True,False,True,True,ball->alternate(1.2px)✗ ; ball->primary(2.6px)✗ ; ball->obstacle_1(2.4px) ; ball->target(2.2px)✗
+gemma,o3,r15,scene_01,blocked,4,0,0,1,0,True,False,True,False,True,orange->alternate(1.8px) ; cyan->primary(3.1px) ; red->obstacle_1(2.4px)✗ ; red->target(2.2px)
+gemma,o3,r14,scene_01,blocked,4,0,0,1,0,True,False,True,False,True,orange->alternate(1.8px) ; cyan->primary(3.1px) ; red->obstacle_1(2.4px)✗ ; red->target(2.2px)
+gemma,c4,r15,scene_01,blocked,4,0,0,0,0,True,True,True,False,True,orange->alternate(1.6px) ; cyan->primary(1.0px) ; gray->obstacle_1(1.4px) ; red->target(2.2px)
+gemma,c4,r14,scene_01,blocked,4,0,0,0,0,True,True,True,False,True,orange->alternate(1.6px) ; cyan->primary(1.0px) ; gray->obstacle_1(1.4px) ; red->target(2.2px)
+gemma,s13,r15,scene_02,blocked,4,0,0,1,0,True,False,True,False,True,red ball->target(2.3px) ; cyan ball->alternate(0.6px) ; orange ball->primary(0.8px) ; orange ball->obstacle_1(1.9px)✗
+gemma,s13,r14,scene_02,blocked,4,0,0,1,0,True,False,True,False,True,red ball->target(2.3px) ; cyan ball->alternate(0.6px) ; orange ball->primary(0.8px) ; orange ball->obstacle_1(1.9px)✗
+gemma,s14,r15,scene_02,blocked,4,0,0,0,1,True,True,False,False,True,blue->alternate(0.6px)✗ ; orange->primary(1.0px) ; grey->obstacle_1(2.3px) ; red->target(2.3px)
+gemma,s14,r14,scene_02,blocked,4,0,0,0,1,True,True,True,False,True,blue->alternate(0.6px) ; orange->primary(1.0px) ; grey->obstacle_1(2.3px) ; red->target(2.3px)
+gemma,o3,r15,scene_02,blocked,4,0,0,1,0,True,False,True,False,True,cyan->alternate(0.7px) ; orange->primary(1.0px) ; red->obstacle_1(3.6px)✗ ; red->target(2.3px)
+gemma,o3,r14,scene_02,blocked,4,0,0,1,0,True,False,True,False,True,cyan->alternate(0.7px) ; orange->primary(1.0px) ; red->obstacle_1(3.6px)✗ ; red->target(2.3px)
+gemma,c4,r15,scene_02,blocked,4,0,0,0,0,True,True,True,False,True,cyan->alternate(0.7px) ; orange->primary(0.8px) ; gray->obstacle_1(1.9px) ; red->target(2.3px)
+gemma,c4,r14,scene_02,blocked,4,0,0,0,0,True,True,True,False,True,cyan->alternate(0.7px) ; orange->primary(0.8px) ; gray->obstacle_1(1.9px) ; red->target(2.3px)
+gemma,s13,r15,scene_03,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(2.8px) ; cyan ball->primary(1.9px) ; orange ball->alternate(2.1px)
+gemma,s13,r14,scene_03,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(2.8px) ; cyan ball->primary(1.9px) ; orange ball->alternate(2.1px)
+gemma,s14,r15,scene_03,blocked,4,0,0,0,4,True,True,False,True,True,ball->alternate(2.0px)✗ ; ball->primary(1.9px)✗ ; ball->obstacle_1(0.5px) ; ball->target(1.0px)✗
+gemma,s14,r14,scene_03,blocked,4,0,0,0,4,True,True,False,True,True,ball->alternate(2.0px)✗ ; ball->primary(1.9px)✗ ; ball->obstacle_1(0.5px) ; ball->target(1.0px)✗
+gemma,o3,r15,scene_03,blocked,4,0,0,1,0,True,False,True,False,True,orange->alternate(2.5px) ; cyan->primary(2.3px) ; red->obstacle_1(0.3px)✗ ; red->target(0.4px)
+gemma,o3,r14,scene_03,blocked,4,0,0,1,0,True,False,True,False,True,orange->alternate(2.5px) ; cyan->primary(2.3px) ; red->obstacle_1(0.3px)✗ ; red->target(0.4px)
+gemma,c4,r15,scene_03,blocked,4,0,0,0,0,True,True,True,False,True,orange->alternate(2.7px) ; cyan->primary(2.3px) ; gray->obstacle_1(0.3px) ; red->target(1.0px)
+gemma,c4,r14,scene_03,blocked,4,0,0,0,0,True,True,True,False,True,orange->alternate(2.7px) ; cyan->primary(2.3px) ; gray->obstacle_1(0.3px) ; red->target(1.0px)
+gemma,s13,r15,scene_04,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(2.2px) ; cyan ball->alternate(2.2px) ; orange ball->primary(1.9px)
+gemma,s13,r14,scene_04,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(2.2px) ; cyan ball->alternate(2.2px) ; orange ball->primary(1.9px)
+gemma,s14,r15,scene_04,blocked,4,0,0,0,2,True,True,False,False,True,blue->alternate(2.4px)✗ ; yellow->primary(1.5px)✗ ; grey->obstacle_1(1.7px) ; red->target(3.5px)
+gemma,s14,r14,scene_04,blocked,4,0,0,0,2,True,True,True,False,True,blue->alternate(2.4px) ; yellow->primary(1.5px) ; grey->obstacle_1(1.7px) ; red->target(3.5px)
+gemma,o3,r15,scene_04,blocked,4,0,0,1,0,True,False,True,False,True,cyan->alternate(2.2px) ; orange->primary(1.0px) ; red->obstacle_1(1.5px)✗ ; red->target(3.5px)
+gemma,o3,r14,scene_04,blocked,4,0,0,1,0,True,False,True,False,True,cyan->alternate(2.2px) ; orange->primary(1.0px) ; red->obstacle_1(1.5px)✗ ; red->target(3.5px)
+gemma,c4,r15,scene_04,blocked,4,0,0,0,0,True,True,True,False,True,cyan->alternate(2.4px) ; orange->primary(1.0px) ; gray->obstacle_1(1.7px) ; red->target(2.3px)
+gemma,c4,r14,scene_04,blocked,4,0,0,0,0,True,True,True,False,True,cyan->alternate(2.4px) ; orange->primary(1.0px) ; gray->obstacle_1(1.7px) ; red->target(2.3px)
+gemma,s13,r15,scene_05,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(2.4px) ; cyan ball->primary(1.9px) ; orange ball->alternate(0.4px)
+gemma,s13,r14,scene_05,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(2.4px) ; cyan ball->primary(1.9px) ; orange ball->alternate(0.4px)
+gemma,s14,r15,scene_05,blocked,4,0,0,0,4,True,True,False,True,True,ball->alternate(0.1px)✗ ; ball->primary(3.3px)✗ ; ball->obstacle_1(0.5px) ; ball->target(2.4px)✗
+gemma,s14,r14,scene_05,blocked,4,0,0,0,4,True,True,False,True,True,ball->alternate(0.1px)✗ ; ball->primary(3.3px)✗ ; ball->obstacle_1(0.5px) ; ball->target(2.4px)✗
+gemma,o3,r15,scene_05,blocked,4,0,0,1,0,True,False,True,False,True,orange->alternate(0.8px) ; cyan->primary(3.6px) ; red->obstacle_1(0.6px)✗ ; red->target(3.2px)
+gemma,o3,r14,scene_05,blocked,4,0,0,1,0,True,False,True,False,True,orange->alternate(0.8px) ; cyan->primary(3.6px) ; red->obstacle_1(0.6px)✗ ; red->target(3.2px)
+gemma,c4,r15,scene_05,blocked,4,0,0,0,0,True,True,True,False,True,orange->alternate(0.4px) ; cyan->primary(3.6px) ; gray->obstacle_1(0.9px) ; red->target(3.4px)
+gemma,c4,r14,scene_05,blocked,4,0,0,0,0,True,True,True,False,True,orange->alternate(0.4px) ; cyan->primary(3.6px) ; gray->obstacle_1(0.9px) ; red->target(3.4px)
+gemma,s13,r15,scene_06,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(2.4px) ; cyan ball->alternate(1.9px) ; orange ball->primary(0.6px)
+gemma,s13,r14,scene_06,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(2.4px) ; cyan ball->alternate(1.9px) ; orange ball->primary(0.6px)
+gemma,s14,r15,scene_06,blocked,4,0,0,0,4,True,True,False,True,True,ball->target(2.4px)✗ ; ball->obstacle_1(3.1px) ; ball->primary(0.9px)✗ ; ball->alternate(3.8px)✗
+gemma,s14,r14,scene_06,blocked,4,0,0,0,4,True,True,False,True,True,ball->target(2.4px)✗ ; ball->obstacle_1(3.1px) ; ball->primary(0.9px)✗ ; ball->alternate(3.8px)✗
+gemma,o3,r15,scene_06,blocked,3,0,0,0,0,True,False,False,False,False,red->target(2.4px) ; cyan->obstacle_1(2.3px)✗ ; orange->primary(0.7px)
+gemma,o3,r14,scene_06,blocked,3,0,0,0,0,True,False,False,False,False,red->target(2.4px) ; cyan->obstacle_1(2.3px)✗ ; orange->primary(0.7px)
+gemma,c4,r15,scene_06,blocked,4,0,0,0,0,True,True,True,False,True,red->target(2.4px) ; gray->obstacle_1(2.3px) ; orange->primary(0.7px) ; cyan->alternate(2.6px)
+gemma,c4,r14,scene_06,blocked,4,0,0,0,0,True,True,True,False,True,red->target(2.4px) ; gray->obstacle_1(2.3px) ; orange->primary(0.7px) ; cyan->alternate(2.6px)
+gemma,s13,r15,scene_07,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(4.5px) ; cyan ball->primary(2.3px) ; orange ball->alternate(1.7px)
+gemma,s13,r14,scene_07,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(4.5px) ; cyan ball->primary(2.3px) ; orange ball->alternate(1.7px)
+gemma,s14,r15,scene_07,blocked,4,0,0,0,4,True,True,False,True,True,ball->target(4.5px)✗ ; ball->obstacle_1(0.8px) ; ball->primary(2.4px)✗ ; ball->alternate(1.6px)✗
+gemma,s14,r14,scene_07,blocked,4,0,0,0,4,True,True,False,True,True,ball->target(4.5px)✗ ; ball->obstacle_1(0.8px) ; ball->primary(2.4px)✗ ; ball->alternate(1.6px)✗
+gemma,o3,r15,scene_07,blocked,4,0,0,1,0,True,False,True,False,True,red->target(4.0px) ; cyan->obstacle_1(1.0px)✗ ; cyan->primary(2.3px) ; orange->alternate(1.6px)
+gemma,o3,r14,scene_07,blocked,4,0,0,1,0,True,False,True,False,True,red->target(4.0px) ; cyan->obstacle_1(1.0px)✗ ; cyan->primary(2.3px) ; orange->alternate(1.6px)
+gemma,c4,r15,scene_07,blocked,4,0,0,0,0,True,True,True,False,True,red->target(4.4px) ; gray->obstacle_1(0.8px) ; cyan->primary(1.8px) ; orange->alternate(1.6px)
+gemma,c4,r14,scene_07,blocked,4,0,0,0,0,True,True,True,False,True,red->target(4.4px) ; gray->obstacle_1(0.8px) ; cyan->primary(1.8px) ; orange->alternate(1.6px)
+gemma,s13,r15,scene_08,blocked,3,0,0,0,0,False,False,True,False,False,red puck->target(2.6px) ; orange puck->primary(2.5px) ; cyan puck->alternate(3.6px)
+gemma,s13,r14,scene_08,blocked,3,0,0,0,0,False,False,True,False,False,red puck->target(2.6px) ; orange puck->primary(2.5px) ; cyan puck->alternate(3.6px)
+gemma,s14,r15,scene_08,blocked,4,0,0,0,2,True,True,False,False,True,blue->alternate(3.1px)✗ ; yellow->primary(2.9px)✗ ; grey->obstacle_1(1.6px) ; red->target(1.5px)
+gemma,s14,r14,scene_08,blocked,4,0,0,0,2,True,True,True,False,True,blue->alternate(3.1px) ; yellow->primary(2.9px) ; grey->obstacle_1(1.6px) ; red->target(1.5px)
+gemma,o3,r15,scene_08,blocked,4,0,0,1,0,True,False,True,False,True,cyan->alternate(2.8px) ; orange->primary(2.0px) ; red->obstacle_1(2.7px)✗ ; red->target(3.3px)
+gemma,o3,r14,scene_08,blocked,4,0,0,1,0,True,False,True,False,True,cyan->alternate(2.8px) ; orange->primary(2.0px) ; red->obstacle_1(2.7px)✗ ; red->target(3.3px)
+gemma,c4,r15,scene_08,blocked,4,0,0,0,0,True,True,True,False,True,cyan->alternate(3.6px) ; orange->primary(2.6px) ; gray->obstacle_1(2.7px) ; red->target(3.1px)
+gemma,c4,r14,scene_08,blocked,4,0,0,0,0,True,True,True,False,True,cyan->alternate(3.6px) ; orange->primary(2.6px) ; gray->obstacle_1(2.7px) ; red->target(3.1px)
+gemma,s13,r15,scene_08_ball,blocked,4,0,0,1,0,True,False,True,False,True,red ball->target(3.3px) ; cyan ball->alternate(0.3px) ; orange ball->primary(1.0px) ; orange ball->obstacle_1(1.1px)✗
+gemma,s13,r14,scene_08_ball,blocked,4,0,0,1,0,True,False,True,False,True,red ball->target(3.3px) ; cyan ball->alternate(0.3px) ; orange ball->primary(1.0px) ; orange ball->obstacle_1(1.1px)✗
+gemma,s14,r15,scene_08_ball,blocked,4,0,0,0,2,True,True,False,False,True,blue->alternate(0.8px)✗ ; yellow->primary(1.2px)✗ ; grey->obstacle_1(1.2px) ; red->target(2.1px)
+gemma,s14,r14,scene_08_ball,blocked,4,0,0,0,2,True,True,True,False,True,blue->alternate(0.8px) ; yellow->primary(1.2px) ; grey->obstacle_1(1.2px) ; red->target(2.1px)
+gemma,o3,r15,scene_08_ball,blocked,4,0,0,1,0,True,False,True,False,True,cyan->alternate(0.6px) ; orange->primary(0.7px) ; red->obstacle_1(1.5px)✗ ; red->target(2.3px)
+gemma,o3,r14,scene_08_ball,blocked,4,0,0,1,0,True,False,True,False,True,cyan->alternate(0.6px) ; orange->primary(0.7px) ; red->obstacle_1(1.5px)✗ ; red->target(2.3px)
+gemma,c4,r15,scene_08_ball,blocked,4,0,0,0,0,True,True,True,False,True,cyan->alternate(0.6px) ; orange->primary(1.0px) ; gray->obstacle_1(0.7px) ; red->target(2.7px)
+gemma,c4,r14,scene_08_ball,blocked,4,0,0,0,0,True,True,True,False,True,cyan->alternate(0.6px) ; orange->primary(1.0px) ; gray->obstacle_1(0.7px) ; red->target(2.7px)
+gemma,s13,r15,scene_09,blocked,4,0,0,1,0,True,False,False,False,False,red puck->target(23.0px) ; cyan puck->obstacle_1(6.2px)✗ ; cyan puck->primary(2.3px) ; orange puck->alternate(5.3px)
+gemma,s13,r14,scene_09,blocked,4,0,0,1,0,True,False,False,False,False,red puck->target(23.0px) ; cyan puck->obstacle_1(6.2px)✗ ; cyan puck->primary(2.3px) ; orange puck->alternate(5.3px)
+gemma,s14,r15,scene_09,blocked,4,0,0,0,4,True,True,False,True,False,ball->target(24.0px)✗ ; ball->obstacle_1(5.2px) ; ball->primary(1.3px)✗ ; ball->alternate(11.3px)✗
+gemma,s14,r14,scene_09,blocked,4,0,0,0,4,True,True,False,True,False,ball->target(24.0px)✗ ; ball->obstacle_1(5.2px) ; ball->primary(1.3px)✗ ; ball->alternate(11.3px)✗
+gemma,o3,r15,scene_09,blocked,4,0,0,1,0,True,False,False,False,False,red->target(25.9px) ; cyan->obstacle_1(7.9px)✗ ; cyan->primary(3.0px) ; orange->alternate(11.3px)
+gemma,o3,r14,scene_09,blocked,4,0,0,1,0,True,False,False,False,False,red->target(25.9px) ; cyan->obstacle_1(7.9px)✗ ; cyan->primary(3.0px) ; orange->alternate(11.3px)
+gemma,c4,r15,scene_09,blocked,4,0,0,0,0,True,True,False,False,False,red->target(25.9px) ; gray->obstacle_1(7.7px) ; cyan->primary(2.7px) ; orange->alternate(10.6px)
+gemma,c4,r14,scene_09,blocked,4,0,0,0,0,True,True,False,False,False,red->target(25.9px) ; gray->obstacle_1(7.7px) ; cyan->primary(2.7px) ; orange->alternate(10.6px)
+gemma,s13,r15,scene_09_ball,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(4.2px) ; cyan ball->primary(1.1px) ; orange ball->alternate(4.0px)
+gemma,s13,r14,scene_09_ball,blocked,3,0,0,0,0,False,False,True,False,False,red ball->target(4.2px) ; cyan ball->primary(1.1px) ; orange ball->alternate(4.0px)
+gemma,s14,r15,scene_09_ball,blocked,4,0,0,0,4,True,True,False,True,True,ball->target(3.8px)✗ ; ball->obstacle_1(1.8px) ; ball->primary(0.8px)✗ ; ball->alternate(4.0px)✗
+gemma,s14,r14,scene_09_ball,blocked,4,0,0,0,4,True,True,False,True,True,ball->target(3.8px)✗ ; ball->obstacle_1(1.8px) ; ball->primary(0.8px)✗ ; ball->alternate(4.0px)✗
+gemma,o3,r15,scene_09_ball,blocked,4,0,0,1,0,True,False,True,False,True,red->target(4.2px) ; cyan->obstacle_1(4.2px)✗ ; cyan->primary(1.3px) ; orange->alternate(4.0px)
+gemma,o3,r14,scene_09_ball,blocked,4,0,0,1,0,True,False,True,False,True,red->target(4.2px) ; cyan->obstacle_1(4.2px)✗ ; cyan->primary(1.3px) ; orange->alternate(4.0px)
+gemma,c4,r15,scene_09_ball,blocked,4,0,0,0,0,True,True,True,False,True,red->target(3.8px) ; gray->obstacle_1(3.6px) ; cyan->primary(0.4px) ; orange->alternate(4.0px)
+gemma,c4,r14,scene_09_ball,blocked,4,0,0,0,0,True,True,True,False,True,red->target(3.8px) ; gray->obstacle_1(3.6px) ; cyan->primary(0.4px) ; orange->alternate(4.0px)
+gemma,s13,r15,scene_10,blocked,4,0,0,1,0,True,False,True,False,True,red puck->target(8.7px) ; cyan puck->obstacle_1(3.2px)✗ ; orange puck->primary(2.9px) ; cyan puck->alternate(1.8px)
+gemma,s13,r14,scene_10,blocked,4,0,0,1,0,True,False,True,False,True,red puck->target(8.7px) ; cyan puck->obstacle_1(3.2px)✗ ; orange puck->primary(2.9px) ; cyan puck->alternate(1.8px)
+gemma,s14,r15,scene_10,blocked,4,0,0,0,2,True,True,False,False,True,orange->primary(2.5px) ; grey->obstacle_1(1.4px) ; pink->target(1.8px)✗ ; teal->alternate(1.9px)✗
+gemma,s14,r14,scene_10,blocked,4,0,0,0,2,True,True,True,False,True,orange->primary(2.5px) ; grey->obstacle_1(1.4px) ; pink->target(1.8px) ; teal->alternate(1.9px)
+gemma,o3,r15,scene_10,blocked,3,0,0,0,0,True,False,False,False,False,red->target(5.4px) ; cyan->obstacle_1(3.0px)✗ ; orange->primary(2.9px)
+gemma,o3,r14,scene_10,blocked,3,0,0,0,0,True,False,False,False,False,red->target(5.4px) ; cyan->obstacle_1(3.0px)✗ ; orange->primary(2.9px)
+gemma,c4,r15,scene_10,blocked,4,0,0,0,0,True,True,True,False,True,red->target(5.0px) ; gray->obstacle_1(1.8px) ; orange->primary(2.2px) ; cyan->alternate(2.3px)
+gemma,c4,r14,scene_10,blocked,4,0,0,0,0,True,True,True,False,True,red->target(5.0px) ; gray->obstacle_1(1.8px) ; orange->primary(2.2px) ; cyan->alternate(2.3px)
+gemma,s13,r15,scene_10_ball,blocked,4,0,0,1,0,True,False,True,False,True,red ball->target(2.9px) ; cyan ball->obstacle_1(1.5px)✗ ; orange ball->primary(1.7px) ; cyan ball->alternate(1.3px)
+gemma,s13,r14,scene_10_ball,blocked,4,0,0,1,0,True,False,True,False,True,red ball->target(2.9px) ; cyan ball->obstacle_1(1.5px)✗ ; orange ball->primary(1.7px) ; cyan ball->alternate(1.3px)
+gemma,s14,r15,scene_10_ball,blocked,4,0,0,0,2,True,True,False,False,True,orange->primary(1.3px) ; grey->obstacle_1(1.4px) ; pink->target(1.0px)✗ ; teal->alternate(1.5px)✗
+gemma,s14,r14,scene_10_ball,blocked,4,0,0,0,2,True,True,True,False,True,orange->primary(1.3px) ; grey->obstacle_1(1.4px) ; pink->target(1.0px) ; teal->alternate(1.5px)
+gemma,o3,r15,scene_10_ball,blocked,3,0,0,0,0,True,False,False,False,False,red->target(2.9px) ; cyan->obstacle_1(1.9px)✗ ; orange->primary(1.5px)
+gemma,o3,r14,scene_10_ball,blocked,3,0,0,0,0,True,False,False,False,False,red->target(2.9px) ; cyan->obstacle_1(1.9px)✗ ; orange->primary(1.5px)
+gemma,c4,r15,scene_10_ball,blocked,4,0,0,0,0,True,True,True,False,True,red->target(2.9px) ; gray->obstacle_1(1.4px) ; orange->primary(1.2px) ; cyan->alternate(1.1px)
+gemma,c4,r14,scene_10_ball,blocked,4,0,0,0,0,True,True,True,False,True,red->target(2.9px) ; gray->obstacle_1(1.4px) ; orange->primary(1.2px) ; cyan->alternate(1.1px)
+gemma,s13,r15,scene_01,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red ball->target(0.1px) ; cyan ball->primary(3.4px) ; orange ball->alternate(0.5px)
+gemma,s13,r14,scene_01,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red ball->target(0.1px) ; cyan ball->primary(3.4px) ; orange ball->alternate(0.5px)
+gemma,s14,r15,scene_01,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->alternate(1.2px)✗ ; ball->primary(3.1px)✗ ; ball->obstacle_1(0.2px) ; ball->target(2.2px)✗
+gemma,s14,r14,scene_01,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->alternate(1.2px)✗ ; ball->primary(3.1px)✗ ; ball->obstacle_1(0.2px) ; ball->target(2.2px)✗
+gemma,o3,r15,scene_01,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,orange->alternate(1.2px) ; cyan->primary(3.1px) ; red->obstacle_1(0.4px)✗ ; red->target(1.3px)
+gemma,o3,r14,scene_01,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,orange->alternate(1.2px) ; cyan->primary(3.1px) ; red->obstacle_1(0.4px)✗ ; red->target(1.3px)
+gemma,c4,r15,scene_01,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange->alternate(1.2px) ; cyan->primary(3.1px) ; gray->obstacle_1(0.2px) ; red->target(1.3px)
+gemma,c4,r14,scene_01,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange->alternate(1.2px) ; cyan->primary(3.1px) ; gray->obstacle_1(0.2px) ; red->target(1.3px)
+gemma,s13,r15,scene_02,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(0.8px) ; cyan ball->alternate(0.6px) ; orange ball->primary(0.3px) ; red ball->obstacle_1(0.7px)✗
+gemma,s13,r14,scene_02,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(0.8px) ; cyan ball->alternate(0.6px) ; orange ball->primary(0.3px) ; red ball->obstacle_1(0.7px)✗
+gemma,s14,r15,scene_02,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,color and type of the object->alternate(1.0px)✗ ; color and type of the object->obstacle_1(0.6px) ; color and type of the object->primary(0.8px)✗ ; color and type of the object->target(2.4px)✗
+gemma,s14,r14,scene_02,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,color and type of the object->alternate(1.0px)✗ ; color and type of the object->obstacle_1(0.6px) ; color and type of the object->primary(0.8px)✗ ; color and type of the object->target(2.4px)✗
+gemma,o3,r15,scene_02,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,cyan->alternate(1.1px) ; red->obstacle_1(0.6px)✗ ; orange->primary(0.8px)
+gemma,o3,r14,scene_02,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,cyan->alternate(1.1px) ; red->obstacle_1(0.6px)✗ ; orange->primary(0.8px)
+gemma,c4,r15,scene_02,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(1.1px) ; gray->obstacle_1(0.4px) ; orange->primary(0.8px) ; red->target(2.8px)
+gemma,c4,r14,scene_02,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(1.1px) ; gray->obstacle_1(0.4px) ; orange->primary(0.8px) ; red->target(2.8px)
+gemma,s13,r15,scene_03,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(1.5px) ; cyan ball->primary(1.1px) ; orange ball->alternate(1.6px) ; red ball->obstacle_1(0.8px)✗
+gemma,s13,r14,scene_03,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(1.5px) ; cyan ball->primary(1.1px) ; orange ball->alternate(1.6px) ; red ball->obstacle_1(0.8px)✗
+gemma,s14,r15,scene_03,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->alternate(2.0px)✗ ; ball->primary(1.3px)✗ ; ball->obstacle_1(1.1px) ; ball->target(0.7px)✗
+gemma,s14,r14,scene_03,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->alternate(2.0px)✗ ; ball->primary(1.3px)✗ ; ball->obstacle_1(1.1px) ; ball->target(0.7px)✗
+gemma,o3,r15,scene_03,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,orange->alternate(2.2px) ; cyan->primary(1.1px) ; red->obstacle_1(1.1px)✗ ; red->target(0.7px)
+gemma,o3,r14,scene_03,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,orange->alternate(2.2px) ; cyan->primary(1.1px) ; red->obstacle_1(1.1px)✗ ; red->target(0.7px)
+gemma,c4,r15,scene_03,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange->alternate(2.5px) ; cyan->primary(1.1px) ; gray->obstacle_1(1.1px) ; red->target(1.2px)
+gemma,c4,r14,scene_03,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange->alternate(2.5px) ; cyan->primary(1.1px) ; gray->obstacle_1(1.1px) ; red->target(1.2px)
+gemma,s13,r15,scene_04,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(3.3px) ; cyan ball->alternate(2.1px) ; orange ball->primary(1.9px) ; red ball->obstacle_1(0.8px)✗
+gemma,s13,r14,scene_04,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(3.3px) ; cyan ball->alternate(2.1px) ; orange ball->primary(1.9px) ; red ball->obstacle_1(0.8px)✗
+gemma,s14,r15,scene_04,irrelevant_blocker,4,0,0,0,2,True,True,False,False,True,blue->alternate(2.0px)✗ ; grey->obstacle_1(1.1px) ; yellow->primary(1.3px)✗ ; red->target(3.4px)
+gemma,s14,r14,scene_04,irrelevant_blocker,4,0,0,0,2,True,True,True,False,True,blue->alternate(2.0px) ; grey->obstacle_1(1.1px) ; yellow->primary(1.3px) ; red->target(3.4px)
+gemma,o3,r15,scene_04,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,cyan->alternate(2.0px) ; red->obstacle_1(1.8px)✗ ; orange->primary(1.0px)
+gemma,o3,r14,scene_04,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,cyan->alternate(2.0px) ; red->obstacle_1(1.8px)✗ ; orange->primary(1.0px)
+gemma,c4,r15,scene_04,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(2.2px) ; gray->obstacle_1(2.3px) ; orange->primary(1.6px) ; red->target(3.4px)
+gemma,c4,r14,scene_04,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(2.2px) ; gray->obstacle_1(2.3px) ; orange->primary(1.6px) ; red->target(3.4px)
+gemma,s13,r15,scene_05,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(2.3px) ; cyan ball->primary(1.5px) ; orange ball->alternate(1.2px) ; red ball->obstacle_1(1.5px)✗
+gemma,s13,r14,scene_05,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(2.3px) ; cyan ball->primary(1.5px) ; orange ball->alternate(1.2px) ; red ball->obstacle_1(1.5px)✗
+gemma,s14,r15,scene_05,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->alternate(1.3px)✗ ; ball->obstacle_1(2.5px) ; ball->primary(1.4px)✗ ; ball->target(3.8px)✗
+gemma,s14,r14,scene_05,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->alternate(1.3px)✗ ; ball->obstacle_1(2.5px) ; ball->primary(1.4px)✗ ; ball->target(3.8px)✗
+gemma,o3,r15,scene_05,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,orange->alternate(1.2px) ; red->obstacle_1(2.2px)✗ ; cyan->primary(1.2px)
+gemma,o3,r14,scene_05,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,orange->alternate(1.2px) ; red->obstacle_1(2.2px)✗ ; cyan->primary(1.2px)
+gemma,c4,r15,scene_05,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange->alternate(1.5px) ; gray->obstacle_1(2.2px) ; cyan->primary(1.7px) ; red->target(3.1px)
+gemma,c4,r14,scene_05,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,orange->alternate(1.5px) ; gray->obstacle_1(2.2px) ; cyan->primary(1.7px) ; red->target(3.1px)
+gemma,s13,r15,scene_06,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(2.4px) ; cyan ball->alternate(1.5px) ; orange ball->primary(1.6px) ; orange ball->obstacle_1(1.5px)✗
+gemma,s13,r14,scene_06,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(2.4px) ; cyan ball->alternate(1.5px) ; orange ball->primary(1.6px) ; orange ball->obstacle_1(1.5px)✗
+gemma,s14,r15,scene_06,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->target(2.3px)✗ ; ball->obstacle_1(2.3px) ; ball->primary(2.0px)✗ ; ball->alternate(3.4px)✗
+gemma,s14,r14,scene_06,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->target(2.3px)✗ ; ball->obstacle_1(2.3px) ; ball->primary(2.0px)✗ ; ball->alternate(3.4px)✗
+gemma,o3,r15,scene_06,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red->target(2.6px) ; orange->primary(0.3px) ; cyan->alternate(3.2px)
+gemma,o3,r14,scene_06,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red->target(2.6px) ; orange->primary(0.3px) ; cyan->alternate(3.2px)
+gemma,c4,r15,scene_06,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(2.8px) ; gray->obstacle_1(2.3px) ; orange->primary(1.6px) ; cyan->alternate(3.4px)
+gemma,c4,r14,scene_06,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(2.8px) ; gray->obstacle_1(2.3px) ; orange->primary(1.6px) ; cyan->alternate(3.4px)
+gemma,s13,r15,scene_07,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red ball->target(4.6px) ; cyan ball->primary(2.1px) ; orange ball->alternate(0.6px)
+gemma,s13,r14,scene_07,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red ball->target(4.6px) ; cyan ball->primary(2.1px) ; orange ball->alternate(0.6px)
+gemma,s14,r15,scene_07,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->target(4.5px)✗ ; ball->obstacle_1(1.5px) ; ball->primary(2.5px)✗ ; ball->alternate(0.6px)✗
+gemma,s14,r14,scene_07,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->target(4.5px)✗ ; ball->obstacle_1(1.5px) ; ball->primary(2.5px)✗ ; ball->alternate(0.6px)✗
+gemma,o3,r15,scene_07,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red->target(4.8px) ; cyan->primary(1.9px) ; orange->alternate(2.4px)
+gemma,o3,r14,scene_07,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red->target(4.8px) ; cyan->primary(1.9px) ; orange->alternate(2.4px)
+gemma,c4,r15,scene_07,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(4.8px) ; gray->obstacle_1(1.6px) ; cyan->primary(2.9px) ; orange->alternate(2.5px)
+gemma,c4,r14,scene_07,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(4.8px) ; gray->obstacle_1(1.6px) ; cyan->primary(2.9px) ; orange->alternate(2.5px)
+gemma,s13,r15,scene_08,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red puck->target(1.8px) ; cyan puck->alternate(2.0px) ; orange puck->primary(2.3px) ; cyan puck->obstacle_1(1.8px)✗
+gemma,s13,r14,scene_08,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red puck->target(1.8px) ; cyan puck->alternate(2.0px) ; orange puck->primary(2.3px) ; cyan puck->obstacle_1(1.8px)✗
+gemma,s14,r15,scene_08,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,color and type of the object->alternate(3.7px)✗ ; color and type of the object->obstacle_1(1.3px) ; color and type of the object->primary(1.8px)✗ ; color and type of the object->target(2.3px)✗
+gemma,s14,r14,scene_08,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,color and type of the object->alternate(3.7px)✗ ; color and type of the object->obstacle_1(1.3px) ; color and type of the object->primary(1.8px)✗ ; color and type of the object->target(2.3px)✗
+gemma,o3,r15,scene_08,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,cyan->alternate(2.8px) ; red->obstacle_1(1.5px)✗ ; orange->primary(1.8px)
+gemma,o3,r14,scene_08,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,cyan->alternate(2.8px) ; red->obstacle_1(1.5px)✗ ; orange->primary(1.8px)
+gemma,c4,r15,scene_08,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(2.8px) ; gray->obstacle_1(1.3px) ; orange->primary(1.8px) ; red->target(1.8px)
+gemma,c4,r14,scene_08,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(2.8px) ; gray->obstacle_1(1.3px) ; orange->primary(1.8px) ; red->target(1.8px)
+gemma,s13,r15,scene_08_ball,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red ball->target(1.4px) ; cyan ball->alternate(0.9px) ; orange ball->primary(0.9px)
+gemma,s13,r14,scene_08_ball,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red ball->target(1.4px) ; cyan ball->alternate(0.9px) ; orange ball->primary(0.9px)
+gemma,s14,r15,scene_08_ball,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,color and type of the object->alternate(0.6px)✗ ; color and type of the object->obstacle_1(0.9px) ; color and type of the object->primary(0.4px)✗ ; color and type of the object->target(0.6px)✗
+gemma,s14,r14,scene_08_ball,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,color and type of the object->alternate(0.6px)✗ ; color and type of the object->obstacle_1(0.9px) ; color and type of the object->primary(0.4px)✗ ; color and type of the object->target(0.6px)✗
+gemma,o3,r15,scene_08_ball,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,cyan->alternate(1.1px) ; red->obstacle_1(0.9px)✗ ; orange->primary(0.6px)
+gemma,o3,r14,scene_08_ball,irrelevant_blocker,3,0,0,0,0,True,False,False,False,False,cyan->alternate(1.1px) ; red->obstacle_1(0.9px)✗ ; orange->primary(0.6px)
+gemma,c4,r15,scene_08_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(1.4px) ; gray->obstacle_1(1.0px) ; orange->primary(0.7px) ; red->target(1.3px)
+gemma,c4,r14,scene_08_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,cyan->alternate(1.4px) ; gray->obstacle_1(1.0px) ; orange->primary(0.7px) ; red->target(1.3px)
+gemma,s13,r15,scene_09,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red puck->target(6.5px) ; cyan puck->primary(1.9px) ; orange puck->alternate(3.6px)
+gemma,s13,r14,scene_09,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red puck->target(6.5px) ; cyan puck->primary(1.9px) ; orange puck->alternate(3.6px)
+gemma,s14,r15,scene_09,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,color and type of the object->target(5.8px)✗ ; color and type of the object->primary(1.7px)✗ ; color and type of the object->obstacle_1(2.0px) ; color and type of the object->alternate(6.4px)✗
+gemma,s14,r14,scene_09,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,color and type of the object->target(5.8px)✗ ; color and type of the object->primary(1.7px)✗ ; color and type of the object->obstacle_1(2.0px) ; color and type of the object->alternate(6.4px)✗
+gemma,o3,r15,scene_09,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red->target(6.6px) ; cyan->primary(2.3px) ; orange->obstacle_1(2.4px)✗ ; orange->alternate(6.8px)
+gemma,o3,r14,scene_09,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red->target(6.6px) ; cyan->primary(2.3px) ; orange->obstacle_1(2.4px)✗ ; orange->alternate(6.8px)
+gemma,c4,r15,scene_09,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(6.3px) ; cyan->primary(1.4px) ; gray->obstacle_1(1.8px) ; orange->alternate(6.4px)
+gemma,c4,r14,scene_09,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(6.3px) ; cyan->primary(1.4px) ; gray->obstacle_1(1.8px) ; orange->alternate(6.4px)
+gemma,s13,r15,scene_09_ball,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red ball->target(4.0px) ; cyan ball->primary(0.8px) ; orange ball->alternate(0.9px)
+gemma,s13,r14,scene_09_ball,irrelevant_blocker,3,0,0,0,0,False,False,True,False,True,red ball->target(4.0px) ; cyan ball->primary(0.8px) ; orange ball->alternate(0.9px)
+gemma,s14,r15,scene_09_ball,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->target(3.5px)✗ ; ball->primary(0.7px)✗ ; ball->obstacle_1(1.1px) ; ball->alternate(0.7px)✗
+gemma,s14,r14,scene_09_ball,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->target(3.5px)✗ ; ball->primary(0.7px)✗ ; ball->obstacle_1(1.1px) ; ball->alternate(0.7px)✗
+gemma,o3,r15,scene_09_ball,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red->target(4.0px) ; cyan->primary(1.0px) ; orange->obstacle_1(1.5px)✗ ; orange->alternate(0.7px)
+gemma,o3,r14,scene_09_ball,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red->target(4.0px) ; cyan->primary(1.0px) ; orange->obstacle_1(1.5px)✗ ; orange->alternate(0.7px)
+gemma,c4,r15,scene_09_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(3.8px) ; cyan->primary(0.8px) ; gray->obstacle_1(1.5px) ; orange->alternate(0.8px)
+gemma,c4,r14,scene_09_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(3.8px) ; cyan->primary(0.8px) ; gray->obstacle_1(1.5px) ; orange->alternate(0.8px)
+gemma,s13,r15,scene_10,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red puck->target(1.4px) ; orange puck->primary(17.3px) ; cyan puck->obstacle_1(1.8px)✗ ; cyan puck->alternate(2.2px)
+gemma,s13,r14,scene_10,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red puck->target(1.4px) ; orange puck->primary(17.3px) ; cyan puck->obstacle_1(1.8px)✗ ; cyan puck->alternate(2.2px)
+gemma,s14,r15,scene_10,irrelevant_blocker,4,0,0,0,3,True,True,False,False,True,orange->primary(12.8px) ; blue->obstacle_1(3.8px) ; pink->target(3.3px)✗ ; blue->alternate(2.2px)✗
+gemma,s14,r14,scene_10,irrelevant_blocker,4,0,0,1,3,True,False,True,False,True,orange->primary(12.8px) ; blue->obstacle_1(3.8px)✗ ; pink->target(3.3px) ; blue->alternate(2.2px)
+gemma,o3,r15,scene_10,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red->target(1.5px) ; orange->primary(19.5px) ; cyan->obstacle_1(3.8px)✗ ; cyan->alternate(0.2px)
+gemma,o3,r14,scene_10,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red->target(1.5px) ; orange->primary(19.5px) ; cyan->obstacle_1(3.8px)✗ ; cyan->alternate(0.2px)
+gemma,c4,r15,scene_10,irrelevant_blocker,4,0,0,0,0,True,True,False,False,True,red->target(1.7px) ; orange->primary(21.4px) ; gray->obstacle_1(2.0px) ; cyan->alternate(0.3px)
+gemma,c4,r14,scene_10,irrelevant_blocker,4,0,0,0,0,True,True,False,False,True,red->target(1.7px) ; orange->primary(21.4px) ; gray->obstacle_1(2.0px) ; cyan->alternate(0.3px)
+gemma,s13,r15,scene_10_ball,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(2.7px) ; cyan ball->alternate(1.0px) ; orange ball->primary(1.4px) ; orange ball->obstacle_1(2.0px)✗
+gemma,s13,r14,scene_10_ball,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red ball->target(2.7px) ; cyan ball->alternate(1.0px) ; orange ball->primary(1.4px) ; orange ball->obstacle_1(2.0px)✗
+gemma,s14,r15,scene_10_ball,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->target(2.7px)✗ ; ball->primary(1.3px)✗ ; ball->obstacle_1(2.0px) ; ball->alternate(0.6px)✗
+gemma,s14,r14,scene_10_ball,irrelevant_blocker,4,0,0,0,4,True,True,False,True,True,ball->target(2.7px)✗ ; ball->primary(1.3px)✗ ; ball->obstacle_1(2.0px) ; ball->alternate(0.6px)✗
+gemma,o3,r15,scene_10_ball,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red->target(1.2px) ; orange->primary(1.6px) ; cyan->obstacle_1(2.0px)✗ ; cyan->alternate(1.9px)
+gemma,o3,r14,scene_10_ball,irrelevant_blocker,4,0,0,1,0,True,False,True,False,True,red->target(1.2px) ; orange->primary(1.6px) ; cyan->obstacle_1(2.0px)✗ ; cyan->alternate(1.9px)
+gemma,c4,r15,scene_10_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(1.0px) ; orange->primary(1.4px) ; gray->obstacle_1(2.0px) ; cyan->alternate(1.1px)
+gemma,c4,r14,scene_10_ball,irrelevant_blocker,4,0,0,0,0,True,True,True,False,True,red->target(1.0px) ; orange->primary(1.4px) ; gray->obstacle_1(2.0px) ; cyan->alternate(1.1px)

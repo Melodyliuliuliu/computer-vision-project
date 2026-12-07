@@ -17,6 +17,9 @@ Thinking verification (DESIGN.md §11; the defaults keep the original behaviour)
   min_p 0, presence_penalty 1.5), seeded per item. --force-answer = Qwen's thinking-budget recipe: if the budget runs
   out inside the thinking, insert FORCE_TEXT and generate the answer (<= --answer-budget tokens); if the thinking ended
   but the answer was cut off, continue it. --tag writes raw_<tag>.jsonl and run_meta_<tag>.json.
+
+Sampling robustness (DESIGN §19, added 2026-12-07): --sampling qwen-instruct --seed S = the README's instruct-mode
+sampling (temperature 0.7, top_p 0.8, top_k 20, min_p 0, presence_penalty 1.5), seeded per item; thinking off.
 """
 import argparse, hashlib, json, re, time
 from pathlib import Path
@@ -84,24 +87,32 @@ FORCE_TEXT = ("\n\nConsidering the limited time by the user, I have to give the 
 
 class QwenThinkSampler(LogitsProcessor):
     """Qwen3.5 README, thinking mode / general tasks: temperature 1.0, top_p 0.95, top_k 20, min_p 0,
-    presence_penalty 1.5. One processor so the order is fixed (penalty, then top-k, then top-p, as in vLLM); generate()'s
-    own warpers are switched off (temperature 1.0, top_k 0, top_p 1.0). The penalty counts every token after the
-    prompt, including an inserted stop-thinking text."""
+    presence_penalty 1.5. One processor so the order is fixed (penalty, then temperature, then top-k, then top-p, as in
+    vLLM); generate()'s own warpers are switched off (temperature 1.0, top_k 0, top_p 1.0). The penalty counts every
+    token after the prompt, including an inserted stop-thinking text. `temperature` (default 1.0, i.e. no scaling) was
+    added on 2026-12-07 for the instruct-mode preset (DESIGN §19); the default path is unchanged."""
 
-    def __init__(self, prompt_len, presence=1.5, top_k=20, top_p=0.95):
-        self.n, self.presence, self.top_k, self.top_p = prompt_len, presence, top_k, top_p
+    def __init__(self, prompt_len, presence=1.5, top_k=20, top_p=0.95, temperature=1.0):
+        self.n, self.presence, self.top_k, self.top_p, self.temperature = prompt_len, presence, top_k, top_p, temperature
 
     def __call__(self, input_ids, scores):
         gen = input_ids[:, self.n:]
         if gen.shape[1]:
             seen = torch.zeros_like(scores, dtype=torch.bool).scatter_(1, gen, True)
             scores = scores - self.presence * seen.to(scores.dtype)
+        if self.temperature != 1.0:
+            scores = scores / self.temperature
         kth = torch.topk(scores, self.top_k, dim=-1).values[:, -1:]
         scores = scores.masked_fill(scores < kth, float("-inf"))
         srt, idx = torch.sort(scores, dim=-1, descending=True)
         p = torch.softmax(srt, dim=-1)
         drop = (p.cumsum(-1) - p) > self.top_p          # keep the smallest top set whose mass reaches top_p
         return scores.masked_fill(torch.zeros_like(drop).scatter(1, idx, drop), float("-inf"))
+
+
+# Qwen3.5 README, instruct (non-thinking) mode / general tasks (DESIGN §19): temperature 0.7, top_p 0.8, top_k 20,
+# min_p 0, presence_penalty 1.5, repetition_penalty 1.0
+QWEN_INSTRUCT = dict(presence=1.5, top_k=20, top_p=0.8, temperature=0.7)
 
 
 def extend_inputs(inputs, seq):
@@ -127,6 +138,9 @@ def generate_act(model, tok, inputs, args, item_id):
         if args.sampling == "qwen-think":
             return dict(do_sample=True, temperature=1.0, top_k=0, top_p=1.0,
                         logits_processor=LogitsProcessorList([QwenThinkSampler(L0)]))
+        if args.sampling == "qwen-instruct":
+            return dict(do_sample=True, temperature=1.0, top_k=0, top_p=1.0,
+                        logits_processor=LogitsProcessorList([QwenThinkSampler(L0, **QWEN_INSTRUCT)]))
         return dict(do_sample=False)
 
     info = {}
@@ -170,7 +184,8 @@ def main():
                     "thinking-off answer format '<|channel>thought\\n<channel|>' (backslash-n is unescaped)")
     ap.add_argument("--think-budget", type=int, default=1024, help="max new tokens with --thinking")
     ap.add_argument("--answer-budget", type=int, default=128, help="max new tokens of the forced answer (--force-answer)")
-    ap.add_argument("--sampling", choices=["greedy", "qwen-think"], default="greedy")
+    ap.add_argument("--sampling", choices=["greedy", "qwen-think", "qwen-instruct"], default="greedy",
+                    help="qwen-instruct = the README's instruct-mode sampling (QWEN_INSTRUCT; DESIGN §19)")
     ap.add_argument("--seed", type=int, default=1204, help="per-item seed = sha256(f'{seed}:{item_id}') (sampling only)")
     ap.add_argument("--force-answer", action="store_true", help="Qwen thinking-budget recipe when the budget runs out")
     ap.add_argument("--tag", default=None, help="write raw_<tag>.jsonl and run_meta_<tag>.json")

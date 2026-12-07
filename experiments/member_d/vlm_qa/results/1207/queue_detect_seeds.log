@@ -1,0 +1,21 @@
+[01:45:08] start qwen3.5-4b seed 1207
+[02:10:39] qwen3.5-4b seed 1207 exit code 0
+[02:10:39] start qwen3.5-4b seed 1208
+[02:33:34] qwen3.5-4b seed 1208 exit code 0
+[02:33:34] start qwen3.5-4b seed 1209
+[02:57:07] qwen3.5-4b seed 1209 exit code 0
+[02:57:07] start qwen3.5-4b seed 1210
+[03:18:39] qwen3.5-4b seed 1210 exit code 0
+[03:18:39] start qwen3.5-4b seed 1211
+[03:40:25] qwen3.5-4b seed 1211 exit code 0
+[03:40:25] start qwen3.5-0.8b seed 1207
+[03:48:19] qwen3.5-0.8b seed 1207 exit code 0
+[03:48:19] start qwen3.5-0.8b seed 1208
+[03:56:04] qwen3.5-0.8b seed 1208 exit code 0
+[03:56:04] start qwen3.5-0.8b seed 1209
+[04:03:56] qwen3.5-0.8b seed 1209 exit code 0
+[04:03:56] start qwen3.5-0.8b seed 1210
+[04:11:51] qwen3.5-0.8b seed 1210 exit code 0
+[04:11:51] start qwen3.5-0.8b seed 1211
+[04:19:40] qwen3.5-0.8b seed 1211 exit code 0
+[04:19:40] queue done
