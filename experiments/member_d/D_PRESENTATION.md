@@ -46,7 +46,8 @@ In the GIF, every panel should stay still apart from A. One example per depth wa
 **On the slide**
 - Answering in one pass, three open VLMs choose the unblocked ball in 46–62% of blocked scenes, which is chance.
 - With explicit reasoning, Qwen3.5-4B switches in 12/13 blocked scenes, against 4/13 without it; a second sampling seed again gives 12/13. When it must give a numeric angle instead, it chooses correctly in only 7/13.
-- The only legal push in a blocked scene lies in a window 1.6–5.8° wide, about half the original's. None of 8 compass directions can succeed. The reasoning model executes 2/13.
+- The only legal push in a blocked scene lies in a window 1.6–5.8° wide, about half the original's. None of 8 compass directions can succeed. The reasoning model executes 2/13, and 1/13 with its thinking budget doubled to 8,192 tokens.
+- Checked with rigid-body physics (Bullet, in the scenes' own Blender files): windows slightly wider (median 5.7°), every claim holds.
 
 **Speaker note**
 A planner can choose the right ball and still fail to aim it. A single success rate mixes these two failures.
@@ -55,8 +56,12 @@ A planner can choose the right ball and still fail to aim it. A single success r
 **On the slide**
 - Pipeline: the 4B only outputs object boxes, and code computes the push.
   - Succeeds in 13/13 blocked scenes and 39/39 other scenes.
+  - Holds under sampling too: 65/65 blocked runs over five seeds.
+  - Holds under two other prompt wordings: 13/13 each.
   - The same boxes give the path relations automatically: 104/104 match the scene oracle.
 - Pitfall: if the detection prompt lists the expected objects, the obstacle gets labelled as one of them, and success drops to 4/13.
+  - Seen only in Qwen3.5-4B; Gemma-4-E2B labels it correctly either way, but its boxes are about 10 px off and success is 9/13.
+  - Its size depends on the wording: 5/13 and 10/13 under two other wordings.
 - For the main experiment:
   - report choice and execution separately;
   - control for execution difficulty;
