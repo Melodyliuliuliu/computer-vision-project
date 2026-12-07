@@ -152,7 +152,11 @@ def first_frame_diff(gt_frame, csv_path):
     import pandas as pd
     from PIL import Image
     img = pd.read_csv(csv_path).iloc[0]["image"]
-    ref = Image.open(Path(csv_path).parent / img).convert("RGB").resize((WIDTH, HEIGHT))
+    cands = [Path(csv_path).parent / "images" / img, Path(csv_path).parent / img]
+    path = next((c for c in cands if c.exists()), None)
+    if path is None:
+        raise SystemExit(f"conditioning image {img} not found in {[str(c.parent) for c in cands]}")
+    ref = Image.open(path).convert("RGB").resize((WIDTH, HEIGHT))
     return float(np.abs(np.asarray(gt_frame, np.float32) - np.asarray(ref, np.float32)).mean())
 
 
