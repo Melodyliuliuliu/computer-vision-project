@@ -44,6 +44,12 @@ Probing was rerun on the 35 re-rendered generations (`part-c-probing`, `results_
   standard deviation. Steering strength α (in label SDs) therefore means a shift of
   2.58·α along `readout / |readout|`.
 
+## Activation patching
+
+In `../patching/` (own README): ground-truth video activations patched into failing
+`straight_domino_line__factual__rr` generations, to test whether the collision is carried
+from the upstream dominoes to the last one inside the model.
+
 ## Steering
 
 | File | What it does |
