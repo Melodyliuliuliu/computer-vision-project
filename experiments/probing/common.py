@@ -26,10 +26,36 @@ def latent_frame_windows(num_frames=NUM_FRAMES):
     return wins
 
 
+RERENDER_INPUTS = GF_EXP / "rerender" / "inputs_P1"
+
+
+def rerender_boxes(image: str, objects_2d: dict):
+    """Boxes for a re-rendered first frame, from rerender/objects_2d.json (pixel bbox_xyxy,
+    y from the BOTTOM) -> {object: normalised (x0, x1, y0, y1), y from the top}, dynamic
+    objects only. Mass edits reuse the factual frame (README of rerender/)."""
+    key = image.removesuffix(".png").removesuffix("__rr")
+    if key not in objects_2d and "__mass__" in key:
+        key = key.split("__")[0] + "__factual"
+    fr = objects_2d[key]
+    W, H = fr["width"], fr["height"]
+    out = {}
+    for name, o in fr["objects"].items():
+        if not o["dynamic"]:
+            continue
+        x0, y0, x1, y1 = o["bbox_xyxy"]
+        out[name] = [round(x0 / W, 4), round(x1 / W, 4), round(1 - y1 / H, 4), round(1 - y0 / H, 4)]
+    return out
+
+
 def load_jobs(inputs_dir: Path = GF_EXP / "inputs"):
-    """One job per unique generation CSV, with scene, role, pairs, boxes, conditioning."""
+    """One job per unique generation CSV, with scene, role, pairs, boxes, conditioning.
+    For the re-rendered inputs (a folder next to rerender/objects_2d.json) the boxes come
+    from that file, looked up by each CSV's image; participant roles are unchanged."""
+    inputs_dir = Path(inputs_dir)
     man = pd.read_csv(inputs_dir / "manifest.csv")
     boxes = json.loads((GF_EXP / "inputs" / "object_boxes.json").read_text())
+    o2d_path = inputs_dir.parent / "objects_2d.json"
+    objects_2d = json.loads(o2d_path.read_text()) if o2d_path.exists() else None
     jobs = {}
     for _, m in man.iterrows():
         for role, csv in (("factual", m.factual_csv), ("cf", m.counterfactual_csv)):
@@ -47,6 +73,8 @@ def load_jobs(inputs_dir: Path = GF_EXP / "inputs"):
             j["trigger"] = m.trigger            # object that receives the direct force
     for j in jobs.values():
         row = pd.read_csv(j["csv"]).iloc[0]
+        if objects_2d is not None:
+            j["boxes"] = rerender_boxes(row.image, objects_2d)
         j["cond"] = {
             "force_angle": float(row.projectile_force_angle),
             "force_magnitude": float(row.projectile_force_magnitude),

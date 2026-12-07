@@ -97,7 +97,6 @@ def pair_table(var, feats, meta, obj_df, grid_df, z=None, n_components=256):
     Readouts are predictions (regression) or logits (classification), first output.
     """
     import probe_lib as pl
-    from common import load_jobs
     from train_probes import VARS, assemble
     _, task, _, _ = VARS[var]
     pooling = VARS[var][0]
@@ -113,9 +112,9 @@ def pair_table(var, feats, meta, obj_df, grid_df, z=None, n_components=256):
     for i, (g, u, k) in enumerate(zip(df.gen_id.values, ids, df.k.values)):
         index.setdefault(g, {})[(u, k)] = i
     pairs = {}
-    for j in load_jobs():
-        for p_ in j["pairs"]:
-            pairs.setdefault(p_, {})[j["role"]] = j["gen_id"]
+    for g, m in meta.items():                 # pairs and roles are stored in each .pt's meta
+        for p_ in m["pairs"]:
+            pairs.setdefault(p_, {})[m["role"]] = g
     out = []
     for pid, d in sorted(pairs.items()):
         gf, gc = d.get("factual"), d.get("cf")

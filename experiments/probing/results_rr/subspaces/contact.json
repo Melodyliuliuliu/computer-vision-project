@@ -1,0 +1,12 @@
+{
+ "var": "contact",
+ "task": "clf",
+ "validated": false,
+ "recommended": false,
+ "reason": "loso_selected auc = 0.835 does not beat the controls by 0.05 (selection noise)",
+ "best_candidate": "hi.L36@s2",
+ "best_mean_fold_auc": 0.8653473837148336,
+ "geometry_only_auc": 0.8102488001771615,
+ "best_gain_over_controls": 0.08886946012146901,
+ "loso_selected_auc": 0.8347354881221933
+}

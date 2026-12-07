@@ -1,0 +1,68 @@
+{
+ "hi.L36@s10": {
+  "n_old": 5691,
+  "n_new": 672,
+  "hparams": 10000.0,
+  "pooled": {
+   "r2": 0.8544271942577943,
+   "pearson": 0.932800349327164,
+   "n": 672
+  },
+  "per_scene": {
+   "Domino_Series/l_turn_domino_obstacle_course": 0.8114041588802344,
+   "Domino_Series/straight_domino_line": 0.9084175763731099,
+   "Instability_Series/ball_drop_stack_collapse": 0.835516579321566,
+   "Instability_Series/simple_platform_collapse": 0.8312784925779496
+  },
+  "fold_mean": 0.846654201788215,
+  "moving_only": {
+   "n": 233,
+   "r2": 0.5500901737528123,
+   "spearman": 0.7963934836807414
+  }
+ },
+ "hi.L36@s15": {
+  "n_old": 5691,
+  "n_new": 672,
+  "hparams": 10000.0,
+  "pooled": {
+   "r2": 0.8784597548412821,
+   "pearson": 0.9377441881535634,
+   "n": 672
+  },
+  "per_scene": {
+   "Domino_Series/l_turn_domino_obstacle_course": 0.8315748944040834,
+   "Domino_Series/straight_domino_line": 0.929258004084391,
+   "Instability_Series/ball_drop_stack_collapse": 0.8610917208426421,
+   "Instability_Series/simple_platform_collapse": 0.8834660977496359
+  },
+  "fold_mean": 0.8763476792701881,
+  "moving_only": {
+   "n": 233,
+   "r2": 0.6502811930000452,
+   "spearman": 0.8018161602592564
+  }
+ },
+ "hi.L36@s20": {
+  "n_old": 5691,
+  "n_new": 672,
+  "hparams": 10000.0,
+  "pooled": {
+   "r2": 0.8900432645067219,
+   "pearson": 0.9451364007833769,
+   "n": 672
+  },
+  "per_scene": {
+   "Domino_Series/l_turn_domino_obstacle_course": 0.8401257676166418,
+   "Domino_Series/straight_domino_line": 0.930975830392149,
+   "Instability_Series/ball_drop_stack_collapse": 0.879511942398813,
+   "Instability_Series/simple_platform_collapse": 0.8996073219717574
+  },
+  "fold_mean": 0.8875552155948403,
+  "moving_only": {
+   "n": 233,
+   "r2": 0.6814820219808246,
+   "spearman": 0.8314549394170527
+  }
+ }
+}

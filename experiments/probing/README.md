@@ -254,6 +254,94 @@ patch formula. `selected.csv` has one row per variable with `validated` and `rec
   tokens of the object box (or all tokens). Then run `check_patch.py` on dumps of
   orig / cf / patched at that site.
 
+## Rerun on the re-rendered inputs
+
+B patches on the re-rendered CausalCascade inputs (`goalforce_causalcascade/rerender/inputs_P1`,
+branch `goalforce-rerender`, identical to `main`). Compared with the first run above, **two
+things change at once**:
+
+* **First frames.** The dominoes start at rest instead of mid-fall, the L-turn's second leg is
+  moved 10 cm, and objects sit on the floor (see `rerender/README.md`).
+* **Caption.** The P1 caption (Goal Force training style) replaces the CausalCascade Level-1
+  prompt (P0).
+
+Differences between the two runs can therefore not be pinned on the rerender alone.
+
+* **Boxes.** `common.load_jobs` reads boxes for these inputs from `rerender/objects_2d.json`.
+  It converts the pixel boxes (y from the bottom) to normalised boxes (y from the top), keeps
+  dynamic objects only, and looks each frame up by the CSV's `image`; mass edits reuse the
+  factual frame.
+  * The object sets and participant roles are the same as in the first run.
+  * Only the starter domino's box moves by more than 3% of the frame.
+* **Pairs.** `check_patch.pair_table` takes pairs and roles from the activation metadata, so
+  it works for any input set.
+* **Running it.** `run_rerender.sh` runs the rerun in three stages:
+  1. 4 factual generations, then `transfer_check.py`, which scores the frozen first-run speed
+     probe on them;
+  2. the other 31 generations;
+  3. labels, sweep, figures and selection, with the **unchanged** gate.
+
+  Outputs go to `results_rr/`. `results/` stays as the first run.
+
+### Rerun results (35 re-rendered generations, same gate)
+
+Selected subspaces are in `results_rr/subspaces/` (`selected.csv` + one `.json`/`.npz` per
+variable). `results_rr/subspaces_speed_L36/` holds speed forced to the first run's site,
+hi.L36@s15 (`select_subspace.py --key`), which still passes the gate (4/4 scenes) and the
+pair check.
+
+**grid_velocity is missing.** `select_subspace.py` passes the gate for it, writes the npz, then
+dies during the pair check: a segfault in the full run, and in an isolated rerun on dhaka memory
+grew past 68 GB. The other variables were therefore run per variable and merged. B never needed
+grid_velocity, and it was not validated in the first run either.
+
+| var | first run | rerun | recommended (rerun) |
+|---|---|---|---|
+| **speed** | hi.L36@s15, R² 0.74, pair r 0.92, recommended | hi.L28@s15, R² 0.80, pair r 0.81 | yes |
+| speed, forced to hi.L36@s15 | – | R² 0.80, pair r 0.88 | yes |
+| grid_speed | hi.L32@s20, recommended | hi.L32@s15, R² 0.80, pair r 0.66 | yes |
+| velocity | hi.L28@s15, R² 0.12, pair r 0.63, recommended (weak) | hi.L16@s15, R² 0.31, pair r 0.24 | **no (dropped)** |
+| direction | hi.L12@s20, not recommended | hi.L28@s20, cos 0.78, pair r 0.39 | no |
+| contact | hi.L28@s10, not recommended | not validated: the probe is no better than box geometry alone (AUROC 0.81) | – |
+| moved | hi.L4@s10, not recommended | not validated: geometry alone gives AUROC 0.94, gain +0.049 < 0.05 | – |
+| will_move | not validated | not testable: almost every object eventually moves, so too few negatives per scene | – |
+
+**For B.** Use `results_rr/subspaces_speed_L36/speed.npz` (hi.L36@s15) when patching the
+re-rendered inputs.
+* It is the same site as the first run (`results/subspaces/speed.npz`), so the results stay
+  comparable.
+* It has the stronger pair check (r 0.88 vs 0.81).
+* The gate's own pick, `results_rr/subspaces/speed.npz` (hi.L28@s15), is an equally valid
+  alternative.
+* grid_speed (hi.L32@s15) is still the grid alternative.
+* velocity is no longer recommended.
+
+**Speed replicates.**
+* **Every site reads it.** All hi.L28/L32/L36 sites at steps 10–20 read per-object speed at
+  R² 0.74–0.83 (first run 0.52–0.76).
+* **Why the pick moved to L28.** The selector takes the shallowest layer within one standard
+  error of the best margin, so hi.L28 wins the tie.
+* **A magnitude, not just moving vs still.** At hi.L36@s15 on moving objects only
+  (`extra_checks.json`): R² 0.77, Spearman 0.88.
+* **It holds across denoising steps** (`step_transfer_speed_L36.csv`). Between steps 10, 15
+  and 20, a probe trained at one step reads the others at R² 0.75–0.80.
+* **The first run's probe still works.** Frozen and scored on all 35 re-rendered generations
+  (`transfer_speed.json`):
+  * hi.L36 reads R² 0.83, 0.85 and 0.86 at steps 10, 15 and 20 (moving only: 0.56–0.66);
+  * hi.L32@s10 reads 0.77.
+
+**Labels changed with the inputs (caveat).** The re-rendered videos move much more.
+* The fraction of objects that moved went from 0.07 to 0.68 in ball_drop and from 0.32 to 0.78
+  in platform.
+* Bystanders, objects outside the causal chain, now eventually move in 94% of cases, up from
+  49%. This could be real collapse, or global or camera motion that the box-based labels pick
+  up.
+* The input-only L0 site now reads some speed (R² 0.12–0.26 at steps 10–20; negative in the first run), so part of
+  the speed signal may be scene-wide motion rather than per-object physics. The margins over
+  L0 (+0.6) are still large.
+* The same shift explains why will_move is degenerate, and why moved and contact no longer
+  beat the geometry-only controls.
+
 ## Storage
 
 Weights (~125 GB), activations (~2.2 GB per generation, ~77 GB total) and videos live in

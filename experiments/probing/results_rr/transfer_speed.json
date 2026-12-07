@@ -1,0 +1,90 @@
+{
+ "hi.L36@s10": {
+  "n_old": 5691,
+  "n_new": 5691,
+  "hparams": 10000.0,
+  "pooled": {
+   "r2": 0.8314182068135282,
+   "pearson": 0.9135637455979232,
+   "n": 5691
+  },
+  "per_scene": {
+   "Domino_Series/l_turn_domino_obstacle_course": 0.8304982569096371,
+   "Domino_Series/straight_domino_line": 0.8957407026129434,
+   "Instability_Series/ball_drop_stack_collapse": 0.7523514133671526,
+   "Instability_Series/simple_platform_collapse": 0.8036973771785024
+  },
+  "fold_mean": 0.8205719375170588,
+  "moving_only": {
+   "n": 1708,
+   "r2": 0.5577064787125928,
+   "spearman": 0.7490938703691915
+  }
+ },
+ "hi.L36@s15": {
+  "n_old": 5691,
+  "n_new": 5691,
+  "hparams": 10000.0,
+  "pooled": {
+   "r2": 0.851421375458354,
+   "pearson": 0.9244971097992756,
+   "n": 5691
+  },
+  "per_scene": {
+   "Domino_Series/l_turn_domino_obstacle_course": 0.8453511680892447,
+   "Domino_Series/straight_domino_line": 0.9165439133306054,
+   "Instability_Series/ball_drop_stack_collapse": 0.7640648239846024,
+   "Instability_Series/simple_platform_collapse": 0.8764735058192545
+  },
+  "fold_mean": 0.8506083528059267,
+  "moving_only": {
+   "n": 1708,
+   "r2": 0.6279702416136974,
+   "spearman": 0.7780251090926151
+  }
+ },
+ "hi.L36@s20": {
+  "n_old": 5691,
+  "n_new": 5691,
+  "hparams": 10000.0,
+  "pooled": {
+   "r2": 0.864151076493366,
+   "pearson": 0.9315416504899953,
+   "n": 5691
+  },
+  "per_scene": {
+   "Domino_Series/l_turn_domino_obstacle_course": 0.8553837011219743,
+   "Domino_Series/straight_domino_line": 0.9216234320683803,
+   "Instability_Series/ball_drop_stack_collapse": 0.7873757502452047,
+   "Instability_Series/simple_platform_collapse": 0.8930413584838877
+  },
+  "fold_mean": 0.8643560604798617,
+  "moving_only": {
+   "n": 1708,
+   "r2": 0.6552542876869687,
+   "spearman": 0.793796515145345
+  }
+ },
+ "hi.L32@s10": {
+  "n_old": 5691,
+  "n_new": 5691,
+  "hparams": 10000.0,
+  "pooled": {
+   "r2": 0.7683651900178731,
+   "pearson": 0.9110007819681332,
+   "n": 5691
+  },
+  "per_scene": {
+   "Domino_Series/l_turn_domino_obstacle_course": 0.693917702276898,
+   "Domino_Series/straight_domino_line": 0.8158825750934378,
+   "Instability_Series/ball_drop_stack_collapse": 0.741347217836249,
+   "Instability_Series/simple_platform_collapse": 0.8064886902832563
+  },
+  "fold_mean": 0.7644090463724602,
+  "moving_only": {
+   "n": 1708,
+   "r2": 0.33015046402182147,
+   "spearman": 0.7574918173401813
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "var": "moved",
+ "task": "clf",
+ "validated": false,
+ "recommended": false,
+ "reason": "no candidate site beats L0, shuffled labels and geometry-only by 0.05 while beating L0 in >= n_scenes-1 held-out scenes",
+ "best_candidate": "hi.L32@s0",
+ "best_mean_fold_auc": 0.9478788415179844,
+ "geometry_only_auc": 0.9353985477183169,
+ "best_gain_over_controls": 0.04854633618741255,
+ "loso_selected_auc": 0.949751481167692
+}
