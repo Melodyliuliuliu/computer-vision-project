@@ -49,11 +49,11 @@ def main():
                          B_px=int(m["B_visible"].sum()), B_color_px=int(cb.sum())))
     ia, ib = np.array([r["iou_A"] for r in rows]), np.array([r["iou_B"] for r in rows])
     worst = sorted(rows, key=lambda r: min(r["iou_A"], r["iou_B"]))[:5]
-    txt = (f"# 颜色分割 vs 渲染可见掩码（{len(rows)} 个布局）\n\n"
-           f"- A（青色）IoU：最小 {ia.min():.3f}，中位数 {np.median(ia):.3f}\n"
-           f"- B（紫色）IoU：最小 {ib.min():.3f}，中位数 {np.median(ib):.3f}\n"
-           f"- 阈值：A 色相 {A_HUE}°、饱和度 ≥ {A_MIN_SAT}；B 色相 {B_HUE}°、饱和度 ≥ {B_MIN_SAT}；亮度 ≥ {MIN_VAL}；3×3 开运算。\n"
-           f"- 最差的 5 个：" + "；".join(f"{r['id']}（A {r['iou_A']:.3f}，B {r['iou_B']:.3f}）" for r in worst) + "\n")
+    txt = (f"# Colour segmentation vs rendered visible masks ({len(rows)} layouts)\n\n"
+           f"- A (teal) IoU: min {ia.min():.3f}, median {np.median(ia):.3f}\n"
+           f"- B (purple) IoU: min {ib.min():.3f}, median {np.median(ib):.3f}\n"
+           f"- Thresholds: A hue {A_HUE}°, saturation ≥ {A_MIN_SAT}; B hue {B_HUE}°, saturation ≥ {B_MIN_SAT}; value ≥ {MIN_VAL}; 3×3 opening.\n"
+           f"- Worst 5: " + "; ".join(f"{r['id']} (A {r['iou_A']:.3f}, B {r['iou_B']:.3f})" for r in worst) + "\n")
     (a.renders / "COLOR_MASKS.md").write_text(txt)
     print(txt)
 

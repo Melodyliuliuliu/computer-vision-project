@@ -132,14 +132,14 @@ def main():
     sizes = {k: dict(shape=ex[k]["shape"], size=ex[k]["size"]) for k in ("domino", "vase")}
     (args.out / "layouts.json").write_text(json.dumps(dict(scene=ml.SCENE, round=2, camera=cam_info, sizes=sizes,
                                                            k2_poke_px_832=round(ml.K2_PX, 1), layouts=layouts), indent=1))
-    L = ["| A x | B | 条件 | 可行 | B x | B 深度 m | 轮廓距离 px | 沿推方向间隙 px | B 被 A 覆盖 | 同深度间隙 m（推 2 格位移 m） | 与 A 路径的 3D 距离 m |",
+    L = ["| A x | B | cell | feasible | B x | B depth m | contour distance px | gap along push px | B covered by A | same-depth gap m (2-cell push m) | 3D distance to A's path m |",
          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for l in layouts:
         if not l["feasible"]:
-            L.append(f"| {l['a_x']} | {l['B']} | {l['cell']} | 否 | | | | | | | |")
+            L.append(f"| {l['a_x']} | {l['B']} | {l['cell']} | no | | | | | | | |")
             continue
-        sd = "—" if l["same_depth_gap_m"] is None else f"{l['same_depth_gap_m']}（{l['k2_reach_m']}）"
-        L.append(f"| {l['a_x']} | {l['B']} | {l['cell']} | 是 | {l['B_obj']['loc'][0]} | {l['B_obj']['loc'][1]} | {l['contour_dist_px']} | "
+        sd = "—" if l["same_depth_gap_m"] is None else f"{l['same_depth_gap_m']} ({l['k2_reach_m']})"
+        L.append(f"| {l['a_x']} | {l['B']} | {l['cell']} | yes | {l['B_obj']['loc'][0]} | {l['B_obj']['loc'][1]} | {l['contour_dist_px']} | "
                  f"{l['gap_px']} | {l['overlap_frac_of_B']} | {sd} | {l['gap_3d_m']} |")
     (args.out / "layouts_table.md").write_text("\n".join(L) + "\n")
     n_ok = sum(l["feasible"] for l in layouts)

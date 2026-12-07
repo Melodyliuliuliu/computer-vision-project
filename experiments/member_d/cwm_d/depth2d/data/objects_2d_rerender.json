@@ -1636,7 +1636,7 @@
   "height": 480,
   "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
   "objects": {
-   "平面.001": {
+   "\u5e73\u9762.001": {
     "center_xy": [
      1192.9,
      942.9
@@ -1655,7 +1655,7 @@
      15.0
     ]
    },
-   "平面.002": {
+   "\u5e73\u9762.002": {
     "center_xy": [
      278.2,
      838.2
@@ -1930,7 +1930,7 @@
   "height": 480,
   "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
   "objects": {
-   "平面.001": {
+   "\u5e73\u9762.001": {
     "center_xy": [
      1192.9,
      942.9
@@ -1949,7 +1949,7 @@
      15.0
     ]
    },
-   "平面.002": {
+   "\u5e73\u9762.002": {
     "center_xy": [
      278.2,
      838.2
@@ -2205,7 +2205,7 @@
   "height": 480,
   "coords": "x right, y from BOTTOM (Goal Force CSV convention)",
   "objects": {
-   "平面.001": {
+   "\u5e73\u9762.001": {
     "center_xy": [
      1192.9,
      942.9
@@ -2224,7 +2224,7 @@
      15.0
     ]
    },
-   "平面.002": {
+   "\u5e73\u9762.002": {
     "center_xy": [
      278.2,
      838.2

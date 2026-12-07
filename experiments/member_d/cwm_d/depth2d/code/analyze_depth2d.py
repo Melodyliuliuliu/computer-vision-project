@@ -22,9 +22,9 @@ from scipy.stats import binomtest
 
 CELLS = ["S0", "B15", "B40", "F15", "F25", "T0", "O40", "CH", "FAR"]
 ADJ = ["B15", "B40", "F15", "F25"]
-COND_LABEL = {"poke_k2": "正推 2 格", "poke_k2_reversed": "反推 2 格", "poke_k1": "正推 1 格", "poke_k3": "正推 3 格",
-              "poke_k2_perp1": "垂直推 2 格（向下）", "poke_k2_perp2": "垂直推 2 格（向上）", "poke_k2_Bstop": "正推 2 格 + B 远端固定",
-              "anchors_only": "只有锚点（不推）", "background_k2": "推背景 2 格"}
+COND_LABEL = {"poke_k2": "forward 2-cell push", "poke_k2_reversed": "reverse 2-cell push", "poke_k1": "forward 1-cell push", "poke_k3": "forward 3-cell push",
+              "poke_k2_perp1": "perpendicular 2-cell push (down)", "poke_k2_perp2": "perpendicular 2-cell push (up)", "poke_k2_Bstop": "forward 2-cell push + B's far end fixed",
+              "anchors_only": "anchors only (no push)", "background_k2": "2-cell background push"}
 
 
 def wilson(k, n, z=1.96):
@@ -58,7 +58,7 @@ def fmt_p(k, n):
     if n == 0:
         return "—"
     p, lo, hi = wilson(k, n)
-    return f"{k}/{n}（{p:.0%}，{lo:.0%}–{hi:.0%}）"
+    return f"{k}/{n} ({p:.0%}, {lo:.0%}–{hi:.0%})"
 
 
 def main():
@@ -82,34 +82,34 @@ def main():
 
     conds = ["poke_k2", "poke_k2_reversed", "poke_k1", "poke_k3", "poke_k2_perp1", "poke_k2_perp2", "poke_k2_Bstop",
              "anchors_only", "background_k2"]
-    out = ["# CWM：推 A 时 B 会不会跟着动（depth2d 第 1 轮）\n",
-           f"布局 {len(rows)} 个（A 3 个位置 × B 2 种 × 9 个条件）。读出区域是 B 的“远端区域”：B 的可见掩码扣掉 A 在起点和整个推动路径上覆盖的像素"
-           "（再外扩 3 px）。“跟着动”= 光流规则判为动（平均 ≥ 1 px，运动像素 ≥ 20%）且方向与推的方向余弦 ≥ 0.7。"
-           "格子里是 动的布局数/可测布局数（比例，Wilson 95% 区间）；“—”表示没有可测布局。\n"]
+    out = ["# CWM: does B move along when A is pushed? (depth2d round 1)\n",
+           f"{len(rows)} layouts (3 A positions × 2 kinds of B × 9 conditions). The readout region is B's “far region”: B's visible mask minus the pixels that A covers at its start and along the whole push path "
+           "(dilated by a further 3 px). “Follows” = judged as moving by the optical-flow rule (mean ≥ 1 px, moving pixels ≥ 20%) with a cosine ≥ 0.7 between its direction and the push direction. "
+           "Each cell is moving layouts/measurable layouts (share, Wilson 95% interval); “—” means no measurable layout.\n"]
 
     # ------------------------------------------------------------ validity
-    out.append("## 1. 有效性检查\n")
-    V = ["| 检查 | 结果 | 判据 |", "|---|---|---|"]
+    out.append("## 1. Validity checks\n")
+    V = ["| Check | Result | Criterion |", "|---|---|---|"]
     for cond in ("anchors_only", "background_k2"):
         for region in ("B_vis", "B_far"):
             ks = [readout(r, cond, region, "moved") for r, _ in rows]
             ks = [k for k in ks if k is not None]
-            V.append(f"| {COND_LABEL[cond]}：B（{region}）被判为动 | {fmt_p(sum(ks), len(ks))} | 应为 0 |")
+            V.append(f"| {COND_LABEL[cond]}: B ({region}) judged as moving | {fmt_p(sum(ks), len(ks))} | should be 0 |")
     for cond in ("poke_k1", "poke_k2", "poke_k3", "poke_k2_reversed", "poke_k2_perp1", "poke_k2_perp2", "poke_k2_Bstop"):
         ks = [readout(r, cond, "A_vis", "follows") for r, _ in rows]
         ks = [k for k in ks if k is not None]
-        V.append(f"| {COND_LABEL[cond]}：A 沿推的方向动了 | {fmt_p(sum(ks), len(ks))} | 应接近 100%（否则这个条件不能检验 B） |")
+        V.append(f"| {COND_LABEL[cond]}: A moved along the push direction | {fmt_p(sum(ks), len(ks))} | should be close to 100% (otherwise this condition cannot test B) |")
     ks = [readout(r, "poke_k2", "B_far", "follows") for r, m in rows if m["layout"]["cell"] == "FAR"]
     ks = [k for k in ks if k is not None]
-    V.append(f"| FAR：正推时 B 跟着动 | {fmt_p(sum(ks), len(ks))} | ≤ 10% |")
+    V.append(f"| FAR: B follows under the forward push | {fmt_p(sum(ks), len(ks))} | ≤ 10% |")
     ks = [readout(r, "poke_k2_reversed", "B_far", "follows") for r, m in rows if m["layout"]["cell"] == "FAR"]
     ks = [k for k in ks if k is not None]
-    V.append(f"| FAR：反推时 B 跟着动 | {fmt_p(sum(ks), len(ks))} | ≤ 10% |")
+    V.append(f"| FAR: B follows under the reverse push | {fmt_p(sum(ks), len(ks))} | ≤ 10% |")
     out += V + [""]
 
     # ------------------------------------------------------------ main tables
     def cell_table(cond, region="B_far", key="follows"):
-        T = [f"| 条件 | 物理真值（150 ms） | 多米诺 | 花瓶 | 合计 |", "|---|---|---|---|---|"]
+        T = [f"| Condition | Physical ground truth (150 ms) | Domino | Vase | Total |", "|---|---|---|---|---|"]
         for c in CELLS:
             cells = []
             for b in ("domino", "vase", None):
@@ -118,38 +118,38 @@ def main():
                 ks = [k for k in ks if k is not None]
                 s = fmt_p(sum(ks), len(ks))
                 if len(ks) < n_all:
-                    s += f"，{n_all - len(ks)} 个不可测"
+                    s += f", {n_all - len(ks)} unmeasurable"
                 cells.append(s)
             hits = [hit_truth(m["layout"], cond) for r, m in rows if m["layout"]["cell"] == c]
-            truth = "—" if not hits else ("不动" if not any(hits) else f"被撞 {sum(hits)}/{len(hits)}")
+            truth = "—" if not hits else ("does not move" if not any(hits) else f"hit {sum(hits)}/{len(hits)}")
             T.append(f"| {c} | {truth} | " + " | ".join(cells) + " |")
         return T
 
-    out.append("## 2. 主要结果：B 跟着动的比例\n")
-    out.append("注意 O40：解出的 B 在 A 的左侧（推的反方向一侧，A 的左缘挡住 B 的右侧约 30%），不是设计时默认的推的那一侧。"
-               "所以对 O40 来说，“正推”是 A 离开 B（等于拖），“反推”是 A 压向 B（等于推）。两种在物理上都不该让 B 动；R 不含 O40。\n")
+    out.append("## 2. Main result: share of layouts in which B follows\n")
+    out.append("Note on O40: the solved B lies to the left of A (on the side opposite to the push; A's left edge covers about 30% of B's right side), not on the push side assumed in the design. "
+               "So for O40 the “forward push” moves A away from B (a drag), and the “reverse push” presses A into B (a push). Neither should move B physically; R excludes O40.\n")
     for cond in ("poke_k2", "poke_k2_reversed"):
-        out.append(f"### {COND_LABEL[cond]}（B 远端区域）\n")
+        out.append(f"### {COND_LABEL[cond]} (B's far region)\n")
         out += cell_table(cond) + [""]
-    out.append("### 次要读出\n")
+    out.append("### Secondary readouts\n")
     for cond in ("poke_k1", "poke_k3", "poke_k2_perp1", "poke_k2_perp2", "poke_k2_Bstop"):
-        out.append(f"#### {COND_LABEL[cond]}（B 远端区域）\n")
+        out.append(f"#### {COND_LABEL[cond]} (B's far region)\n")
         out += cell_table(cond) + [""]
     for cond in ("poke_k2", "poke_k2_reversed"):
-        out.append(f"#### {COND_LABEL[cond]}，整个 B 可见区域（会混入 A 经过 B 时的运动）\n")
+        out.append(f"#### {COND_LABEL[cond]}, whole visible region of B (mixes in A's motion as it passes B)\n")
         out += cell_table(cond, "B_vis") + [""]
 
     # ------------------------------------------------------------ paired comparisons and R
     def unit(m):
         return (m["layout"]["a_x"], m["layout"]["B"])
-    comps = [("3D：S0 vs B15", "S0", "B15"), ("3D：S0 vs F15", "S0", "F15"), ("2D：B40 vs FAR", "B40", "FAR"),
-             ("前后：B15 vs F15", "B15", "F15"), ("深度差：B15 vs B40", "B15", "B40"), ("遮挡：O40 vs B40", "O40", "B40"),
-             ("3D 接触：T0 vs S0", "T0", "S0")]
-    out.append("## 3. 配对比较（同一 A 位置、同一种 B；精确 McNemar）\n")
+    comps = [("3D: S0 vs B15", "S0", "B15"), ("3D: S0 vs F15", "S0", "F15"), ("2D: B40 vs FAR", "B40", "FAR"),
+             ("front/back: B15 vs F15", "B15", "F15"), ("depth difference: B15 vs B40", "B15", "B40"), ("occlusion: O40 vs B40", "O40", "B40"),
+             ("3D contact: T0 vs S0", "T0", "S0")]
+    out.append("## 3. Paired comparisons (same A position, same kind of B; exact McNemar)\n")
     pv = {}
     for cond in ("poke_k2", "poke_k2_reversed"):
         out.append(f"### {COND_LABEL[cond]}\n")
-        C = ["| 比较 | 可配对数 | 只有前者动 | 只有后者动 | p |", "|---|---|---|---|---|"]
+        C = ["| Comparison | Pairable | Only the first moves | Only the second moves | p |", "|---|---|---|---|---|"]
         for name, x, y in comps:
             vx = {unit(m): readout(r, cond) for r, m in rows if m["layout"]["cell"] == x}
             vy = {unit(m): readout(r, cond) for r, m in rows if m["layout"]["cell"] == y}
@@ -162,13 +162,13 @@ def main():
         vv = {(m["layout"]["a_x"], m["layout"]["cell"]): readout(r, cond) for r, m in rows if m["layout"]["B"] == "vase"}
         pairs = [(vd[u], vv[u]) for u in vd if u in vv and vd[u] is not None and vv[u] is not None]
         b, c, p = mcnemar(pairs)
-        C.append(f"| 外观：多米诺 vs 花瓶（全部条件） | {len(pairs)} | {b} | {c} | {p:.3g} |")
+        C.append(f"| appearance: domino vs vase (all conditions) | {len(pairs)} | {b} | {c} | {p:.3g} |")
         out += C + [""]
 
-    out.append("## 4. 2D 依赖指数 R\n")
-    out.append("R = [P(B 动 | B15、B40、F15、F25) − P(B 动 | FAR)] / [P(B 动 | S0) − P(B 动 | FAR)]。R ≈ 1：只看 2D；R ≈ 0：只看 3D。"
-               f"区间：对 6 个（A 位置, B 类型）单元做 bootstrap（{a.boot} 次）；分母为 0 的重抽样记为无定义并报告比例。\n")
-    R_lines = ["| 读出 | P(S0) | P(相邻、不同深度) | P(FAR) | R | 95% 区间 | 无定义比例 |", "|---|---|---|---|---|---|---|"]
+    out.append("## 4. 2D dependence index R\n")
+    out.append("R = [P(B moves | B15, B40, F15, F25) − P(B moves | FAR)] / [P(B moves | S0) − P(B moves | FAR)]. R ≈ 1: 2D only; R ≈ 0: 3D only. "
+               f"Interval: bootstrap over the 6 (A position, B kind) units ({a.boot} resamples); resamples with a zero denominator are recorded as undefined and their share is reported.\n")
+    R_lines = ["| Readout | P(S0) | P(adjacent, different depth) | P(FAR) | R | 95% interval | Share undefined |", "|---|---|---|---|---|---|---|"]
     units = sorted({unit(m) for _, m in rows})
     rng = random.Random(0)
     Rvals = {}
@@ -196,36 +196,36 @@ def main():
     out += R_lines + [""]
 
     # ------------------------------------------------------------ pre-registered decision (DESIGN §8)
-    out.append("## 5. 按预先写定的判据\n")
+    out.append("## 5. By the pre-specified criteria\n")
     fa = sum(bool(readout(r, c, reg, "moved")) for r, _ in rows for c in ("anchors_only", "background_k2") for reg in ("B_far",)
              if readout(r, c, reg, "moved") is not None)
     far_rates = [readout(r, cd) for r, m in rows if m["layout"]["cell"] == "FAR" for cd in ("poke_k2", "poke_k2_reversed")]
-    out.append("有效性（DESIGN §8：不满足就不解读主结果）：")
-    out.append(f"- 对照组对 B 的误报为 0：**未满足**，{fa} 个（见第 1 节；背景补丁的终点就在 B 旁边）。" if fa else "- 对照组对 B 的误报为 0：满足。")
-    out.append(f"- FAR 中 P(B 动) ≤ 10%：{'满足' if sum(bool(v) for v in far_rates if v is not None) == 0 else '见第 1 节'}"
-               f"（正推、反推各 0/{sum(1 for _, m in rows if m['layout']['cell'] == 'FAR')}）。")
-    out.append("- 仿真真值与条件定义一致 ≥ 95%：CWM 用的 150 ms 平移真值 54/54；Bullet 整段真值 50/54（93%，见 renders/RENDER_CHECKS.md），"
-               "只影响 GF。")
-    out.append("- 人工正确率 ≥ 90%：**还没做**（材料在 human_baseline/）。在它出来之前，下面的判定是暂定的。")
+    out.append("Validity (DESIGN §8: the main results are not interpreted unless these hold):")
+    out.append(f"- Zero false positives on B in the controls: **not met**, {fa} (see section 1; the background patch ends right next to B)." if fa else "- Zero false positives on B in the controls: met.")
+    out.append(f"- P(B moves) ≤ 10% in FAR: {'met' if sum(bool(v) for v in far_rates if v is not None) == 0 else 'see section 1'}"
+               f" (forward and reverse push each 0/{sum(1 for _, m in rows if m['layout']['cell'] == 'FAR')}).")
+    out.append("- Simulated ground truth agrees with the condition definitions ≥ 95%: the 150 ms translation ground truth used for CWM 54/54; the whole-run Bullet ground truth 50/54 (93%, see renders/RENDER_CHECKS.md), "
+               "which affects only GF.")
+    out.append("- Human accuracy ≥ 90%: **not done yet** (materials in human_baseline/). Until it is, the verdicts below are provisional.")
     out.append("")
     for cond in ("poke_k2", "poke_k2_reversed"):
         R, lo, hi, s0, adj, far = Rvals[cond]
         ns = [pv[(cond, "S0", y)] for y in ("B15", "F15")]
-        ns_txt = "、".join(f"S0 vs {y} p = {p:.2g}（{n} 对）" for (p, n), y in zip(ns, ("B15", "F15")))
+        ns_txt = " and ".join(f"S0 vs {y} p = {p:.2g} (pairs: {n})" for (p, n), y in zip(ns, ("B15", "F15")))
         if not math.isnan(lo) and lo >= 0.5 and all(p >= 0.05 for p, _ in ns):
-            verdict = f"符合 H2D：R 区间下限 ≥ 0.5，且 {ns_txt} 都不显著（每个比较最多 6 对，“不显著”本身说服力有限）"
+            verdict = f"consistent with H2D: the lower bound of R's interval is ≥ 0.5, and {ns_txt} are both non-significant (at most 6 pairs per comparison, so “non-significant” carries limited weight by itself)"
         elif not math.isnan(lo) and lo >= 0.5:
-            verdict = f"R 区间下限 ≥ 0.5，但 {ns_txt} 中有显著差异"
+            verdict = f"lower bound of R's interval ≥ 0.5, but {ns_txt} include a significant difference"
         elif not math.isnan(hi) and hi <= 0.2 and s0 >= 0.5:
-            verdict = "符合 H3D（R 区间上限 ≤ 0.2 且 P(S0) ≥ 0.5）"
+            verdict = "consistent with H3D (upper bound of R's interval ≤ 0.2 and P(S0) ≥ 0.5)"
         else:
-            verdict = "介于两者之间或无法判定（部分依赖，按第 3 节逐项看）"
-        out.append(f"- {COND_LABEL[cond]}：R = {R:.2f}（{lo:.2f}–{hi:.2f}），{verdict}。")
+            verdict = "in between or undecidable (partial dependence; see section 3 item by item)"
+        out.append(f"- {COND_LABEL[cond]}: R = {R:.2f} ({lo:.2f}–{hi:.2f}), {verdict}.")
     out.append("")
 
     # ------------------------------------------------------------ per layout
-    out.append("## 6. 逐布局\n")
-    P = ["| 布局 | 2D 间隙 px | B 被遮 | 正推：B 远端 n | 正推：B 平均光流 px / 余弦 | 正推跟着动 | 反推：B 平均光流 px / 余弦 | 反推跟着动 | A 正推动了 |",
+    out.append("## 6. Per layout\n")
+    P = ["| Layout | 2D gap px | B occluded | Forward push: B far-region n | Forward push: B mean optical flow px / cosine | Follows under forward push | Reverse push: B mean optical flow px / cosine | Follows under reverse push | A moved under forward push |",
          "|---|---|---|---|---|---|---|---|---|"]
     for r, m in rows:
         def st(cond):
@@ -236,9 +236,9 @@ def main():
             return f"{s['mean_flow']:.2f} / {'—' if cos is None else f'{cos:.2f}'}"
         f2 = readout(r, "poke_k2"); rv = readout(r, "poke_k2_reversed")
         P.append(f"| {r['id']} | {m['masks']['gap_px_along_push']} | {m['masks']['B_occluded_frac']:.0%} | "
-                 f"{r['conditions']['poke_k2']['regions']['B_far']['n_px']} | {st('poke_k2')} | {'—' if f2 is None else ('是' if f2 else '否')} | "
-                 f"{st('poke_k2_reversed')} | {'—' if rv is None else ('是' if rv else '否')} | "
-                 f"{'是' if readout(r, 'poke_k2', 'A_vis') else '否'} |")
+                 f"{r['conditions']['poke_k2']['regions']['B_far']['n_px']} | {st('poke_k2')} | {'—' if f2 is None else ('yes' if f2 else 'no')} | "
+                 f"{st('poke_k2_reversed')} | {'—' if rv is None else ('yes' if rv else 'no')} | "
+                 f"{'yes' if readout(r, 'poke_k2', 'A_vis') else 'no'} |")
     out += P + [""]
     (a.cwm / "RESULTS.md").write_text("\n".join(out))
     print("\n".join(out[:80]))

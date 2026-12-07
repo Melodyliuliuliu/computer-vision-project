@@ -1,129 +1,129 @@
-# D：CWM 补充实验（10/29《四人分工方案》）
+# D: CWM supplementary experiments (10/29 plan, "Four-person division of work")
 
-任务原文：跑通 CWM，构建位移提示，评估未被提示区域的运动；完成小规模对照实验。
-交付：CWM 实验代码、运动补全结果、跨模型比较与展示材料。
+Task as written: get CWM running, build displacement prompts, evaluate motion in unprompted regions; run small-scale control experiments.
+Deliverables: CWM experiment code, motion-completion results, cross-model comparison and presentation material.
 
-## 目录
-| 路径 | 内容 |
+## Contents
+| Path | Contents |
 |---|---|
-| `code/cwm_smoke.py` | 冒烟测试：Goal Force 施力 → CWM 位移提示 → 预测帧 → RAFT 光流 → 逐物体统计 |
-| `third_party/cwm_dynamics/` | 官方代码 neuroailab/cwm_dynamics @ `c3a4d6a`（sparse checkout：`cwm/`、`external/`），未做任何修改 |
-| `weights/stanford_neuroai_models/cwm/3frame_cwm_8x8.pth` | 官方权重，1,331,340,207 字节，sha256 见同目录 `.sha256` |
-| `weights/torch/hub/checkpoints/` | torchvision RAFT-large 权重（20.1 MB，download.pytorch.org） |
-| `data/causalcascade_inputs_main/` | 从 B 仓库复制的 4 个 factual 场景（首帧、施力 CSV、预览图）和 C 的 `object_frames.csv`，来源见 `SOURCE.txt` |
-| `results/1203/smoke/` | 冒烟测试输出：`SUMMARY.md`、`smoke_report.json`、面板图、各条件的预测帧 |
-| `data/causalcascade_gt/` | 4 个场景族的事件图（main@d6a4156 原样复制），用于给物体分物理角色 |
-| `code/cross_model*.py` | CWM vs Goal Force 跨模型比较：主表、稳健性检查、诊断图 |
-| `results/1203/cross_model/` | 跨模型比较输出：`FINDINGS.md`（结论与局限）、`SUMMARY.md`、`CHECKS.md`、`objects.csv`、`diag/` |
-| `.venv/` | 独立环境：复用 Anaconda 的 torch 2.7.1（`--system-site-packages`），只额外安装 timm 1.0.31 和 einops 0.8.2 |
-| `depth2d/` | 2D 邻接 vs 3D 接触实验：`DESIGN.md`（设计与判据）、`code/`（布局、渲染、CWM、分析）、`results/1203/`（结论见 `FINDINGS.md`） |
-| `depth2d/data/causalcascade_blend/` | straight 场景的 `.blend`（Hugging Face 上的 CausalCascade 数据集，CC-BY-4.0；sha256 和来源见 `SOURCE.txt`） |
-| `.venv_bpy/` | 渲染环境：Python 3.11.18 + bpy 5.0.1 + numpy 1.26.4（`conda create --solver classic`；本机 conda 的 libmamba 求解器不可用） |
+| `code/cwm_smoke.py` | Smoke test: Goal Force force → CWM displacement prompt → predicted frame → RAFT optical flow → per-object statistics |
+| `third_party/cwm_dynamics/` | Official code neuroailab/cwm_dynamics @ `c3a4d6a` (sparse checkout: `cwm/`, `external/`), unmodified |
+| `weights/stanford_neuroai_models/cwm/3frame_cwm_8x8.pth` | Official weights, 1,331,340,207 bytes; sha256 in `.sha256` in the same folder |
+| `weights/torch/hub/checkpoints/` | torchvision RAFT-large weights (20.1 MB, download.pytorch.org) |
+| `data/causalcascade_inputs_main/` | The 4 factual scenes copied from B's repository (first frames, force CSVs, previews) and C's `object_frames.csv`; sources in `SOURCE.txt` |
+| `results/1203/smoke/` | Smoke-test outputs: `SUMMARY.md`, `smoke_report.json`, panel figures, predicted frames per condition |
+| `data/causalcascade_gt/` | Event graphs of the 4 scene families (copied verbatim from main@d6a4156), used to assign physical roles to objects |
+| `code/cross_model*.py` | CWM vs Goal Force cross-model comparison: main table, robustness checks, diagnostic figures |
+| `results/1203/cross_model/` | Cross-model outputs: `FINDINGS.md` (conclusions and limitations), `SUMMARY.md`, `CHECKS.md`, `objects.csv`, `diag/` |
+| `.venv/` | Separate environment: reuses Anaconda's torch 2.7.1 (`--system-site-packages`); only timm 1.0.31 and einops 0.8.2 installed on top |
+| `depth2d/` | 2D adjacency vs 3D contact experiment: `DESIGN.md` (design and decision rules), `code/` (layouts, rendering, CWM, analysis), `results/1203/` (conclusions in `FINDINGS.md`) |
+| `depth2d/data/causalcascade_blend/` | The straight scene's `.blend` (the CausalCascade dataset on Hugging Face, CC-BY-4.0; sha256 and source in `SOURCE.txt`) |
+| `.venv_bpy/` | Rendering environment: Python 3.11.18 + bpy 5.0.1 + numpy 1.26.4 (`conda create --solver classic`; the libmamba solver of this machine's conda does not work) |
 
-## 运行
+## Running
 ```bash
 cd cwm_d
 .venv/bin/python -I code/cwm_smoke.py --out results/MMDD/smoke
 ```
-默认用 MPS，加 `--device cpu` 可切到 CPU。在 M4 上，一次 CWM 前向约 1.3–2.7 s（MPS 和 CPU 差不多，随系统负载变化）；4 个场景全部跑完约 2 分钟，峰值内存 1.9 GB。
+Uses MPS by default; add `--device cpu` to switch to the CPU. On an M4, one CWM forward pass takes about 1.3–2.7 s (MPS and CPU are similar; it varies with system load); all 4 scenes take about 2 minutes, with peak memory 1.9 GB.
 
-## 绕开官方代码的几个坑（脚本已处理）
-1. 不要执行 `pip install -e .`：`setup.py` 会把版本钉死在 torch==2.0.0、numpy==1.23.5、gradio==4.31.0。
-2. 只要 import `cwm.model.model_pretrain`，就会触发 `external/__init__.py` 自动 git clone RAFT 和 CutLER、pip 安装 pydensecrf、下载 DINO。脚本会在 import 前用替身模块替换 `external`：光流改用 torchvision RAFT，`FlowSampleFilter` 直接取官方源码里的那个类。
-3. 权重用 `torch.load(weights_only=True)` 加载，只把 numpy 标量/dtype 和 `argparse.Namespace` 加进白名单，不做任意反序列化。
-4. `get_intervention_outcome` 的位移参数虽然叫 `[x1,y1,x2,y2]`，实际顺序是（行, 列）像素坐标。它会原地修改输入，而且只支持 batch=1。脚本里传的是 patch 中心坐标。
-5. 施力的约定：B 的 CSV 里 `projectile_coordy` 从图像底部往上量，`projectile_force_angle` 是数学角度（逆时针为正、y 轴朝上）。854×480 的首帧要先**缩放**（不是裁剪）到 832×480，这些都已和 B 的预览图核对过。
-6. `get_segment` 依赖 DINO（CutLER）权重，目前没有下载，所以暂时不用。
-7. 小问题：`pos_embed` 不是 buffer，`model.to('mps')` 时不会跟着搬到 GPU，每次前向都要从 CPU 复制一遍，影响不大。
+## Working around the official code (the script handles all of these)
+1. Do not run `pip install -e .`: `setup.py` pins torch==2.0.0, numpy==1.23.5 and gradio==4.31.0.
+2. Importing `cwm.model.model_pretrain` triggers `external/__init__.py`, which automatically git-clones RAFT and CutLER, pip-installs pydensecrf and downloads DINO. Before the import, the script replaces `external` with a stand-in module: optical flow uses torchvision RAFT instead, and `FlowSampleFilter` is the class taken directly from the official source.
+3. The weights are loaded with `torch.load(weights_only=True)`; only numpy scalars/dtypes and `argparse.Namespace` are added to the allowlist, so there is no arbitrary deserialisation.
+4. Although the displacement argument of `get_intervention_outcome` is named `[x1,y1,x2,y2]`, the actual order is (row, column) pixel coordinates. It modifies its input in place and supports only batch=1. The script passes patch-centre coordinates.
+5. Force conventions: in B's CSVs, `projectile_coordy` is measured upwards from the bottom of the image, and `projectile_force_angle` is a mathematical angle (counter-clockwise positive, y axis up). The 854×480 first frame must first be **resized** (not cropped) to 832×480. All of this was checked against B's previews.
+6. `get_segment` depends on DINO (CutLER) weights, which have not been downloaded, so it is not used for now.
+7. Minor: `pos_embed` is not a buffer, so `model.to('mps')` does not move it to the GPU and it is copied from the CPU on every forward pass; the effect is small.
 
-## 全部 35 个场景（2026-12-03）
+## All 35 scenes (2026-12-03)
 ```bash
-caffeinate -i .venv/bin/python -I code/cwm_all35.py --out results/MMDD/all35   # 约 13 分钟，可断点续跑
-.venv/bin/python -I code/analyze_all35.py results/MMDD/all35                    # 生成 SUMMARY.md 和 all35_rows.csv
+caffeinate -i .venv/bin/python -I code/cwm_all35.py --out results/MMDD/all35   # about 13 minutes, resumable
+.venv/bin/python -I code/analyze_all35.py results/MMDD/all35                    # writes SUMMARY.md and all35_rows.csv
 ```
-和冒烟测试相比多了三项：
-- 独占区域指标：每个物体的框扣掉与其他物体重叠的部分；
-- 两个垂直方向的推力对照；
-- 余弦按每个条件实际挪动的方向计算。
+Three additions compared with the smoke test:
+- an exclusive-region metric: each object's box minus the parts that overlap other objects;
+- two control pushes in the perpendicular directions;
+- cosines computed against the direction actually moved in each condition.
 
-结果见 `results/1203/all35/SUMMARY.md`，要点：
-- **对照**：239 个物体全都不动。
-- **被推的物体**：k=1、k=2 和反向推时都是 35/35 整体平移，平移量约等于提示的位移。k=3 时 29/35，失败的 6 个全是落球场景，表现为拖影。
-- **没被提示的物体**：204 个里有 162 个始终不动。20 个只在正向推时才动（push-like），全部出现在 L 形多米诺场景。
-- **质量编辑**：单帧图像里看不出质量。改质量前后的首帧只差渲染噪声（平均 |差| 1.4–2.2/255），CWM 在 10 对里都没有改变任何物体的状态。（12-06 更正：原来写的"首帧逐字节相同"不对，逐字节相同的只有重渲染那一批，见 `results/1203/cross_model/FINDINGS.md` 文末。）
+Results in `results/1203/all35/SUMMARY.md`. Key points:
+- **Controls**: none of the 239 objects moves.
+- **Pushed objects**: for k=1, k=2 and the reverse push, 35/35 translate as a whole, by about the prompted displacement. For k=3, 29/35; all 6 failures are falling-ball scenes, which show smearing.
+- **Unprompted objects**: 162 of 204 never move. 20 move only under the forward push (push-like), all of them in the L-shaped domino scene.
+- **Mass edits**: mass cannot be seen in a single image. The first frames before and after a mass edit differ only by render noise (mean |difference| 1.4–2.2/255), and CWM changes no object's state in any of the 10 pairs. (12-06 correction: the earlier statement "the first frames are byte-identical" was wrong; only the re-rendered batch is byte-identical; see the end of `results/1203/cross_model/FINDINGS.md`.)
 
-## 跨模型比较：CWM vs Goal Force（2026-12-03）
+## Cross-model comparison: CWM vs Goal Force (2026-12-03)
 ```bash
 .venv/bin/python -I code/cross_model.py --out results/MMDD/cross_model          # SUMMARY.md + objects.csv
 .venv/bin/python -I code/cross_model_checks.py --out results/MMDD/cross_model   # CHECKS.md
 .venv/bin/python -I code/cross_model_diag.py <gen> --out results/MMDD/cross_model/diag
 ```
-- **输入**：CWM 用 `results/1203/all35` 的结果；Goal Force 用 C 的 `object_frames.csv`（35 个生成视频）；物理角色来自事件图。
-- **CWM 的两种判定**：一种是和 GF 相同的像素规则，另一种是只认真实运动的光流规则。
-- 结论写在 `results/1203/cross_model/FINDINGS.md`，要点：
-  - **被推物体**：两个模型都会沿施力方向推动它。GF 有 32/35 动了，方向余弦中位数 0.92。
-  - **早期一致性**：总体 κ 约 0.5，但几乎全部来自 l_turn 一个场景族；其余场景族里，两个模型早期都不动未被推物体。
-  - **CWM 的传播方式**：CWM 推动的是画面上挨着、且在推的方向上的物体（包括 3D 里在被推物体后方的 Domino_7），不是沿 3D 接触传播。
-  - **像素规则会高估**：它把 CWM 的模糊和褪色也算作运动。背景对照误报 13%，光流规则为 0%。
-  - **GF 长时程**：连锁基本走不完，next 阶段物体最终动了的只有 17/58。
-  - **反事实编辑**：两个模型的反应都不可靠。
-  - **样本量**：14 个事实场景只有 4 张不同的首帧，只能算个案分析。
-- 下一步最有用的是拿到 35 个 GF 视频，对 GF 也跑光流规则。
+- **Inputs**: CWM uses the results in `results/1203/all35`; Goal Force uses C's `object_frames.csv` (35 generated videos); physical roles come from the event graphs.
+- **Two decision rules for CWM**: the same pixel rule as GF's, and an optical-flow rule that counts only real motion.
+- Conclusions in `results/1203/cross_model/FINDINGS.md`. Key points:
+  - **Pushed object**: both models push it along the force direction. GF moved it in 32/35, with median direction cosine 0.92.
+  - **Early agreement**: overall κ about 0.5, but almost all of it comes from a single scene family, l_turn; in the other families, neither model moves the non-pushed objects early on.
+  - **How CWM propagates**: CWM moves the objects that are adjacent in the image and lie in the push direction (including Domino_7, which in 3D is behind the pushed object), not along 3D contact.
+  - **The pixel rule overestimates**: it also counts CWM's blurring and fading as motion. False positives in the background control: 13%, against 0% for the optical-flow rule.
+  - **GF over long horizons**: the chain mostly does not complete; only 17/58 next-stage objects eventually move.
+  - **Counterfactual edits**: neither model responds reliably.
+  - **Sample size**: the 14 factual scenes have only 4 distinct first frames, so this counts only as a case study.
+- The most useful next step is to get the 35 GF videos and run the optical-flow rule on GF as well.
 
-## 2D 邻接 vs 3D 接触（2026-12-03）
-设计文档：`depth2d/DESIGN.md`。目标是检验推一个物体时，模型（CWM、Goal Force）按“画面上挨着”还是按“3D 里接触”决定谁跟着动。判据在看结果之前写定（§8）。
+## 2D adjacency vs 3D contact (2026-12-03)
+Design document: `depth2d/DESIGN.md`. The aim is to test whether, when one object is pushed, the models (CWM, Goal Force) decide what moves along by "adjacent in the image" or by "in contact in 3D". The decision rules were written before seeing the results (§8).
 
-**CWM 第 1 轮的结论**（详见 `depth2d/results/1203/FINDINGS.md`）：
-- CWM 按画面邻接决定谁跟着动，不按 3D 接触。
-  - B 在画面上紧挨 A（轮廓相距约一个补丁以内）时，不管 B 在 A 后方 1.5 m、4 m 还是前方 1.5 m，A 被推离 B 时 B 几乎都被整个拖走，位移约等于 A 的位移（耦合度中位数 0.95–1.00）。
-  - 画面上分开的 B（CH、FAR）没有被带走。
-  - 单帧里的深度线索很强（B 的着地点比 A 高或低 2–4 个补丁），所以不是画面里缺深度信息。
-- 预先写定的判据：反推（拖）R = 0.92（95% 区间 0.83–1.00），正推 R = 1.00，两者都符合 H2D。B40 vs FAR 的反推 p = 0.031。
-- 唯一减弱的是前方 2.5 m（F25），但那里的 B 被画成了重影，也不是物理上正确的“原样不动”。这个减弱是深度还是 2D 距离造成的，还分不开。
-- **结论是暂定的**：
-  - 人工基线还没做；
-  - 推背景的对照有 1/54 误报。原因是背景补丁停在 B 旁边一格，B 被它推走了。
-- 其他发现：
-  - 正推读出受混淆（推的终点补丁落在 B 上），所以以反推为准；
-  - 固定 B 时，6/36 个布局里 A 也推不动了；
-  - 同深度、画面上隔 3–4.5 个补丁的 B 在正推时会被“隔空推”。
+**CWM round 1 conclusions** (details in `depth2d/results/1203/FINDINGS.md`):
+- CWM decides what moves along by image adjacency, not by 3D contact.
+  - When B is right next to A in the image (contours within about one patch), whether B is 1.5 m or 4 m behind A or 1.5 m in front, pushing A away from B almost always drags B away as a whole, by about A's displacement (median coupling 0.95–1.00).
+  - B separated in the image (CH, FAR) is not carried along.
+  - Depth cues in a single frame are strong (B's ground contact is 2–4 patches higher or lower than A's), so it is not that the image lacks depth information.
+- Pre-registered decision rules: reverse push (drag) R = 0.92 (95% interval 0.83–1.00), forward push R = 1.00, both consistent with H2D. B40 vs FAR, reverse push p = 0.031.
+- The only weakening is 2.5 m in front (F25), but there B is drawn as a ghost, which is not the physically correct "stays put" either. Whether this weakening comes from depth or from 2D distance cannot yet be separated.
+- **The conclusion is provisional**:
+  - the human baseline has not been done;
+  - the background-push control has 1/54 false positives. The cause: the background patch stopped one cell next to B and pushed B away.
+- Other findings:
+  - the forward-push readout is confounded (the push's end patch lands on B), so the reverse push is primary;
+  - with B held fixed, A cannot be pushed either in 6/36 layouts;
+  - at the same depth, B 3–4.5 patches away in the image is "pushed at a distance" under the forward push.
 
-**CWM 第 2 轮（2026-12-04，判据预先写在 DESIGN §15；详见 FINDINGS §9）**：
-- 84 个布局，按 A、B 投影轮廓的最近距离匹配（约 4 px 和约 56 px 两档，外加 B 在后 1.5 m 时的距离扫描），背景补丁离物体至少 3 格。
-- 有效性检查全部通过：两个对照误报都是 0/84，A 都在动，不推时 84/84 静止。
-- 轮廓距离相同时，五种深度（同深度、后 1.5/4 m、前 1.5/2.5 m）的 B 都被拖走（6/6、6/6、5/6、6/6、4/6，耦合度中位数 0.94–1.01）。按判据，第 1 轮 F25 的减弱是 2D 距离造成的，不是深度。
-- 隔空推（约 56 px、正推 1 格）在各深度都有，B 在前方时减弱（6/6、6/6、6/6、4/6、3/6）。
-- 分组半径约 3 个补丁（约 50 px）。17–34 px 处有些 B 是被画成拖影，光流因此给出虚高的位移。
-- 产出：`results/1203/r2/`（`layouts/`、`renders/`、`cwm/RESULTS_R2.md`、`cwm/coupling_r2.png`）；代码 `code/make_layouts_r2.py`、`code/run_r2.sh`、`code/analyze_r2.py`。
-- 论文版主图（12-05，只重画、不重跑）：`results/1205/fig_cwm_drag.png`，代码 `code/fig_cwm_drag.py`，在 `force-physics-research` 下运行 `python -I cwm_d/depth2d/code/fig_cwm_drag.py`。
+**CWM round 2 (2026-12-04; decision rules written in advance in DESIGN §15; details in FINDINGS §9)**:
+- 84 layouts, matched on the minimum distance between A's and B's projected contours (two levels, about 4 px and about 56 px, plus a distance scan with B 1.5 m behind); background patches at least 3 cells from the objects.
+- All validity checks pass: false positives in both controls 0/84, A always moves, 84/84 static without a push.
+- At the same contour distance, B is dragged away at all five depths (same depth, 1.5/4 m behind, 1.5/2.5 m in front): 6/6, 6/6, 5/6, 6/6, 4/6, median coupling 0.94–1.01. By the decision rule, round 1's weakening at F25 came from 2D distance, not depth.
+- Pushing at a distance (about 56 px, forward push of 1 cell) occurs at all depths, weaker when B is in front (6/6, 6/6, 6/6, 4/6, 3/6).
+- The grouping radius is about 3 patches (about 50 px). At 17–34 px some B are drawn as smears, and optical flow then gives inflated displacements.
+- Outputs: `results/1203/r2/` (`layouts/`, `renders/`, `cwm/RESULTS_R2.md`, `cwm/coupling_r2.png`); code `code/make_layouts_r2.py`, `code/run_r2.sh`, `code/analyze_r2.py`.
+- Paper main figure (12-05, redrawn only, not re-run): `results/1205/fig_cwm_drag.png`, code `code/fig_cwm_drag.py`; from `force-physics-research`, run `python -I cwm_d/depth2d/code/fig_cwm_drag.py`.
 
-**步骤和产出**（命令见 DESIGN §13）
-1. **布局**：v1 用拟合相机（`results/1203/layouts.json`，保留）；v2 直接读 `.blend` 的相机和网格（`results/1203/layouts_v2/`），54 个布局，主要条件 2D 间隙误差 ≤ 0.1 px。
-2. **本机渲染**：`code/render_layouts.py`，环境 `.venv_bpy`，2026-12-03。计算时间约 50 分钟（插电时每张约 32 s，用电池时 75–80 s）。
-   - 设置照搬 B 的 rerender。
-   - 每个布局都有：首帧、可见/完整实例掩码、深度、Bullet 物理真值，在 `results/1203/renders/`。
-   - 检查：`RENDER_CHECKS.md`（150 ms 真值 54/54，Bullet 整段真值 50/54）、`DEPTH_CUES.md`、`COLOR_MASKS.md`。
-3. **GF 输入已备好**：`renders/gf_inputs_P2/`（主条件，54 个）、`gf_inputs_P1/`（24 个），优先级见 `manifest.csv`，运行说明见 `renders/README_GF.md`。需要有 GPU 的队友。
-4. **人工基线材料**：`results/1203/human_baseline/`（54 张打乱顺序的图、答题表；答案键单独存放，不要给答题人看）。
-   - 评分（12-05 写好，早于任何答卷）：在 `force-physics-research` 下运行 `python -I cwm_d/depth2d/code/score_human_baseline.py --answers 答卷1.csv 答卷2.csv 答卷3.csv`，输出到 `cwm_d/depth2d/results/<当天 MMDD>/human_baseline/RESULTS_HUMAN.md`。
-   - 判据（DESIGN §7）：每个条件问题 1 的人工正确率 ≥ 90%。每个条件 18 个回答，错 2 个就是 89%。
-5. **CWM**：`code/cwm_depth2d.py` → `results/1203/cwm/`（每个布局约 10 秒）。
-   - 预先写定的分析：`code/analyze_depth2d.py` → `cwm/RESULTS.md`、`p_B_follows_by_cell.png`。
-   - 事后补充分析：`code/cwm_followup.py` → `cwm/FOLLOWUP.md`、`coupling_by_cell.png`。
-   - 示例图：`code/examples_figure.py` → `cwm/examples_a-1_domino.png`。
-6. **第 0 阶段**（动机）：CWM 在 15 张重渲染首帧上的结果在 `results/1203/all35_rerender/`，汇总表 `depth2d/results/1203/phase0_table.md`。画面上相接、3D 里相距 4.0–5.3 m 的 3 个物体，正推、反推时都被拖动。（12-06 更正：原来写的是 4 个，其中平台场景的柱子 Tower_Base 原点离被推木块 3.2 m，但它就是托着这块的柱子，实际接触，不该算。）
+**Steps and outputs** (commands in DESIGN §13)
+1. **Layouts**: v1 uses a fitted camera (`results/1203/layouts.json`, kept); v2 reads the camera and meshes directly from the `.blend` (`results/1203/layouts_v2/`): 54 layouts, 2D gap error ≤ 0.1 px in the main conditions.
+2. **Local rendering**: `code/render_layouts.py`, environment `.venv_bpy`, 2026-12-03. Compute time about 50 minutes (about 32 s per image on mains power, 75–80 s on battery).
+   - Settings copied from B's rerender.
+   - Each layout has a first frame, visible/full instance masks, depth and Bullet physics ground truth, in `results/1203/renders/`.
+   - Checks: `RENDER_CHECKS.md` (150 ms ground truth 54/54, Bullet whole-clip ground truth 50/54), `DEPTH_CUES.md`, `COLOR_MASKS.md`.
+3. **GF inputs ready**: `renders/gf_inputs_P2/` (main conditions, 54), `gf_inputs_P1/` (24); priorities in `manifest.csv`, instructions in `renders/README_GF.md`. Needs a teammate with a GPU.
+4. **Human-baseline materials**: `results/1203/human_baseline/` (54 images in shuffled order and an answer sheet; the answer key is stored separately and must not be shown to the raters).
+   - Scoring (written 12-05, before any answer sheet existed): from `force-physics-research`, run `python -I cwm_d/depth2d/code/score_human_baseline.py --answers answers1.csv answers2.csv answers3.csv`; the output goes to `cwm_d/depth2d/results/<MMDD of that day>/human_baseline/RESULTS_HUMAN.md`.
+   - Decision rule (DESIGN §7): human accuracy on question 1 ≥ 90% in every condition. Each condition has 18 answers; 2 wrong gives 89%.
+5. **CWM**: `code/cwm_depth2d.py` → `results/1203/cwm/` (about 10 seconds per layout).
+   - Pre-registered analysis: `code/analyze_depth2d.py` → `cwm/RESULTS.md`, `p_B_follows_by_cell.png`.
+   - Post hoc supplementary analysis: `code/cwm_followup.py` → `cwm/FOLLOWUP.md`, `coupling_by_cell.png`.
+   - Example figure: `code/examples_figure.py` → `cwm/examples_a-1_domino.png`.
+6. **Phase 0** (motivation): CWM's results on 15 re-rendered first frames are in `results/1203/all35_rerender/`; summary table `depth2d/results/1203/phase0_table.md`. The 3 objects that touch in the image but are 4.0–5.3 m apart in 3D are dragged under both the forward and the reverse push. (12-06 correction: this previously said 4; one of them, the platform scene's pillar Tower_Base, has its origin 3.2 m from the pushed block, but it is the pillar holding that block, in real contact, and should not count.)
 
-**待做**（按信息量排序）：
-1. 人工基线（3 人各约 10 分钟）；
-2. GF 的 78 个视频；
-3. ~~针对混淆的 CWM 第 2 轮~~：2026-12-04 已完成，见上。
-4. 相机抬高。
+**To do** (ordered by information gain):
+1. Human baseline (3 people, about 10 minutes each);
+2. GF's 78 videos;
+3. ~~CWM round 2 targeting the confound~~: done on 2026-12-04, see above.
+4. Raising the camera.
 
-## 已知局限
-- CWM 只预测 150 ms 后的一帧，测不了多米诺长链。
-- 用的是 224×224 的正方形裁剪，画面右侧的物体可能被裁掉。
-- 35 个场景和跨模型比较的逐物体统计用的是 C 的轴对齐框，框之间会重叠。depth2d 已改用渲染出的实例掩码；那 35 个场景还没有掩码。
-- 像素规则（灰度差 > 0.08 的像素占框 ≥ 10%）会把 CWM 的模糊和褪色算成运动。判断 CWM 是否推动了物体，要以光流为准。
-- 反过来，光流看不到“重影”：CWM 不确定物体动不动时会把它画糊，光流接近 0。depth2d 里同时报告像素变化（`cwm/FOLLOWUP.md` §6）。
-- CWM 的“推”要求被移动的补丁原样出现在终点。被推物体在 224 尺度下比位移窄时，终点补丁会盖到紧挨着的物体上，等于在提示里规定了遮挡关系。所以 depth2d 以反推为主读出。
-- 垂直方向的推几乎推不动物体（54 个布局里只有 2 个和 16 个），不能用来检验拖动。
+## Known limitations
+- CWM predicts only one frame 150 ms ahead, so long domino chains cannot be tested.
+- It uses a 224×224 square crop, so objects on the right of the image may be cropped out.
+- The per-object statistics of the 35 scenes and of the cross-model comparison use C's axis-aligned boxes, which overlap. depth2d switched to rendered instance masks; the 35 scenes have no masks yet.
+- The pixel rule (pixels with grey-level difference > 0.08 covering ≥ 10% of the box) counts CWM's blurring and fading as motion. To judge whether CWM moved an object, use optical flow.
+- Conversely, optical flow cannot see "ghosts": when CWM is unsure whether an object moves, it draws it blurred, and the optical flow is close to 0. depth2d therefore also reports pixel change (`cwm/FOLLOWUP.md` §6).
+- CWM's "push" requires the moved patch to reappear unchanged at the destination. When the pushed object is narrower than the displacement at 224 scale, the destination patch covers an adjacent object, which amounts to prescribing the occlusion relation in the prompt. So depth2d uses the reverse push as the primary readout.
+- Pushes in the perpendicular direction barely move objects (only 2 and 16 of 54 layouts), so they cannot be used to test dragging.

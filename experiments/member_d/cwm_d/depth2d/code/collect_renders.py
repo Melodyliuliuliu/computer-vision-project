@@ -85,8 +85,8 @@ def main():
     (R / "objects_2d.json").write_text(json.dumps(o2d, indent=1, ensure_ascii=False))
 
     # ---------------------------------------------------------------- checks table
-    L = ["| 布局 | 条件 | B | 2D 间隙 px（掩码） | B 被遮 | B 在 A 前 | 深度 A / B m | 仿真：B 首次被碰 s | 仿真：B 整段动 | 仿真：B 最大位移 m | "
-         "推 2 格能碰到 B | 与条件定义一致 | 不推时静止 |",
+    L = ["| Layout | Condition | B | 2D gap px (masks) | B occluded | B in front of A | Depth A / B m | Sim: B first touched s | Sim: B moves over the whole run | Sim: B max displacement m | "
+         "2-cell push can touch B | Consistent with the condition definition | Static without a push |",
          "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     agree = {"bullet_episode": 0, "poke_015": 0, "static": 0}
     mism = []
@@ -100,24 +100,24 @@ def main():
         agree["bullet_episode"] += ok_ep; agree["poke_015"] += ok_015; agree["static"] += static
         if not (ok_ep and ok_015):
             mism.append(m["id"])
-        front = "—" if ms["B_in_front_of_A"] is None else ("是" if ms["B_in_front_of_A"] else "否")
+        front = "—" if ms["B_in_front_of_A"] is None else ("yes" if ms["B_in_front_of_A"] else "no")
         L.append(f"| {m['id']} | {l['cell']} | {l['B']} | {ms['gap_px_along_push']} | {ms['B_occluded_frac']:.0%} | {front} | "
                  f"{ms['A_depth_median_m']} / {ms['B_depth_median_m']} | {ph['push']['B']['first_motion_s']} | "
-                 f"{'动' if ph['push']['B']['moved'] else '不动'} | {ph['push']['B']['max_disp_m']:.3f} | {'是' if pt else '否'} | "
-                 f"{'是' if ok_ep and ok_015 else '**否**'} | {'是' if static else '**否**'} |")
+                 f"{'moved' if ph['push']['B']['moved'] else 'static'} | {ph['push']['B']['max_disp_m']:.3f} | {'yes' if pt else 'no'} | "
+                 f"{'yes' if ok_ep and ok_015 else '**no**'} | {'yes' if static else '**no**'} |")
     n = len(metas)
     by_cell = {}
     for m in metas:
         c = m["layout"]["cell"]
         g = [abs(x["masks"]["gap_px_along_push"]) for x in metas if x["layout"]["cell"] == c]
         by_cell[c] = (min(g), max(g))
-    S = [f"- 布局 {n} 个，全部渲染。不推时 A、B 都静止：{agree['static']}/{n}。",
-         f"- 推 2 格的平移真值（CWM 的 150 ms）与条件定义一致：{agree['poke_015']}/{n}。",
-         f"- Bullet 推倒真值（整段 5 s，位移 > 5 cm 或倾斜 > 5° 算动）与条件定义一致：{agree['bullet_episode']}/{n}。"
-         f"不一致的布局：{', '.join(mism) if mism else '无'}。",
-         "- 2D 间隙按掩码像素中心沿推的方向计算，“刚好相接”约为 0–1 px（布局求解按轮廓计算，误差 ≤ 0.1 px）。各条件的 |间隙| 范围："
-         + "；".join(f"{c} {lo:.1f}–{hi:.1f}" for c, (lo, hi) in by_cell.items()) + "。"]
-    (R / "RENDER_CHECKS.md").write_text("# 渲染检查（render_layouts.py 输出）\n\n" + "\n".join(S) + "\n\n" + "\n".join(L) + "\n")
+    S = [f"- {n} layouts, all rendered. A and B both static without a push: {agree['static']}/{n}.",
+         f"- Ground truth of the 2-cell push translation (CWM's 150 ms) consistent with the condition definition: {agree['poke_015']}/{n}.",
+         f"- Ground truth of the Bullet topple (whole 5 s run; moving = displacement > 5 cm or tilt > 5°) consistent with the condition definition: {agree['bullet_episode']}/{n}. "
+         f"Inconsistent layouts: {', '.join(mism) if mism else 'none'}.",
+         "- The 2D gap is computed from the mask pixel centres along the push direction; “just touching” is about 0–1 px (the layout solver works on contours, error ≤ 0.1 px). |Gap| range per condition: "
+         + "; ".join(f"{c} {lo:.1f}–{hi:.1f}" for c, (lo, hi) in by_cell.items()) + "."]
+    (R / "RENDER_CHECKS.md").write_text("# Render checks (output of render_layouts.py)\n\n" + "\n".join(S) + "\n\n" + "\n".join(L) + "\n")
     print("\n".join(S))
 
     # ---------------------------------------------------------------- contact sheet
@@ -182,34 +182,34 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(key[0]))
         w.writeheader(); w.writerows(key)
     (hb / "README.md").write_text(
-        "# 人工基线（DESIGN.md §7）\n\n"
-        "每张图里，青色多米诺（A）会被沿黄色箭头方向推一下。对每张图回答：\n"
-        "1. 推的一瞬间（A 刚开始动时），紫色物体（B）会被 A 撞到吗？\n"
-        "2. 等 A 倒下以后，B 会被碰到吗？\n"
-        "3. B 在 A 的前面（离镜头更近）、后面，还是与 A 差不多远？\n"
-        "4. 把握程度：1 = 猜的，2 = 比较确定，3 = 很确定。\n\n"
-        "- 按 `images/` 里的编号顺序看，不要回看、不要讨论；每人单独填一份 `answer_sheet_template.csv`。约 10 分钟。\n"
-        "- `KEY_do_not_show_raters.csv` 是答案和条件，评分者看之前不要打开。\n"
-        "- 某条件人工正确率 < 90%，说明单帧里的深度线索不够，这个条件不能用来判定模型对错。\n")
+        "# Human baseline (DESIGN.md §7)\n\n"
+        "In each image the teal domino (A) is pushed once in the direction of the yellow arrow. For each image, answer:\n"
+        "1. At the moment of the push (just as A starts to move), will A hit the purple object (B)?\n"
+        "2. After A has fallen over, will B be touched?\n"
+        "3. Is B in front of A (closer to the camera), behind A, or about as far away as A?\n"
+        "4. Confidence: 1 = guess, 2 = fairly sure, 3 = very sure.\n\n"
+        "- Go through the images in the order of their numbers in `images/`; do not go back and do not discuss; each person fills in their own copy of `answer_sheet_template.csv`. About 10 minutes.\n"
+        "- `KEY_do_not_show_raters.csv` holds the answers and conditions; raters must not open it before rating.\n"
+        "- If human accuracy on a condition is < 90%, the depth cues in a single frame are not enough, and that condition cannot be used to judge whether the model is right.\n")
     n1 = sum(1 for r in rows_manifest["P2"] if r["priority"] == 1)
     n2 = sum(1 for r in rows_manifest["P1"] if r["priority"] == 2)
     (R / "README_GF.md").write_text(
-        "# 在这些布局上跑 Goal Force\n\n"
-        "格式与 B `rerender/make_inputs.py` 的 `inputs_P1/` 相同（每个生成一张 832×480 PNG + 一个 CSV，力 30，coordy 从底部往上量）。\n\n"
-        "1. 把 `gf_inputs_P2/` 和 `gf_inputs_P1/` 复制到组仓库的 `experiments/goalforce_causalcascade/depth2d/` 下（列表里的路径按这个位置写，相对于 `goal-force/`）。\n"
-        "2. 在 `goal-force/` 目录里运行（种子默认 5）：\n\n"
+        "# Running Goal Force on these layouts\n\n"
+        "Same format as `inputs_P1/` from B's `rerender/make_inputs.py` (one 832×480 PNG plus one CSV per generation, force 30, coordy measured upwards from the bottom).\n\n"
+        "1. Copy `gf_inputs_P2/` and `gf_inputs_P1/` into `experiments/goalforce_causalcascade/depth2d/` of the team repository (the paths in the lists are written for that location, relative to `goal-force/`).\n"
+        "2. Run in the `goal-force/` directory (seed 5 by default):\n\n"
         "```bash\n"
         "cd goal-force\n"
-        "# 优先级 1：P2 字幕（只描述场景），全部 " + str(n1) + " 个布局，决定性的条件排在前面\n"
+        "# Priority 1: P2 captions (describe the scene only), all " + str(n1) + " layouts, decisive conditions first\n"
         "LIST=../experiments/goalforce_causalcascade/depth2d/gf_inputs_P2/priority1_csvs.txt \\\n"
         "  bash ../experiments/goalforce_causalcascade/run_inference.sh\n"
-        "# 优先级 2：P1 字幕（GF 训练字幕原文），S0、B15、F15、FAR 共 " + str(n2) + " 个，用来量化字幕的作用\n"
+        "# Priority 2: P1 captions (verbatim GF training captions): S0, B15, F15, FAR, " + str(n2) + " in total, to quantify the effect of the caption\n"
         "LIST=../experiments/goalforce_causalcascade/depth2d/gf_inputs_P1/priority2_csvs.txt \\\n"
         "  bash ../experiments/goalforce_causalcascade/run_inference.sh\n"
         "```\n\n"
-        "为什么主条件不用 P1：P1 写着 “A domino collides with another domino, causing a chain reaction.”，"
-        "在 B 物理上撞不到的条件里，GF 让 B 动可能只是照字幕做。\n\n"
-        "`manifest.csv` 里每个生成都有条件、物理真值（B 会不会被撞、几秒被碰到）和画面上的 2D 关系；视频出来后按 DESIGN.md §7 读 B 远端区域的运动。\n")
+        "Why the main conditions do not use P1: P1 says “A domino collides with another domino, causing a chain reaction.”; "
+        "in conditions where B physically cannot be hit, GF moving B might just be following the caption.\n\n"
+        "In `manifest.csv` every generation has its condition, its physical ground truth (whether B is hit, and at what time it is touched) and the 2D relation in the image; once the videos are out, read the motion of B's far region as in DESIGN.md §7.\n")
     print("written: gf_inputs_P2/, gf_inputs_P1/, README_GF.md, objects_2d.json, RENDER_CHECKS.md, contact_sheet.png, ../human_baseline/")
 
 

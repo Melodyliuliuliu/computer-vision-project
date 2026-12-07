@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """
 CWM smoke test for the D task of the 10/29 plan
-("跑通 CWM，构建位移提示，评估未被提示区域的运动；完成小规模对照实验").
+("get CWM running, build displacement prompts, evaluate motion in unprompted regions; run small-scale control experiments").
 
 Pipeline
   1. Load the official cwm_dynamics ViT-B/8x8 3-frame CWM (neuroailab/cwm_dynamics @ c3a4d6a)

@@ -1,6 +1,6 @@
-# 颜色分割 vs 渲染可见掩码（54 个布局）
+# Colour segmentation vs rendered visible masks (54 layouts)
 
-- A（青色）IoU：最小 0.971，中位数 0.991
-- B（紫色）IoU：最小 0.784，中位数 0.977
-- 阈值：A 色相 (70.0, 200.0)°、饱和度 ≥ 0.08；B 色相 (270.0, 360.0)°、饱和度 ≥ 0.12；亮度 ≥ 0.12；3×3 开运算。
-- 最差的 5 个：a-1_vase_T0（A 0.981，B 0.784）；a-3_vase_T0（A 0.978，B 0.805）；a+1_vase_T0（A 0.984，B 0.827）；a-3_vase_S0（A 0.983，B 0.845）；a-3_domino_S0（A 0.984，B 0.846）
+- A (teal) IoU: min 0.971, median 0.991
+- B (purple) IoU: min 0.784, median 0.977
+- Thresholds: A hue (70.0, 200.0)°, saturation ≥ 0.08; B hue (270.0, 360.0)°, saturation ≥ 0.12; value ≥ 0.12; 3×3 opening.
+- Worst 5: a-1_vase_T0 (A 0.981, B 0.784); a-3_vase_T0 (A 0.978, B 0.805); a+1_vase_T0 (A 0.984, B 0.827); a-3_vase_S0 (A 0.983, B 0.845); a-3_domino_S0 (A 0.984, B 0.846)

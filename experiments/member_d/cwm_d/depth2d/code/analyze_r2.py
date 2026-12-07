@@ -119,7 +119,7 @@ def paired_coupling(rows, c1, c2, cond):
 
 def med_range(v):
     v = [x for x in v if x is not None]
-    return "—" if not v else f"{np.median(v):.2f}（{min(v):.2f}…{max(v):.2f}）"
+    return "—" if not v else f"{np.median(v):.2f} ({min(v):.2f}…{max(v):.2f})"
 
 
 def main():
@@ -132,8 +132,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     rows = rows_from(a.cwm, a.renders)
     present = [c for c in CELLS if any(r["cell"] == c for r in rows)]
-    L = ["# depth2d 第 2 轮：CWM 预先写定的分析（DESIGN.md §15）", "",
-         f"布局 {len(rows)} 个；每格 6 个单元（3 个 A 位置 × 2 种 B）。配对检验按单元配对；“—”表示 B 远端区域不足 {MIN_PX} 个像素、不可测。", ""]
+    L = ["# depth2d round 2: CWM pre-specified analysis (DESIGN.md §15)", "",
+         f"{len(rows)} layouts; 6 units per cell (3 A positions × 2 kinds of B). Paired tests pair by unit; “—” means that B's far region has fewer than {MIN_PX} pixels and cannot be measured.", ""]
 
     # ---------------------------------------------------------------- validity first
     fa_anch = sum(bool(r["anchors_only"]["B_follows"]) for r in rows if "anchors_only" in r)
@@ -142,15 +142,15 @@ def main():
     a_rev = np.mean([r["poke_k2_reversed"]["A_follows"] for r in rows])
     static = sum(r["static_ok"] for r in rows)
     ok = fa_anch == 0 and fa_bg == 0 and min(a_fwd, a_rev) >= 0.95 and static == len(rows)
-    L += ["## 1. 有效性检查", "",
-          f"- 只放锚点时 B 误报：{fa_anch}/{len(rows)}；推背景时 B 误报：{fa_bg}/{len(rows)}（判据：都为 0）。",
-          f"- A 跟着动：正推 2 格 {100 * a_fwd:.0f}%，反推 2 格 {100 * a_rev:.0f}%（判据 ≥ 95%）。",
-          f"- 不推时 A、B 静止：{static}/{len(rows)}（判据：全部）。",
-          f"- 结论：{'全部通过' if ok else '有未通过项，下面的结论要降级'}。", ""]
+    L += ["## 1. Validity checks", "",
+          f"- False positives on B with the anchor only: {fa_anch}/{len(rows)}; false positives on B when pushing the background: {fa_bg}/{len(rows)} (criterion: both 0).",
+          f"- A moves along: forward 2-cell push {100 * a_fwd:.0f}%, reverse 2-cell push {100 * a_rev:.0f}% (criterion ≥ 95%).",
+          f"- A and B static without a push: {static}/{len(rows)} (criterion: all).",
+          f"- Conclusion: {'all passed' if ok else 'some checks failed; the conclusions below must be downgraded'}.", ""]
 
     # ---------------------------------------------------------------- per-cell table
-    L += ["## 2. 各格结果", "",
-          "| 条件 | 轮廓距离 px（掩码） | 真值：150 ms 内碰到 | 真值：Bullet 整段 B 动 | 反推 2 格 B 跟随 | 反推耦合度 | 正推 2 格 B 跟随 | 正推 1 格 B 跟随 | 正推 1 格耦合度 | 反推像素变化 ÷ 不推 |",
+    L += ["## 2. Results per cell", "",
+          "| Condition | Contour distance px (masks) | Ground truth: touched within 150 ms | Ground truth: B moves over the whole Bullet run | B follows, reverse 2-cell push | Coupling, reverse push | B follows, forward 2-cell push | B follows, forward 1-cell push | Coupling, forward 1-cell push | Pixel change under reverse push ÷ no push |",
           "|---|---|---|---|---|---|---|---|---|---|"]
     for c in present:
         R = [r for r in rows if r["cell"] == c]
@@ -163,76 +163,76 @@ def main():
                  f"{sum(r['bullet_B_moves'] for r in R)}/{len(R)} | {kd}/{nd} | {med_range([r['poke_k2_reversed']['coupling'] for r in R])} | "
                  f"{kp}/{np_} | {k1}/{n1} | {med_range([r['poke_k1']['coupling'] for r in R])} | {med_range(ratios)} |")
     bg = [r["poke_k2_reversed"]["bg_absdiff"] for r in rows if r["poke_k2_reversed"]["bg_absdiff"] is not None]
-    L += ["", f"背景区域的像素变化（反推 2 格）中位数 {np.median(bg):.4f}，可作为“没有变化”的参照。", ""]
+    L += ["", f"Median pixel change in the background region (reverse 2-cell push): {np.median(bg):.4f}, a reference for “no change”.", ""]
 
     # ---------------------------------------------------------------- H1: depth at 3 px
-    L += ["## 3. 预先写定的比较", "", "### 3.1 轮廓距离相同（3 px）时深度有没有作用（反推 2 格）", ""]
+    L += ["## 3. Pre-specified comparisons", "", "### 3.1 Does depth matter at equal contour distance (3 px)? (reverse 2-cell push)", ""]
     for c2 in ("B40_3", "d0_3"):
         if c2 not in present or "F25_3" not in present:
             continue
         n10, n01, n, p = paired_binary(rows, "F25_3", c2, "poke_k2_reversed")
         pc = paired_coupling(rows, "F25_3", c2, "poke_k2_reversed")
-        L.append(f"- F25_3 对 {c2}：二值跟随 McNemar（只有 F25_3 跟随 : 只有 {c2} 跟随）= {n10}:{n01}，{n} 对，p = {p:.3f}；"
-                 f"耦合度中位数 {pc['med1']:.2f} 对 {pc['med2']:.2f}，F25_3 更低的对数 {pc['n_lower']}/{pc['n']}，精确 Wilcoxon p = {pc['p']:.3f}。")
+        L.append(f"- F25_3 vs {c2}: binary follow McNemar (only F25_3 follows : only {c2} follows) = {n10}:{n01}, {n} pairs, p = {p:.3f}; "
+                 f"median coupling {pc['med1']:.2f} vs {pc['med2']:.2f}, pairs where F25_3 is lower {pc['n_lower']}/{pc['n']}, exact Wilcoxon p = {pc['p']:.3f}.")
     if "F25_3" in present and "B40_3" in present:
         pc = paired_coupling(rows, "F25_3", "B40_3", "poke_k2_reversed")
         m = pc["med1"]
         if m >= 0.8 and pc["p"] >= 0.05:
-            v = "第 1 轮 F25 的减弱是 2D 距离造成的（F25_3 中位数 ≥ 0.8，且与 B40_3 差异不显著）"
+            v = "the weakening of F25 in round 1 was caused by the 2D distance (F25_3 median ≥ 0.8 and not significantly different from B40_3)"
         elif m < 0.5 and pc["n_lower"] == pc["n"] == 6:
-            v = "深度确实起作用（F25_3 中位数 < 0.5，且 6 对都低于 B40_3）"
+            v = "depth really matters (F25_3 median < 0.5, and all 6 pairs below B40_3)"
         else:
-            v = "部分作用（两个判据都没满足）"
-        L += ["", f"**判定**：{v}。", ""]
+            v = "partial effect (neither criterion met)"
+        L += ["", f"**Verdict**: {v}.", ""]
         for c in DEPTH3:
             if c in present:
                 kd, nd = rate(rows, c, "poke_k2_reversed")
-                L.append(f"  - {c}：拖动 {kd}/{nd}，耦合度 {med_range([r['poke_k2_reversed']['coupling'] for r in rows if r['cell'] == c])}")
+                L.append(f"  - {c}: dragged {kd}/{nd}, coupling {med_range([r['poke_k2_reversed']['coupling'] for r in rows if r['cell'] == c])}")
         L.append("")
 
     # ---------------------------------------------------------------- H2: push at a distance (55 px, k1 forward)
-    L += ["### 3.2 隔空推（55 px，正推 1 格）", ""]
+    L += ["### 3.2 Push at a distance (55 px, forward 1-cell push)", ""]
     rates55 = {c: rate(rows, c, "poke_k1") for c in DEPTH55 if c in present}
     for c, (k, n) in rates55.items():
-        L.append(f"  - {c}：B 跟着动 {k}/{n}，耦合度 {med_range([r['poke_k1']['coupling'] for r in rows if r['cell'] == c])}")
+        L.append(f"  - {c}: B moves along {k}/{n}, coupling {med_range([r['poke_k1']['coupling'] for r in rows if r['cell'] == c])}")
     for c2 in ("B40_55", "F15_55"):
         if c2 in present and "d0_55" in present:
             n10, n01, n, p = paired_binary(rows, "d0_55", c2, "poke_k1")
-            L.append(f"- d0_55 对 {c2}：McNemar {n10}:{n01}，{n} 对，p = {p:.3f}。")
+            L.append(f"- d0_55 vs {c2}: McNemar {n10}:{n01}, {n} pairs, p = {p:.3f}.")
     if len(rates55) == 5:
         fr = {c: k / n if n else float("nan") for c, (k, n) in rates55.items()}
         ks = [k for k, n in rates55.values()]
         if fr["d0_55"] >= 4 / 6 and all(fr[c] <= 1 / 6 for c in DEPTH55[1:]):
-            v = "按 3D：只有同深度的 d0_55 被隔空推动"
+            v = "by 3D: only d0_55, at the same depth, is pushed at a distance"
         elif max(ks) - min(ks) <= 1:
-            v = "按 2D：五种深度的比例相同（相差不超过 1 个布局）"
+            v = "by 2D: the proportions are the same at all five depths (within 1 layout)"
         else:
-            v = "介于两者之间（描述）"
-        L += ["", f"**判定**：{v}。（“相同”和“只有 d0_55 动”的量化是本脚本给的：相差 ≤ 1 个布局；d0_55 ≥ 4/6 且其余 ≤ 1/6。）", ""]
+            v = "in between (descriptive)"
+        L += ["", f"**Verdict**: {v}. (The quantification of “the same” and “only d0_55 moves” is given by this script: within ≤ 1 layout; d0_55 ≥ 4/6 and all others ≤ 1/6.)", ""]
 
     # ---------------------------------------------------------------- H3: grouping radius (B15 sweep)
-    L += ["### 3.3 分组半径（B15，反推 2 格耦合度随轮廓距离变化，描述性）", ""]
+    L += ["### 3.3 Grouping radius (B15, coupling under the reverse 2-cell push as a function of contour distance, descriptive)", ""]
     pts = []
     for c, dpx in SWEEP:
         v = [r["poke_k2_reversed"]["coupling"] for r in rows if r["cell"] == c and r["poke_k2_reversed"]["coupling"] is not None]
         if v:
             kd, nd = rate(rows, c, "poke_k2_reversed")
             pts.append((dpx, float(np.median(v))))
-            L.append(f"  - {dpx} px（{c}）：耦合度 {med_range(v)}，拖动 {kd}/{nd}")
+            L.append(f"  - {dpx} px ({c}): coupling {med_range(v)}, dragged {kd}/{nd}")
     cross = None
     for (d1, m1), (d2, m2) in zip(pts, pts[1:]):
         if m1 >= 0.5 > m2:
             cross = d1 + (m1 - 0.5) / (m1 - m2) * (d2 - d1)
             break
-    L += ["", f"中位数降到 0.5 以下的轮廓距离（线性插值）：{'没有降到 0.5 以下' if cross is None else f'{cross:.1f} px（832 尺度；CWM 一个补丁 = {PX832_PER_PATCH:.1f} px）'}。", ""]
+    L += ["", f"Contour distance at which the median falls below 0.5 (linear interpolation): {'does not fall below 0.5' if cross is None else f'{cross:.1f} px (832 scale; one CWM patch = {PX832_PER_PATCH:.1f} px)'}.", ""]
 
     # ---------------------------------------------------------------- H4: O40p
     if "O40p" in present:
         kd, nd = rate(rows, "O40p", "poke_k2_reversed")
         kp, np_ = rate(rows, "O40p", "poke_k2")
-        L += ["### 3.4 O40p（后 4 m，被 A 遮住 30%，在推的那一侧；描述性）", "",
-              f"- 反推 2 格拖动 {kd}/{nd}，耦合度 {med_range([r['poke_k2_reversed']['coupling'] for r in rows if r['cell'] == 'O40p'])}；"
-              f"正推 2 格 {kp}/{np_}。对照 B40_3：拖动 {rate(rows, 'B40_3', 'poke_k2_reversed')[0]}/{rate(rows, 'B40_3', 'poke_k2_reversed')[1]}。", ""]
+        L += ["### 3.4 O40p (4 m behind, 30% occluded by A, on the pushed side; descriptive)", "",
+              f"- Reverse 2-cell push: dragged {kd}/{nd}, coupling {med_range([r['poke_k2_reversed']['coupling'] for r in rows if r['cell'] == 'O40p'])}; "
+              f"forward 2-cell push {kp}/{np_}. Control B40_3: dragged {rate(rows, 'B40_3', 'poke_k2_reversed')[0]}/{rate(rows, 'B40_3', 'poke_k2_reversed')[1]}.", ""]
 
     out_rows = [{k: (list(v) if isinstance(v, tuple) else v) for k, v in r.items()} for r in rows]
     (out / "r2_rows.json").write_text(json.dumps(out_rows, indent=1))

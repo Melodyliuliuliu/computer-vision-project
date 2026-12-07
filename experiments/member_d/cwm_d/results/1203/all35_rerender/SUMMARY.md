@@ -1,20 +1,20 @@
-# CWM 位移提示：全部 15 个 CausalCascade 场景（all35_rerender）
+# CWM displacement prompts: all 15 CausalCascade scenes (all35_rerender)
 
-- 模型 cwm_dynamics @ c3a4d6a，`vitb_8x8patch_3frames`（epoch 399），设备 mps，torch 2.7.1
-- 运行：2026-12-03 19:31:11 → 2026-12-03 19:38:18，总耗时 7.2 分钟
-- 位移 k 格 = 8k px（224 分辨率）；“动了”= 平均光流 ≥ 1 px、运动像素 ≥ 20%、与位移方向余弦 ≥ 0.7
-- 区域：物体框去掉与其他物体框重叠的部分（独占区域，≥20 px），否则用整框；被提示的 patch 不计入统计
+- Model cwm_dynamics @ c3a4d6a, `vitb_8x8patch_3frames` (epoch 399), device mps, torch 2.7.1
+- Run: 2026-12-03 19:31:11 → 2026-12-03 19:38:18, total time 7.2 minutes
+- Displacement of k cells = 8k px (at 224 resolution); “moved” = mean optical flow ≥ 1 px, moving pixels ≥ 20%, cosine with the displacement direction ≥ 0.7
+- Region: the object box minus the parts overlapping other objects' boxes (exclusive region, ≥20 px), otherwise the whole box; the prompted patch is excluded from the statistics
 
-## 1. 对照（噪声底线）
+## 1. Controls (noise floor)
 
-| 条件 | 背景平均光流：中位数 / 最大 | 物体平均光流最大值 | 被判为“动了”的物体数 |
+| Condition | Background mean flow: median / max | Max object mean flow | Objects judged “moved” |
 |---|---|---|---|
 | anchors_only | 0.020 / 0.029 | 0.04 | 0 / 103 |
 | background_k2 | 0.537 / 1.528 | 1.80 | 5 / 103 |
 
-## 2. 被推物体的运动补全
+## 2. Motion completion of the pushed object
 
-| 条件 | 动了 | 拖影（没动但像素变了） | 平均光流中位数 (px) | p95 光流 / 位移（中位数） | 方向余弦中位数 |
+| Condition | Moved | Smear (did not move but pixels changed) | Median mean flow (px) | p95 flow / displacement (median) | Median direction cosine |
 |---|---|---|---|---|---|
 | poke_k1 | 15/15 | 0 | 6.59 | 1.00 | 1.00 |
 | poke_k2 | 15/15 | 0 | 13.60 | 1.01 | 1.00 |
@@ -24,11 +24,11 @@
 | poke_k2_perp2 | 11/15 | 1 | 8.36 | 0.52 | 1.00 |
 
 
-## 3. 未被提示物体：往哪个方向推时它会动
+## 3. Unprompted objects: in which push direction do they move?
 
-裁剪范围内的未被提示物体共 88 个：从不动 55，只在正向推时动（push-like）3，至少 3 个方向都动（grouped）7，其他组合（partial）23。
+Unprompted objects inside the crop: 88. Never move: 55; move only under the forward push (push-like): 3; move in at least 3 directions (grouped): 7; other combinations (partial): 23.
 
-| 场景 | 物体 | 角色 | 距施力点 (px) | 类型 | 正 / 反 / 垂1 / 垂2：平均光流 | 独占区域 px |
+| Scene | Object | Role | Distance to the force point (px) | Type | Forward / reverse / perp. 1 / perp. 2: mean flow | Exclusive region px |
 |---|---|---|---|---|---|---|
 | l_turn_domino_obstacle_course__delete__edit_091__cf__rr | Final_Target_Sphere | target | 40 | grouped | **12.3** / **12.8** / 1.0 / **7.4** | 459 |
 | l_turn_domino_obstacle_course__factual__rr | Final_Target_Sphere | target | 40 | grouped | **12.6** / **12.9** / 2.0 / **7.8** | 459 |
@@ -64,14 +64,14 @@
 | l_turn_domino_obstacle_course__scale__edit_0020_obj003__cf__rr | Domino_3 | first_leg | 49 | push-like | **2.4** / 0.3 / 0.2 / 0.2 | 477 |
 | l_turn_domino_obstacle_course__scale__edit_0024_obj004__cf__rr | Domino_4_Corner | corner | 72 | push-like | **1.4** / 0.2 / 0.3 / 0.2 | 376 |
 
-## 4. 编辑前后（factual 对 cf）
+## 4. Before and after the edits (factual vs cf)
 
-- 输入图逐字节相同的组：0 组
+- Number of groups whose input images are byte-identical: 0
 
-| cf 场景 | 对照的 factual | 输入相同？ | 正向推时会动的未被提示物体（factual → cf） |
+| cf scene | Paired factual | Same input? | Unprompted objects that move under the forward push (factual → cf) |
 |---|---|---|---|
 
-## 5. 耗时
+## 5. Run time
 
-- 每个场景（8 种条件 + 画图）中位数 29.0 s，最大 38.6 s；合计 7.1 分钟
+- Per scene (8 conditions + plotting): median 29.0 s, max 38.6 s; total 7.1 minutes
 

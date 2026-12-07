@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """
 Full pass of the CWM displacement-prompt protocol over all 35 CausalCascade inputs in B's repo
-(10/29 plan, D task: "构建位移提示，评估未被提示区域的运动；完成小规模对照实验").
+(10/29 plan, D task: "build displacement prompts, evaluate motion in unprompted regions; run small-scale control experiments").
 
 Same model, prompt construction and RAFT readout as code/cwm_smoke.py (imported as a library;
 that file is left unchanged because it produced results/1203/smoke). Additions:

@@ -51,12 +51,12 @@ def main(out):
     out = Path(out)
     scenes = [json.loads(p.read_text()) for p in sorted((out / "scenes").glob("*.json"))]
     meta = json.loads((out / "run_meta.json").read_text()) if (out / "run_meta.json").exists() else {}
-    L = [f"# CWM 位移提示：全部 {len(scenes)} 个 CausalCascade 场景（{out.name}）", ""]
+    L = [f"# CWM displacement prompts: all {len(scenes)} CausalCascade scenes ({out.name})", ""]
     if meta:
-        L += [f"- 模型 cwm_dynamics @ {meta['cwm_commit'][:7]}，`vitb_8x8patch_3frames`（epoch {meta['checkpoint_epoch']}），设备 {meta['device']}，torch {meta['torch']}",
-              f"- 运行：{meta.get('started')} → {meta.get('finished')}，总耗时 {meta.get('wall_seconds', 0) / 60:.1f} 分钟"]
-    L += ["- 位移 k 格 = 8k px（224 分辨率）；“动了”= 平均光流 ≥ 1 px、运动像素 ≥ 20%、与位移方向余弦 ≥ 0.7",
-          "- 区域：物体框去掉与其他物体框重叠的部分（独占区域，≥20 px），否则用整框；被提示的 patch 不计入统计", ""]
+        L += [f"- Model cwm_dynamics @ {meta['cwm_commit'][:7]}, `vitb_8x8patch_3frames` (epoch {meta['checkpoint_epoch']}), device {meta['device']}, torch {meta['torch']}",
+              f"- Run: {meta.get('started')} → {meta.get('finished')}, total time {meta.get('wall_seconds', 0) / 60:.1f} minutes"]
+    L += ["- Displacement of k cells = 8k px (at 224 resolution); “moved” = mean optical flow ≥ 1 px, moving pixels ≥ 20%, cosine with the displacement direction ≥ 0.7",
+          "- Region: the object box minus the parts overlapping other objects' boxes (exclusive region, ≥20 px), otherwise the whole box; the prompted patch is excluded from the statistics", ""]
 
     # flat rows ------------------------------------------------------------------------------
     rows = []
@@ -86,7 +86,7 @@ def main(out):
         R[(r["scene"], r["condition"])][r["object"]] = r
 
     # 1. controls ----------------------------------------------------------------------------
-    L += ["## 1. 对照（噪声底线）", "", "| 条件 | 背景平均光流：中位数 / 最大 | 物体平均光流最大值 | 被判为“动了”的物体数 |", "|---|---|---|---|"]
+    L += ["## 1. Controls (noise floor)", "", "| Condition | Background mean flow: median / max | Max object mean flow | Objects judged “moved” |", "|---|---|---|---|"]
     for cname in ("anchors_only", "background_k2"):
         bgs = [R[(s["scene"], cname)]["<background>"]["mean_flow"] for s in scenes if (s["scene"], cname) in R]
         ob = [r for (sc, cn), d in R.items() if cn == cname for k, r in d.items() if k != "<background>"]
@@ -95,8 +95,8 @@ def main(out):
     L.append("")
 
     # 2. trigger completion ------------------------------------------------------------------
-    L += ["## 2. 被推物体的运动补全", "",
-          "| 条件 | 动了 | 拖影（没动但像素变了） | 平均光流中位数 (px) | p95 光流 / 位移（中位数） | 方向余弦中位数 |", "|---|---|---|---|---|---|"]
+    L += ["## 2. Motion completion of the pushed object", "",
+          "| Condition | Moved | Smear (did not move but pixels changed) | Median mean flow (px) | p95 flow / displacement (median) | Median direction cosine |", "|---|---|---|---|---|---|"]
     fails = defaultdict(list)
     for cname in POKES:
         tr = []
@@ -110,7 +110,7 @@ def main(out):
             ghost = (not t["moved"]) and (t["mean_abs_diff"] or 0) >= GHOST_DIFF
             tr.append((t, disp, ghost))
             if not t["moved"]:
-                fails[cname].append((s["scene"], "拖影" if ghost else "不动", t["mean_flow"], t["mean_abs_diff"]))
+                fails[cname].append((s["scene"], "smear" if ghost else "static", t["mean_flow"], t["mean_abs_diff"]))
         if not tr:
             continue
         mv = sum(t["moved"] for t, _, _ in tr)
@@ -121,11 +121,11 @@ def main(out):
     L.append("")
     for cname in ("poke_k1", "poke_k2", "poke_k3"):
         if fails[cname]:
-            L.append(f"- {cname} 没动的场景：" + "；".join(f"{sc}（{kind}，光流 {fmt(fl)}，像素差 {fmt(df, 3)}）" for sc, kind, fl, df in fails[cname]))
+            L.append(f"- Scenes where the pushed object did not move under {cname}: " + "; ".join(f"{sc} ({kind}, flow {fmt(fl)}, pixel diff {fmt(df, 3)})" for sc, kind, fl, df in fails[cname]))
     L.append("")
 
     # 3. non-trigger objects: direction pattern ----------------------------------------------
-    L += ["## 3. 未被提示物体：往哪个方向推时它会动", ""]
+    L += ["## 3. Unprompted objects: in which push direction do they move?", ""]
     pat_rows, counts = [], Counter()
     for s in scenes:
         for o in s["objects"]:
@@ -140,27 +140,27 @@ def main(out):
             fl = [R[(s["scene"], c)][o["key"]]["mean_flow"] for c in DIRS]
             pat_rows.append((s["scene"], o["key"], o["participant"], round(o["dist_to_poke_px224"]), kind, ms, fl, o.get("excl_px")))
     tot = sum(counts.values())
-    L.append(f"裁剪范围内的未被提示物体共 {tot} 个：从不动 {counts['none']}，只在正向推时动（push-like）{counts['push-like']}，"
-             f"至少 3 个方向都动（grouped）{counts['grouped']}，其他组合（partial）{counts['partial']}。")
-    L += ["", "| 场景 | 物体 | 角色 | 距施力点 (px) | 类型 | 正 / 反 / 垂1 / 垂2：平均光流 | 独占区域 px |", "|---|---|---|---|---|---|---|"]
+    L.append(f"Unprompted objects inside the crop: {tot}. Never move: {counts['none']}; move only under the forward push (push-like): {counts['push-like']}; "
+             f"move in at least 3 directions (grouped): {counts['grouped']}; other combinations (partial): {counts['partial']}.")
+    L += ["", "| Scene | Object | Role | Distance to the force point (px) | Type | Forward / reverse / perp. 1 / perp. 2: mean flow | Exclusive region px |", "|---|---|---|---|---|---|---|"]
     for sc, k, part, dist, kind, ms, fl, ex in sorted(pat_rows, key=lambda r: (r[4], r[0])):
         L.append(f"| {sc} | {k} | {part} | {dist} | {kind} | " + " / ".join(("**%.1f**" if m else "%.1f") % f for m, f in zip(ms, fl)) + f" | {ex} |")
     L.append("")
 
     # 4. factual / counterfactual pairs -------------------------------------------------------
-    L += ["## 4. 编辑前后（factual 对 cf）", ""]
+    L += ["## 4. Before and after the edits (factual vs cf)", ""]
     by_md5 = defaultdict(list)
     for s in scenes:
         by_md5[s["file_md5"]].append(s["scene"])
     dup = [v for v in by_md5.values() if len(v) > 1]
-    L.append(f"- 输入图逐字节相同的组：{len(dup)} 组" + ("：" + "；".join(" = ".join(v) for v in dup) if dup else ""))
+    L.append(f"- Number of groups whose input images are byte-identical: {len(dup)}" + (". The groups: " + "; ".join(" = ".join(v) for v in dup) if dup else ""))
     for grp in dup:
         a = np.asarray(Image.open(out / "preds" / f"{grp[0]}__poke_k2.png")).astype(int)
         for other in grp[1:]:
             b = np.asarray(Image.open(out / "preds" / f"{other}__poke_k2.png")).astype(int)
-            L.append(f"  - {grp[0]} vs {other}：poke_k2 预测最大像素差 = {np.abs(a - b).max()}")
+            L.append(f"  - {grp[0]} vs {other}: poke_k2 prediction max pixel difference = {np.abs(a - b).max()}")
     names = {s["scene"] for s in scenes}
-    L += ["", "| cf 场景 | 对照的 factual | 输入相同？ | 正向推时会动的未被提示物体（factual → cf） |", "|---|---|---|---|"]
+    L += ["", "| cf scene | Paired factual | Same input? | Unprompted objects that move under the forward push (factual → cf) |", "|---|---|---|---|"]
     for s in scenes:
         sc = s["scene"]
         if not sc.endswith("__cf"):
@@ -176,13 +176,13 @@ def main(out):
         def mv_list(scene):
             d = R.get((scene, "poke_k2"), {})
             return sorted(k for k, r in d.items() if k != "<background>" and not r["is_trigger"] and r["moved"])
-        L.append(f"| {sc} | {fac} | {'是' if same else '否'} | {', '.join(mv_list(fac)) or '无'} → {', '.join(mv_list(sc)) or '无'} |")
+        L.append(f"| {sc} | {fac} | {'yes' if same else 'no'} | {', '.join(mv_list(fac)) or 'none'} → {', '.join(mv_list(sc)) or 'none'} |")
     L.append("")
 
     # 5. timing ------------------------------------------------------------------------------
     secs = [s["seconds"] for s in scenes if "seconds" in s]
     if secs:
-        L += ["## 5. 耗时", "", f"- 每个场景（8 种条件 + 画图）中位数 {st.median(secs):.1f} s，最大 {max(secs):.1f} s；合计 {sum(secs) / 60:.1f} 分钟", ""]
+        L += ["## 5. Run time", "", f"- Per scene (8 conditions + plotting): median {st.median(secs):.1f} s, max {max(secs):.1f} s; total {sum(secs) / 60:.1f} minutes", ""]
     (out / "SUMMARY.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

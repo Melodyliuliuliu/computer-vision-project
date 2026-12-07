@@ -147,10 +147,10 @@ def depth2d_gif(ids, labels, name, title, out):
 def phase0_rows():
     rows = {}
     for line in PHASE0.read_text().splitlines():
-        m = re.match(r"\| 重渲染 \| (\w+) \| (\w+) \| [^|]+\| (-?\d+) \| ([\d.]+) \| (\S+) \| (\S+) \|", line)
+        m = re.match(r"\| re-rendered \| (\w+) \| (\w+) \| [^|]+\| (-?\d+) \| ([\d.]+) \| (\S+) \| (\S+) \|", line)
         if m:
             sc, obj, gap, dist, fwd, rev = m.groups()
-            rows[(sc, obj)] = dict(gap=int(gap), dist=float(dist), fwd=fwd == "动", rev=rev == "动")
+            rows[(sc, obj)] = dict(gap=int(gap), dist=float(dist), fwd=fwd == "moved", rev=rev == "moved")
     return rows
 
 
@@ -191,7 +191,7 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
-    log = ["| 动图 | 布局 / 场景 | 标签 | 轮廓距离 px 或 推的方向 | 读出 | 耦合度 |", "|---|---|---|---|---|---|"]
+    log = ["| GIF | Layout / scene | Label | Contour distance px or push direction | Readout | Coupling |", "|---|---|---|---|---|---|"]
     cells = ["d0_3", "B15_3", "B40_3", "F15_3", "F25_3", "B15_55"]
     labels = [f"B {DEPTH_LABEL[c.split('_')[0]]}" for c in cells]
     labels[-1] = "B 1.5 m behind A, far apart"
@@ -200,9 +200,9 @@ def main():
     sweep = ["B15_3", "B15_9", "B15_17", "B15_34", "B15_55"]
     log += depth2d_gif([f"a-1_domino_{c}" for c in sweep], ["B 1.5 m behind A"] * len(sweep), "cwm_radius",
                        "CWM's grouping radius: B 1.5 m behind A, at growing image distance", a.out)
-    log += ["", "| 动图 | 场景 | 推的方向 | 框出的物体 | 动了 |", "|---|---|---|---|---|"]
+    log += ["", "| GIF | Scene | Push direction | Boxed object | Moved |", "|---|---|---|---|---|"]
     log += rerender_gif(a.out)
-    (a.out / "readouts.md").write_text("# 动图里每一格的读出（直接取自结果文件）\n\n" + "\n".join(log) + "\n")
+    (a.out / "readouts.md").write_text("# Readouts for each cell of the GIFs (taken directly from the result files)\n\n" + "\n".join(log) + "\n")
     print("\n".join(log))
 
 

@@ -98,19 +98,19 @@ def main():
         d = np.abs(x - y).max(axis=2)
         img_rows.append((cf.name[:-7], md5.get(fac.stem) == md5.get(cf.stem), d.mean(), np.percentile(d, 99), (d > 30).mean()))
 
-    L = ["# Goal Force：描述同一物理情形的输入之间差多少（事后检查，2026-12-06）", "",
-         "- 背景：FINDINGS 第 7 条用“同一张首帧换一种控制信号，曲线最大差达 0.79”说明没有噪声底线。"
-         "但那里报的是最大差，编辑对报的是平均差，两者不能直接比较。这里用与编辑对完全相同的统计量重算。",
-         "- “同一物理情形”：首帧 md5 相同、力相同的事实场景生成，只差控制 CSV 里是否、在哪个物体上写了（不变的）事实质量。"
-         "物理上它们的结果必须相同。",
-         "- 统计量同 `code/cross_model.py`：曲线差 = 所有共同物体上 21 帧 |motion_frac 差| 的平均；"
-         "“整段结果变了” = 共同的、在裁剪范围内的未被推物体里，至少一个的 gf_will_move 不同。",
-         "- 事后分析，不是预注册。", "",
-         "## 1. 曲线差和整段结果", "",
-         "| 配对 | 对数 | 曲线差：中位数 | 曲线差：范围 | 整段结果变了 |", "|---|---|---|---|---|"]
+    L = ["# Goal Force: how much do inputs that describe the same physical situation differ? (post-hoc check, 2026-12-06)", "",
+         "- Background: FINDINGS item 7 used “the same first frame with a different control signal gives curves that differ by up to 0.79” to argue that there is no noise floor. "
+         "But that is a maximum difference, while the edit pairs report mean differences, so the two cannot be compared directly. Here it is recomputed with exactly the same statistic as the edit pairs.",
+         "- “The same physical situation”: factual-scene generations with the same first-frame md5 and the same force, differing only in whether, and on which object, the control CSV writes the (unchanged) factual mass. "
+         "Physically their outcomes must be identical.",
+         "- Statistics as in `code/cross_model.py`: curve difference = mean of |motion_frac difference| over 21 frames and all shared objects; "
+         "“whole outcome changed” = at least one shared unpushed object inside the crop has a different gf_will_move.",
+         "- Post-hoc analysis, not pre-registered.", "",
+         "## 1. Curve differences and whole outcomes", "",
+         "| Pairing | Pairs | Curve difference: median | Curve difference: range | Whole outcome changed |", "|---|---|---|---|---|"]
     kinds = ["same_scenario", "edit_delete", "edit_move", "edit_scale", "edit_mass"]
-    label = {"same_scenario": "同一物理情形（只差质量编码）", "edit_delete": "编辑：delete", "edit_move": "编辑：move",
-             "edit_scale": "编辑：scale", "edit_mass": "编辑：mass"}
+    label = {"same_scenario": "same physical situation (only the mass encoding differs)", "edit_delete": "edit: delete", "edit_move": "edit: move",
+             "edit_scale": "edit: scale", "edit_mass": "edit: mass"}
     for k in kinds:
         v = [r for r in rows if r["kind"] == k]
         if not v:
@@ -118,8 +118,8 @@ def main():
         cd = [r["curve_diff"] for r in v]
         L.append(f"| {label[k]} | {len(v)} | {stt.median(cd):.3f} | {min(cd):.3f}–{max(cd):.3f} | "
                  f"{sum(r['outcome_changed'] > 0 for r in v)}/{len(v)} |")
-    L += ["", "按场景族（同一物理情形）：", "",
-          "| 场景族 | 对数 | 曲线差：中位数 | 曲线差：范围 | 整段结果变了 |", "|---|---|---|---|---|"]
+    L += ["", "By scene family (same physical situation):", "",
+          "| Scene family | Pairs | Curve difference: median | Curve difference: range | Whole outcome changed |", "|---|---|---|---|---|"]
     for fam in ["l_turn", "straight", "ball_drop", "platform"]:
         v = [r for r in rows if r["kind"] == "same_scenario" and r["family"] == fam]
         if not v:
@@ -127,11 +127,11 @@ def main():
         cd = [r["curve_diff"] for r in v]
         L.append(f"| {fam} | {len(v)} | {stt.median(cd):.3f} | {min(cd):.3f}–{max(cd):.3f} | "
                  f"{sum(r['outcome_changed'] > 0 for r in v)}/{len(v)} |")
-    L += ["", "## 2. 质量编辑的首帧（事实 vs 反事实 PNG）", "",
-          "| 编辑 | md5 相同 | 平均 |差|（0–255） | p99 | 差 > 30 的像素占比 |", "|---|---|---|---|---|"]
+    L += ["", "## 2. First frames of the mass edits (factual vs counterfactual PNG)", "",
+          "| Edit | Same md5 | Mean |diff| (0–255) | p99 | Fraction of pixels with diff > 30 |", "|---|---|---|---|---|"]
     for name, same, mean, p99, frac in img_rows:
         L.append(f"| {name} | {same} | {mean:.2f} | {p99:.0f} | {frac:.2%} |")
-    L += ["", "逐对明细：`pairs.csv`。"]
+    L += ["", "Per-pair details: `pairs.csv`."]
     (a.out / "NUISANCE.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

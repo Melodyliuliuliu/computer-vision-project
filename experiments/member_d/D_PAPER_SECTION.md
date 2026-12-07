@@ -6,7 +6,7 @@ Status: first draft, 2026-12-05. On 2026-12-06:
 - renumbered the later subsections;
 - added the pre-registered replication of the reasoning result with a second sampling seed (DESIGN §18) to X.3, Table X and the limitations.
 
-The Chinese version is `D_CONCLUSIONS.md` §8. DESIGN §17 numbers (Preserve, automatic relation extraction) were filled in on 2026-12-05 after its pre-registered analysis. Every number traces to a results file listed in `D_CONCLUSIONS.md`; X.1 traces to `cwm_d/results/1203/cross_model/` and `cwm_d/results/1206/cross_model_nuisance/`. X.2–X.4 are pre-registered unless marked post hoc. X.1 is an exploratory case study, and its comparison with physically identical inputs is post hoc.
+A short version is `D_CONCLUSIONS.md` §8. DESIGN §17 numbers (Preserve, automatic relation extraction) were filled in on 2026-12-05 after its pre-registered analysis. Every number traces to a results file listed in `D_CONCLUSIONS.md`; X.1 traces to `cwm_d/results/1203/cross_model/` and `cwm_d/results/1206/cross_model_nuisance/`. X.2–X.4 are pre-registered unless marked post hoc. X.1 is an exploratory case study, and its comparison with physically identical inputs is post hoc.
 
 ---
 

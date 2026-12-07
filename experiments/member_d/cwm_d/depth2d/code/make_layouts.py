@@ -306,19 +306,19 @@ def main():
 
     # table
     cmp = a_args.compare is not None
-    L = ["| A x | B | 条件 | 可行 | B x | 与 A 路径的 3D 距离 m | 同深度时的间隙 m（推 2 格位移 m） | 2D 间隙 px | 垂直重叠 | B 被 A 覆盖 | 推 2 格扫过 B | B 宽 px | 在画面内 |"
-         + (" 旧布局 B x | 旧布局在此相机下的 2D 间隙 px（B 被 A 覆盖） |" if cmp else ""),
+    L = ["| A x | B | Condition | Feasible | B x | 3D distance to A's path m | Gap at same depth m (2-cell push displacement m) | 2D gap px | Vertical overlap | B covered by A | 2-cell push sweeps B | B width px | In frame |"
+         + (" Old layout B x | Old layout 2D gap px under this camera (B covered by A) |" if cmp else ""),
          "|---|---|---|---|---|---|---|---|---|---|---|---|---|" + ("---|---|" if cmp else "")]
     for l in layouts:
         if not l["feasible"]:
-            L.append(f"| {l['a_x']} | {l['B']} | {l['cell']} | 否 | | | | | | | | | |" + (" | |" if cmp else ""))
+            L.append(f"| {l['a_x']} | {l['B']} | {l['cell']} | no | | | | | | | | | |" + (" | |" if cmp else ""))
             continue
-        sd = "—" if l["same_depth_gap_m"] is None else f"{l['same_depth_gap_m']}（{l['k2_reach_m']}）"
-        L.append(f"| {l['a_x']} | {l['B']} | {l['cell']} | 是 | {l['B_obj']['loc'][0]} | {l['gap_3d_m']} | {sd} | {l['gap_px']} | {l['band_overlap']} | "
+        sd = "—" if l["same_depth_gap_m"] is None else f"{l['same_depth_gap_m']} ({l['k2_reach_m']})"
+        L.append(f"| {l['a_x']} | {l['B']} | {l['cell']} | yes | {l['B_obj']['loc'][0]} | {l['gap_3d_m']} | {sd} | {l['gap_px']} | {l['band_overlap']} | "
                  f"{l['overlap_frac_of_B']} | {l['k2_sweep_frac_of_B']} | {l['B_width_px']} | {l['in_image']} |"
-                 + (f" {l.get('earlier_B_x')} | {l.get('earlier_gap_px_here')}（{l.get('earlier_overlap_here')}） |" if cmp else ""))
+                 + (f" {l.get('earlier_B_x')} | {l.get('earlier_gap_px_here')} ({l.get('earlier_overlap_here')}) |" if cmp else ""))
     (a_args.out / "layouts_table.md").write_text(
-        f"相机：{json.dumps(cam_info, ensure_ascii=False)}\n\n尺寸：{json.dumps(sizes, ensure_ascii=False)}\n\n" + "\n".join(L) + "\n")
+        f"Camera: {json.dumps(cam_info, ensure_ascii=False)}\n\nSizes: {json.dumps(sizes, ensure_ascii=False)}\n\n" + "\n".join(L) + "\n")
     print("\n".join(L[:2] + L[2:]))
     print(cam_info); print(sizes)
 

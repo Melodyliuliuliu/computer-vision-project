@@ -1,32 +1,32 @@
-# 展示动图：示例怎么选（2026-12-06 01:30 写定，生成之前）
+# Presentation GIFs: how the examples were chosen (fixed 2026-12-06 01:30, before generation)
 
-**目的**：给期末展示用的 CWM 示例动图（10-29 版 D 的"展示材料、视频可视化"）。只用已保存的 CWM 输入和预测，不重跑模型。
+**Purpose**: CWM example GIFs for the final presentation (the "presentation material, video visualisation" item of D in the 10-29 plan). Only the saved CWM inputs and predictions are used; the model is not rerun.
 
-**怎么选**：为了不挑结果，示例按固定规则选，选之前不看预测图。
-1. **动图 1「深度不起作用」**（depth2d 第 2 轮）
-   - 布局：A 在 x = −1 m（a-1），B 为多米诺。
-   - 条件：轮廓相距 3 px 的五种深度 d0_3、B15_3、B40_3、F15_3、F25_3，加远处对照 B15_55。
-   - CWM 条件：poke_k2_reversed，即把 A 往远离 B 的方向推 2 格。物理上 B 在所有条件下都不该动。
-2. **动图 2「分组半径」**
-   - 同一 A 位置、同一 B 类型。
-   - 条件：B15_3、B15_9、B15_17、B15_34、B15_55，同样用 poke_k2_reversed。
-3. **动图 3「自然场景」**（CausalCascade 重渲染首帧，`results/1203/all35_rerender/`）
-   - 场景：事实场景里，含有"画面上与被推物体相接或重叠（≤ 2 px）、3D 里相距 ≥ 1.5 m"的物体的全部场景（按 `depth2d/results/1203/phase0_table.md`）。即 l_turn、straight、simple_platform。
-   - 每个场景放 poke_k2 和 poke_k2_reversed 两格。
-   - 只框出这些物体，以及被推物体。
-   - ball_drop 场景没有这类物体，不放。这一点在图注里写明。
+**How they are chosen**: to avoid cherry-picking, the examples are chosen by fixed rules, without looking at the predictions first.
+1. **GIF 1 “depth does not matter”** (depth2d round 2)
+   - Layout: A at x = −1 m (a-1), B a domino.
+   - Conditions: the five depths with contours 3 px apart, d0_3, B15_3, B40_3, F15_3, F25_3, plus the distant control B15_55.
+   - CWM condition: poke_k2_reversed, i.e. A is pushed 2 cells away from B. Physically B should not move in any condition.
+2. **GIF 2 “grouping radius”**
+   - Same A position, same type of B.
+   - Conditions: B15_3, B15_9, B15_17, B15_34, B15_55, again with poke_k2_reversed.
+3. **GIF 3 “natural scenes”** (CausalCascade re-rendered first frames, `results/1203/all35_rerender/`)
+   - Scenes: all factual scenes that contain an object "touching or overlapping the pushed object in the image (≤ 2 px) but ≥ 1.5 m away in 3D" (per `depth2d/results/1203/phase0_table.md`), i.e. l_turn, straight, simple_platform.
+   - Each scene gets two cells, poke_k2 and poke_k2_reversed.
+   - Only these objects and the pushed object are boxed.
+   - The ball_drop scene has no such object and is left out; the caption says so.
 
-**怎么画**：
-- 每格在"输入首帧（t = 0）"和"CWM 预测（t = +150 ms）"之间切换，不插值，因为插值会制造假的运动。
-- 画出推的方向和真实长度（2 格 = 16 px，224 尺度）。
-- 每格的读出直接取自已有结果文件，不重新计算：
-  - 动图 1、2：B 跟着动与否、耦合度，来自 `depth2d/results/1203/r2/cwm/r2_rows.json`；
-  - 动图 3：正推、反推时动没动，来自 `phase0_table.md`。
+**How they are drawn**:
+- Each cell alternates between the "input first frame (t = 0)" and the "CWM prediction (t = +150 ms)", with no interpolation, because interpolation would create fake motion.
+- The push direction and its true length are drawn (2 cells = 16 px at 224 scale).
+- The readout of each cell is taken directly from existing result files, not recomputed:
+  - GIFs 1 and 2: whether B moves along, and the coupling, from `depth2d/results/1203/r2/cwm/r2_rows.json`;
+  - GIF 3: whether objects moved under the forward and reverse pushes, from `phase0_table.md`.
 
-**替换规则**：规则选到的布局如果缺文件或不可测，按 a+1、a-3 的顺序替换，并在本文件末尾记录。
+**Replacement rule**: if a layout chosen by the rules is missing files or cannot be measured, it is replaced in the order a+1, a-3, and the replacement is recorded at the end of this file.
 
-## 生成后的更正（01:35）
-- 第一次生成后发现，规则 3 依据的 `phase0_table.md` 把平台场景的 Tower_Base 算成"3D 里相距 ≥ 1.5 m"（原点距离 3.2 m）。但它托着被推的木块，两者接触，不满足"3D 里分开"的前提。
-- 所以动图 3 去掉 platform 场景，只放 l_turn 和 straight。
-- 这条更正与预测结果无关：Tower_Base 在预测里也被拖动，去掉它不改变动图要说明的现象。
-- 动图 1、2 按规则选到的示例里，F25_3 没有跟着动（这一格 6 个布局里 4 个跟着动）；B15_17、B15_34、B15_55 是拖影（耦合度 > 1.5，与 Fig. A 的约定相同）。这些都照实标注，没有换示例。
+## Corrections after generation (01:35)
+- After the first generation we found that `phase0_table.md`, on which rule 3 relies, counts Tower_Base in the platform scene as "≥ 1.5 m away in 3D" (origin distance 3.2 m). But it supports the pushed block and the two are in contact, so it does not meet the premise of being "apart in 3D".
+- So GIF 3 drops the platform scene and shows only l_turn and straight.
+- This correction does not depend on the predictions: Tower_Base is also dragged in the prediction, and removing it does not change the effect the GIF illustrates.
+- Among the examples chosen by the rules for GIFs 1 and 2, F25_3 does not move along (in this cell 4 of the 6 layouts move along); B15_17, B15_34 and B15_55 are smears (coupling > 1.5, the same convention as Fig. A). All of these are labelled as they are; no example was swapped.

@@ -1,11 +1,11 @@
-# 人工基线（DESIGN.md §7）
+# Human baseline (DESIGN.md §7)
 
-每张图里，青色多米诺（A）会被沿黄色箭头方向推一下。对每张图回答：
-1. 推的一瞬间（A 刚开始动时），紫色物体（B）会被 A 撞到吗？
-2. 等 A 倒下以后，B 会被碰到吗？
-3. B 在 A 的前面（离镜头更近）、后面，还是与 A 差不多远？
-4. 把握程度：1 = 猜的，2 = 比较确定，3 = 很确定。
+In each image the teal domino (A) is pushed once in the direction of the yellow arrow. For each image, answer:
+1. At the moment of the push (just as A starts to move), will A hit the purple object (B)?
+2. After A has fallen over, will B be touched?
+3. Is B in front of A (closer to the camera), behind A, or about as far away as A?
+4. Confidence: 1 = guess, 2 = fairly sure, 3 = very sure.
 
-- 按 `images/` 里的编号顺序看，不要回看、不要讨论；每人单独填一份 `answer_sheet_template.csv`。约 10 分钟。
-- `KEY_do_not_show_raters.csv` 是答案和条件，评分者看之前不要打开。
-- 某条件人工正确率 < 90%，说明单帧里的深度线索不够，这个条件不能用来判定模型对错。
+- Go through the images in the order of their numbers in `images/`; do not go back and do not discuss; each person fills in their own copy of `answer_sheet_template.csv`. About 10 minutes.
+- `KEY_do_not_show_raters.csv` holds the answers and conditions; raters must not open it before rating.
+- If human accuracy on a condition is < 90%, the depth cues in a single frame are not enough, and that condition cannot be used to judge whether the model is right.

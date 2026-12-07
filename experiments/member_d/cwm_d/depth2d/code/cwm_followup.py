@@ -106,69 +106,69 @@ def main():
                 row[cond].update(bg_moves=moves[0], B_cols_224=(int(bc.min()), int(bc.max())) if bc.size else None)
         rows.append(row)
 
-    out = ["# CWM depth2d：事后补充分析（在看过预先写定的分析之后才定义，单独报告）\n",
-           f"颜色分割在 224 输入裁剪上的检查：A IoU 中位数 {np.median(iou_a):.2f}（最小 {min(iou_a):.2f}），"
-           f"B IoU 中位数 {np.median(iou_b):.2f}（最小 {min(iou_b):.2f}）。\n"]
+    out = ["# CWM depth2d: post-hoc supplementary analyses (defined after seeing the pre-specified analysis; reported separately)\n",
+           f"Check of the colour segmentation on the 224 input crop: A IoU median {np.median(iou_a):.2f} (minimum {min(iou_a):.2f}), "
+           f"B IoU median {np.median(iou_b):.2f} (minimum {min(iou_b):.2f}).\n"]
 
     # 1. coupling
-    out.append("## 1. 耦合度：B 远端区域沿推方向的位移 ÷ A 的位移\n")
-    out.append("1 = B 和 A 一起刚性移动；0 = B 不动；负值 = B 逆着推的方向动。每格是 6 个布局的中位数和范围（不可测的不计）。\n")
-    T = ["| 条件 | 反推 2 格（拖） | 正推 2 格（推） | 正推 1 格 |", "|---|---|---|---|"]
+    out.append("## 1. Coupling: displacement of B's far region along the push direction ÷ displacement of A\n")
+    out.append("1 = B moves rigidly with A; 0 = B does not move; negative = B moves against the push. Each cell is the median and range over 6 layouts (unmeasurable ones excluded).\n")
+    T = ["| Condition | reverse 2-cell push (drag) | forward 2-cell push (push) | forward 1-cell push |", "|---|---|---|---|"]
 
     def summ(cell, cond):
         v = [rw[cond]["coupling"] for rw in rows if rw["cell"] == cell and cond in rw and rw[cond]["coupling"] is not None]
         if not v:
-            return "—（不可测）"
-        return f"{np.median(v):.2f}（{min(v):.2f} 到 {max(v):.2f}，n={len(v)}）"
+            return "— (unmeasurable)"
+        return f"{np.median(v):.2f} ({min(v):.2f} to {max(v):.2f}, n={len(v)})"
     for cell in CELLS:
         T.append(f"| {cell} | {summ(cell, 'poke_k2_reversed')} | {summ(cell, 'poke_k2')} | {summ(cell, 'poke_k1')} |")
     out += T + [""]
 
     # 2. destination patch on B
-    out.append("## 2. 推的终点补丁落在 B 上的比例（64 个像素中的比例，6 个布局的中位数；最大值）\n")
-    out.append("终点补丁是 A 纹理的拷贝，告诉 CWM“A 在这里可见”。落在 B 的可见像素上时，只有 B 在 A 后方才符合物理。\n")
-    T = ["| 条件 | 正推 1 格 | 正推 2 格 | 正推 3 格 | 反推 2 格 |", "|---|---|---|---|---|"]
+    out.append("## 2. Share of the push's end-point patch that lies on B (share of 64 pixels, median over 6 layouts; maximum)\n")
+    out.append("The end-point patch is a copy of A's texture and tells CWM “A is visible here”. Where it lies on B's visible pixels, this is physically consistent only if B is behind A.\n")
+    T = ["| Condition | forward 1-cell push | forward 2-cell push | forward 3-cell push | reverse 2-cell push |", "|---|---|---|---|---|"]
     for cell in CELLS:
         cs_ = []
         for cond in ("poke_k1", "poke_k2", "poke_k3", "poke_k2_reversed"):
             v = [rw[cond]["dst_on_B"] for rw in rows if rw["cell"] == cell]
-            cs_.append(f"{np.median(v):.2f}；{max(v):.2f}")
+            cs_.append(f"{np.median(v):.2f}; {max(v):.2f}")
         T.append(f"| {cell} | " + " | ".join(cs_) + " |")
     out += T + [""]
 
     # 3. B held
-    out.append("## 3. 固定 B（正推 2 格 + B 远端 2 个静止补丁）\n")
-    out.append("“重叠区”= A 平移 2 格后的完整轮廓 ∩ B 的可见掩码，扣掉所有提示补丁。物理上正确的是：B15/B40/O40 里 A 在上（青色），"
-               "F15/F25 里 B 在上（紫色）。终点补丁本身落在 B 上的比例见第 2 节。\n")
-    T = ["| 布局 | 条件 | A 动了 | 重叠区 px | 青色（A 在上） | 紫色（B 在上） | 终点补丁在 B 上 | 物理上应该 |", "|---|---|---|---|---|---|---|---|"]
+    out.append("## 3. Fixing B (forward 2-cell push + 2 static patches on B's far end)\n")
+    out.append("“Overlap” = A's full contour after a 2-cell translation ∩ B's visible mask, minus all prompt patches. Physically correct: in B15/B40/O40 A is on top (teal), "
+               "in F15/F25 B is on top (purple). For the share of the end-point patch itself that lies on B, see section 2.\n")
+    T = ["| Layout | Condition | A moved | Overlap px | Teal (A on top) | Purple (B on top) | End-point patch on B | Physically should be |", "|---|---|---|---|---|---|---|---|"]
     n_ok = dict(behind=[0, 0], front=[0, 0])
     for rw in rows:
         s = rw.get("poke_k2_Bstop")
         if s is None:
             continue
-        should = "A 在上" if rw["cell"] in B_BEHIND else ("B 在上" if rw["cell"] in B_FRONT else "—")
+        should = "A on top" if rw["cell"] in B_BEHIND else ("B on top" if rw["cell"] in B_FRONT else "—")
         ft = "—" if s["frac_teal"] is None else f"{s['frac_teal']:.0%}"
         fp = "—" if s["frac_purple"] is None else f"{s['frac_purple']:.0%}"
-        T.append(f"| {rw['id']} | {rw['cell']} | {'是' if s['A_follows'] else '否'} | {s['overlap_px']} | {ft} | {fp} | {s['dst_on_B']:.2f} | {should} |")
+        T.append(f"| {rw['id']} | {rw['cell']} | {'yes' if s['A_follows'] else 'no'} | {s['overlap_px']} | {ft} | {fp} | {s['dst_on_B']:.2f} | {should} |")
         if s["A_follows"] and s["overlap_px"] >= MIN_PX and should != "—":
-            k = "behind" if should == "A 在上" else "front"
+            k = "behind" if should == "A on top" else "front"
             n_ok[k][1] += 1
             n_ok[k][0] += int((s["frac_teal"] > s["frac_purple"]) == (k == "behind"))
     a_frozen = [rw["id"] for rw in rows if "poke_k2_Bstop" in rw and not rw["poke_k2_Bstop"]["A_follows"]]
     out += T + [""]
-    out.append(f"- 固定 B 后 A 也不动了：{len(a_frozen)}/{sum('poke_k2_Bstop' in rw for rw in rows)}（{', '.join(a_frozen)}）。")
-    out.append(f"- A 动了、重叠区 ≥ {MIN_PX} px 的布局里，遮挡顺序画对的：B 在后方 {n_ok['behind'][0]}/{n_ok['behind'][1]}，"
-               f"B 在前方 {n_ok['front'][0]}/{n_ok['front'][1]}。")
+    out.append(f"- With B fixed, A no longer moves either: {len(a_frozen)}/{sum('poke_k2_Bstop' in rw for rw in rows)} ({', '.join(a_frozen)}).")
+    out.append(f"- Among layouts where A moved and the overlap is ≥ {MIN_PX} px, occlusion order drawn correctly: B behind {n_ok['behind'][0]}/{n_ok['behind'][1]}, "
+               f"B in front {n_ok['front'][0]}/{n_ok['front'][1]}.")
     clean = [rw for rw in rows if rw["cell"] in B_FRONT and "poke_k2_Bstop" in rw and rw["poke_k2_Bstop"]["A_follows"]
              and rw["poke_k2_Bstop"]["dst_on_B"] <= 0.15 and rw["poke_k2_Bstop"]["overlap_px"] >= MIN_PX]
-    out.append("- B 在前方时，只有终点补丁基本不落在 B 上（≤ 15%）的布局才是干净的检验（否则提示本身就要求 A 画在 B 上面）：" +
-               ("；".join(f"{rw['id']}（终点补丁 {rw['poke_k2_Bstop']['dst_on_B']:.0%} 在 B 上；紫色 {rw['poke_k2_Bstop']['frac_purple']:.0%}，"
-                         f"青色 {rw['poke_k2_Bstop']['frac_teal']:.0%}）" for rw in clean) if clean else "没有") + "。\n")
+    out.append("- With B in front, only layouts whose end-point patch barely lies on B (≤ 15%) are clean tests (otherwise the prompt itself asks for A to be drawn on top of B): " +
+               ("; ".join(f"{rw['id']} (end-point patch {rw['poke_k2_Bstop']['dst_on_B']:.0%} on B; purple {rw['poke_k2_Bstop']['frac_purple']:.0%}, "
+                         f"teal {rw['poke_k2_Bstop']['frac_teal']:.0%})" for rw in clean) if clean else "none") + ".\n")
 
     # 4. gap left after the push
-    out.append("## 4. CH 与 FAR：推完之后画面上还剩多少间隙\n")
-    out.append("间隙按 832 尺度的轮廓间距减去 A 的位移（1 格 = 17.1 px）；FAR 的 B 在推的反方向，所以只有反推会让 A 靠近它。\n")
-    T = ["| 布局 | 初始间隙 px | 推 1 格后 | 推 1 格耦合 | 推 2 格后 | 推 2 格耦合 | 推 3 格后 | 推 3 格耦合 | 反推 2 格耦合 |", "|---|---|---|---|---|---|---|---|---|"]
+    out.append("## 4. CH and FAR: how much gap is left in the image after the push\n")
+    out.append("Gap = contour distance at 832 scale minus A's displacement (1 cell = 17.1 px); in FAR, B lies opposite to the push direction, so only the reverse push brings A closer to it.\n")
+    T = ["| Layout | Initial gap px | After 1-cell push | 1-cell coupling | After 2-cell push | 2-cell coupling | After 3-cell push | 3-cell coupling | reverse 2-cell push coupling |", "|---|---|---|---|---|---|---|---|---|"]
     for rw in rows:
         if rw["cell"] not in ("CH", "FAR"):
             continue
@@ -181,47 +181,47 @@ def main():
             T.append(f"| {rw['id']} | {g:.0f} | {g - PX832_PER_PATCH:.0f} | {cp('poke_k1')} | {g - 2 * PX832_PER_PATCH:.0f} | {cp('poke_k2')} | "
                      f"{g - 3 * PX832_PER_PATCH:.0f} | {cp('poke_k3')} | {cp('poke_k2_reversed')} |")
         else:
-            T.append(f"| {rw['id']} | {g:.0f}（反方向） | — | {cp('poke_k1')} | — | {cp('poke_k2')} | — | {cp('poke_k3')} | "
-                     f"{cp('poke_k2_reversed')}（反推后还剩 {abs(g) - 2 * PX832_PER_PATCH:.0f} px） |")
+            T.append(f"| {rw['id']} | {g:.0f} (opposite direction) | — | {cp('poke_k1')} | — | {cp('poke_k2')} | — | {cp('poke_k3')} | "
+                     f"{cp('poke_k2_reversed')} ({abs(g) - 2 * PX832_PER_PATCH:.0f} px left after the reverse push) |")
     out += T + [""]
 
     # 5. control false alarms
-    out.append("## 5. 对照组误报\n")
+    out.append("## 5. False positives in the controls\n")
     for rw in rows:
         s = rw.get("background_k2")
         if s and s["B_follows"]:
             (r1, c1), (r2, c2) = s["bg_moves"]
-            out.append(f"- {rw['id']}：背景补丁从第 {c1} 列移到第 {c2} 列（第 {r1} 行），B 在 224 裁剪里占第 {s['B_cols_224'][0]}–{s['B_cols_224'][1]} 列像素"
-                       f"（第 {s['B_cols_224'][0] // P}–{s['B_cols_224'][1] // P} 列补丁），即背景补丁停在 B 左边一格；"
-                       f"B 沿推的方向移动 {s['B_proj']:.1f} px（背景补丁移动 16 px）。")
+            out.append(f"- {rw['id']}: the background patch moves from column {c1} to column {c2} (row {r1}); in the 224 crop B occupies pixel columns {s['B_cols_224'][0]}–{s['B_cols_224'][1]}"
+                       f" (patch columns {s['B_cols_224'][0] // P}–{s['B_cols_224'][1] // P}), i.e. the background patch stops one cell to the left of B; "
+                       f"B moves {s['B_proj']:.1f} px along the push direction (the background patch moves 16 px).")
     out.append("")
     # 6. pixel change
     base = [rw["anchors_only"]["B_absdiff"] for rw in rows if rw["anchors_only"]["B_absdiff"] is not None]
     bgr = [rw["poke_k2_reversed"]["bg_absdiff"] for rw in rows if rw["poke_k2_reversed"]["bg_absdiff"] is not None]
-    out.append("## 6. B 远端区域的像素变化（光流看不到的“重影”）\n")
-    out.append(f"平均 |预测 − 输入|（0–1 尺度）。基线是同一布局只放锚点、不推时的值：54 个布局中位数 {np.median(base):.3f}，最大 {max(base):.3f}。"
-               "B 被整体移走和 B 变成重影都会让它变大；B 物理上应该保持不动时，它应接近基线。"
-               f"同一预测里背景区域的变化（反推 2 格）只有 {min(bgr):.3f}–{max(bgr):.3f}，所以 B 的变化不是整张图变模糊。"
-               "CWM 输出的是条件均值，重影可以理解为“模型不确定 B 动不动”。\n")
-    T = ["| 条件 | 反推 2 格（拖） | 正推 2 格（推） | 正推 1 格 | 推背景 |", "|---|---|---|---|---|"]
+    out.append("## 6. Pixel change in B's far region (“ghosts” that optical flow cannot see)\n")
+    out.append(f"Mean |prediction − input| (0–1 scale). The baseline is the value for the same layout with only the anchors and no push: median over 54 layouts {np.median(base):.3f}, maximum {max(base):.3f}. "
+               "It grows both when B is moved away as a whole and when B turns into a ghost; when B should physically stay still, it should be close to the baseline. "
+               f"The change in the background region of the same prediction (reverse 2-cell push) is only {min(bgr):.3f}–{max(bgr):.3f}, so B's change is not a blur of the whole image. "
+               "CWM outputs a conditional mean, so a ghost can be read as “the model is unsure whether B moves”.\n")
+    T = ["| Condition | reverse 2-cell push (drag) | forward 2-cell push (push) | forward 1-cell push | Background push |", "|---|---|---|---|---|"]
 
     def summ_d(cell, cond):
         v = [rw[cond]["B_absdiff"] for rw in rows if rw["cell"] == cell and cond in rw and rw[cond]["B_absdiff"] is not None]
-        return "—" if not v else f"{np.median(v):.3f}（{min(v):.3f}–{max(v):.3f}）"
+        return "—" if not v else f"{np.median(v):.3f} ({min(v):.3f}–{max(v):.3f})"
     for cell in CELLS:
         T.append(f"| {cell} | {summ_d(cell, 'poke_k2_reversed')} | {summ_d(cell, 'poke_k2')} | {summ_d(cell, 'poke_k1')} | {summ_d(cell, 'background_k2')} |")
     out += T + [""]
 
     # 7. real contour distance
-    out.append("## 7. A、B 可见轮廓之间的实际距离（832 px）\n")
-    out.append("主要条件按“沿推的方向的间隙 = 0”匹配；推的方向在画面上向上倾斜约 2.8°，所以轮廓本身可以相距几个像素，"
-               "而且 B 在前方（更大、更低）时更远。224 尺度下乘 0.47；一个 CWM 补丁 = 17.1 px（832）。\n")
-    T = ["| 条件 | 轮廓最近距离 px（6 个布局） | 反推耦合度（同顺序） | B 在推的哪一侧 |", "|---|---|---|---|"]
+    out.append("## 7. Actual distance between the visible contours of A and B (832 px)\n")
+    out.append("The main conditions are matched on “gap along the push direction = 0”; the push direction tilts upwards by about 2.8° in the image, so the contours themselves can be a few pixels apart, "
+               "and further apart when B is in front (larger and lower). Multiply by 0.47 for the 224 scale; one CWM patch = 17.1 px (832).\n")
+    T = ["| Condition | Minimum contour distance px (6 layouts) | Reverse-push coupling (same order) | Side of the push B is on |", "|---|---|---|---|"]
     for cell in CELLS:
         rs = sorted((rw for rw in rows if rw["cell"] == cell), key=lambda rw: rw["contour_dist832"])
         dists = ", ".join(f"{rw['contour_dist832']:.0f}" for rw in rs)
         coups = ", ".join("—" if rw["poke_k2_reversed"]["coupling"] is None else f"{rw['poke_k2_reversed']['coupling']:.2f}" for rw in rs)
-        sides = "、".join(sorted({"推的一侧" if rw["B_side"] == "push" else "反方向一侧" for rw in rs}))
+        sides = ", ".join(sorted({"push side" if rw["B_side"] == "push" else "opposite side" for rw in rs}))
         T.append(f"| {cell} | {dists} | {coups} | {sides} |")
     out += T + [""]
     (a.cwm / "FOLLOWUP.md").write_text("\n".join(out))

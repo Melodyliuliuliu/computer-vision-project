@@ -33,7 +33,7 @@ import numpy as np
 
 W, H = 832, 480
 FPS_TRUTH_T = 0.15                                  # CWM predicts 150 ms ahead
-GROUND_NAMES = {"Floor", "Ground", "平面"}
+GROUND_NAMES = {"Floor", "Ground", "\u5e73\u9762"}  # the .blend names one floor object "Plane" in Chinese, kept as escapes
 A_NAME = "Domino_Teal"
 B_NAMES = {"domino": "Domino_Purple", "vase": "Vase_Back1"}
 B_MATERIAL = "Mat_Purple"

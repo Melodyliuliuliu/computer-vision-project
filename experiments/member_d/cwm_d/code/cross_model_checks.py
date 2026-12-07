@@ -49,24 +49,24 @@ def main():
     for r in csv.DictReader(open(a.labels)):
         curves[r["gen_id"]][r["object"]][int(r["k"])] = float(r["motion_frac"])
     fac = sorted(g for g in md5 if g.endswith("__factual"))
-    L.append(f"## 1. 重复输入：35 个生成里有 {len(groups)} 张互不相同的首帧；14 个事实场景里有 "
-             f"{len({md5[g] for g in fac})} 张互不相同")
+    L.append(f"## 1. Duplicate inputs: the 35 generations have {len(groups)} distinct first frames; the 14 factual scenes have "
+             f"{len({md5[g] for g in fac})} distinct ones")
     for m, gs in sorted(groups.items(), key=lambda t: -len(t[1])):
         if len(gs) < 2:
             continue
         objs = set.intersection(*(set(curves[g]) for g in gs))
         diffs = [max(abs(curves[g][o][k] - curves[gs[0]][o][k]) for o in objs for k in range(21)) for g in gs[1:]]
-        L.append(f"- {m[:8]}：{len(gs)} 个生成 {gs}；Goal Force 运动曲线与第一个的最大差 = "
+        L.append(f"- {m[:8]}: {len(gs)} generations {gs}; max difference of the Goal Force motion curve from the first one = "
                  + ", ".join(f"{d:.3f}" for d in diffs))
     L.append("")
 
     # 2. agreement by family ------------------------------------------------------------------------
     nt = [r for r in R if T(r["in_crop"]) and r["role"] != "trigger"]
-    L.append("## 2. 一致性来自哪里：按场景族的 2×2（Goal Force = 被推物体开始动时已动；全部 35 个输入）")
+    L.append("## 2. Where the agreement comes from: 2×2 per scene family (Goal Force = already moving when the pushed object starts to move; all 35 inputs)")
     L.append("")
-    L.append("| CWM 尺子 | 场景族 | 物体数 | 都动 | 只有 CWM | 只有 GF | 都不动 | Cohen κ |")
+    L.append("| CWM ruler | Scene family | Objects | Both move | Only CWM | Only GF | Neither moves | Cohen κ |")
     L.append("|---|---|---|---|---|---|---|---|")
-    for ck, cname in (("cwm_poke_k2", "像素规则"), ("cwm_flow_poke_k2", "光流")):
+    for ck, cname in (("cwm_poke_k2", "pixel rule"), ("cwm_flow_poke_k2", "optical flow")):
         for fam in ["l_turn", "straight", "ball_drop", "platform"]:
             rs = [r for r in nt if r["family"] == fam]
             x = [T(r[ck]) for r in rs]
@@ -76,19 +76,19 @@ def main():
     L.append("")
 
     # 3. which objects CWM moves by flow (factual) -------------------------------------------------
-    L.append("## 3. CWM 按光流推动的未被推物体（14 个事实场景，poke_k2）")
+    L.append("## 3. Unpushed objects that CWM moves according to optical flow (14 factual scenes, poke_k2)")
     L.append("")
-    L.append("| 生成 | 物体 | 事件图角色 | 框碰被推物体的框 | 距推点 px(224) | 反向推也动 | Goal Force 开始帧 / 被推物体开始帧 |")
+    L.append("| Generation | Object | Event-graph role | Box touches the pushed object's box | Distance to push point px(224) | Also moves under reverse push | Goal Force start frame / pushed object start frame |")
     L.append("|---|---|---|---|---|---|---|")
     for r in nt:
         if T(r["is_cf"]) or not T(r["cwm_flow_poke_k2"]):
             continue
-        L.append(f"| {r['gen']} | {r['object']} | {r['role']}（{r['participant']}） | {r['touches_trigger_box']} | {r['dist224']} | "
+        L.append(f"| {r['gen']} | {r['object']} | {r['role']} ({r['participant']}) | {r['touches_trigger_box']} | {r['dist224']} | "
                  f"{r['cwm_flow_poke_k2_reversed']} | {r['gf_onset_k'] or '—'} / {r['gf_trig_onset_k'] or '—'} |")
     L.append("")
-    L.append("## 4. Goal Force 在被推物体开始动时就已经动的 later / bystander 物体（14 个事实场景）")
+    L.append("## 4. later / bystander objects that Goal Force already moves when the pushed object starts to move (14 factual scenes)")
     L.append("")
-    L.append("| 生成 | 物体 | 角色 | 框碰被推物体的框 | Goal Force 开始帧 / 被推物体开始帧 |")
+    L.append("| Generation | Object | Role | Box touches the pushed object's box | Goal Force start frame / pushed object start frame |")
     L.append("|---|---|---|---|---|")
     for r in nt:
         if T(r["is_cf"]) or r["role"] not in ("later", "bystander") or not T(r["gf_by_trig_onset"]):

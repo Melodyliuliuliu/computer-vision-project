@@ -1,308 +1,308 @@
-# D 部分（CWM + VLM 问答）：独立结论与对论文的贡献（2026-12-04；12-05 加入 §12 数值角度、§13 检测 + 代码几何、§14 中性检测提示词、§15 颜色词提示词、§16 第二个模型、§17 补齐四种变体与自动关系提取；12-06 把 CWM 与 GF 的跨模型个案写进论文稿，并补了一个事后检查；12-06 早上 §18 换种子复现了 §11 的 12/13）
+# Part D (CWM + VLM Q&A): standalone conclusions and contributions to the paper (2026-12-04; 12-05 added §12 numeric angle, §13 detection + code geometry, §14 neutral detection prompt, §15 colour-word prompts, §16 a second model, §17 all four variants and automatic relation extraction; 12-06 added the CWM vs GF cross-model case study to the paper draft, plus a post hoc check; on the morning of 12-06, §18 replicated §11's 12/13 with a new seed)
 
-本文件把 D 做的补充实验合在一起。每条结论只用我们自己跑出的结果，不依赖组员的新 GF 视频。细节和全部数字见各自的文件：
+This file brings together D's supplementary experiments. Every conclusion uses only results we ran ourselves and does not depend on teammates' new GF videos. Details and all numbers are in the individual files:
 
-| 部分 | 文件 |
+| Part | File |
 |---|---|
-| CWM：depth2d 两轮（2D 邻接 vs 3D 接触） | `cwm_d/depth2d/results/1203/FINDINGS.md` |
-| CWM：35 个 CausalCascade 场景、与 GF 标注的个案对比 | `cwm_d/results/1203/all35/SUMMARY.md`、`cwm_d/results/1203/cross_model/FINDINGS.md`（文末有 12-06 的更正） |
-| GF：描述同一物理情形的输入之间差多少（12-06，事后检查） | `cwm_d/results/1206/cross_model_nuisance/NUISANCE.md` |
-| VLM 问答（A 的 52 个场景 + depth2d 题） | `vlm_qa/FINDINGS.md` |
-| A 场景的执行精度（12-04 晚新增，纯几何） | `vlm_qa/results/1204/action_precision/SUMMARY.md` |
-| VLM 推理后给数值角度（§12，12-05）及事后分析 | `vlm_qa/results/1204/angle/RESULTS_ANGLE.md`、`vlm_qa/results/1204/angle/POSTHOC.md` |
-| VLM 只做检测、几何由代码算（§13，12-05） | `vlm_qa/results/1204/detect/RESULTS_DETECT.md` |
-| VLM 检测改用中性提示词（§14，12-05）及事后诊断 | `vlm_qa/results/1205/detect_neutral/RESULTS_DETECT_NEUTRAL.md`、`vlm_qa/results/1205/detect_neutral/POSTHOC_NEUTRAL.md` |
-| VLM 检测：提示词给颜色词、不列举物体（§15，12-05） | `vlm_qa/results/1205/detect_vocab/RESULTS_DETECT_VOCAB.md` |
-| 同样的检测提示词换成 Qwen3.5-0.8B（§16，12-05） | `vlm_qa/results/1205/detect_xmodel/RESULTS_DETECT_XMODEL.md` |
-| 检测管线补齐四种变体（Preserve），并从检测框自动提取结构化关系（§17，12-05） | `vlm_qa/results/1205/detect_rel/RESULTS_DETECT_REL.md` |
-| §11 只换随机种子的复现（§18，12-06） | `vlm_qa/results/1205/think_rep/RESULTS_THINK_REP.md`；`vlm_qa/FINDINGS.md` §2.13 |
+| CWM: depth2d, two rounds (2D adjacency vs 3D contact) | `cwm_d/depth2d/results/1203/FINDINGS.md` |
+| CWM: 35 CausalCascade scenes; case comparison with the GF annotations | `cwm_d/results/1203/all35/SUMMARY.md`, `cwm_d/results/1203/cross_model/FINDINGS.md` (the 12-06 corrections are at the end) |
+| GF: how much inputs describing the same physical situation differ (12-06, post hoc check) | `cwm_d/results/1206/cross_model_nuisance/NUISANCE.md` |
+| VLM Q&A (A's 52 scenes + depth2d questions) | `vlm_qa/FINDINGS.md` |
+| Execution precision in A's scenes (added on the evening of 12-04; pure geometry) | `vlm_qa/results/1204/action_precision/SUMMARY.md` |
+| VLM gives a numeric angle after reasoning (§12, 12-05), with post hoc analysis | `vlm_qa/results/1204/angle/RESULTS_ANGLE.md`, `vlm_qa/results/1204/angle/POSTHOC.md` |
+| VLM only detects; geometry computed by code (§13, 12-05) | `vlm_qa/results/1204/detect/RESULTS_DETECT.md` |
+| VLM detection with a neutral prompt (§14, 12-05), with post hoc diagnosis | `vlm_qa/results/1205/detect_neutral/RESULTS_DETECT_NEUTRAL.md`, `vlm_qa/results/1205/detect_neutral/POSTHOC_NEUTRAL.md` |
+| VLM detection: the prompt gives colour words and does not list objects (§15, 12-05) | `vlm_qa/results/1205/detect_vocab/RESULTS_DETECT_VOCAB.md` |
+| The same detection prompts on Qwen3.5-0.8B (§16, 12-05) | `vlm_qa/results/1205/detect_xmodel/RESULTS_DETECT_XMODEL.md` |
+| The detection pipeline on all four variants (Preserve), and structured relations extracted automatically from the boxes (§17, 12-05) | `vlm_qa/results/1205/detect_rel/RESULTS_DETECT_REL.md` |
+| §11 replicated with only the random seed changed (§18, 12-06) | `vlm_qa/results/1205/think_rep/RESULTS_THINK_REP.md`; `vlm_qa/FINDINGS.md` §2.13 |
 
-## 0. 摘要
-论文的主问题：模型决定"推哪个物体、推了会发生什么"时，用的是场景的物理结构（3D 位置、接触、路径是否畅通），还是画面层面的捷径。11-07 版问 GF 被挡时会不会改推替代，10-29 版问模型是否因果地使用物理状态，核心是同一个问题。GF 是主要研究对象。D 部分用两类更容易精确操控的模型，加上对 A 场景本身的几何分析，回答了它的三个组成部分。
+## 0. Summary
+The paper's main question: when a model decides "which object to push, and what happens after the push", does it use the scene's physical structure (3D position, contact, whether a path is clear) or image-level shortcuts? The 11-07 plan asks whether GF switches to the alternate when the path is blocked; the 10-29 plan asks whether the model uses physical state causally. At heart, it is the same question. GF is the main object of study. Part D answers three components of the question with two classes of models that are easier to control precisely, plus a geometric analysis of A's scenes themselves.
 
-1. **世界模型按 3D 接触传播运动吗？不。**
-   - CWM 把画面上紧挨着的物体当成一体移动，与 3D 里隔多远无关：轮廓相距约 4 px 时，深度差 0–4 m 的物体都被一起拖走。
-   - 这种"分组"一直延伸到约 3 个补丁（约 50 px）。
-   - 依据：两轮预注册实验，共 138 个渲染布局。
-2. **规划器能从首帧看出"路被挡了、该换球"吗？单次前向不能，显式推理可以。**
-   - 三个 ≤ 4B 的开源 VLM 在 blocked 上选对 46–62%，等于随机。
-   - 失败点是"构造物体之间的隐含路径"。路径画在图上，4B 就能识别（12/13，误报 0/91）；让它先在推理里写出来，就能改推替代：两个独立的采样种子都是 12/13（特异性 +0.62 和 +0.77；§11、§18，§18 是预注册的复现）。
-   - 但这依赖输出格式和推理预算：要求输出数值角度时，同样的首帧只有 7/13 选对（§12）。原格式下换种子已复现，所以这个下降不能归为 §11 碰巧；§12 自己只有一个种子。
-3. **选对物体之后还要推得准，而 blocked 题对精度的要求很高。**
-   - 要让红球方向偏差 ≤ 30°，替代球推的方向只能落在 1.6–5.8° 宽的窗口里。
-   - 13 族全部如此：替代球的窗口只有原球的一半左右。
-   - 8 个方向一档的语言化动作，在 blocked 中没有一个方向能成功。
-   - 12-05 的五个预注册实验（§12–§16）：
-     - 4B 推理后自己给数值角度：执行 2/13，判为"推理补不上执行"；
-     - 4B 只输出物体框、几何由代码算，检测提示词列举了场景里的物体：执行 4/13，判为"感知也不够"。但框的定位误差约 1 px，失败来自障碍物被叫成提示里的颜色，或被漏检；
-     - 只删掉提示词里的物体列表：障碍物 13/13 被叫成 "gray"，执行 **13/13**，达到上限。障碍物标签 13/13 对 4/13，配对 p = 0.004，判为"标签错误由列举物体的提示词诱导"。
-     - 这依赖一张运行前写定的颜色同义词表。中性提示词下 4B 用自己的颜色词（偏亮的红球叫 "pink"，青球叫 "blue"），只认原词时是 4/13。
-     - 提示词给出颜色词（red、cyan、orange、gray）、仍不列举物体时，这个依赖消失：4B 用任务的名字称呼三颗球，障碍物叫 "gray"，只认原词即 **13/13**，三组提示词都是（§15）。
-     - 只给 red、cyan、orange、不给 gray 时，障碍物也 13/13 标对，而列举物体时只有 4/13（p = 0.004）。在 4B 上，诱导认错的是列举物体，不是颜色词。
-     - 换成更小的 Qwen3.5-0.8B（§16），这个机制没有复现。只给 red、cyan、orange 时，它把 13 个障碍物全叫成 red 或 cyan；列举物体时，它多半不框障碍物。只有词表里有 gray 时才全部认对，执行 12/13。所以稳妥的写法是：词表覆盖场景里所有物体的颜色，且不列举物体。
-     - 四种变体都补齐后（§17）：4B 的模块化基线在 factual、irrelevant、visual_change 上都推原球（39/39，执行 39/39），blocked 13/13，Effect 和 Preserve 都到上限。只用它的检测框、按 A 的走廊规则算出的"路径是否畅通、被谁挡"，与 A 的 oracle 关系表 104/104 一致（留出集 48/48），可以作为 RQ3"结构化关系（自动提取）"的提取准确率。0.8B 用开放的 4 个词（含 gray）时障碍物也 13/13 标对：它需要的是词表里有 gray，不是封闭。
-   - 所以 4B 的感知，包括定位和身份，足够完成执行。缺的是在语言里做几何；身份错误是提示词诱导的：不列举物体就消失；再在提示词里给出覆盖所有物体的颜色词，连同义词表也不需要。0.8B 也能做到（12/13），但词表要包括障碍物的颜色（§16、§17）。
+1. **Does a world model propagate motion by 3D contact? No.**
+   - CWM moves objects that touch in the image as one unit, regardless of how far apart they are in 3D: with contours about 4 px apart, objects at depth differences of 0–4 m are all dragged along.
+   - This "grouping" extends to about 3 patches (about 50 px).
+   - Basis: two pre-registered rounds, 138 rendered layouts in total.
+2. **Can a planner see from the first frame that "the path is blocked, switch balls"? Not in a single forward pass; with explicit reasoning, yes.**
+   - Three open VLMs of ≤ 4B choose correctly in 46–62% of blocked scenes, i.e. at chance.
+   - The failure point is "constructing the implicit path between objects". When the path is drawn on the image, the 4B recognises the obstacle (12/13, false alarms 0/91). When it first writes the path out in its reasoning, it switches to the alternate: 12/13 under each of two independent sampling seeds (specificity +0.62 and +0.77; §11, §18; §18 is a pre-registered replication).
+   - But this depends on the output format and the reasoning budget: when asked for a numeric angle, the same first frames give only 7/13 correct choices (§12). The original format replicated under a new seed, so this drop cannot be put down to a lucky §11; §12 itself has a single seed.
+3. **After choosing the right object, the push must also be accurate, and blocked items demand high precision.**
+   - For the red ball's direction to be within 30°, the alternate's push direction must fall in a window 1.6–5.8° wide.
+   - This holds in all 13 families: the alternate's window is about half the original ball's.
+   - With verbal actions in 8 directions (one per 45°), no direction succeeds in blocked scenes.
+   - The five pre-registered experiments of 12-05 (§12–§16):
+     - the 4B gives a numeric angle itself after reasoning: execution 2/13, verdict "reasoning does not repair execution";
+     - the 4B only outputs object boxes and code computes the geometry, with the detection prompt listing the scene's objects: execution 4/13, verdict "perception is not enough either". But the boxes are within about 1 px; the failures come from the obstacle being called one of the prompt's colours, or being missed;
+     - removing only the object list from the prompt: the obstacle is called "gray" 13/13, execution **13/13**, the ceiling. Obstacle labels 13/13 vs 4/13, paired p = 0.004, verdict "the labelling errors are induced by the object-listing prompt".
+     - This depends on a colour synonym table written before the run. Under the neutral prompt, the 4B uses its own colour words (the lighter red ball is "pink", the cyan ball "blue"); accepting only the original words gives 4/13.
+     - When the prompt gives colour words (red, cyan, orange, gray) and still does not list objects, this dependence disappears: the 4B calls the three balls by the task's names and the obstacle "gray", and accepting only the original words gives **13/13**, in all three prompts (§15).
+     - Given only red, cyan and orange, without gray, the obstacle is still labelled right 13/13, against 4/13 when objects are listed (p = 0.004). On the 4B, what induces the mislabels is listing the objects, not the colour words.
+     - On the smaller Qwen3.5-0.8B (§16), this mechanism did not replicate. Given only red, cyan and orange, it calls all 13 obstacles red or cyan; when objects are listed, it mostly does not box the obstacle. Only with gray in the vocabulary does it get them all right, executing 12/13. So the safe recipe is: a vocabulary that covers the colours of all objects in the scene, and no object list.
+     - With all four variants (§17): the 4B modular baseline pushes the original ball in factual, irrelevant and visual_change (39/39, execution 39/39), blocked 13/13; Effect and Preserve are both at the ceiling. Using only its detection boxes and A's corridor rule, the derived "is the path clear, and what blocks it" agrees with A's oracle relation table 104/104 (held-out set 48/48). This can serve as the extraction accuracy for RQ3's "structured relations (automatically extracted)". With an open 4-word vocabulary (including gray), the 0.8B also labels the obstacle right 13/13: what it needs is gray in the vocabulary, not a closed vocabulary.
+   - So the 4B's perception, including localisation and identity, suffices for execution. What is missing is geometry in language. The identity errors are prompt-induced: they disappear when objects are not listed, and when the prompt also gives colour words covering all objects, not even a synonym table is needed. The 0.8B can do it too (12/13), but the vocabulary must include the obstacle's colour (§16, §17).
 
-**合起来**：
-- 单帧里的信息是够的：深度线索很强，VLM 能读出前后；画好的线上有障碍物，它也看得出来；物体位置它能定到约 1 px，提示词不列举物体时，障碍物也 13/13 认得出。
-- 两类模型缺的都是"把物体之间的关系算出来"这一步，于是各自退回捷径：CWM 退回画面邻接，VLM 退回颜色偏好。
-- 关系显式化之后，VLM 能选对物体，但这依赖输出格式和推理预算。执行还需要精确到几度的连续动作：4B 在语言里算不准几何。只让它检测、几何交给代码时，提示词一列举物体，它就把障碍物认成列表里的球；不列举、给出覆盖所有物体的颜色词时 13/13 成功（0.8B 12/13），不需要同义词表。四种变体都补齐后，Effect 和 Preserve 都到上限（§17）。
+**Taken together**:
+- The information in a single frame suffices: depth cues are strong and VLMs read front and behind; they also see an obstacle on a drawn line; they localise objects to about 1 px, and when the prompt does not list objects, they recognise the obstacle 13/13.
+- Both model classes lack the step "compute the relations between objects", so each falls back on a shortcut: CWM on image adjacency, the VLM on colour preference.
+- Once the relation is made explicit, the VLM chooses the right object, but this depends on the output format and the reasoning budget. Execution also needs continuous actions accurate to a few degrees: the 4B cannot do the geometry in language. When it only detects and code does the geometry, a prompt that lists objects makes it label the obstacle as one of the listed balls; without the list and with colour words that cover all objects, it succeeds 13/13 (0.8B 12/13), with no synonym table. With all four variants, Effect and Preserve both reach the ceiling (§17).
 
-这给主实验带来五样东西（§5）：
-- 把"选择"和"执行"分开的评测方式；
-- 一个必须控制的难度混淆；
-- 一组参照基线（从单次前向的 VLM 到"VLM 检测 + 代码几何"，后者在四种变体上都选对且推准，Effect 和 Preserve 都到上限）；
-- RQ3 自动提取关系的准确率（4B 的框 104/104，§17）；
-- 一个可检验的机制假设。
+This gives the main experiment five things (§5):
+- an evaluation that separates "choice" from "execution";
+- a difficulty confound that must be controlled;
+- a set of reference baselines (from single-pass VLMs to "VLM detection + code geometry", which chooses and aims correctly in all four variants, with Effect and Preserve both at the ceiling);
+- the accuracy of automatically extracted relations for RQ3 (the 4B's boxes, 104/104, §17);
+- a testable mechanism hypothesis.
 
-## 1. 三条结论各自的证据和状态
-| # | 结论 | 关键证据 | 状态 |
+## 1. Evidence and status of each conclusion
+| # | Conclusion | Key evidence | Status |
 |---|---|---|---|
-| 1 | CWM 按画面邻接决定谁跟着动，不按 3D 接触 | 第 1 轮 R = 0.92（0.83–1.00）；第 2 轮按轮廓距离匹配，约 4 px 处五种深度都被拖走，耦合度 0.94–1.01 | 两轮预注册判据都成立；第 2 轮对照全部干净；只差人工基线，所以仍标"暂定" |
-| 1b | 同一批 CausalCascade 输入上，CWM 与 GF 都会推动被推物体；之外的传播和对编辑的反应都对不上物理 | 被推物体 CWM 35/35、GF 32/35；未被推物体的总体 κ 约 0.5，但两边都动的 21 个物体全在 l_turn，场景内 κ ≤ 0.42；重渲染首帧上画面相接、3D 相距 4.0–5.3 m 的 3 个物体正推反推都被拖走；像素规则背景对照误判 13%（光流 0%）；GF 质量编辑改变整段结果 6/10，同一物理情形只换质量编码也有 6/19 | 探索性个案分析，不是预注册；14 个事实输入只有 4 张不同首帧；GF 只有一个种子、只有像素规则标注；6/19 是 12-06 的事后检查 |
-| 2a | 单次前向的 VLM 不会因为路被挡而改选 | 三个模型 blocked 46–62%；4B 不推理时按颜色选，26 题中 23 题偏 cyan | 预注册 |
-| 2b | 瓶颈是构造隐含路径，不是规则，也不是看不见障碍物 | 文字说明哪条路被挡 13/13；不画线问"线上有没有东西" 0/13；画线后 12/13（误报 0/91） | 预注册；画线分支写定于看到部分结果之后、运行之前 |
-| 2c | 显式推理能补上"选哪个" | 开 thinking：blocked 选替代 12/13 对 4/13（配对 p = 0.021；动作合法 12/13 对 3/13，p = 0.004）；irrelevant 只有 4/13 换；单靠采样达到 ≥ 12/13 的概率约 7×10⁻⁵。12-06 只换随机种子（§18）：blocked 仍是 12/13，irrelevant 2/13，特异性 +0.77；两个种子合并 24/26（92%，Wilson 76–98%，把 26 次当独立样本，偏窄） | 预注册（§11；§18 复现，判为"复现"）；被强制收尾 19/26 和 16/26；每个种子每题一个样本，只测了采样的变异。12-05 换成数值角度格式（§12）后，选择只有 7/13，未复现（同族配对 6 对 1，p = 0.125）；原格式已复现，所以这个下降不能归为 §11 碰巧，但 §12 只有一个种子 |
-| 3 | blocked 的唯一解要求 ±1–3° 的瞄准精度；替代球窗口是原球的一半 | 对 52 个变体 × 2 个候选做 0.05° 扫描 | 事后几何分析，确定性计算，不涉及模型；用直线圆盘模型 |
-| 3b | 推理型 VLM 自己给数值角度，也执行不了 | 4B 开 thinking：blocked 执行成功 2/13（T = 30°）；角度误差中位数 6°（直接作答 44°，p = 0.005）；但选球只有 7/13 | 预注册（§12），判为"推理补不上执行"；25/26 题被截断；每题一个样本 |
-| 3c | 4B 的定位精度够，执行失败来自身份绑定 | 4B 只做检测 + 代码几何：blocked 4/13；框到真实物体的距离中位数 1.1 px（最大 4.4 px）；障碍物标对的 4 题全部成功；标签都对时 11/13 | 预注册（§13），判为"感知也不够精确"（这是判据的措辞，实际不够的是标签）；11/13 是事后诊断，用了 oracle 身份 |
-| 3d | 身份错误是提示词诱导的；提示词不列举物体时，4B 检测 + 代码几何能执行 | 只删掉检测提示词里的物体列表：blocked 执行 13/13（§13 是 4/13，配对 9 比 0，p = 0.004）；障碍物标签正确 13/13 对 4/13（p = 0.004）；框的误差中位数 0.9 px | 预注册（§14），两个判定都成立；依赖运行前写定的颜色同义词表的宽泛一档（pink、blue、yellow、brown），只认原词时 4/13（3e 去掉了这个依赖）；每题一个样本 |
-| 3e | 提示词给出颜色词、不列举物体时，不用同义词表也能执行；诱导认错的是列举物体，不是颜色词 | 三组提示词（封闭 4 词、开放 4 词、开放 3 词不给 gray）blocked 执行都是 13/13，只认原词；三颗球都叫原词 13/13（§14 是 1/13，p < 0.001）；不给 gray 时障碍物也 13/13 标对（§13 列举物体时 4/13，p = 0.004） | 预注册（§15），两个判定都成立；三组都到上限，分不出高下；每组一种措辞；机制部分在 0.8B 上没有复现（3f） |
-| 3f | 换成 Qwen3.5-0.8B：机制没有复现，但覆盖所有物体颜色的词表仍然有效 | o3 对 §13 的障碍物标签 0/13 对 0/13（p = 1）：给三个颜色词时 13 个障碍物全被叫成 red 或 cyan，列举物体时 8/13 族没框出障碍物；c4（含 gray）障碍物 13/13 标对，执行 12/13 | 预注册（§16）：主判定"没有复现"，两条加注都成立；实用判定"能执行"；同一家族，n = 13；o4 在 §17 补跑（见 3g） |
-| 3g | 模块化基线同时做到 Effect 和 Preserve | 4B 检测 + 代码几何：factual、irrelevant、visual_change 推原球 39/39，执行 39/39；blocked 13/13。0.8B：39/39，执行 38/39；blocked 12/13。0.8B 用开放 4 词（含 gray）时障碍物 13/13 标对（o3 0/13，p < 0.001），需要的是词表里有 gray，不是封闭 | 预注册（§17 M2、M3），判定都成立；直线圆盘模型评分；每题一个样本 |
-| 3h | 从检测框可以自动提取 A 的结构化关系（RQ3 的自动版） | 4B 的框 + A 的走廊规则，与 oracle 关系 104/104 一致（被挡 13/13，畅通行误报 0/91，留出集 48/48）；把框平移、删掉障碍物的框，提取按预期失败；0.8B 89/104，错误全是漏框 | 预注册（§17 M1），判为"可以替代 oracle 关系（在 A 的场景上）"；场景简单（真实物体相距 ≥ 81.5 px） |
+| 1 | CWM decides what moves along by image adjacency, not by 3D contact | Round 1 R = 0.92 (0.83–1.00); round 2, matched on contour distance: at about 4 px, B is dragged at all five depths, coupling 0.94–1.01 | The pre-registered decision rules hold in both rounds; all round-2 controls are clean; only the human baseline is missing, so still marked "provisional" |
+| 1b | On the same CausalCascade inputs, both CWM and GF move the pushed object; beyond that, neither the propagation nor the response to edits matches physics | Pushed object: CWM 35/35, GF 32/35; non-pushed objects: overall κ about 0.5, but all 21 objects that both move are in l_turn, and within-scene κ ≤ 0.42; on the re-rendered first frames, 3 objects that touch in the image but are 4.0–5.3 m apart in 3D are dragged along whether pushed forward or backward; the pixel rule gives 13% false positives in the background control (optical flow 0%); GF's mass edits change the whole-clip outcome in 6/10 pairs, and so do 6/19 pairs that describe the same physical situation with only the mass encoding changed | Exploratory case study, not pre-registered; the 14 factual inputs have only 4 distinct first frames; GF has one seed and only pixel-rule annotations; 6/19 is the post hoc check of 12-06 |
+| 2a | Single-pass VLMs do not switch because the path is blocked | Three models, blocked 46–62%; without reasoning, the 4B picks by colour, favouring cyan in 23 of 26 items | Pre-registered |
+| 2b | The bottleneck is constructing the implicit path, not the rule, and not failing to see the obstacle | Told in text which path is blocked: 13/13; asked "is there anything on the line" without a drawn line: 0/13; with the line drawn: 12/13 (false alarms 0/91) | Pre-registered; the drawn-line branch was written after seeing part of the results, before it ran |
+| 2c | Explicit reasoning repairs "which one" | Thinking on: blocked picks the alternate 12/13 vs 4/13 (paired p = 0.021; legal action 12/13 vs 3/13, p = 0.004); irrelevant switches only 4/13; the probability of reaching ≥ 12/13 by sampling alone is about 7×10⁻⁵. 12-06, only the random seed changed (§18): blocked again 12/13, irrelevant 2/13, specificity +0.77; both seeds pooled 24/26 (92%, Wilson 76–98%; this treats the 26 runs as independent, so it is too narrow) | Pre-registered (§11; §18 replication, verdict "replicated"); forced to stop 19/26 and 16/26; one sample per item per seed, so only sampling variation is tested. On 12-05, with a numeric-angle format (§12), the choice was only 7/13, not replicated (same-family pairs 6 vs 1, p = 0.125); since the original format replicated, this drop cannot be put down to a lucky §11, but §12 has only one seed |
+| 3 | The only solution in blocked scenes requires aiming within ±1–3°; the alternate's window is half the original ball's | 0.05° scan over 52 variants × 2 candidates | Post hoc geometric analysis, deterministic, no model involved; straight-line disc model |
+| 3b | A reasoning VLM that gives a numeric angle itself cannot execute either | 4B with thinking: blocked execution success 2/13 (T = 30°); median angle error 6° (direct answer 44°, p = 0.005); but only 7/13 correct ball choices | Pre-registered (§12), verdict "reasoning does not repair execution"; 25/26 items cut off; one sample per item |
+| 3c | The 4B localises precisely enough; the execution failures come from identity binding | 4B detection + code geometry: blocked 4/13; box-to-true-object distance median 1.1 px (max 4.4 px); all 4 items with the obstacle labelled right succeed; 11/13 when all labels are right | Pre-registered (§13), verdict "perception is not precise enough either" (the rule's wording; what actually falls short is the labels); 11/13 is a post hoc diagnosis that uses oracle identities |
+| 3d | The identity errors are prompt-induced; without an object list in the prompt, 4B detection + code geometry executes | Removing only the object list from the detection prompt: blocked execution 13/13 (§13: 4/13; paired 9 vs 0, p = 0.004); obstacle label right 13/13 vs 4/13 (p = 0.004); box error median 0.9 px | Pre-registered (§14), both verdicts hold; depends on the broad tier of a colour synonym table written before the run (pink, blue, yellow, brown), and gives 4/13 when only the original words count (3e removes this dependence); one sample per item |
+| 3e | With colour words and no object list in the prompt, execution works without a synonym table; the mislabels are induced by listing objects, not by colour words | Three prompts (closed 4 words, open 4 words, open 3 words without gray): blocked execution 13/13 each, original words only; all three balls called by the original words 13/13 (§14: 1/13, p < 0.001); without gray, the obstacle is still labelled right 13/13 (§13 with the object list: 4/13, p = 0.004) | Pre-registered (§15), both verdicts hold; all three prompts are at the ceiling, so they cannot be ranked; one wording each; the mechanism did not replicate on the 0.8B (3f) |
+| 3f | On Qwen3.5-0.8B the mechanism does not replicate, but a vocabulary covering all objects' colours still works | Obstacle labels, o3 vs §13: 0/13 vs 0/13 (p = 1): given three colour words, all 13 obstacles are called red or cyan; with the object list, 8/13 families have no box on the obstacle; c4 (with gray): obstacle labelled right 13/13, execution 12/13 | Pre-registered (§16): main verdict "not replicated", both notes hold; practical verdict "can execute"; same model family, n = 13; o4 was run later in §17 (see 3g) |
+| 3g | The modular baseline achieves Effect and Preserve together | 4B detection + code geometry: pushes the original ball in factual, irrelevant and visual_change 39/39, execution 39/39; blocked 13/13. 0.8B: 39/39, execution 38/39; blocked 12/13. With an open 4-word vocabulary (incl. gray), the 0.8B labels the obstacle right 13/13 (o3 0/13, p < 0.001): it needs gray in the vocabulary, not a closed vocabulary | Pre-registered (§17 M2, M3), verdicts hold; scored with the straight-line disc model; one sample per item |
+| 3h | A's structured relations can be extracted automatically from detection boxes (an automatic version of RQ3) | The 4B's boxes + A's corridor rule agree with the oracle relations 104/104 (blocked 13/13, false blocks on clear rows 0/91, held-out set 48/48); shifting the boxes or deleting the obstacle's box makes the extraction fail as expected; 0.8B 89/104, all errors are missed boxes | Pre-registered (§17 M1), verdict "can replace the oracle relations (on A's scenes)"; simple scenes (true objects ≥ 81.5 px apart) |
 
-## 2. 结论一：CWM 按画面邻接传播运动，而不是按 3D 接触
-- **做法**：控制住 A、B 在画面上的 2D 关系，只改 B 的深度（同深度、后方 1.5 m 和 4 m、前方 1.5 m 和 2.5 m）。然后把 A 推离 B，看 B 会不会被一起拖走。物理上，B 在任何条件下都不该动。
-- **结果**：
-  - 轮廓相距约 4 px 时，五种深度的 B 都被拖走：6/6、6/6、5/6、6/6、4/6，位移约等于 A 的位移（耦合度 0.94–1.01）。
-  - 前方 2.5 m 在第 1 轮看似减弱，第 2 轮按轮廓距离匹配后消失。说明那是 2D 距离造成的，不是深度。
-  - 分组半径约 50 px（约 3 个补丁）。画面上更远的 B 基本不被带走。
-  - 18–56 px 处算作"跟着动"的布局里，有一部分是拖影（耦合度 > 1.5：18 px 2/6、35 px 3/6、56 px 1/6），不是整体被拖走（12-06 做展示动图时补充）。
-  - 隔着约 56 px，A 被推时 B 也会被"隔空推"，后方 4 m 的 B 也是 6/6；物理上一个都碰不到（真值 0/30）。
-- **信息是够的，是模型没用**：
-  - 单帧里的深度线索很强：后方 1.5 m 和 4 m 的 B，着地点比 A 高 2–4 个补丁。
-  - 在同一批渲染上（题目图加了表示推的方向的箭头），Qwen3.5-4B 判断 B 在 A 前面还是后面，深度不同的格子里 98–100% 正确（`vlm_qa/FINDINGS.md` §3）。
-- **CausalCascade 上的个案也一致**：
-  - 在组员 B 重渲染的首帧上，画面上贴着、3D 里相距 4.0–5.3 m 的 3 个物体，正推、反推都被一起拖动（12-06 更正：原来写的是"≥ 1.5 m 的 4 个"，其中平台的柱子托着被推的木块，实际接触，只是原点相距 3.2 m）；
-  - 画面上分开的 20 个物体里，只有 2–3 个动了。
-- **对 10-29 版主问题的回答**：至少对 CWM 这个动作条件化的世界模型，"谁会跟着动"由画面布局决定，不由 3D 物理状态决定。
-- **方法上的副产品**：判定"动没动"的规则会改变结论。
-  - 像素差规则把 CWM 的模糊、褪色也算成"动了"：背景对照下误判 13%，光流规则是 0%。
-  - 主实验（组员 B 负责）的运动指标如果用像素差，需要同样的对照。
-- **不能说**：
-  - "CWM 合并相邻物体"本身已有报道。我们的贡献是在固定 2D、只改深度的设计下，定量地证明深度完全不起作用。
-  - 结论只针对一个 checkpoint、一个场景、一个相机。
+## 2. Conclusion 1: CWM propagates motion by image adjacency, not by 3D contact
+- **Method**: hold A and B's 2D relation in the image fixed and change only B's depth (same depth, 1.5 m and 4 m behind, 1.5 m and 2.5 m in front). Then push A away from B and see whether B is dragged along. Physically, B should never move.
+- **Results**:
+  - With contours about 4 px apart, B is dragged at all five depths: 6/6, 6/6, 5/6, 6/6, 4/6, moving about as far as A (coupling 0.94–1.01).
+  - The apparent weakening at 2.5 m in front in round 1 disappears in round 2 once the contour distance is matched, so it came from the 2D distance, not the depth.
+  - The grouping radius is about 50 px (about 3 patches). B placed farther away in the image is mostly not carried along.
+  - Among the layouts counted as "follows" at 18–56 px, some are smears (coupling > 1.5: 2/6 at 18 px, 3/6 at 35 px, 1/6 at 56 px), not rigid drag (added on 12-06 while making the presentation GIFs).
+  - At about 56 px, B is also "pushed at a distance" when A is pushed, including B 4 m behind (6/6); physically none of them can be touched (ground truth 0/30).
+- **The information is there; the model does not use it**:
+  - Depth cues in a single frame are strong: B at 1.5 m and 4 m behind touches the ground 2–4 patches higher than A.
+  - On the same renders (with an arrow on the question image showing the push direction), Qwen3.5-4B tells whether B is in front of or behind A 98–100% correctly in cells with different depths (`vlm_qa/FINDINGS.md` §3).
+- **The CausalCascade case study agrees**:
+  - On the first frames re-rendered by teammate B, 3 objects that touch in the image but are 4.0–5.3 m apart in 3D are dragged along whether pushed forward or backward (12-06 correction: this previously said "4 objects ≥ 1.5 m apart", but the platform's pillar supports the pushed block and actually touches it; only their origins are 3.2 m apart);
+  - of the 20 objects separated in the image, only 2–3 moved.
+- **Answer to the 10-29 plan's main question**: at least for CWM, an action-conditioned world model, "what moves along" is decided by the image layout, not by the 3D physical state.
+- **Methodological by-product**: the rule that decides "did it move" changes the conclusion.
+  - The pixel-difference rule counts CWM's blur and fading as "moved": 13% false positives in the background control, against 0% for the optical-flow rule.
+  - If the main experiment (owned by teammate B) uses pixel differences as its motion metric, it needs the same control.
+- **What we cannot claim**:
+  - Novelty for "CWM merges adjacent objects" itself: this has been reported before. Our contribution is to show quantitatively, in a design that fixes the 2D layout and changes only depth, that depth has no effect at all.
+  - The conclusion covers one checkpoint, one scene and one camera.
 
-## 3. 结论二：VLM 规划器——瓶颈是构造隐含路径；推理能补上选择，补不上执行
-- **单次前向接近随机**：
-  - blocked 选对的比例：Qwen3.5-0.8B 62%，Qwen3.5-4B 54%，Gemma-4-E2B 46%。随机是 50%。
-  - 输出完整动作 {物体, 方向} 时，blocked 中只有 3/13 到 6/13 合法。
-- **分解（Qwen3.5-4B）**：
+## 3. Conclusion 2: VLM planners — the bottleneck is constructing the implicit path; reasoning repairs the choice but not the execution
+- **Single pass is near chance**:
+  - Share of correct choices in blocked: Qwen3.5-0.8B 62%, Qwen3.5-4B 54%, Gemma-4-E2B 46%. Chance is 50%.
+  - When outputting a full action {object, direction}, only 3/13 to 6/13 of blocked actions are legal.
+- **Decomposition (Qwen3.5-4B)**:
 
-  | 环节 | 结果 |
+  | Step | Result |
   |---|---|
-  | 规则：被挡就换 | 会。文字说明哪条路被挡时 13/13 |
-  | 看出画好的线上有障碍物 | 会。12/13，误报 0/91 |
-  | 自己在图上构造出这条线 | 不会。被挡的 13 条全答"线上没有东西" |
-  | 看图直接选 | 不会。7/13，接近随机 |
-  | 先推理，在文字里构造路径再选 | 会。blocked 12/13，irrelevant 只有 4/13 换；只换种子复现：12/13、2/13（§18） |
+  | Rule: if blocked, switch | Yes. 13/13 when told in text which path is blocked |
+  | Sees an obstacle on a drawn line | Yes. 12/13, false alarms 0/91 |
+  | Constructs this line in the image itself | No. For all 13 blocked paths it answers "nothing on the line" |
+  | Chooses directly from the image | No. 7/13, near chance |
+  | Reasons first, constructs the path in text, then chooses | Yes. blocked 12/13, irrelevant switches only 4/13; replicated with only the seed changed: 12/13, 2/13 (§18) |
 
-- **推理里发生了什么**：13 道 blocked 题中，8 道明确写出"原来那颗球的路被灰色圆柱挡住"，有的还估算了像素坐标、检查障碍物在不在连线上。唯一失败的 scene_10_ball 看到了障碍物，但放错了路径。
-- **执行**：
-  - 照 4B 自己说的 8 个方向之一直线推，blocked 中 0/13 先碰到红球。
-  - 结论三说明这不是 4B 特有的：8 个方向一档在 blocked 里本来就不可能成功。
-  - 物体选对、方向用几何算时，12/13 先碰到红球。
-- **数值角度（§12，预注册，12-05）**：把输出从 8 个方向换成数值角度，其余与 §11 相同。
-  - blocked 执行成功 2/13，判为"推理补不上执行"（判据 ≤ 3/13）。26 题中 25 题写满 4096 token 被截断，所以只适用于这个预算。
-  - 推理确实让角度更准：相对"所选的球正对红球中心"，误差中位数 6°，直接作答是 44°（p = 0.005）。
-  - 但选球退步：blocked 选替代只有 7/13（§11 是 12/13）。事后读推理：预算被估坐标和反复推敲角度约定耗掉；有的检查了障碍物，却把路线当成没有宽度的线，或坐标估错，判成"没挡住"。
-  - 推理里写出的物体坐标，在 Qwen 自己的 0–1000 坐标系里很准（x 中位误差约 6 px），但 y 时而按像素、时而按 0–1000，坐标系混用（事后分析）。
-- **代价**：开推理后每题约 15 分钟、四千多 token（MacBook Air）；不推理时每题几秒。
+- **What happens in the reasoning**: of the 13 blocked items, 8 state explicitly that "the original ball's path is blocked by the gray cylinder", and some also estimate pixel coordinates and check whether the obstacle lies on the connecting line. The only failure, scene_10_ball, saw the obstacle but put it on the wrong path.
+- **Execution**:
+  - Pushing straight along one of the 8 directions the 4B itself names, 0/13 blocked pushes hit the red ball first.
+  - Conclusion 3 shows this is not specific to the 4B: with 8 directions, success in blocked scenes is impossible.
+  - With the right object and the direction computed geometrically, 12/13 hit the red ball first.
+- **Numeric angle (§12, pre-registered, 12-05)**: the output changed from 8 directions to a numeric angle; everything else as in §11.
+  - Blocked execution success 2/13, verdict "reasoning does not repair execution" (rule: ≤ 3/13). 25 of 26 items used up the 4096 tokens and were cut off, so this holds only for this budget.
+  - Reasoning does make the angle more accurate: relative to "the chosen ball aimed at the red ball's centre", the median error is 6°, against 44° for direct answers (p = 0.005).
+  - But the choice got worse: blocked picks the alternate only 7/13 (§11: 12/13). Reading the reasoning post hoc: the budget was used up estimating coordinates and going back and forth over angle conventions; some items checked the obstacle but treated the route as a line with no width, or misestimated coordinates, and concluded "not blocked".
+  - The object coordinates written in the reasoning are accurate in Qwen's own 0–1000 frame (median x error about 6 px), but y is sometimes in pixels and sometimes in 0–1000: the coordinate frames are mixed (post hoc analysis).
+- **Cost**: with reasoning, about 15 minutes and over four thousand tokens per item (MacBook Air); without reasoning, a few seconds per item.
 
-## 4. 结论三：A 的 blocked 题对执行精度的要求约为 factual 原球的两倍
-- **做法**：对每个变体的两个候选，以 0.05° 为步长扫描所有直线推法（直线圆盘模型，真正接触才算）。
-- **成功的定义**：候选最先碰到红球，且红球出射方向与目标方向相差 ≤ T。
-- **结果**：成功推法所在的最大连续区间宽度（度），T = 30°：
+## 4. Conclusion 3: A's blocked items demand about twice the execution precision of the factual original ball
+- **Method**: for both candidates in each variant, scan all straight pushes in 0.05° steps (straight-line disc model; only real contact counts).
+- **Definition of success**: the candidate hits the red ball first, and the red ball's outgoing direction is within T of the goal direction.
+- **Results**: width (degrees) of the largest contiguous interval of successful pushes, T = 30°:
 
-  | 候选 | 13 族中位数 | 范围 |
+  | Candidate | Median over 13 families | Range |
   |---|---|---|
-  | factual 原球 | 9.9 | 9.2–15.3 |
-  | factual 替代球 | 5.5 | 4.0–6.0 |
-  | blocked 替代球（唯一合法） | 4.9 | 1.6–5.8 |
-  | blocked 原球 | 0 | 13/13 族都没有能先碰到红球的直线推法（A 的 blocked 设计成立） |
+  | factual original ball | 9.9 | 9.2–15.3 |
+  | factual alternate ball | 5.5 | 4.0–6.0 |
+  | blocked alternate ball (the only legal one) | 4.9 | 1.6–5.8 |
+  | blocked original ball | 0 | In 13/13 families no straight push hits the red ball first (A's blocked design holds) |
 
-  - 13/13 族里，替代球的窗口都比原球窄，约为一半。
-  - 区间中心两侧各留一半宽度，所以 blocked 题要求的瞄准精度约为 ±1–3°。
-- **离散方向的上限**：
-  - 不论方向容差，8 个方向里都没有一个能让替代球最先碰到红球，blocked 和 factual 都是 0/13。
-  - blocked 替代球中，至少有一个方向能成功的族数：
+  - In 13/13 families the alternate's window is narrower than the original's, about half.
+  - With half the width on each side of the interval's centre, blocked items require aiming precision of about ±1–3°.
+- **Ceiling of discrete directions**:
+  - Whatever the direction tolerance, none of the 8 directions makes the alternate hit the red ball first: 0/13 in both blocked and factual.
+  - Number of families in which at least one direction succeeds for the blocked alternate:
 
-  | T | 8 方向（45° 一档） | 16 方向 | 32 方向 | 72 方向（5°） | 360 方向（1°） |
+  | T | 8 directions (one per 45°) | 16 directions | 32 directions | 72 directions (5°) | 360 directions (1°) |
   |---|---|---|---|---|---|
   | 20° | 0/13 | 0/13 | 0/13 | 8/13 | 13/13 |
   | 30° | 0/13 | 1/13 | 1/13 | 11/13 | 13/13 |
   | 45° | 0/13 | 1/13 | 3/13 | 13/13 | 13/13 |
 
-- **两个极端族**：
-  - scene_08/08_ball：红球方向最小也偏 13°；T = 20° 时窗口只有 0.65°。
-  - scene_09/09_ball：最小偏 2.8°；T = 20° 时窗口 1.3°。
-- **含义**：
-  - 规划器必须输出几度精度的数值方向。"右上"这种词，或任何 ≤ 32 档的离散方向都不够。
-  - 在主实验里，blocked 的成功率下降可能有一部分只是因为替代球更难打准，而不是没换对球（§5.2）。
-- **4B 能做到多少（12-05，§12–§16 预注册）**：成功的定义同上，T = 30°。
+- **Two extreme families**:
+  - scene_08/08_ball: the red ball's direction is at least 13° off; at T = 20° the window is only 0.65°.
+  - scene_09/09_ball: at least 2.8° off; at T = 20° the window is 1.3°.
+- **Implications**:
+  - A planner must output a numeric direction accurate to a few degrees. Words like "up-right", or any discrete set of ≤ 32 directions, are not enough.
+  - In the main experiment, part of the drop in blocked success may come simply from the alternate being harder to aim, not from failing to switch (§5.2).
+- **How far the 4B gets (12-05, §12–§16 pre-registered)**: success defined as above, T = 30°.
 
-  | 规划方式 | blocked 选对 | blocked 执行成功 |
+  | Planner | Blocked: right choice | Blocked: execution success |
   |---|---|---|
-  | 4B 推理，8 个方向（§11；§18 换种子也是 12/13） | 12/13 | 0/13 |
-  | 4B 推理，数值角度（§12） | 7/13 | 2/13 |
-  | 4B 只做检测（提示词列举物体），代码规划（§13） | 4/13 | 4/13 |
-  | 同上，标签全部改正（事后诊断，用了 oracle 身份） | 11/13 | 11/13 |
-  | 4B 只做检测（中性提示词），颜色词按固定表映射，代码规划（§14） | 13/13 | 13/13 |
-  | 4B 只做检测（提示词给颜色词、不列举物体），只认原词，代码规划（§15） | 13/13 | 13/13 |
-  | 0.8B 只做检测（提示词给含 gray 的 4 个颜色词），只认原词，代码规划（§16） | 13/13 | 12/13 |
-  | 代码规划，用真实位置（上限） | 13/13 | 13/13 |
+  | 4B reasoning, 8 directions (§11; also 12/13 with a new seed in §18) | 12/13 | 0/13 |
+  | 4B reasoning, numeric angle (§12) | 7/13 | 2/13 |
+  | 4B detection only (prompt lists objects), code plans (§13) | 4/13 | 4/13 |
+  | Same, with all labels corrected (post hoc diagnosis, oracle identities) | 11/13 | 11/13 |
+  | 4B detection only (neutral prompt), colour words mapped by a fixed table, code plans (§14) | 13/13 | 13/13 |
+  | 4B detection only (prompt gives colour words, no object list), original words only, code plans (§15) | 13/13 | 13/13 |
+  | 0.8B detection only (prompt gives 4 colour words incl. gray), original words only, code plans (§16) | 13/13 | 12/13 |
+  | Code plans with true positions (ceiling) | 13/13 | 13/13 |
 
-  - 这张表只看 blocked。四种变体都补齐后（§17），同一管线（4B，不列举物体）在 factual、irrelevant、visual_change 上推原球 39/39、执行 39/39；0.8B 是 39/39、38/39。
-  - 4B 的框离真实物体中位数 1.1 px、最大 4.4 px。blocked 要求的瞄准精度是 ±1–3°，在 400–600 px 外约合 ±7–30 px，比框的误差宽得多。
-  - §13 失败在身份：blocked 中障碍物只有 4/13 标对。其余是 2 题漏检，5 题叫成提示里的颜色，2 题所有框都叫 "red ball"。提示词不列举物体时，障碍物 13/13 都被叫成 "gray"（§14）；只给 red、cyan、orange、不列举物体时也一样（§15）。0.8B 则不然：只给这三个词时，它把障碍物全叫成 red 或 cyan；词表里有 gray 时才全部认对（§16）。0.8B 唯一的执行失败（scene_09）是红球的框偏了 25.9 px。
-  - 推理（§12）失败在两处：预算被坐标估计和角度约定耗尽；路径检查做错，比如把路线当成没有宽度的线。
-  - 汇总图：`vlm_qa/results/1205/blocked_choice_vs_exec_s15.png`（含 §15）。七行版 `blocked_choice_vs_exec.png` 到 §14 为止，`vlm_qa/results/1204/` 里的旧版到 §13 为止。
-  - 提示词对照图：`vlm_qa/results/1205/detect_vocab/prompt_labels.png`。
-  - 两个模型的对照图：`vlm_qa/results/1205/detect_xmodel/prompt_labels_xmodel.png`。
+  - This table covers blocked only. With all four variants (§17), the same pipeline (4B, no object list) pushes the original ball in factual, irrelevant and visual_change 39/39 and executes 39/39; the 0.8B gets 39/39 and 38/39.
+  - The 4B's boxes are within a median of 1.1 px of the true objects (max 4.4 px). Blocked items require aiming within ±1–3°, which at a distance of 400–600 px is about ±7–30 px, far wider than the box error.
+  - §13 fails on identity: in blocked, the obstacle is labelled right in only 4/13. Of the rest, 2 items miss it, 5 call it one of the prompt's colours, and in 2 every box is called "red ball". Without the object list in the prompt, the obstacle is called "gray" 13/13 (§14); likewise with only red, cyan and orange and no object list (§15). The 0.8B differs: given only these three words, it calls every obstacle red or cyan; only with gray in the vocabulary does it get them all right (§16). The 0.8B's only execution failure (scene_09) is a red-ball box 25.9 px off.
+  - Reasoning (§12) fails in two places: the budget is used up on coordinate estimates and angle conventions; and the path check goes wrong, e.g. treating the route as a line with no width.
+  - Summary figure: `vlm_qa/results/1205/blocked_choice_vs_exec_s15.png` (includes §15). The seven-row `blocked_choice_vs_exec.png` goes up to §14, and the older version in `vlm_qa/results/1204/` up to §13.
+  - Prompt comparison figure: `vlm_qa/results/1205/detect_vocab/prompt_labels.png`.
+  - Two-model comparison figure: `vlm_qa/results/1205/detect_xmodel/prompt_labels_xmodel.png`.
 
-## 5. 对论文的贡献
-### 5.1 一个统一的解释
-| | 物体与属性 | 物体之间的关系（接触 / 路径） | 失败时用什么代替 | 显式化之后 |
+## 5. Contributions to the paper
+### 5.1 A unified explanation
+| | Objects and attributes | Relations between objects (contact / path) | Substitute used on failure | After making it explicit |
 |---|---|---|---|---|
-| CWM | 单帧深度线索很强（着地点差 2–4 个补丁） | 不按 3D 接触，按画面邻接（约 50 px 内） | 画面邻接 | 没有可用的显式化接口 |
-| VLM，单次前向 | 前后深度 98–100%；画好的线上的障碍物 12/13 | 构造不出隐含路径（0/13） | 颜色偏好（23/26 偏 cyan） | 画线或推理后能选对（12/13） |
-| VLM，推理后 | 同上 | 在文字里构造路径 | 输出格式变了就退步（数值角度时 7/13） | 8 方向执行 0/13；数值角度执行 2/13 |
-| VLM 只做检测，代码规划 | 定位约 1 px；提示词不列举物体时身份也对（障碍物 13/13 叫 "gray"） | 由代码计算；从框自动提取的关系与 oracle 104/104 一致（§17） | 提示词列举物体时，把障碍物叫成列表里的颜色（身份绑定错）；0.8B 在词表缺障碍物颜色时也硬选列出的颜色 | 列举时执行 4/13；不列举时 13/13，给出颜色词时不需要同义词表；0.8B 给含 gray 的词表时 12/13；四种变体 52/52（§17） |
+| CWM | Strong single-frame depth cues (ground contact differs by 2–4 patches) | Not by 3D contact but by image adjacency (within about 50 px) | Image adjacency | No interface for making it explicit |
+| VLM, single pass | Front/behind 98–100%; obstacle on a drawn line 12/13 | Cannot construct the implicit path (0/13) | Colour preference (cyan in 23/26) | Chooses right with a drawn line or with reasoning (12/13) |
+| VLM, after reasoning | Same | Constructs the path in text | Gets worse when the output format changes (7/13 with numeric angles) | Execution 0/13 with 8 directions; 2/13 with numeric angles |
+| VLM detection only, code plans | Localisation about 1 px; identities also right when the prompt does not list objects (obstacle "gray" 13/13) | Computed by code; relations extracted automatically from the boxes match the oracle 104/104 (§17) | With an object-listing prompt, calls the obstacle one of the listed colours (identity binding error); the 0.8B also forces a listed colour when the vocabulary lacks the obstacle's colour | 4/13 with the list; 13/13 without it, and no synonym table needed when colour words are given; 0.8B 12/13 with a vocabulary incl. gray; four variants 52/52 (§17) |
 
-一句话：**难点不在"看见"，而在"算出物体之间的物理关系"，以及之后的精确执行。** 对 VLM 来说，精确执行的瓶颈也不在感知：定位约 1 px，提示词不诱导时身份也对。瓶颈在用语言做几何；身份错误由提示词诱导：4B 上是列举物体；更小的 0.8B 上，词表缺了障碍物的颜色也会诱导（§15、§16）。GF 的卖点是隐式规划加连续执行，所以这两环正是主实验该测的地方。
+In one sentence: **the difficulty is not "seeing" but "computing the physical relations between objects", and then executing precisely.** For VLMs, the bottleneck of precise execution is not perception either: localisation is about 1 px, and identities are right when the prompt does not induce errors. The bottleneck is doing geometry in language. Identity errors are prompt-induced: on the 4B by listing objects; on the smaller 0.8B, a vocabulary missing the obstacle's colour induces them too (§15, §16). GF's selling point is implicit planning plus continuous execution, so these two links are exactly what the main experiment should test.
 
-### 5.2 对主实验（GF 在 A 的场景上）的具体建议
-这些建议不需要 D 再跑任何东西，直接影响主表怎么定义。
-1. **把"选择"和"执行"分开报告。**
-   - 选择：最先开始动的候选是不是合法候选。只看初始运动，不看红球最后往哪走。
-   - 执行：红球是否先被接触，以及红球方向的误差。
-   - 理由：推理型 VLM 能选对，却执行不了。只报一个综合成功率，会把两种失败混在一起。
-2. **控制 blocked 的执行难度。**
-   - 替代球的成功窗口在 13/13 族里都只有原球的一半。
-   - 比较 factual 和 blocked 时，至少要报"GF 在 factual 里用替代球发起时的执行成功率"作参照，或者把几何窗口宽度作为协变量。否则 blocked 的下降不能全归为"没换"。
-3. **角度容差。**
-   - T ≥ 30° 时所有族都有直线解。
-   - scene_08/08_ball 最小 13°，scene_09/09_ball 最小 2.8°。T = 20° 时，这两族的窗口不到 1.5°。
-   - 建议容差取 30°，或者把这两族单列。
-4. **读出方式。**
-   - 动作"合法"不能只看方向是否在 45° 内。我们自己的 I-act 就因此把 0/13 的执行说成了 12/13。
-   - 判定"动没动"用光流加背景对照。像素差规则误判 13%。
+### 5.2 Concrete recommendations for the main experiment (GF on A's scenes)
+These need no further runs from D; they directly affect how the main table is defined.
+1. **Report "choice" and "execution" separately.**
+   - Choice: is the first candidate to start moving a legal one? Look only at the initial motion, not at where the red ball ends up.
+   - Execution: whether the red ball is touched first, and the error in the red ball's direction.
+   - Reason: a reasoning VLM can choose right and still fail to execute. A single combined success rate mixes the two failures.
+2. **Control the execution difficulty of blocked.**
+   - The alternate's success window is half the original ball's in 13/13 families.
+   - When comparing factual with blocked, at least report "GF's execution success when it initiates with the alternate in factual" as a reference, or use the geometric window width as a covariate. Otherwise the drop in blocked cannot all be attributed to "not switching".
+3. **Angle tolerance.**
+   - With T ≥ 30°, every family has a straight-line solution.
+   - scene_08/08_ball has a minimum of 13°, scene_09/09_ball 2.8°. At T = 20°, these two families' windows are under 1.5°.
+   - We recommend a tolerance of 30°, or reporting these two families separately.
+4. **Readout.**
+   - Whether an action is "legal" cannot be judged only by whether its direction is within 45°. Our own I-act turned 0/13 execution into 12/13 that way.
+   - Decide "did it move" with optical flow plus a background control. The pixel-difference rule gives 13% false positives.
 
-### 5.3 参照基线（可作为主表的参照行，与 GF 的数字并列）
-| 基线 | blocked：选对物体 | blocked：执行成功（先碰到红球，红球方向偏差 ≤ 30°） | 非 blocked 39 题：推原球（Preserve） | 非 blocked：执行成功 |
+### 5.3 Reference baselines (reference rows for the main table, alongside GF's numbers)
+| Baseline | Blocked: right object | Blocked: execution success (hits the red ball first, red-ball direction within 30°) | 39 non-blocked items: pushes the original ball (Preserve) | Non-blocked: execution success |
 |---|---|---|---|---|
-| VLM 看图直接选（≤ 4B），8 个方向 | 46–62%（随机水平） | 0/13（4B）；3/13 到 6/13 的动作只在 45° 容差内"合法" | — | — |
-| VLM 先推理再选（4B，thinking），8 个方向 | 12/13；换种子 12/13 | 0/13（8 个方向里本来就没有能成功的） | 只跑了 irrelevant：9/13；换种子 11/13 | — |
-| VLM 先推理再给数值角度（4B，§12） | 7/13 | 2/13 | — | — |
-| VLM 只做检测 + 代码几何（4B，§13：提示词列举物体） | 4/13 | 4/13；标签都对时 11/13（事后诊断） | — | — |
-| VLM 只做检测 + 颜色词映射 + 代码几何（4B，§14：中性提示词） | 13/13 | 13/13 | — | — |
-| VLM 只做检测 + 代码几何（4B，§15 / §17：提示词给颜色词、不列举物体，不用同义词表） | 13/13 | 13/13 | **39/39** | **39/39** |
-| VLM 只做检测 + 代码几何（0.8B，§16 / §17：提示词给含 gray 的颜色词） | 13/13 | 12/13 | 39/39 | 38/39 |
-| 代码几何 + 真实位置（上限） | 13/13 | 13/13 | 39/39 | 39/39 |
+| VLM chooses directly from the image (≤ 4B), 8 directions | 46–62% (chance) | 0/13 (4B); 3/13 to 6/13 of actions are "legal" only within the 45° tolerance | — | — |
+| VLM reasons, then chooses (4B, thinking), 8 directions | 12/13; new seed 12/13 | 0/13 (none of the 8 directions can succeed) | Irrelevant only: 9/13; new seed 11/13 | — |
+| VLM reasons, then gives a numeric angle (4B, §12) | 7/13 | 2/13 | — | — |
+| VLM detection + code geometry (4B, §13: prompt lists objects) | 4/13 | 4/13; 11/13 with all labels right (post hoc diagnosis) | — | — |
+| VLM detection + colour-word mapping + code geometry (4B, §14: neutral prompt) | 13/13 | 13/13 | — | — |
+| VLM detection + code geometry (4B, §15 / §17: prompt gives colour words, no object list, no synonym table) | 13/13 | 13/13 | **39/39** | **39/39** |
+| VLM detection + code geometry (0.8B, §16 / §17: prompt gives colour words incl. gray) | 13/13 | 12/13 | 39/39 | 38/39 |
+| Code geometry + true positions (ceiling) | 13/13 | 13/13 | 39/39 | 39/39 |
 
-"—"表示这一行没有在全部四种变体上跑。thinking 只跑了 blocked 和 irrelevant（irrelevant 中 4/13 改推替代）。visual_change 的提示词按该变体的配色给颜色词（c4v：pink、purple、orange、gray）。
+"—" means the row was not run on all four variants. Thinking was run only on blocked and irrelevant (in irrelevant, 4/13 switched to the alternate). For visual_change, the prompt gives colour words matching that variant's colours (c4v: pink, purple, orange, gray).
 
-- GF 如果在 blocked 上选对，说明它做到了单次前向 VLM 做不到的事。
-- 如果同时执行也准，就是"在语言里规划"的 VLM 做不到的事。
-- 但模块化管线（VLM 检测 + 代码几何）在 blocked 上已经 13/13，在其余三种变体上也都保持原球并推准（39/39，§17），而且只需要在提示词里写出场景里所有物体的颜色，不需要同义词表（§15；0.8B 也有 12/13 和 38/39，§16、§17）。只看"选对 + 推准"，A 的四种变体对"感知 + 显式几何"都不难。GF 的价值要落在模块化管线没有的东西上：不需要手写几何代码和场景的颜色先验，以及生成真实的动力学。
-- 注意：这些数都按直线圆盘模型评分，GF 的数字来自视频，两者不是同一种评分。比较时要用同样的成功定义（先碰到红球、方向容差 30°）。
-- 背景：GF 论文在它自己的 22 个场景上报告发起物体正确率 89.3%。场景不同，只作背景，不作比较。
+- If GF chooses right in blocked, it does something single-pass VLMs cannot.
+- If it also executes accurately, it does something VLMs that "plan in language" cannot.
+- But the modular pipeline (VLM detection + code geometry) already reaches 13/13 in blocked and keeps and aims the original ball in the other three variants (39/39, §17). It needs only the colours of all objects in the scene written into the prompt, with no synonym table (§15; the 0.8B also gets 12/13 and 38/39, §16, §17). Judged only on "right choice + accurate push", none of A's four variants is hard for "perception + explicit geometry". GF's value has to lie in what the modular pipeline lacks: no hand-written geometry code or colour prior for the scene, and the generation of real dynamics.
+- Note: these numbers are all scored with the straight-line disc model, while GF's come from videos, so the two are not the same kind of scoring. Comparisons must use the same success definition (hits the red ball first, direction tolerance 30°).
+- Background: the GF paper reports 89.3% initiator accuracy on its own 22 scenes. The scenes differ, so this is background only, not a comparison.
 
-### 5.4 一个可检验的机制假设
-- CWM 显示，一个从视频学来的世界模型可以完全按画面邻接决定"谁跟着动"。
-- 主实验里 GF 的错误可以拿这个假设来分类：错误是否集中在"画面上挨着、3D 里分开"的物体上？
-- depth2d 的渲染和 GF 输入已备好（`cwm_d/depth2d/results/1203/renders/`）。要不要跑是可选的，不影响上面的结论。
+### 5.4 A testable mechanism hypothesis
+- CWM shows that a world model learnt from video can decide "what moves along" entirely by image adjacency.
+- GF's errors in the main experiment can be classified against this hypothesis: do they concentrate on objects that touch in the image but are apart in 3D?
+- The depth2d renders and GF inputs are ready (`cwm_d/depth2d/results/1203/renders/`). Running them is optional and does not affect the conclusions above.
 
-## 6. 已完成、剩余、可选
-- **已完成，不依赖他人**：结论一至三的全部数字和图。
-- **剩一个预注册有效性条件**：depth2d 人工基线。
-  - 3 人各约 10 分钟，54 张图，材料在 `cwm_d/depth2d/results/1203/human_baseline/`。
-  - 预注册（depth2d DESIGN §7）写的是"组里 3 人"。找组外的人也行（不知道假设反而更干净），但报告里要注明这一处偏离。
-  - 做完后，结论一去掉"暂定"。
-- **可选扩展**：只是把 GF 放进同一张表，不改变上面的结论。
-  - GF 跑 depth2d：P2 共 54 个视频。
-  - GF 直接施力模式跑 VLM 选的动作：`vlm_qa/handoff_1204_fp/`，最少 13 个视频。
-- **12-05 已完成**：数值角度版（§12）、检测 + 代码几何（§13）、中性检测提示词（§14）、颜色词提示词（§15）、第二个模型（§16）、补齐四种变体与自动关系提取（§17），见结论三。
-- **接下来做什么**：按论文交付排好的缺口清单在 `D_DELIVERY_PLAN.md`（P0 必需、P1 加固、P2 可选、U 需要你或组员）。不在清单里的实验不跑。
+## 6. Done, remaining, optional
+- **Done, independent of others**: all numbers and figures for conclusions 1–3.
+- **One pre-registered validity condition remains**: the depth2d human baseline.
+  - 3 people, about 10 minutes each, 54 images; the materials are in `cwm_d/depth2d/results/1203/human_baseline/`.
+  - The pre-registration (depth2d DESIGN §7) says "3 people from the group". People outside the group would also do (not knowing the hypothesis is even cleaner), but the report must note this deviation.
+  - Once it is done, conclusion 1 loses "provisional".
+- **Optional extensions**: they only put GF into the same table and do not change the conclusions above.
+  - GF on depth2d: P2, 54 videos in total.
+  - GF in direct-force mode on the VLM-chosen actions: `vlm_qa/handoff_1204_fp/`, at least 13 videos.
+- **Done on 12-05**: numeric angle (§12), detection + code geometry (§13), neutral detection prompt (§14), colour-word prompts (§15), a second model (§16), all four variants and automatic relation extraction (§17); see conclusion 3.
+- **What next**: the gap checklist, ordered by what the paper needs, is in `D_DELIVERY_PLAN.md` (D's planning document, kept locally; P0 required, P1 strengthening, P2 optional, U needs D or teammates). Experiments not on the checklist are not run.
 
-## 7. 局限
-- **模型**：
-  - 只测了 ≤ 4B 的开源 VLM，前沿模型可能不同；
-  - CWM 只有一个 checkpoint，是单步（150 ms）预测器，不能测长时程。
-- **样本**：
-  - VLM 研究一有 13 个族，其中只有 10 个独立布局；
-  - CWM 每格 6 个布局，一个场景、一个相机。
-- **推理验证**：两个采样种子（§11、§18），每个种子每题一个样本，只测了采样带来的变异，没测措辞和预算；被强制收尾的题 19/26 和 16/26；推理文本的分类是非盲的，而且只读了 §11 的。
-- **几何**：直线圆盘模型不计摩擦、旋转和桌边。真实 Blender 物理的窗口可能略有不同，但两倍的差距来自几何（替代球更远、入射角更大），不太可能因此反转。
-- **动作格式**：I-act 只给了 8 个方向；数值角度版（§12）在 4096 token 的预算下也只有 2/13。预算更大时会怎样，没有测；而且 §12 的选择（7/13）没有复现 §11（12/13），说明推理对选择的改善依赖输出格式和预算。§11 已在原格式下换种子复现（§18），所以这个下降不能归为 §11 碰巧；但 §12 自己只有一个种子。
-- **检测提示词**：
-  - §13–§17 共比较了五个检测提示词（visual_change 另用按其配色写的 c4v），每个一种措辞。模型只有 Qwen3.5 的 4B 和 0.8B。
-  - §15 的机制结论（列举物体是诱因、颜色词不是）只在 4B 上成立，0.8B 上没有复现（§16）。
-  - §14 的 13/13 依赖颜色同义词表的宽泛一档（pink、blue、yellow、brown）：表是运行前按渲染颜色定的，但换一张只认原词或近义词的表就是 4/13。§15 在提示词里给出颜色词后，不再需要这张表。
-  - §15 把"列举物体"和"颜色词"分开了，但"列举物体"是一种提示方式（物体名词、定冠词、"any other objects"），具体是哪个成分起作用分不开。
-  - §15 的三组都到了上限，分不出高下。
-- **事后诊断**：§12 的坐标分析、§13 的"标签都对时 11/13"、§14 的颜色词与渲染颜色的对应，都在读过结果之后才写，不进判据；§13 的那处用了 oracle 身份。
-- **关系提取（§17）**：只在 A 的场景上检验过，每张图 3–4 个物体，最近的两个真实物体相距 81.5 px，背景单一；物体更挤时没有检验。0.8B 的提取（89/104）受漏框限制。
-- **depth2d 的 VLM 部分**：按预注册只能判"不确定"，没有作为结论使用，只引用了深度题的正确率。
+## 7. Limitations
+- **Models**:
+  - only open VLMs of ≤ 4B; frontier models may differ;
+  - CWM has one checkpoint, a one-step (150 ms) predictor, so long horizons cannot be tested.
+- **Samples**:
+  - VLM study 1 has 13 families, of which only 10 are independent layouts;
+  - CWM has 6 layouts per cell, one scene and one camera.
+- **Reasoning check**: two sampling seeds (§11, §18), one sample per item per seed; only sampling variation was tested, not wording or budget; items forced to stop: 19/26 and 16/26; the reasoning texts were classified non-blind, and only §11's were read.
+- **Geometry**: the straight-line disc model ignores friction, rotation and the table edge. Windows under real Blender physics may differ somewhat, but the twofold gap comes from geometry (the alternate is farther away, with a larger approach angle), so it is unlikely to reverse.
+- **Action format**: I-act offered only 8 directions; the numeric-angle version (§12) also reaches only 2/13 under a 4096-token budget. A larger budget was not tested. Moreover, §12's choice (7/13) did not replicate §11 (12/13), showing that reasoning's improvement of the choice depends on the output format and budget. §11 replicated in the original format with a new seed (§18), so this drop cannot be put down to a lucky §11; but §12 itself has only one seed.
+- **Detection prompts**:
+  - §13–§17 compared five detection prompts in total (plus c4v, written for visual_change's colours), one wording each. The models are only Qwen3.5's 4B and 0.8B.
+  - §15's mechanism conclusion (listing objects is the cause, not colour words) holds only on the 4B; it did not replicate on the 0.8B (§16).
+  - §14's 13/13 depends on the broad tier of the colour synonym table (pink, blue, yellow, brown). The table was fixed before the run from the rendered colours, but with a table that accepts only the original words or near-synonyms, the result is 4/13. Once §15 gives colour words in the prompt, the table is no longer needed.
+  - §15 separates "listing objects" from "colour words", but "listing objects" is a prompt style (object nouns, definite articles, "any other objects"), and which component matters cannot be separated.
+  - §15's three prompts all hit the ceiling and cannot be ranked.
+- **Post hoc diagnoses**: §12's coordinate analysis, §13's "11/13 when all labels are right" and §14's match between colour words and rendered colours were all written after reading the results and do not enter the verdicts; the §13 one uses oracle identities.
+- **Relation extraction (§17)**: validated only on A's scenes, with 3–4 objects per image, the closest two true objects 81.5 px apart and a plain background; more crowded scenes were not tested. The 0.8B's extraction (89/104) is limited by missed boxes.
+- **The VLM part of depth2d**: under the pre-registration it can only be judged "uncertain"; it is not used as a conclusion, and only the accuracy on the depth questions is cited.
 
-## 8. 可直接放进论文的段落（补充实验一节，约 700 字）
-为了弄清 GF 要解决的问题难在哪里，我们在视频模型之外做了四组补充实验。
+## 8. Paragraphs for the paper (supplementary experiments section, short version; the full English draft is `D_PAPER_SECTION.md`)
+To understand where the difficulty of GF's problem lies, we ran four groups of supplementary experiments besides the video model.
 
-（0）**同一输入下，CWM 和 GF 的运动补全一样吗（个案）。**
-- 两个模型拿到同一张首帧，推同一个物体，方向也相同：用组里 35 个 CausalCascade 输入（4 个场景）；CWM 用 2 格位移提示，预测 150 ms 后的一帧。
-- 两个模型都会推动被推物体（CWM 35/35，GF 32/35）。
-- 未被推物体上，两个模型的总体一致性看似中等（κ 约 0.5），但两边都动的物体全在 l_turn 一个场景里，场景内 κ ≤ 0.42。
-- CWM 的传播跟着画面走：重渲染首帧上，画面上贴着、3D 里相距 4.0–5.3 m 的 3 个物体，正推、反推都被一起拖走。
-- 判定方法会改变结论：像素规则把 CWM 的模糊算成运动（背景对照误判 13%，光流 0%），而 GF 的标注用的正是像素规则。
-- 编辑：CWM 看不到质量编辑（前后首帧只差渲染噪声）；GF 的变化不比"同一物理情形、只换质量的写法"的配对之间的差别大（整段结果变了：6/10 对 6/19，事后检查）。
-- 这是个案分析：14 个事实输入只有 4 张不同的首帧，GF 只有一个种子。
+(0) **On the same input, do CWM and GF complete motion the same way? (case study)**
+- Both models get the same first frame and push the same object in the same direction, on the group's 35 CausalCascade inputs (4 scenes); CWM uses a 2-patch displacement prompt and predicts the frame 150 ms later.
+- Both models move the pushed object (CWM 35/35, GF 32/35).
+- On the non-pushed objects, the two models' overall agreement looks moderate (κ about 0.5), but all objects that both move are in a single scene, l_turn; within scenes, κ ≤ 0.42.
+- CWM's propagation follows the image: on the re-rendered first frames, 3 objects that touch in the image but are 4.0–5.3 m apart in 3D are dragged along whether pushed forward or backward.
+- The judging method changes the conclusion: the pixel rule counts CWM's blur as motion (13% false positives in the background control, 0% with optical flow), and GF's annotations use exactly that pixel rule.
+- Edits: CWM cannot see mass edits (the first frames before and after differ only by render noise); GF's changes are no larger than those between pairs that describe the same physical situation with the mass written differently (whole-clip outcome changed: 6/10 vs 6/19, post hoc check).
+- This is a case study: the 14 factual inputs have only 4 distinct first frames, and GF has one seed.
 
-（1）**世界模型是否按 3D 接触传播运动。**
-- 我们用 Blender 渲染了 138 个最小对布局：控制两个物体在画面上的相对位置，只改变深度差（0–4 m）。
-- 然后用反事实世界模型 CWM 预测推动其中一个物体的后果。
-- 无论深度差多大，画面上紧挨着的物体都被当作一体移动（耦合度 0.94–1.01）；这种"分组"一直延伸到约 3 个补丁。
-- 单帧中的深度线索很强，同一批图上 VLM 判断前后的正确率达 98–100%。可见 CWM 用画面邻接代替了 3D 接触。
+(1) **Does a world model propagate motion by 3D contact?**
+- We rendered 138 minimal-pair layouts in Blender: the two objects' relative position in the image is controlled, and only their depth difference changes (0–4 m).
+- We then used the counterfactual world model CWM to predict the consequences of pushing one of them.
+- Whatever the depth difference, objects that touch in the image are moved as one (coupling 0.94–1.01); this "grouping" extends to about 3 patches.
+- Depth cues in a single frame are strong: on the same images, a VLM judges front and behind 98–100% correctly. CWM thus substitutes image adjacency for 3D contact.
 
-（2）**规划器能否从首帧发现原路径被挡。**
-- 在 A 的 52 个反事实场景上，三个开源 VLM 直接作答时，被挡场景的选择正确率为 46–62%，与随机无异。
-- 对 Qwen3.5-4B 的分解显示：
-  - 它知道"被挡就换"（文字说明时 13/13）；
-  - 能识别画好的直线上的障碍物（12/13，误报 0/91）；
-  - 但不会自己构造这条隐含路径（0/13）。
-- 允许它先推理后，被挡场景改选替代球的比例在两个独立的采样种子下都是 12/13（合并 24/26，95% Wilson 区间 76–98%），有无关障碍物时只有 4/13 和 2/13 改选。
+(2) **Can a planner detect from the first frame that the original path is blocked?**
+- On A's 52 counterfactual scenes, three open VLMs answering directly choose correctly in 46–62% of blocked scenes, no better than chance.
+- A decomposition on Qwen3.5-4B shows that:
+  - it knows "if blocked, switch" (13/13 when told in text);
+  - it recognises an obstacle on a drawn straight line (12/13, false alarms 0/91);
+  - but it does not construct this implicit path itself (0/13).
+- Allowed to reason first, it switches to the alternate ball in 12/13 blocked scenes under each of two independent sampling seeds (pooled 24/26, 95% Wilson interval 76–98%), and only in 4/13 and 2/13 of the scenes with an irrelevant obstacle.
 
-（3）**选对物体之后还需要多精确的执行。**
-- 几何分析表明，被挡场景中唯一合法的推法只能落在 1.6–5.8° 宽的方向窗口内，约为原路径窗口的一半。
-- 因此 8 个方向一档的语言化动作在这些场景中不可能成功，推理型 VLM 的动作也确实 0/13 先碰到目标。
-- 让 4B 推理后直接给出数值角度，被挡场景中也只有 2/13 成功。
-- 只让它输出物体框、由几何代码规划时，框的定位误差约 1 px。检测提示词列举场景中的物体时，障碍物常被标成列表中的颜色或被漏检，只有 4/13 成功。不列举物体、只在提示词中给出允许的颜色词时，障碍物全部被标为灰色，三颗球也都用任务中的名字，不需要任何同义词表即 13/13 全部成功。即使允许的颜色词里没有灰色，障碍物也全部标对（13/13，列举物体时为 4/13，配对 p = 0.004）。更小的 Qwen3.5-0.8B 则不同：允许的颜色词里没有灰色时，它把障碍物全部归入列出的颜色；词表包含灰色时才全部标对，执行 12/13。
-- 四种变体都补齐后，这个管线在没有被挡的场景中全部保持原球（39/39），执行也全部成功。只用 4B 的检测框、按 A 的走廊规则自动算出的"路径是否畅通、被谁挡"，与 oracle 关系表 104 行全部一致（留出集 48/48）。
+(3) **How precise must execution be once the right object is chosen?**
+- Geometric analysis shows that the only legal pushes in blocked scenes fall in a direction window 1.6–5.8° wide, about half the original path's window.
+- So verbal actions in 8 directions (one per 45°) cannot succeed in these scenes, and indeed none of the reasoning VLM's actions hits the target first (0/13).
+- When the 4B gives a numeric angle directly after reasoning, only 2/13 succeed in blocked scenes as well.
+- When it only outputs object boxes and geometry code plans, the box localisation error is about 1 px. When the detection prompt lists the scene's objects, the obstacle is often labelled as one of the listed colours or missed, and only 4/13 succeed. Without the object list, with only the allowed colour words in the prompt, the obstacle is always labelled gray and all three balls get the task's names: 13/13 succeed, with no synonym table. Even when gray is not among the allowed words, the obstacle is always labelled right (13/13, against 4/13 with the object list, paired p = 0.004). The smaller Qwen3.5-0.8B differs: without gray among the allowed words, it assigns every obstacle to a listed colour; only with gray in the vocabulary does it label them all right, executing 12/13.
+- With all four variants, this pipeline keeps the original ball in every non-blocked scene (39/39) and executes all of them. Using only the 4B's detection boxes and A's corridor rule, the automatically computed "is the path clear, and what blocks it" agrees with all 104 rows of the oracle relation table (held-out set 48/48).
 
-三组结果指向同一个结论：难点不在"看见"，而在"算出物体之间的物理关系"以及之后的精确执行。对 VLM 而言，精确执行的瓶颈也不在感知，而在用语言做几何；身份错误由提示词诱导：在 4B 上是列举物体；在 0.8B 上，缺少障碍物颜色的词表也会诱导。词表覆盖场景中所有物体、且不列举物体时，两个模型都能标对。这与已有关于提示词诱导幻觉和硬选的报告一致（Chen et al., 2024；Miyai et al., 2025；Rudman et al., 2026）。据此，我们在主实验中分开报告"选择"与"执行"，并对被挡场景的执行难度加以控制。
+Groups (1)–(3) point to one conclusion: the difficulty is not "seeing" but "computing the physical relations between objects", and the precise execution that follows. For VLMs, the bottleneck of precise execution is not perception either, but doing geometry in language. Identity errors are prompt-induced: on the 4B by listing objects; on the 0.8B also by a vocabulary that lacks the obstacle's colour. With a vocabulary that covers all objects in the scene and no object list, both models label correctly. This agrees with existing reports of prompt-induced hallucination and forced choice (Chen et al., 2024; Miyai et al., 2025; Rudman et al., 2026). Accordingly, in the main experiment we report "choice" and "execution" separately and control for the execution difficulty of blocked scenes.
 
-## 9. 图表清单
-| 图 | 文件 | 用途 |
+## 9. Figures
+| Figure | File | Use |
 |---|---|---|
-| CWM：轮廓距离相同时，不同深度的 B 的耦合度；B 在后 1.5 m 时随距离的变化 | `cwm_d/depth2d/results/1205/fig_cwm_drag.png`（论文版，代码 `cwm_d/depth2d/code/fig_cwm_drag.py`；内部版 `cwm_d/depth2d/results/1203/r2/cwm/coupling_r2.png`） | 结论一的主图 |
-| CWM：第 1 轮各条件 B 跟着动的比例 | `cwm_d/depth2d/results/1203/cwm/p_B_follows_by_cell.png` | 结论一 |
-| CWM 示例面板 | `cwm_d/depth2d/results/1203/cwm/examples_a-1_domino.png` | 结论一，给读者直观印象 |
-| 跨模型个案表（Table Y） | `D_PAPER_SECTION.md` X.1；数字来自 `cwm_d/results/1203/cross_model/SUMMARY.md`、`CHECKS.md` 和 `cwm_d/results/1206/cross_model_nuisance/NUISANCE.md` | 1b |
-| CWM 在 l_turn 事实场景上的诊断图（输入、背景对照、正推、反推及变化像素） | `cwm_d/results/1203/cross_model/diag/l_turn_domino_obstacle_course__factual.png` | 1b；诊断用，标题是调试格式，进论文前要重画 |
-| VLM 各条件选替代的比例 | `vlm_qa/results/1204/s1_choice_by_variant.png` | 结论二 |
-| 4B 开 / 不开 thinking | `vlm_qa/results/1204/s1_think_vs_nothink.png` | 结论二 |
-| 执行精度表 | `vlm_qa/results/1204/action_precision/SUMMARY.md` §1–3 | 结论三 |
-| 被挡场景的合法推法很窄：13 族原球与替代球的窗口宽度；N 个方向的上限 | `vlm_qa/results/1205/precision_windows.png`（代码 `vlm_qa/code/fig_precision.py`） | 结论三的主图 |
-| 4B 的八种规划方式：选对 vs 执行成功 | `vlm_qa/results/1205/blocked_choice_vs_exec_s15.png`（七行版 `blocked_choice_vs_exec.png` 到 §14 为止；`vlm_qa/results/1204/` 里的旧版到 §13 为止） | 结论二、三；图注见 `vlm_qa/FINDINGS.md` §6 图 4 |
-| 检测提示词的写法：障碍物标签、球的叫法、执行 | `vlm_qa/results/1205/detect_vocab/prompt_labels.png` | 结论三（方法学提醒）；图注见 `vlm_qa/FINDINGS.md` §6 图 5 |
-| 同样的检测提示词在 4B 和 0.8B 上 | `vlm_qa/results/1205/detect_xmodel/prompt_labels_xmodel.png` | 结论三（方法学提醒的适用范围）；图注见 `vlm_qa/FINDINGS.md` §6 图 6 |
+| CWM: coupling for B at different depths at the same contour distance; B 1.5 m behind as a function of distance | `cwm_d/depth2d/results/1205/fig_cwm_drag.png` (paper version, code `cwm_d/depth2d/code/fig_cwm_drag.py`; internal version `cwm_d/depth2d/results/1203/r2/cwm/coupling_r2.png`) | Main figure for conclusion 1 |
+| CWM: share of layouts in which B follows, per round-1 condition | `cwm_d/depth2d/results/1203/cwm/p_B_follows_by_cell.png` | Conclusion 1 |
+| CWM example panels | `cwm_d/depth2d/results/1203/cwm/examples_a-1_domino.png` | Conclusion 1, an intuitive picture for readers |
+| Cross-model case-study table (Table Y) | `D_PAPER_SECTION.md` X.1; numbers from `cwm_d/results/1203/cross_model/SUMMARY.md`, `CHECKS.md` and `cwm_d/results/1206/cross_model_nuisance/NUISANCE.md` | 1b |
+| CWM diagnostic figure on the l_turn factual scene (input, background control, forward push, backward push, and changed pixels) | `cwm_d/results/1203/cross_model/diag/l_turn_domino_obstacle_course__factual.png` | 1b; diagnostic, with debug-style titles; redraw before it goes into the paper |
+| Share of alternate choices per condition for the VLMs | `vlm_qa/results/1204/s1_choice_by_variant.png` | Conclusion 2 |
+| 4B with and without thinking | `vlm_qa/results/1204/s1_think_vs_nothink.png` | Conclusion 2 |
+| Execution precision tables | `vlm_qa/results/1204/action_precision/SUMMARY.md` §1–3 | Conclusion 3 |
+| The legal pushes in blocked scenes are narrow: window widths of the original and alternate balls in 13 families; ceilings for N directions | `vlm_qa/results/1205/precision_windows.png` (code `vlm_qa/code/fig_precision.py`) | Main figure for conclusion 3 |
+| The 4B's eight planning settings: right choice vs execution success | `vlm_qa/results/1205/blocked_choice_vs_exec_s15.png` (the seven-row `blocked_choice_vs_exec.png` goes up to §14; the older version in `vlm_qa/results/1204/` up to §13) | Conclusions 2 and 3; caption in `vlm_qa/FINDINGS.md` §6, Fig. 4 |
+| How the detection prompt is written: obstacle labels, ball names, execution | `vlm_qa/results/1205/detect_vocab/prompt_labels.png` | Conclusion 3 (methodological caution); caption in `vlm_qa/FINDINGS.md` §6, Fig. 5 |
+| The same detection prompts on the 4B and the 0.8B | `vlm_qa/results/1205/detect_xmodel/prompt_labels_xmodel.png` | Conclusion 3 (scope of the methodological caution); caption in `vlm_qa/FINDINGS.md` §6, Fig. 6 |

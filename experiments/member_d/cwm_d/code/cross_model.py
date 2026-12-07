@@ -97,7 +97,7 @@ def kappa(a, b):
 
 
 def frac_str(n, d):
-    return f"{n}/{d}" + (f"（{100 * n / d:.0f}%）" if d else "")
+    return f"{n}/{d}" + (f" ({100 * n / d:.0f}%)" if d else "")
 
 
 def build_rows(args):
@@ -187,26 +187,26 @@ def main():
         w.writeheader()
         w.writerows(rows)
 
-    L = ["# CWM vs Goal Force：同一首帧、同一被推物体、同一施力方向（35 个 CausalCascade 输入）", "",
-         "- CWM：`results/1203/all35`（单步，预测 150 ms 后的一帧）。Goal Force：C `object_frames.csv`（part-c-probing@ce6f4c0，"
-         "35 个生成视频，力 30、种子 5、官方 Level-1 提示词）。物理参考：CausalCascade 事件图。",
-         "- 判定规则对两个模型完全相同（C/B 的规则）：灰度差去掉全图中位数后 > 0.08 的像素占物体框 ≥ 10% 记为“动了”。",
-         "- 角色：trigger = 被推物体（第 1 阶段）；next = 连锁中紧接着的一组（第 2 阶段）；later = 更后面的阶段；bystander = 不在事件图里的静止物体。",
-         "- CWM 另有一把只认运动的尺子（“光流”）：RAFT 光流在物体独占区域（框扣掉与其他框重叠的部分）上平均 ≥ 1 px、且运动像素占 ≥ 20%，"
-         "不看方向（阈值同 analyze_all35，去掉了其中“方向与推力一致”的条件）。像素规则会把 CWM 的模糊、褪色也算成“动了”，光流不会。",
-         "- 只统计框 ≥ 50% 在 CWM 224 裁剪范围内的物体。“干净”子集 = 框不碰被推物体的框、也不碰 CWM 的推动格。", ""]
+    L = ["# CWM vs Goal Force: same first frame, same pushed object, same push direction (35 CausalCascade inputs)", "",
+         "- CWM: `results/1203/all35` (single step, predicts the frame 150 ms later). Goal Force: C's `object_frames.csv` (part-c-probing@ce6f4c0, "
+         "35 generated videos, force 30, seed 5, official Level-1 prompt). Physical reference: the CausalCascade event graph.",
+         "- The decision rule is exactly the same for both models (C and B's rule): an object counts as “moved” when pixels whose grey-level difference, after subtracting the whole-image median, is > 0.08 cover ≥ 10% of its box.",
+         "- Roles: trigger = the pushed object (stage 1); next = the group that follows immediately in the chain (stage 2); later = later stages; bystander = static objects not in the event graph.",
+         "- CWM also gets a ruler that responds only to motion (“optical flow”): RAFT optical flow averaged over the object's exclusive region (its box minus the parts overlapping other boxes) is ≥ 1 px and moving pixels make up ≥ 20%, "
+         "regardless of direction (thresholds as in analyze_all35, minus its “direction agrees with the push” condition). The pixel rule also counts CWM's blurring and fading as “moved”; optical flow does not.",
+         "- Only objects with ≥ 50% of the box inside CWM's 224 crop are counted. “Clean” subset = the box touches neither the pushed object's box nor CWM's push cell.", ""]
 
     inn = [r for r in rows if r["in_crop"]]
     nt = [r for r in inn if r["role"] != "trigger"]
     tr = [r for r in rows if r["role"] == "trigger"]
-    L.append(f"物体总数 {len(rows)}，在裁剪范围内 {len(inn)}（被推 {sum(r['role'] == 'trigger' for r in inn)}，"
-             f"未被推 {len(nt)}：next {sum(r['role'] == 'next' for r in nt)} / later {sum(r['role'] == 'later' for r in nt)} / "
-             f"bystander {sum(r['role'] == 'bystander' for r in nt)}；其中干净 {sum(r['clean'] for r in nt)}）。")
+    L.append(f"Objects: {len(rows)} in total, {len(inn)} inside the crop (pushed {sum(r['role'] == 'trigger' for r in inn)}, "
+             f"unpushed {len(nt)}: next {sum(r['role'] == 'next' for r in nt)} / later {sum(r['role'] == 'later' for r in nt)} / "
+             f"bystander {sum(r['role'] == 'bystander' for r in nt)}; clean among the unpushed: {sum(r['clean'] for r in nt)}).")
     L.append("")
 
     # 0. CWM control under the shared rule -------------------------------------------------------------
-    L += ["## 0. 规则在 CWM 上的对照（误报底线）", "",
-          "| CWM 条件 | 被推物体：像素规则 | 未被推物体：像素规则 | 其中干净子集：像素规则 | 未被推物体：光流 |", "|---|---|---|---|---|"]
+    L += ["## 0. The rule on CWM controls (false-positive floor)", "",
+          "| CWM condition | Pushed object: pixel rule | Unpushed objects: pixel rule | Clean subset of them: pixel rule | Unpushed objects: optical flow |", "|---|---|---|---|---|"]
     for c in CONDS:
         a = [r for r in inn if r["role"] == "trigger" and r[f"cwm_{c}"] is not None]
         b = [r for r in nt if r[f"cwm_{c}"] is not None]
@@ -219,20 +219,20 @@ def main():
     # 1. trigger --------------------------------------------------------------------------------------
     ons = Counter(r["gf_onset_k"] for r in tr)
     cs = [r["gf_dir_cos_vs_force"] for r in tr if r.get("gf_dir_cos_vs_force") is not None]
-    L += ["## 1. 被推物体", "",
-          f"- CWM：位移提示是硬约束，按光流 35/35 都沿提示方向整体平移（k=1、2 时 p95 光流 / 位移 ≈ 1.0，见 all35 SUMMARY）。"
-          f"按上面的像素规则，poke_k2 下 {sum(r['cwm_poke_k2'] for r in inn if r['role'] == 'trigger')}/35 被判为动了（大物体只平移 2 格时，变化像素可能不到框的 10%）。",
-          f"- Goal Force：{sum(r['gf_will_move'] for r in tr)}/35 个视频里被推物体动了；开始动的帧 k："
-          + "，".join(f"k={k}: {n}" for k, n in sorted(ons.items(), key=lambda t: (t[0] is None, t[0] or 0))).replace("k=None", "没动")
-          + f"。运动方向与施力方向的余弦：中位数 {stt.median(cs):.2f}，最小 {min(cs):.2f}（{sum(c >= 0.9 for c in cs)}/{len(cs)} ≥ 0.9）。", ""]
+    L += ["## 1. The pushed object", "",
+          f"- CWM: displacement prompts are hard constraints; by optical flow all 35/35 translate as a whole along the prompted direction (at k=1, 2, p95 optical flow / displacement ≈ 1.0, see the all35 SUMMARY). "
+          f"By the pixel rule above, under poke_k2, {sum(r['cwm_poke_k2'] for r in inn if r['role'] == 'trigger')}/35 are judged as moved (when a large object is translated by only 2 cells, the changed pixels may cover less than 10% of the box).",
+          f"- Goal Force: the pushed object moved in {sum(r['gf_will_move'] for r in tr)}/35 videos; frame k at which it starts to move: "
+          + ", ".join(f"k={k}: {n}" for k, n in sorted(ons.items(), key=lambda t: (t[0] is None, t[0] or 0))).replace("k=None", "did not move")
+          + f". Cosine between the motion direction and the push direction: median {stt.median(cs):.2f}, minimum {min(cs):.2f} ({sum(c >= 0.9 for c in cs)}/{len(cs)} ≥ 0.9).", ""]
 
     # 2. by role, factual only (physics reference) ------------------------------------------------------
     fac = [r for r in nt if not r["is_cf"]]
-    L += ["## 2. 未被推物体：按物理角色（只用 14 个事实场景，真值来自事件图）", "",
-          "| 角色 | 物理参考：早期（约 0.15 s） | 物理参考：整段 | CWM 推 2 格（同一规则） | CWM 推 2 格（自身区域） | CWM 推 2 格（光流） | Goal Force：被推物体开始动时已动 | Goal Force：第 1 帧（k=1） | Goal Force：整段视频 |",
+    L += ["## 2. Unpushed objects by physical role (only the 14 factual scenes; ground truth from the event graph)", "",
+          "| Role | Physical reference: early (about 0.15 s) | Physical reference: whole clip | CWM 2-cell push (same rule) | CWM 2-cell push (own region) | CWM 2-cell push (optical flow) | Goal Force: already moving when the pushed object starts to move | Goal Force: frame 1 (k=1) | Goal Force: whole video |",
           "|---|---|---|---|---|---|---|---|---|"]
-    ref_early = {"next": "仅限与被推物体接触的（平台的两根支柱）", "later": "不应动", "bystander": "不应动"}
-    ref_all = {"next": "会动（落球场景的积木只有上层几块动）", "later": "会动", "bystander": "不动"}
+    ref_early = {"next": "only those touching the pushed object (the platform's two pillars)", "later": "should not move", "bystander": "should not move"}
+    ref_all = {"next": "moves (in the ball-drop scene only the top few blocks move)", "later": "moves", "bystander": "does not move"}
     for role in ROLES:
         rs = [r for r in fac if r["role"] == role]
         own = [r for r in rs if r["cwm_own_poke_k2"] is not None]
@@ -242,23 +242,23 @@ def main():
                  f"{frac_str(sum(r['gf_by_trig_onset'] for r in rs), len(rs))} | {frac_str(sum(r['gf_k1'] for r in rs), len(rs))} | "
                  f"{frac_str(sum(r['gf_will_move'] for r in rs), len(rs))} |")
     L.append("")
-    L += ["按场景族（事实场景，未被推物体；格式：CWM 像素规则 / CWM 光流 / Goal Force 被推物体开始动时 / Goal Force 整段）：", "",
-          "| 场景族 | next | later | bystander |", "|---|---|---|---|"]
+    L += ["By scene family (factual scenes, unpushed objects; format: CWM pixel rule / CWM optical flow / Goal Force when the pushed object starts to move / Goal Force whole video):", "",
+          "| Scene family | next | later | bystander |", "|---|---|---|---|"]
     for fam in ["l_turn", "straight", "ball_drop", "platform"]:
         cells = []
         for role in ROLES:
             rs = [r for r in fac if r["family"] == fam and r["role"] == role]
             cells.append("—" if not rs else f"{sum(r['cwm_poke_k2'] for r in rs)} / {sum(bool(r['cwm_flow_poke_k2']) for r in rs)} / "
-                         f"{sum(r['gf_by_trig_onset'] for r in rs)} / {sum(r['gf_will_move'] for r in rs)}（共 {len(rs)}）")
+                         f"{sum(r['gf_by_trig_onset'] for r in rs)} / {sum(r['gf_will_move'] for r in rs)} (of {len(rs)})")
         L.append(f"| {fam} | " + " | ".join(cells) + " |")
     L.append("")
 
     # 3. agreement, all 35 -----------------------------------------------------------------------------
-    L += ["## 3. 两个模型逐物体是否一致（全部 35 个输入，未被推物体）", "",
-          "| 比较 | 物体集合 | 都动 | 只有 CWM 动 | 只有 Goal Force 动 | 都不动 | Cohen κ |", "|---|---|---|---|---|---|---|"]
-    for cname, ck in (("CWM 推 2 格（像素规则）", "cwm_poke_k2"), ("CWM 推 2 格（光流）", "cwm_flow_poke_k2")):
-      for name, sel in (("全部", nt), ("干净子集", [r for r in nt if r["clean"]])):
-        for gname, gk in (("被推物体开始动时", "gf_by_trig_onset"), ("k=1", "gf_k1"), ("整段视频", "gf_will_move")):
+    L += ["## 3. Do the two models agree object by object? (all 35 inputs, unpushed objects)", "",
+          "| Comparison | Object set | Both move | Only CWM moves | Only Goal Force moves | Neither moves | Cohen κ |", "|---|---|---|---|---|---|---|"]
+    for cname, ck in (("CWM 2-cell push (pixel rule)", "cwm_poke_k2"), ("CWM 2-cell push (optical flow)", "cwm_flow_poke_k2")):
+      for name, sel in (("all", nt), ("clean subset", [r for r in nt if r["clean"]])):
+        for gname, gk in (("when the pushed object starts to move", "gf_by_trig_onset"), ("k=1", "gf_k1"), ("whole video", "gf_will_move")):
             if ck == "cwm_flow_poke_k2" and gk == "gf_k1":
                 continue
             a = [bool(r[ck]) for r in sel]
@@ -267,7 +267,7 @@ def main():
             oa = sum(x and not y for x, y in zip(a, b))
             ob = sum(y and not x for x, y in zip(a, b))
             nn = sum(not x and not y for x, y in zip(a, b))
-            L.append(f"| {cname} vs Goal Force {gname} | {name}（{len(sel)}） | {both} | {oa} | {ob} | {nn} | {kappa(a, b):.2f} |")
+            L.append(f"| {cname} vs Goal Force {gname} | {name} ({len(sel)}) | {both} | {oa} | {ob} | {nn} | {kappa(a, b):.2f} |")
     L.append("")
 
     # 4. counterfactual sensitivity ----------------------------------------------------------------------
@@ -275,9 +275,9 @@ def main():
     for r in rows:
         byg[r["gen"]][r["object"]] = r
     names = set(byg)
-    L += ["## 4. 编辑前后：模型的反应变没变（21 对 factual / cf）", "",
-          "“变了”= 两边都有的未被推物体里，至少一个的“动了”状态不同。Goal Force 另报两段视频逐物体运动曲线的平均差（motion_frac，21 帧平均）。", "",
-          "| 编辑类型 | 对数 | CWM 推 2 格（像素规则）：变了 | CWM 推 2 格（光流）：变了 | Goal Force 被推物体开始动时：变了 | Goal Force 整段：变了 | Goal Force 运动曲线平均差 |",
+    L += ["## 4. Before vs after the edit: does the model's response change? (21 factual / cf pairs)", "",
+          "“Changed” = among the unpushed objects present on both sides, at least one has a different “moved” status. For Goal Force we also report the mean difference between the per-object motion curves of the two videos (motion_frac, averaged over 21 frames).", "",
+          "| Edit type | Pairs | CWM 2-cell push (pixel rule): changed | CWM 2-cell push (optical flow): changed | Goal Force when the pushed object starts to move: changed | Goal Force whole video: changed | Goal Force mean motion-curve difference |",
           "|---|---|---|---|---|---|---|"]
     per_type = defaultdict(list)
     for g in sorted(names):
@@ -299,13 +299,13 @@ def main():
         if not v:
             continue
         L.append(f"| {et} | {len(v)} | {sum(x[1] > 0 for x in v)}/{len(v)} | {sum(x[6] > 0 for x in v)}/{len(v)} | {sum(x[2] > 0 for x in v)}/{len(v)} | {sum(x[3] > 0 for x in v)}/{len(v)} | "
-                 f"{stt.median([x[4] for x in v]):.3f}（中位数） |")
+                 f"{stt.median([x[4] for x in v]):.3f} (median) |")
     L.append("")
-    L.append("逐对明细（变了的物体个数，按 CWM 像素规则 / CWM 光流 / GF 开始动时 / GF 整段；运动曲线平均差）：")
+    L.append("Per-pair details (number of objects that changed, by CWM pixel rule / CWM optical flow / GF when the pushed object starts to move / GF whole video; mean motion-curve difference):")
     L.append("")
     for et in ["delete", "move", "scale", "mass"]:
         for g, a, b, c, dc, n, f in per_type.get(et, []):
-            L.append(f"- {g}：{a} / {f} / {b} / {c}（共 {n} 个物体）；曲线差 {dc:.3f}")
+            L.append(f"- {g}: {a} / {f} / {b} / {c} (of {n} objects); curve difference {dc:.3f}")
     L.append("")
     (args.out / "SUMMARY.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))

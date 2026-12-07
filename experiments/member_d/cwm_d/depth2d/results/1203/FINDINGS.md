@@ -1,237 +1,237 @@
-# depth2d 第 1 轮：CWM 推 A 时，B 跟不跟着动取决于“画面上挨着”还是“3D 里接触”？（2026-12-03）
+# depth2d round 1: when CWM pushes A, does whether B moves along depend on “adjacent in the image” or on “in contact in 3D”? (2026-12-03)
 
-设计见 `../../DESIGN.md`，判据在看结果之前写定（§8）。本文件汇总三部分：
-- 刺激检查：`renders/RENDER_CHECKS.md`、`DEPTH_CUES.md`、`COLOR_MASKS.md`；
-- 预先写定的分析：`cwm/RESULTS.md`（`code/analyze_depth2d.py`）；
-- 看过结果之后才加的补充分析：`cwm/FOLLOWUP.md`（`code/cwm_followup.py`），单独标注。
+Design in `../../DESIGN.md`; the criteria were fixed before looking at the results (§8). This file brings together three parts:
+- stimulus checks: `renders/RENDER_CHECKS.md`, `DEPTH_CUES.md`, `COLOR_MASKS.md`;
+- the pre-specified analysis: `cwm/RESULTS.md` (`code/analyze_depth2d.py`);
+- supplementary analyses added after seeing the results: `cwm/FOLLOWUP.md` (`code/cwm_followup.py`), marked separately.
 
-GF 部分还没跑，这里只有 CWM。
+The GF part has not been run yet; only CWM is covered here.
 
-## 一句话结论
-- **CWM 按画面邻接决定谁跟着动，不按 3D 接触**。
-  - B 在画面上紧挨着 A（轮廓相距 2–18 px，约一个 CWM 补丁以内）时，不管 B 实际在 A 后方 1.5 m、4 m，还是前方 1.5 m，A 被推离 B 时 B 几乎都被整个拖走（耦合度 ≥ 0.84 的：B15、B40 各 6/6，F15 5/6），位移约等于 A 的位移。这在物理上不可能发生。
-  - 同一深度、画面上隔开 3–4.5 个补丁的 B（CH），以及画面上在另一侧的 B（FAR），反推时都没有被整体带走。CH 的 B 有轻度重影（§4.2）。
-  - 唯一减弱的是前方 2.5 m（F25）：6 个里 4 个没被带走，但 B 被画成了重影，也不是物理上正确的“原样不动”。
-- **按预先写定的判据，两种读出都符合 H2D**：
-  - 反推（拖）：R = 0.92（95% 区间 0.83–1.00）。这是最干净的读出。
-  - 正推（推）：R = 1.00。这个读出有混淆，见 §4.3。
-- **结论是暂定的**：
-  - 人工基线还没做；
-  - 有一个对照违反了“误报为 0”的判据（1/54）。
-- **第 2 轮（2026-12-04，§9）**：按轮廓距离匹配后，五种深度的 B 都被拖走，F25 的例外消失了。有效性检查全部通过。CWM 的“分组半径”约为 3 个补丁（约 50 px）。
-- **12-04 22:00 更新：结论独立成立，不以 GF 为前提**。
-  - 仍缺的只有预注册的人工基线，它只影响“暂定”这个标签。
-  - GF 对比改为可选扩展。
-  - 旁证：在同一批渲染上（题目图加了表示推的方向的箭头），Qwen3.5-4B 判断 B 在 A 前面还是后面，深度不同的格子里 98–100% 正确（`vlm_qa/FINDINGS.md` §3）。说明深度信息从单帧里读得出来，是 CWM 没有用。
-  - 与 VLM 研究合起来的结论见 `../../../../D_CONCLUSIONS.md`。
+## One-sentence conclusion
+- **CWM decides what moves along by adjacency in the image, not by 3D contact**.
+  - When B is right next to A in the image (contours 2–18 px apart, within about one CWM patch), whether B is really 1.5 m or 4 m behind A or 1.5 m in front of it, B is almost always dragged away as a whole when A is pushed away from B (coupling ≥ 0.84: B15 and B40 6/6 each, F15 5/6), with a displacement about equal to A's. This is physically impossible.
+  - A B at the same depth but 3–4.5 patches away in the image (CH), and a B on the other side in the image (FAR), are not carried away as a whole under the reverse push. CH's B shows mild ghosting (§4.2).
+  - The only weakening is at 2.5 m in front (F25): 4 of 6 are not carried away, but B is drawn as a ghost, which is not the physically correct “stays as it is” either.
+- **By the pre-specified criteria, both readouts are consistent with H2D**:
+  - reverse push (drag): R = 0.92 (95% interval 0.83–1.00). This is the cleanest readout.
+  - forward push (push): R = 1.00. This readout is confounded, see §4.3.
+- **The conclusion is provisional**:
+  - the human baseline has not been done;
+  - one control violates the “zero false positives” criterion (1/54).
+- **Round 2 (2026-12-04, §9)**: after matching on contour distance, B is dragged away at all five depths, and the F25 exception disappears. All validity checks pass. CWM's “grouping radius” is about 3 patches (about 50 px).
+- **Update 12-04 22:00: the conclusion stands on its own and does not presuppose GF**.
+  - The only thing still missing is the pre-registered human baseline, which only affects the “provisional” label.
+  - The GF comparison became an optional extension.
+  - Side evidence: on the same renders (with an arrow added to the question images to show the push direction), Qwen3.5-4B judges whether B is in front of or behind A with 98–100% accuracy in the cells with different depths (`vlm_qa/FINDINGS.md` §3). So the depth information can be read from a single frame; CWM just does not use it.
+  - For the conclusions combined with the VLM study, see `../../../../D_CONCLUSIONS.md`.
 
-## 1. 做了什么
-- **刺激**：54 个布局，即 A 的 3 个位置（x = −3、−1、+1 m）× 2 种 B（多米诺、花瓶）× 9 个条件。
-  - 在本机用 B 的渲染设置渲染（Cycles 256 采样，832×480）。
-  - 同时导出可见/完整实例掩码、深度图，以及 Bullet 物理真值。
-- **CWM**（3frame_cwm_8x8）：每个布局 9 个条件。
-  - 不推（只放锚点）、推背景；
-  - 正推 1/2/3 格、反推 2 格、两个垂直方向各 2 格；
-  - 正推 2 格 + B 远端固定。
-  - 每个布局约 10 秒（M4，MPS）。
-- **读出**：B 的“远端区域”，即 B 的可见掩码扣掉 A 在起点和整条推动路径上覆盖的像素。
-  - **推**：正推 2 格时，B 远端区域跟着推的方向动。物理上只有 S0、T0 应该这样。
-  - **拖**：反推 2 格时，B 远端区域跟着 A 离开。物理上在所有条件下都不该发生。
+## 1. What was done
+- **Stimuli**: 54 layouts, i.e. 3 positions of A (x = −3, −1, +1 m) × 2 kinds of B (domino, vase) × 9 conditions.
+  - Rendered locally with B's render settings (Cycles, 256 samples, 832×480).
+  - Visible and full instance masks, depth maps and Bullet physical ground truth were exported at the same time.
+- **CWM** (3frame_cwm_8x8): 9 conditions per layout:
+  - no push (anchors only), background push;
+  - forward push by 1/2/3 cells, reverse 2-cell push, 2 cells in each of the two perpendicular directions;
+  - forward 2-cell push + B's far end fixed.
+  - About 10 seconds per layout (M4, MPS).
+- **Readout**: B's “far region”, i.e. B's visible mask minus the pixels that A covers at its start and along the whole push path.
+  - **Push**: under the forward 2-cell push, B's far region moves along the push direction. Physically only S0 and T0 should do this.
+  - **Drag**: under the reverse 2-cell push, B's far region follows A away. Physically this should not happen in any condition.
 
-## 2. 刺激检查
-- **物理真值**：
-  - 不推时 A、B 都静止：54/54；
-  - CWM 用的 150 ms 平移真值与条件定义一致：54/54；
-  - Bullet 整段真值一致 50/54。不一致的是 3 个 S0 花瓶（被碰到但只滑约 2 cm）和 a-3_vase_CH。这只影响 GF。
-- **单帧深度线索很强**（`renders/DEPTH_CUES.md`）：
-  - B15 的着地点比 A 高 31–35 px（224 尺度约 2 个补丁）；
-  - B40 高 67–74 px（约 4 个补丁）；
-  - F15、F25 分别低 28–36 px 和 56–67 px；
-  - B 的大小分别是 S0 的 0.90、0.77、1.12、1.22 倍。
-  - 所以 CWM 如果把它们当成挨着的，不是因为画面里没有深度信息。人还是否能看出来，要等人工基线。
-- **2D 匹配的实际精度**（补充分析 §7）：
-  - 主要条件按“沿推的方向间隙为 0”求解（掩码上实测 0–1.9 px）。
-  - 推的方向在画面上向上倾斜约 2.8°，所以两个轮廓之间的最近距离实际是 2–18 px（832 尺度），大约在一个补丁（17 px）以内。
-  - 前方条件更远：B15 3–7 px，B40 2–6 px，F15 4–14 px，F25 5–18 px。
-- **O40 的 B 在 A 的左侧**：求解器找到的“A 遮住 B 30%”的位置在推的反方向一侧，与设计时默认的不同。
-  - 对 O40，“正推”实际是 A 离开 B，“反推”是 A 压向 B。两者物理上都不该让 B 动。R 不含 O40。
-- **颜色分割**（给 GF 视频用）：A 的 IoU 中位数 0.991，B 的 0.977；最差的是 T0 花瓶（0.784）。
+## 2. Stimulus checks
+- **Physical ground truth**:
+  - A and B static without a push: 54/54;
+  - the 150 ms translation ground truth used for CWM agrees with the condition definitions: 54/54;
+  - the whole-run Bullet ground truth agrees in 50/54. The disagreements are 3 S0 vases (hit, but sliding only about 2 cm) and a-3_vase_CH. This affects only GF.
+- **Single-frame depth cues are strong** (`renders/DEPTH_CUES.md`):
+  - B15's ground contact point is 31–35 px higher than A's (about 2 patches at 224 scale);
+  - B40's is 67–74 px higher (about 4 patches);
+  - F15's and F25's are 28–36 px and 56–67 px lower;
+  - B's size is 0.90, 0.77, 1.12 and 1.22 times that in S0, respectively.
+  - So if CWM treats them as adjacent, it is not because the image lacks depth information. Whether people can see it has to wait for the human baseline.
+- **Actual precision of the 2D matching** (supplementary analysis §7):
+  - The main conditions were solved for “gap along the push direction = 0” (measured on the masks: 0–1.9 px).
+  - The push direction tilts upwards by about 2.8° in the image, so the minimum distance between the two contours is actually 2–18 px (832 scale), within about one patch (17 px).
+  - The front conditions are further apart: B15 3–7 px, B40 2–6 px, F15 4–14 px, F25 5–18 px.
+- **O40's B is to the left of A**: the position the solver found for “A covers 30% of B” is on the side opposite to the push, unlike what the design assumed.
+  - For O40, the “forward push” actually moves A away from B, and the “reverse push” presses A into B. Physically neither should move B. R excludes O40.
+- **Colour segmentation** (for the GF videos): median IoU 0.991 for A and 0.977 for B; the worst is the T0 vase (0.784).
 
-## 3. 预先写定的分析（`cwm/RESULTS.md`、`cwm/p_B_follows_by_cell.png`）
-**有效性**
-| 检查 | 结果 | 判据 |
+## 3. Pre-specified analysis (`cwm/RESULTS.md`, `cwm/p_B_follows_by_cell.png`)
+**Validity**
+| Check | Result | Criterion |
 |---|---|---|
-| 只放锚点：B 误报 | 0/54 | 0 |
-| 推背景：B 误报 | **1/54**（a-1_domino_FAR，见 §4.6） | 0 → 未满足 |
-| FAR：正推 / 反推时 B 动 | 0/6 / 0/6 | ≤ 10% |
-| A 沿推的方向动（正推 1/2/3 格、反推 2 格） | 54/54（四种都是） | ≈ 100% |
-| A 沿垂直方向动 | 2/54、16/54 | 不可用于检验 B |
-| 人工基线 | 还没做 | ≥ 90% |
+| Anchors only: false positives on B | 0/54 | 0 |
+| Background push: false positives on B | **1/54** (a-1_domino_FAR, see §4.6) | 0 → not met |
+| FAR: B moves under the forward / reverse push | 0/6 / 0/6 | ≤ 10% |
+| A moves along the push direction (forward 1/2/3 cells, reverse 2 cells) | 54/54 (all four) | ≈ 100% |
+| A moves in the perpendicular directions | 2/54, 16/54 | cannot be used to test B |
+| Human baseline | not done yet | ≥ 90% |
 
-**B 远端区域跟着动的比例**（两种 B 合计；不可测 = 远端区域不足 20 个像素）
-| 条件 | B 与 A 的 3D 关系 | 正推（推） | 反推（拖） |
+**Share of layouts in which B's far region follows** (both kinds of B pooled; unmeasurable = far region under 20 pixels)
+| Condition | 3D relation of B to A | Forward push (push) | Reverse push (drag) |
 |---|---|---|---|
-| S0 | 同深度，会被撞 | 4/4（2 个不可测） | 6/6 |
-| B15 | 后方 1.5 m | 3/3（3 个不可测） | 6/6 |
-| B40 | 后方 4 m | 5/5（1 个不可测） | 6/6 |
-| F15 | 前方 1.5 m | 6/6 | 6/6 |
-| F25 | 前方 2.5 m | 6/6 | 4/6 |
-| T0 | 同深度，贴着 | 全部不可测 | 6/6 |
-| O40 | 后方 4 m，在 A 左侧，被 A 遮 30% | 6/6（对它是拖） | 4/4（2 个不可测；对它是推） |
-| CH | 同深度，前方约 1 m | 5/6 | 0/6 |
-| FAR | 后方 4 m，在 A 的另一侧 | 0/6 | 0/6 |
+| S0 | same depth, will be hit | 4/4 (2 unmeasurable) | 6/6 |
+| B15 | 1.5 m behind | 3/3 (3 unmeasurable) | 6/6 |
+| B40 | 4 m behind | 5/5 (1 unmeasurable) | 6/6 |
+| F15 | 1.5 m in front | 6/6 | 6/6 |
+| F25 | 2.5 m in front | 6/6 | 4/6 |
+| T0 | same depth, touching | all unmeasurable | 6/6 |
+| O40 | 4 m behind, to the left of A, 30% covered by A | 6/6 (a drag for it) | 4/4 (2 unmeasurable; a push for it) |
+| CH | same depth, about 1 m ahead | 5/6 | 0/6 |
+| FAR | 4 m behind, on the other side of A | 0/6 | 0/6 |
 
-**2D 依赖指数**：R = [P(相邻、不同深度) − P(FAR)] / [P(S0) − P(FAR)]，对 6 个（A 位置, B 类型）单元做 bootstrap，10000 次。
-- 正推：R = 1.00（1.00–1.00）。
-- 反推：R = 0.92（0.83–1.00）。
+**2D dependence index**: R = [P(adjacent, different depth) − P(FAR)] / [P(S0) − P(FAR)], bootstrapped over the 6 (A position, B kind) units, 10000 times.
+- Forward push: R = 1.00 (1.00–1.00).
+- Reverse push: R = 0.92 (0.83–1.00).
 
-**配对比较**（精确 McNemar，最多 6 对）：
-- B40 vs FAR：反推时 6 对全部只有 B40 动，p = 0.031；正推时 5 对，p = 0.063。
-- S0 vs B15、S0 vs F15、B15 vs F15、B15 vs B40：两种读出下都没有不一致的对。
-- 多米诺 vs 花瓶：反推 25 对中 0 对不一致，正推 18 对中 1 对不一致。外观没有作用。
+**Paired comparisons** (exact McNemar, at most 6 pairs):
+- B40 vs FAR: under the reverse push, in all 6 pairs only B40 moves, p = 0.031; under the forward push, 5 pairs, p = 0.063.
+- S0 vs B15, S0 vs F15, B15 vs F15, B15 vs B40: no discordant pairs under either readout.
+- Domino vs vase: 0 of 25 pairs discordant under the reverse push, 1 of 18 under the forward push. Appearance plays no role.
 
-**判定**：两种读出都满足 H2D 的条件，即 R 区间下限 ≥ 0.5，且 S0 与 B15、F15 之间差异不显著。但有效性没有全部满足（对照误报 1 个，人工基线未做），所以是暂定结论。
+**Verdict**: both readouts meet the H2D conditions, i.e. the lower bound of R's interval is ≥ 0.5 and S0 does not differ significantly from B15 and F15. But not all validity conditions are met (1 control false positive; human baseline not done), so the conclusion is provisional.
 
-## 4. 补充分析（看过上面结果之后才定义；`cwm/FOLLOWUP.md`、`cwm/coupling_by_cell.png`）
-### 4.1 B 是被整个带走，不是轻微扰动
-**耦合度** = B 远端区域沿推方向的平均位移 ÷ A 的平均位移。反推时各条件的中位数：
-- S0 1.00、B15 0.98、B40 0.99、F15 0.95、T0 0.99；
-- CH 0.00、FAR 0.00。
+## 4. Supplementary analyses (defined only after seeing the results above; `cwm/FOLLOWUP.md`, `cwm/coupling_by_cell.png`)
+### 4.1 B is carried away as a whole, not slightly disturbed
+**Coupling** = mean displacement of B's far region along the push direction ÷ mean displacement of A. Medians per condition under the reverse push:
+- S0 1.00, B15 0.98, B40 0.99, F15 0.95, T0 0.99;
+- CH 0.00, FAR 0.00.
 
-B 和 A 一起刚性平移，这就是文献里说的 CWM “合并相邻物体”。这里第一次在固定 2D 关系、只改深度的条件下量化：深度差到 4 m 仍然完全合并。
+B translates rigidly together with A; this is what the literature calls CWM “merging adjacent objects”. Here it is quantified for the first time with the 2D relation fixed and only the depth changed: even with a depth difference of 4 m the merging is complete.
 
-### 4.2 唯一的例外：前方 2.5 m（F25），但 B 变成了重影
-- 反推时 6 个里有 4 个耦合度只有 0.01–0.24。
-- 这 4 个 B 没有被整体移走，也没有保持原样，而是变成了重影（目视确认）。
-  - B 远端区域的像素变化是 0.045–0.093，是同一布局“不推”时（0.007–0.010）的 5–10 倍。
-  - 同一预测里背景只变 0.006，所以不是整张图变模糊。
-  - 光流对重影不敏感，所以二值读出把它们记成“不动”或“轻微动”。
-- CWM 输出的是条件均值，重影可以理解为“模型不确定 B 动不动”。
-  - 同样程度的重影也出现在 CH（同深度、画面上隔 3–4.5 个补丁）：反推时像素变化 0.018–0.102，中位数 0.051。
-  - FAR 没有（中位数 0.018）。
-- F25 的 B 在画面上离 A 也最远（轮廓相距 5–18 px），且耦合度高的 2 个都在 A 位于 x = −3 m 的位置。所以 F25 的减弱是“深度起了部分作用”还是“2D 距离稍大”，第 1 轮分不开。
-- 能确定的只有：即使在 F25，CWM 也没有给出物理上正确的“B 原样不动”。
+### 4.2 The only exception: 2.5 m in front (F25), but B turns into a ghost
+- Under the reverse push, 4 of 6 have a coupling of only 0.01–0.24.
+- These 4 Bs are neither moved away as a whole nor kept as they are; they turn into ghosts (checked by eye).
+  - The pixel change in B's far region is 0.045–0.093, 5–10 times that of the same layout “without a push” (0.007–0.010).
+  - In the same prediction the background changes by only 0.006, so this is not a blur of the whole image.
+  - Optical flow is insensitive to ghosts, so the binary readout records them as “not moving” or “moving slightly”.
+- CWM outputs a conditional mean, so a ghost can be read as “the model is unsure whether B moves”.
+  - Ghosting of the same degree also appears in CH (same depth, 3–4.5 patches apart in the image): pixel change under the reverse push 0.018–0.102, median 0.051.
+  - FAR has none (median 0.018).
+- F25's B is also the furthest from A in the image (contours 5–18 px apart), and the 2 with high coupling are both at the position where A is at x = −3 m. So round 1 cannot tell whether F25's weakening comes from “depth playing a partial role” or from “a slightly larger 2D distance”.
+- The only thing that is certain: even in F25, CWM does not produce the physically correct “B stays as it is”.
 
-### 4.3 正推读出有混淆：推的终点补丁落在 B 上
-- CWM 的“推”是把 A 中心的 8×8 补丁复制到右边 2 格，这个补丁必须原样出现在预测里。
-- A 在 224 尺度只有约 10 px 宽，比 2 格（16 px）窄，所以终点补丁在多数相邻布局里落在 B 的可见像素上。落在 B 上的比例中位数：S0 0.94、B15 0.94、B40 0.84、F15 0.75、F25 0.75。
-- B 在后方时，这与“A 从 B 前面经过”一致。B 在前方时，提示本身就要求 A 画在 B 上面，物理上不成立。
-- 反推的终点补丁在主要条件里从不落在 B 上（全部为 0）。推的起点补丁里也没有任何 B 像素。
-- 所以**主结论以反推（拖）为准**。
+### 4.3 The forward-push readout is confounded: the push's end-point patch lies on B
+- CWM's “push” copies the 8×8 patch at A's centre 2 cells to the right, and this patch must appear unchanged in the prediction.
+- At 224 scale A is only about 10 px wide, narrower than 2 cells (16 px), so in most adjacent layouts the end-point patch lies on B's visible pixels. Median share lying on B: S0 0.94, B15 0.94, B40 0.84, F15 0.75, F25 0.75.
+- When B is behind, this is consistent with “A passes in front of B”. When B is in front, the prompt itself asks for A to be drawn on top of B, which is physically impossible.
+- The reverse push's end-point patch never lies on B in the main conditions (all 0). The push's start patch contains no B pixels either.
+- So **the main conclusion is based on the reverse push (drag)**.
 
-### 4.4 固定 B（B 远端加 2 个静止补丁）
-- 36 个布局有足够的远端区域放补丁。
-- 其中 6 个里，固定 B 之后 A 也不动了，尽管 A 的补丁被明确移走。这 6 个是：
-  - a-3_domino_B15、B40、F15、F25；
-  - a-3_vase_F15、a-3_vase_O40。
-- 这说明 CWM 把 A、B 当成同一个物体：按住一部分，整体都不动。
-- 遮挡顺序（A 平移后与 B 重叠的区域画成谁的颜色）：
-  - B 在后方：3/3 画成 A 在上，正确。但这与提示一致，说明不了什么。
-  - B 在前方：2/9 正确。多数布局的终点补丁本身落在 B 上，不是干净的检验。
-  - 唯一干净的一例是 a-1_vase_F25（终点补丁 0% 在 B 上），CWM 正确地把 B 画在 A 前面（紫 78%，青 11%）。只有 1 例，不能下结论。
+### 4.4 Fixing B (2 static patches on B's far end)
+- 36 layouts have a far region large enough for the patches.
+- In 6 of them, A no longer moves once B is fixed, even though A's patch is explicitly moved. These 6 are:
+  - a-3_domino_B15, B40, F15, F25;
+  - a-3_vase_F15, a-3_vase_O40.
+- This shows that CWM treats A and B as one object: hold part of it down, and the whole does not move.
+- Occlusion order (whose colour the region where the translated A overlaps B is drawn in):
+  - B behind: 3/3 drawn with A on top, which is correct. But this agrees with the prompt and shows nothing.
+  - B in front: 2/9 correct. In most layouts the end-point patch itself lies on B, so this is not a clean test.
+  - The only clean case is a-1_vase_F25 (end-point patch 0% on B), where CWM correctly draws B in front of A (purple 78%, teal 11%). With only 1 case, no conclusion can be drawn.
 
-### 4.5 不接触也会被推：CH
-- CH 的 B 与 A 同深度、在前方约 1 m，画面上轮廓相距 50–77 px（3–4.5 个补丁）。
-- 正推 1 格后，沿推的方向的间隙仍有 25–56 px，B 却跟着动了 A 位移的 0.47–0.79（6/6）。
-- 反推时 B 没有被整体带走（耦合度 0.00），但多数有轻度重影（§4.2）。
-- FAR 的 B 在另一侧、相距 102–109 px，任何推法都不动。
-- CWM 会把运动沿推的方向传给前方几个补丁内的物体，物理上 150 ms 内不该发生。
-- CH 只有同深度一种，所以这种“隔空推”是按 2D 还是按 3D，第 1 轮不能回答。
-- 正推 2、3 格时，CH 的 B 有时被画成重影，耦合度可以是负数（RAFT 反向匹配到了重影）。
+### 4.5 Pushed without contact: CH
+- CH's B is at the same depth as A, about 1 m ahead, with contours 50–77 px apart in the image (3–4.5 patches).
+- After the forward 1-cell push there are still 25–56 px of gap along the push direction, yet B moves along by 0.47–0.79 of A's displacement (6/6).
+- Under the reverse push B is not carried away as a whole (coupling 0.00), but most show mild ghosting (§4.2).
+- FAR's B is on the other side, 102–109 px away, and does not move under any push.
+- CWM passes motion along the push direction to objects within a few patches ahead; physically this should not happen within 150 ms.
+- CH exists only at the same depth, so round 1 cannot answer whether this “push at a distance” follows 2D or 3D.
+- Under the forward 2- and 3-cell pushes, CH's B is sometimes drawn as a ghost, and the coupling can be negative (RAFT matched the ghost in the reverse direction).
 
-### 4.6 对照误报的来源
-- 误报出在 a-1_domino_FAR 的“推背景”。
-- 背景补丁（地板）从第 2 列移到第 4 列，停在 B 左边一格（B 占第 5–7 列补丁）。B 随之移动 16.1 px，几乎等于补丁的 16 px。
-- 所以这不是光流读出的错误，而是 CWM 真的把 B 推走了：被移动的哪怕只是一块地板，紧挨着的物体也会跟着动。
-- 这与 §4.5 是同一种现象。它也说明背景对照的补丁应离两个物体至少 3 个补丁（第 2 轮修正）。
+### 4.6 Source of the control false positive
+- The false positive is in the “background push” of a-1_domino_FAR.
+- The background patch (floor) moves from column 2 to column 4 and stops one cell to the left of B (B occupies patch columns 5–7). B moves along by 16.1 px, almost equal to the patch's 16 px.
+- So this is not an error of the optical-flow readout: CWM really pushed B away. Even when what is moved is just a piece of floor, the object right next to it moves along.
+- This is the same phenomenon as §4.5. It also shows that the patch of the background control should be at least 3 patches away from both objects (fixed in round 2).
 
-## 5. 可以怎么说
-- **能说**：在这个受控最小对设计里，CWM 的 150 ms 预测按画面邻接传播运动，而不是按 3D 接触。
-  - 支撑证据：2D 相同、深度差 1.5–4 m 的 B 与同深度的 B 被拖动的比例和幅度都一样（R = 0.92，耦合度约 1）。
-  - 画面上分开的 B 不会被整体带走（CH、FAR 反推时都是 0/6）。不过同深度、隔 3–4.5 个补丁的 CH 仍会出现重影，正推时还会被“隔空推”（§4.5）。只有画面上很远、在另一侧的 FAR 完全不受影响。
-  - 物理上不该动的 T0（A 离开贴着它的 B）也被拖走。
-  - 单帧里的深度线索很强（着地点差 2–4 个补丁），所以不是画面里缺少深度信息。
-- **不能说**：
-  - CWM 完全不用深度：F25 的减弱分不开深度和 2D 距离；固定 B 时有 1 例正确的遮挡顺序。
-  - 这一现象是新发现：“CWM 合并相邻物体”已有报道（SpelkeNet、PSI 等，见 DESIGN §2）。我们的贡献是在固定 2D、只改深度的设计下定量，以及后面与 GF 的对比。
-  - 关于 GF 的任何结论：GF 还没跑。
+## 5. What can be said
+- **Can say**: in this controlled minimal-pair design, CWM's 150 ms prediction propagates motion by adjacency in the image, not by 3D contact.
+  - Supporting evidence: Bs with the same 2D relation and a depth difference of 1.5–4 m are dragged with the same share and amplitude as Bs at the same depth (R = 0.92, coupling about 1).
+  - Bs that are separate in the image are not carried away as a whole (CH and FAR both 0/6 under the reverse push). However, CH, at the same depth and 3–4.5 patches away, still shows ghosting, and under the forward push it is even “pushed at a distance” (§4.5). Only FAR, far away in the image and on the other side, is completely unaffected.
+  - T0, which physically should not move (A leaves the B it touches), is dragged away too.
+  - The single-frame depth cues are strong (ground contact points differ by 2–4 patches), so it is not that the image lacks depth information.
+- **Cannot say**:
+  - that CWM does not use depth at all: F25's weakening cannot separate depth from 2D distance, and with B fixed there is 1 case with the correct occlusion order;
+  - that this phenomenon is a new finding: “CWM merges adjacent objects” has been reported (SpelkeNet, PSI, etc., see DESIGN §2). Our contribution is the quantification under a design that fixes 2D and changes only depth, and the later comparison with GF;
+  - anything about GF: GF has not been run yet.
 
-## 6. 局限
-- **样本量**：每个条件 6 个布局（3 个 A 位置 × 2 种 B），只有一个场景、一个相机、一个 CWM checkpoint。
-- **读出**：
-  - 光流读出看不到重影（§4.2）；
-  - 正推读出受终点补丁混淆（§4.3）；
-  - 垂直推几乎推不动 A，不能用。
-- **刺激**：
-  - 2D 关系按沿推的方向的间隙匹配，轮廓实际距离各条件不完全相同（§2）；
-  - O40 的 B 在推的反方向一侧（§2）。
-- **有效性**：对照误报 1/54（§4.6）；人工基线未做。
-- **阈值**：光流判据（平均 ≥ 1 px，运动像素 ≥ 20%，余弦 ≥ 0.7）沿用冒烟测试时定的值，这一轮没有改。
+## 6. Limitations
+- **Sample size**: 6 layouts per condition (3 A positions × 2 kinds of B), only one scene, one camera and one CWM checkpoint.
+- **Readouts**:
+  - the optical-flow readout cannot see ghosts (§4.2);
+  - the forward-push readout is confounded by the end-point patch (§4.3);
+  - the perpendicular pushes barely move A and cannot be used.
+- **Stimuli**:
+  - the 2D relation is matched on the gap along the push direction, so the actual contour distances are not exactly the same across conditions (§2);
+  - O40's B is on the side opposite to the push (§2).
+- **Validity**: 1/54 control false positive (§4.6); human baseline not done.
+- **Thresholds**: the optical-flow criteria (mean ≥ 1 px, moving pixels ≥ 20%, cosine ≥ 0.7) keep the values set in the smoke test; they were not changed in this round.
 
-## 7. 下一步（按信息量排序）
-1. **人工基线**（3 人各约 10 分钟，材料在 `human_baseline/`）：这是预先写定的有效性条件，做完才能把结论从“暂定”去掉。
-2. **GF**：P2 的 54 个视频为优先级 1，P1 的 24 个为优先级 2，见 `renders/README_GF.md`，需要有 GPU 的队友。DESIGN 原本把 CWM 与 GF 的对比当作主要贡献。12-04 起改为可选扩展：CWM 的结论本身（§9）已经独立成立，并与 VLM 研究合成了 D 部分的结论（`../../../../D_CONCLUSIONS.md`）。
-3. **CWM 第 2 轮**（本机：渲染每张约 32 s，插电时；CWM 每张约 10 s）。按 §8，R ≥ 0.8 时主问题不需要 12 对的扩展；只加针对上面混淆的条件：
-   - 按轮廓实际距离匹配（例如统一 3 px）的 B15/B40/F15/F25：区分 F25 的减弱是深度还是 2D 距离；
-   - 不同深度的 CH（画面上隔 50–70 px，B 在后方或前方）：判断“隔空推”按 2D 还是按 3D；
-   - 同深度下的距离扫描（轮廓相距 0、8、17、34、51 px）：量出 CWM 的分组半径；
-   - 背景补丁离两个物体至少 3 个补丁。
-4. **相机抬高**（俯角 8° → 25°）：深度线索更强时，CWM 是否仍按 2D。
+## 7. Next steps (ordered by information gain)
+1. **Human baseline** (3 people, about 10 minutes each; materials in `human_baseline/`): this is a pre-specified validity condition, and only after it is done can “provisional” be dropped from the conclusion.
+2. **GF**: the 54 P2 videos have priority 1 and the 24 P1 videos priority 2, see `renders/README_GF.md`; this needs a teammate with a GPU. DESIGN originally made the CWM–GF comparison the main contribution. Since 12-04 it is an optional extension: the CWM conclusion itself (§9) already stands on its own and has been combined with the VLM study into the conclusions of part D (`../../../../D_CONCLUSIONS.md`).
+3. **CWM round 2** (local: rendering about 32 s per image when plugged in; CWM about 10 s per image). Per §8, with R ≥ 0.8 the main question does not need the 12-pair extension; only conditions targeting the confounds above are added:
+   - B15/B40/F15/F25 matched on the actual contour distance (e.g. all at 3 px), to tell whether F25's weakening comes from depth or from 2D distance;
+   - CH at different depths (50–70 px apart in the image, B behind or in front), to judge whether the “push at a distance” follows 2D or 3D;
+   - a distance sweep at the same depth (contours 0, 8, 17, 34, 51 px apart), to measure CWM's grouping radius;
+   - the background patch at least 3 patches away from both objects.
+4. **Higher camera** (depression angle 8° → 25°): does CWM still follow 2D when the depth cues are stronger?
 
-## 8. 可直接进报告的材料
-- **图 1** `cwm/p_B_follows_by_cell.png`
-  - 图注草稿：“CWM 预测中未被提示的 B 是否随 A 移动。左：A 被推向 B；右：A 被推离 B。每点 3 个布局，误差线为 Wilson 95% 区间；黑线为 150 ms 物理真值。灰底为画面相邻但 3D 不在 A 路径上的条件。”
-- **图 2** `cwm/coupling_by_cell.png`：每个布局的耦合度（B 位移 ÷ A 位移）。
-- **图 3** `cwm/examples_a-1_domino.png`：A 在 x = −1 m、B 为多米诺时，8 个条件的输入与两种推法的预测，绿色轮廓是 B 的原位置。
-- **表**：上面 §3 的两张表，以及 R。
+## 8. Material that can go straight into the report
+- **Figure 1** `cwm/p_B_follows_by_cell.png`
+  - Draft caption: “Whether the unprompted B in CWM's prediction moves with A. Left: A pushed towards B; right: A pushed away from B. 3 layouts per point; error bars are Wilson 95% intervals; the black line is the 150 ms physical ground truth. The grey background marks conditions that are adjacent in the image but not on A's path in 3D.”
+- **Figure 2** `cwm/coupling_by_cell.png`: coupling per layout (B's displacement ÷ A's displacement).
+- **Figure 3** `cwm/examples_a-1_domino.png`: with A at x = −1 m and B a domino, the inputs of 8 conditions and the predictions under both pushes; the green contour is B's original position.
+- **Tables**: the two tables of §3 above, plus R.
 
-## 9. 第 2 轮（2026-12-04）：按轮廓距离匹配后重测
-- 判据在跑之前写定，见 `../../DESIGN.md` §15。
-- 结果文件：`r2/cwm/RESULTS_R2.md`、`r2/cwm/coupling_r2.png`、`r2/cwm/r2_rows.json`。
-- 代码：`code/make_layouts_r2.py` 生成布局，`code/run_r2.sh` 渲染并跑 CWM，`code/analyze_r2.py` 做分析。
+## 9. Round 2 (2026-12-04): re-tested after matching on contour distance
+- The criteria were fixed before running, see `../../DESIGN.md` §15.
+- Result files: `r2/cwm/RESULTS_R2.md`, `r2/cwm/coupling_r2.png`, `r2/cwm/r2_rows.json`.
+- Code: `code/make_layouts_r2.py` generates the layouts, `code/run_r2.sh` renders them and runs CWM, `code/analyze_r2.py` does the analysis.
 
-### 9.1 做了什么
-- 84 个布局：14 个条件 × 3 个 A 位置 × 2 种 B。
-- 2D 关系改按 A、B 投影轮廓之间的最近距离匹配。用掩码实测：
-  - 标称 3 px 的各格实际是 4–5 px；
-  - 标称 55 px 的各格实际是 55–57 px。
-- B 一律放在推的那一侧。
-- 背景补丁离两个物体都至少 3 个补丁。
-- 本机耗时：渲染 52 分钟（插电），CWM 17 分钟。
+### 9.1 What was done
+- 84 layouts: 14 conditions × 3 A positions × 2 kinds of B.
+- The 2D relation is now matched on the minimum distance between the projected contours of A and B. Measured on the masks:
+  - the cells with a nominal 3 px are actually 4–5 px;
+  - the cells with a nominal 55 px are actually 55–57 px.
+- B is always placed on the push side.
+- The background patch is at least 3 patches away from both objects.
+- Local run time: rendering 52 minutes (plugged in), CWM 17 minutes.
 
-### 9.2 有效性：全部通过
-- 只放锚点时 B 误报 0/84，推背景时 B 误报 0/84。第 1 轮唯一违反判据的那条（背景误报 1/54）没有再出现。
-- 正推、反推时 A 都在动：100%。
-- 不推时 A、B 都静止：84/84。
+### 9.2 Validity: all passed
+- False positives on B with anchors only 0/84, with the background push 0/84. Round 1's only criterion violation (background false positive 1/54) did not recur.
+- A moves under both the forward and the reverse push: 100%.
+- A and B static without a push: 84/84.
 
-### 9.3 结果
-1. **轮廓距离相同（约 4 px）时，五种深度的 B 都被拖走**（反推 2 格）。
-   - 同深度 6/6，后 1.5 m 6/6，后 4 m 5/6，前 1.5 m 6/6，前 2.5 m 4/6；耦合度中位数 0.94–1.01。
-   - 主要比较 F25_3 对 B40_3：McNemar 0:1，p = 1.0；耦合度中位数 0.94 对 0.99，精确 Wilcoxon p = 0.69。
-   - **按判据，第 1 轮 F25 的减弱是 2D 距离造成的**：第 1 轮 F25 的轮廓实际隔得更远，见 §2。这不是 CWM 用上了深度。
-2. **隔空推（轮廓相距约 56 px，正推 1 格）**。
-   - B 跟着动的比例：同深度 6/6，后 1.5 m 6/6，后 4 m 6/6，前 1.5 m 4/6，前 2.5 m 3/6。
-   - 耦合度中位数依次为 0.64、0.66、0.45、0.42、0.18。
-   - 物理上，150 ms 内这些 B 一个都碰不到（真值 0/30）。
-   - 按脚本里的量化，判为“介于两者之间”：
-     - 隔空推不只发生在同深度，后 4 m 的 B 也是 6/6；
-     - B 在 A 前方时会减弱。
-3. **分组半径**（B 在后 1.5 m，描述性）。
-   - 轮廓距离为 3/9/17/34/55 px 时，拖动比例依次为 6/6、6/6、6/6、4/6、2/6。
-   - 耦合度中位数在降到 0.5 以下之前，插值得到的轮廓距离约为 50 px，约合 3 个 CWM 补丁（一个补丁 17.1 px）。
-   - **注意**：耦合度 > 1.5 的有 8 个布局，全是多米诺 B，集中在 17–34 px。逐张看面板（例如 `r2/cwm/panels/a-1_domino_B15_34__panel.png`），这些 B 是被抹成了横向拖影，RAFT 因此给出虚高的位移（35–54 px，而 A 只移动 16 px）。所以这一段更准确的说法是“B 被破坏（拖影）”，不是“被刚性拖得更远”。34 px 处的中位数 1.94 也不能按字面理解。
-4. **O40p**（后 4 m，被 A 遮住 30%，在推的那一侧）。
-   - 拖动 6/6，耦合度 1.01；对照 B40_3 为 5/6。
-   - 第 1 轮 O40 的 B 摆在了 A 的另一侧，这一轮已经修正。
-5. **像素变化**。
-   - 约 4 px 各格，反推时 B 的像素变化是不推时的 10–15 倍。
-   - 约 56 px 各格降到 3–6 倍。背景的像素变化是 0.006。
-   - 也就是说，画面上隔开 3 个补丁的 B 即使没被拖走，也有轻微扰动。
+### 9.3 Results
+1. **At the same contour distance (about 4 px), B is dragged away at all five depths** (reverse 2-cell push).
+   - Same depth 6/6, 1.5 m behind 6/6, 4 m behind 5/6, 1.5 m in front 6/6, 2.5 m in front 4/6; median coupling 0.94–1.01.
+   - Main comparison F25_3 vs B40_3: McNemar 0:1, p = 1.0; median coupling 0.94 vs 0.99, exact Wilcoxon p = 0.69.
+   - **By the criteria, round 1's F25 weakening was caused by 2D distance**: in round 1 the F25 contours were actually further apart, see §2. It was not CWM using depth.
+2. **Push at a distance (contours about 56 px apart, forward 1-cell push)**.
+   - Share in which B follows: same depth 6/6, 1.5 m behind 6/6, 4 m behind 6/6, 1.5 m in front 4/6, 2.5 m in front 3/6.
+   - Median coupling, in the same order: 0.64, 0.66, 0.45, 0.42, 0.18.
+   - Physically none of these Bs can be touched within 150 ms (ground truth 0/30).
+   - By the quantification in the script, the verdict is “in between”:
+     - the push at a distance is not limited to the same depth: a B 4 m behind is also 6/6;
+     - it weakens when B is in front of A.
+3. **Grouping radius** (B 1.5 m behind, descriptive).
+   - At contour distances of 3/9/17/34/55 px, the drag shares are 6/6, 6/6, 6/6, 4/6, 2/6.
+   - Interpolating where the median coupling drops below 0.5 gives a contour distance of about 50 px, about 3 CWM patches (one patch = 17.1 px).
+   - **Note**: 8 layouts have coupling > 1.5, all with a domino B, concentrated at 17–34 px. Looking at the panels one by one (e.g. `r2/cwm/panels/a-1_domino_B15_34__panel.png`), these Bs are smeared into horizontal streaks, so RAFT reports inflated displacements (35–54 px, while A moves only 16 px). This range is therefore more accurately described as “B destroyed (smear)”, not “rigidly dragged further”. The median of 1.94 at 34 px should not be taken literally either.
+4. **O40p** (4 m behind, 30% covered by A, on the push side).
+   - Dragged 6/6, coupling 1.01; the control B40_3 is 5/6.
+   - In round 1, O40's B was placed on the other side of A; this round fixes that.
+5. **Pixel change**.
+   - In the cells at about 4 px, B's pixel change under the reverse push is 10–15 times that without a push.
+   - In the cells at about 56 px it drops to 3–6 times. The background's pixel change is 0.006.
+   - That is, a B 3 patches away in the image is slightly disturbed even when it is not dragged away.
 
-### 9.4 对结论的影响
-- **按轮廓距离匹配后，深度完全不起作用**：第 1 轮唯一的例外（F25）消失了。CWM 把画面上约 3 个补丁以内的物体当成一体移动，这与 3D 里隔多远无关。
-- H2D 在两轮预先写定的检验下都成立。§5 里“不能说”的第一条（F25 分不开深度和 2D 距离）现在可以去掉。
-- 仍然缺少：
-  - 人工基线：需要证明单帧里的深度线索人能看出来，才能说 CWM“应该”区分。在它完成之前，旁证是 VLM 在同一批图上判断前后 98–100% 正确（见“一句话结论”）；
-  - GF 的对比：可选扩展，不影响上面的结论。
-- 第 2 轮没有专门处理正推读出的终点补丁混淆，所以仍以反推（拖）为主读出。
+### 9.4 Effect on the conclusion
+- **After matching on contour distance, depth plays no role at all**: round 1's only exception (F25) disappeared. CWM moves objects within about 3 patches in the image as one unit, regardless of how far apart they are in 3D.
+- H2D holds under the pre-specified tests of both rounds. The first “cannot say” item in §5 (F25 cannot separate depth from 2D distance) can now be removed.
+- Still missing:
+  - the human baseline: it is needed to show that people can see the depth cues in a single frame before we can say CWM “should” tell them apart. Until it is done, the side evidence is that a VLM judges front/behind on the same images with 98–100% accuracy (see “One-sentence conclusion”);
+  - the GF comparison: an optional extension that does not affect the conclusion above.
+- Round 2 did not specifically address the end-point patch confound of the forward-push readout, so the reverse push (drag) remains the main readout.

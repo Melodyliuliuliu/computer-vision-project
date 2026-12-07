@@ -31,9 +31,9 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     o2d = json.loads((ROOT / "depth2d" / "data" / "objects_2d_rerender.json").read_text())
-    L = ["| 首帧 | 场景 | 物体 | 角色 | 2D 框间隙 px(224) | 3D 距离 m | 正推 2 格 | 反推 2 格 |", "|---|---|---|---|---|---|---|---|"]
+    L = ["| First frame | Scene | Object | Role | 2D box gap px(224) | 3D distance m | Forward 2-cell push | Reverse 2-cell push |", "|---|---|---|---|---|---|---|---|"]
     stats = {}
-    for tag, run, suf in (("原图", "all35", ""), ("重渲染", "all35_rerender", "__rr")):
+    for tag, run, suf in (("original", "all35", ""), ("re-rendered", "all35_rerender", "__rr")):
         rows = {}
         for r in csv.DictReader(open(ROOT / "results" / "1203" / run / "all35_rows.csv")):
             rows[(r["scene"], r["condition"], r["object"])] = r
@@ -49,17 +49,17 @@ def main():
                 d3 = math.dist(loc[tr["object"]]["location"], loc[o["object"]]["location"]) if o["object"] in loc else float("nan")
                 fwd = rows.get((gen, "poke_k2", o["key"]), {}).get("moved") == "True"
                 rev = rows.get((gen, "poke_k2_reversed", o["key"]), {}).get("moved") == "True"
-                L.append(f"| {tag} | {base.split('_')[0]} | {o['object']} | {o['participant']} | {g:.0f} | {d3:.1f} | {'动' if fwd else '·'} | {'动' if rev else '·'} |")
-                k2 = "2D 相接或重叠（≤ 2 px）" if g <= 2 else "2D 分开（> 2 px）"
+                L.append(f"| {tag} | {base.split('_')[0]} | {o['object']} | {o['participant']} | {g:.0f} | {d3:.1f} | {'moved' if fwd else '·'} | {'moved' if rev else '·'} |")
+                k2 = "2D touching or overlapping (≤ 2 px)" if g <= 2 else "2D apart (> 2 px)"
                 k3 = "3D < 1.5 m" if d3 < 1.5 else "3D ≥ 1.5 m"
                 st = stats.setdefault((tag, k2, k3), [0, 0, 0])
                 st[0] += 1; st[1] += fwd; st[2] += rev
-    S = ["| 首帧 | 2D 关系 | 3D 距离 | 物体数 | 正推时动了 | 反推时动了 |", "|---|---|---|---|---|---|"]
+    S = ["| First frame | 2D relation | 3D distance | Objects | Moved under forward push | Moved under reverse push |", "|---|---|---|---|---|---|"]
     for (tag, k2, k3), (n, f, r) in sorted(stats.items()):
         S.append(f"| {tag} | {k2} | {k3} | {n} | {f} | {r} |")
-    txt = ("# 第 0 阶段：自然场景里，CWM 带动了哪些未被推物体\n\n"
-           "4 个事实场景（原图 f200 和 B 的重渲染各一份），框在 224 裁剪内的未被推物体。3D 距离用重渲染的几何（原图起始多米诺是倾斜的，"
-           "l_turn 第二排比重渲染远 10 cm，距离只是近似）。\n\n## 汇总\n\n" + "\n".join(S) + "\n\n## 逐物体\n\n" + "\n".join(L) + "\n")
+    txt = ("# Phase 0: which unpushed objects CWM moves in the natural scenes\n\n"
+           "4 factual scenes (each as the original f200 frame and as B's re-render), unpushed objects whose boxes lie inside the 224 crop. 3D distances use the re-render geometry (in the original the starting domino is tilted, "
+           "and the second row of l_turn is 10 cm farther than in the re-render, so the distances are approximate).\n\n## Summary\n\n" + "\n".join(S) + "\n\n## Per object\n\n" + "\n".join(L) + "\n")
     (a.out / "phase0_table.md").write_text(txt)
     print(txt)
 

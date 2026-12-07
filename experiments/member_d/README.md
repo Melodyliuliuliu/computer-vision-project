@@ -19,11 +19,13 @@ This README and the four `D_*.md` documents are kept identical on both branches,
 
 Each experiment's hypotheses and decision rules were written down before it ran (`cwm_d/depth2d/DESIGN.md`, `vlm_qa/DESIGN.md`). Exploratory and post hoc analyses are marked as such.
 
+**Language.** D's working copies are in Chinese. Everything on these branches (documents, result files, code comments and output strings) is an English translation made on 2026-12-06. Translated code differs from the original only in strings and comments, and every translated document was checked to contain the same numbers as the original. The pre-registrations were written in Chinese before the experiments ran; if a translated DESIGN.md and the Chinese original ever disagree, the Chinese original is binding (available from D).
+
 ## Start here
 | File | What it is |
 |---|---|
 | `D_PAPER_SECTION.md` | English draft of the supplementary section: X.1 CWM vs Goal Force, X.2 CWM 2D vs 3D, X.3–X.4 VLM planners, X.5 implications; Tables X and Y, figure captions, limitations |
-| `D_CONCLUSIONS.md` | Chinese synthesis: every conclusion with its evidence, status and source file |
+| `D_CONCLUSIONS.md` | Synthesis: every conclusion with its evidence, status and source file |
 | `D_PRESENTATION.md` | Five-slide outline with the visuals to use |
 | `D_AGENT_LOG.md` | Agent Log entries for the appendix |
 
@@ -32,7 +34,7 @@ All paths in the docs are relative to this folder.
 
 ```
 cwm_d/                      branch part-d-cwm
-  README.md                 setup and how to run (Chinese)
+  README.md                 setup and how to run
   code/                     CWM on the 35 CausalCascade inputs, cross-model comparison, presentation GIFs
   depth2d/                  controlled study: 2D adjacency vs 3D contact
     DESIGN.md               pre-registration (rounds 1 and 2)
@@ -40,7 +42,7 @@ cwm_d/                      branch part-d-cwm
   results/1203/             CausalCascade runs, cross-model comparison (FINDINGS.md has the 12-06 corrections)
   results/1206/             post hoc check of Goal Force edit effects; presentation GIFs
 vlm_qa/                     branch part-d-vlm
-  README.md                 setup and how to run (Chinese)
+  README.md                 setup and how to run
   DESIGN.md                 pre-registrations §1–§18
   FINDINGS.md               results and interpretation
   code/  items/  results/1204/  results/1205/
