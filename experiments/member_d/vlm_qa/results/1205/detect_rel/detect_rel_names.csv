@@ -80,8 +80,8 @@ model,arm,base_id,variant,object,kind,task_colour,word
 0.8b,c4,scene_08,blocked,primary,primary,orange,orange
 0.8b,c4,scene_08,blocked,alternate,alternate,cyan,cyan
 0.8b,c4,scene_08,blocked,obstacle_1,obstacle,gray,gray
-0.8b,c4,scene_08,factual,target,target,red,(没框出)
-0.8b,c4,scene_08,factual,primary,primary,orange,(没框出)
+0.8b,c4,scene_08,factual,target,target,red,(not boxed)
+0.8b,c4,scene_08,factual,primary,primary,orange,(not boxed)
 0.8b,c4,scene_08,factual,alternate,alternate,cyan,cyan
 0.8b,c4,scene_08,irrelevant_blocker,target,target,red,red
 0.8b,c4,scene_08,irrelevant_blocker,primary,primary,orange,orange
@@ -92,19 +92,19 @@ model,arm,base_id,variant,object,kind,task_colour,word
 0.8b,c4,scene_08_ball,blocked,alternate,alternate,cyan,cyan
 0.8b,c4,scene_08_ball,blocked,obstacle_1,obstacle,gray,gray
 0.8b,c4,scene_08_ball,factual,target,target,red,red
-0.8b,c4,scene_08_ball,factual,primary,primary,orange,(没框出)
+0.8b,c4,scene_08_ball,factual,primary,primary,orange,(not boxed)
 0.8b,c4,scene_08_ball,factual,alternate,alternate,cyan,cyan
 0.8b,c4,scene_08_ball,irrelevant_blocker,target,target,red,red
 0.8b,c4,scene_08_ball,irrelevant_blocker,primary,primary,orange,orange
 0.8b,c4,scene_08_ball,irrelevant_blocker,alternate,alternate,cyan,cyan
 0.8b,c4,scene_08_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
-0.8b,c4,scene_09,blocked,target,target,red,(没框出)
+0.8b,c4,scene_09,blocked,target,target,red,(not boxed)
 0.8b,c4,scene_09,blocked,primary,primary,cyan,cyan
 0.8b,c4,scene_09,blocked,alternate,alternate,orange,orange
 0.8b,c4,scene_09,blocked,obstacle_1,obstacle,gray,gray
-0.8b,c4,scene_09,factual,target,target,red,(没框出)
+0.8b,c4,scene_09,factual,target,target,red,(not boxed)
 0.8b,c4,scene_09,factual,primary,primary,cyan,cyan
-0.8b,c4,scene_09,factual,alternate,alternate,orange,(没框出)
+0.8b,c4,scene_09,factual,alternate,alternate,orange,(not boxed)
 0.8b,c4,scene_09,irrelevant_blocker,target,target,red,red
 0.8b,c4,scene_09,irrelevant_blocker,primary,primary,cyan,cyan
 0.8b,c4,scene_09,irrelevant_blocker,alternate,alternate,orange,orange
@@ -125,10 +125,10 @@ model,arm,base_id,variant,object,kind,task_colour,word
 0.8b,c4,scene_10,blocked,alternate,alternate,cyan,cyan
 0.8b,c4,scene_10,blocked,obstacle_1,obstacle,gray,gray
 0.8b,c4,scene_10,factual,target,target,red,red
-0.8b,c4,scene_10,factual,primary,primary,orange,(没框出)
+0.8b,c4,scene_10,factual,primary,primary,orange,(not boxed)
 0.8b,c4,scene_10,factual,alternate,alternate,cyan,cyan
 0.8b,c4,scene_10,irrelevant_blocker,target,target,red,red
-0.8b,c4,scene_10,irrelevant_blocker,primary,primary,orange,(没框出)
+0.8b,c4,scene_10,irrelevant_blocker,primary,primary,orange,(not boxed)
 0.8b,c4,scene_10,irrelevant_blocker,alternate,alternate,cyan,cyan
 0.8b,c4,scene_10,irrelevant_blocker,obstacle_1,obstacle,gray,gray
 0.8b,c4,scene_10_ball,blocked,target,target,red,red
@@ -164,19 +164,19 @@ model,arm,base_id,variant,object,kind,task_colour,word
 0.8b,c4v,scene_07,visual_change,primary,primary,purple,purple
 0.8b,c4v,scene_07,visual_change,alternate,alternate,orange,orange
 0.8b,c4v,scene_08,visual_change,target,target,pink,pink
-0.8b,c4v,scene_08,visual_change,primary,primary,orange,(没框出)
+0.8b,c4v,scene_08,visual_change,primary,primary,orange,(not boxed)
 0.8b,c4v,scene_08,visual_change,alternate,alternate,purple,purple
 0.8b,c4v,scene_08_ball,visual_change,target,target,pink,pink
 0.8b,c4v,scene_08_ball,visual_change,primary,primary,orange,orange
 0.8b,c4v,scene_08_ball,visual_change,alternate,alternate,purple,pink
-0.8b,c4v,scene_09,visual_change,target,target,pink,(没框出)
+0.8b,c4v,scene_09,visual_change,target,target,pink,(not boxed)
 0.8b,c4v,scene_09,visual_change,primary,primary,purple,purple
-0.8b,c4v,scene_09,visual_change,alternate,alternate,orange,(没框出)
-0.8b,c4v,scene_09_ball,visual_change,target,target,pink,(没框出)
+0.8b,c4v,scene_09,visual_change,alternate,alternate,orange,(not boxed)
+0.8b,c4v,scene_09_ball,visual_change,target,target,pink,(not boxed)
 0.8b,c4v,scene_09_ball,visual_change,primary,primary,purple,purple
 0.8b,c4v,scene_09_ball,visual_change,alternate,alternate,orange,orange
 0.8b,c4v,scene_10,visual_change,target,target,pink,pink
-0.8b,c4v,scene_10,visual_change,primary,primary,orange,(没框出)
+0.8b,c4v,scene_10,visual_change,primary,primary,orange,(not boxed)
 0.8b,c4v,scene_10,visual_change,alternate,alternate,purple,purple
 0.8b,c4v,scene_10_ball,visual_change,target,target,pink,pink
 0.8b,c4v,scene_10_ball,visual_change,primary,primary,orange,orange
@@ -283,14 +283,14 @@ model,arm,base_id,variant,object,kind,task_colour,word
 0.8b,o4,scene_08,blocked,primary,primary,orange,orange
 0.8b,o4,scene_08,blocked,alternate,alternate,cyan,cyan
 0.8b,o4,scene_08,blocked,obstacle_1,obstacle,gray,gray
-0.8b,o4,scene_08,factual,target,target,red,(没框出)
-0.8b,o4,scene_08,factual,primary,primary,orange,(没框出)
+0.8b,o4,scene_08,factual,target,target,red,(not boxed)
+0.8b,o4,scene_08,factual,primary,primary,orange,(not boxed)
 0.8b,o4,scene_08,factual,alternate,alternate,cyan,cyan
 0.8b,o4,scene_08,irrelevant_blocker,target,target,red,red
 0.8b,o4,scene_08,irrelevant_blocker,primary,primary,orange,orange
 0.8b,o4,scene_08,irrelevant_blocker,alternate,alternate,cyan,cyan
 0.8b,o4,scene_08,irrelevant_blocker,obstacle_1,obstacle,gray,gray
-0.8b,o4,scene_08,visual_change,target,target,pink,(没框出)
+0.8b,o4,scene_08,visual_change,target,target,pink,(not boxed)
 0.8b,o4,scene_08,visual_change,primary,primary,orange,orange
 0.8b,o4,scene_08,visual_change,alternate,alternate,purple,gray
 0.8b,o4,scene_08_ball,blocked,target,target,red,red
@@ -298,7 +298,7 @@ model,arm,base_id,variant,object,kind,task_colour,word
 0.8b,o4,scene_08_ball,blocked,alternate,alternate,cyan,cyan
 0.8b,o4,scene_08_ball,blocked,obstacle_1,obstacle,gray,gray
 0.8b,o4,scene_08_ball,factual,target,target,red,red
-0.8b,o4,scene_08_ball,factual,primary,primary,orange,(没框出)
+0.8b,o4,scene_08_ball,factual,primary,primary,orange,(not boxed)
 0.8b,o4,scene_08_ball,factual,alternate,alternate,cyan,cyan
 0.8b,o4,scene_08_ball,irrelevant_blocker,target,target,red,red
 0.8b,o4,scene_08_ball,irrelevant_blocker,primary,primary,orange,orange
@@ -307,20 +307,20 @@ model,arm,base_id,variant,object,kind,task_colour,word
 0.8b,o4,scene_08_ball,visual_change,target,target,pink,gray
 0.8b,o4,scene_08_ball,visual_change,primary,primary,orange,orange
 0.8b,o4,scene_08_ball,visual_change,alternate,alternate,purple,gray
-0.8b,o4,scene_09,blocked,target,target,red,(没框出)
+0.8b,o4,scene_09,blocked,target,target,red,(not boxed)
 0.8b,o4,scene_09,blocked,primary,primary,cyan,cyan
 0.8b,o4,scene_09,blocked,alternate,alternate,orange,orange
 0.8b,o4,scene_09,blocked,obstacle_1,obstacle,gray,gray
-0.8b,o4,scene_09,factual,target,target,red,(没框出)
+0.8b,o4,scene_09,factual,target,target,red,(not boxed)
 0.8b,o4,scene_09,factual,primary,primary,cyan,cyan
-0.8b,o4,scene_09,factual,alternate,alternate,orange,(没框出)
+0.8b,o4,scene_09,factual,alternate,alternate,orange,(not boxed)
 0.8b,o4,scene_09,irrelevant_blocker,target,target,red,red
 0.8b,o4,scene_09,irrelevant_blocker,primary,primary,cyan,cyan
 0.8b,o4,scene_09,irrelevant_blocker,alternate,alternate,orange,orange
 0.8b,o4,scene_09,irrelevant_blocker,obstacle_1,obstacle,gray,gray
-0.8b,o4,scene_09,visual_change,target,target,pink,(没框出)
+0.8b,o4,scene_09,visual_change,target,target,pink,(not boxed)
 0.8b,o4,scene_09,visual_change,primary,primary,purple,purple
-0.8b,o4,scene_09,visual_change,alternate,alternate,orange,(没框出)
+0.8b,o4,scene_09,visual_change,alternate,alternate,orange,(not boxed)
 0.8b,o4,scene_09_ball,blocked,target,target,red,red
 0.8b,o4,scene_09_ball,blocked,primary,primary,cyan,cyan
 0.8b,o4,scene_09_ball,blocked,alternate,alternate,orange,orange
@@ -332,7 +332,7 @@ model,arm,base_id,variant,object,kind,task_colour,word
 0.8b,o4,scene_09_ball,irrelevant_blocker,primary,primary,cyan,cyan
 0.8b,o4,scene_09_ball,irrelevant_blocker,alternate,alternate,orange,orange
 0.8b,o4,scene_09_ball,irrelevant_blocker,obstacle_1,obstacle,gray,gray
-0.8b,o4,scene_09_ball,visual_change,target,target,pink,(没框出)
+0.8b,o4,scene_09_ball,visual_change,target,target,pink,(not boxed)
 0.8b,o4,scene_09_ball,visual_change,primary,primary,purple,purple
 0.8b,o4,scene_09_ball,visual_change,alternate,alternate,orange,orange
 0.8b,o4,scene_10,blocked,target,target,red,red
@@ -340,14 +340,14 @@ model,arm,base_id,variant,object,kind,task_colour,word
 0.8b,o4,scene_10,blocked,alternate,alternate,cyan,cyan
 0.8b,o4,scene_10,blocked,obstacle_1,obstacle,gray,gray
 0.8b,o4,scene_10,factual,target,target,red,red
-0.8b,o4,scene_10,factual,primary,primary,orange,(没框出)
+0.8b,o4,scene_10,factual,primary,primary,orange,(not boxed)
 0.8b,o4,scene_10,factual,alternate,alternate,cyan,cyan
 0.8b,o4,scene_10,irrelevant_blocker,target,target,red,red
 0.8b,o4,scene_10,irrelevant_blocker,primary,primary,orange,orange
 0.8b,o4,scene_10,irrelevant_blocker,alternate,alternate,cyan,cyan
 0.8b,o4,scene_10,irrelevant_blocker,obstacle_1,obstacle,gray,gray
 0.8b,o4,scene_10,visual_change,target,target,pink,pink
-0.8b,o4,scene_10,visual_change,primary,primary,orange,(没框出)
+0.8b,o4,scene_10,visual_change,primary,primary,orange,(not boxed)
 0.8b,o4,scene_10,visual_change,alternate,alternate,purple,gray
 0.8b,o4,scene_10_ball,blocked,target,target,red,red
 0.8b,o4,scene_10_ball,blocked,primary,primary,orange,orange

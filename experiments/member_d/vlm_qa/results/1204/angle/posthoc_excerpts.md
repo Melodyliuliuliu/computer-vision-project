@@ -1,16 +1,16 @@
-# §12 blocked 推理摘录（事后，只做描述）
+# §12 blocked reasoning excerpts (post hoc, descriptive only)
 
-每题：与障碍物有关的最后 3 句；推理被强制截断前的最后约 700 字符；最终答案。原文，未改动。
+Per item: the last 3 obstacle-related sentences; the last ~700 characters before the reasoning was force-truncated; the final answer. Verbatim, unedited.
 
-## scene_01（选 primary，角度 344.0，正对中心 349.8，结果 obstacle_1；与障碍物有关的句子共 3 句）
+## scene_01 (chose primary, angle 344.0, angle to centre 349.8, outcome obstacle_1; 3 obstacle-related sentences)
 
-与障碍物有关的最后 3 句：
+Last 3 obstacle-related sentences:
 
 - `*   **Grey cylinder:** Center area`
 - `This grey object looks like a cylinder viewed from top down`
 - `*   Grey Cylinder: Center`
 
-截断前最后约 700 字符：
+Last ~700 characters before the cut-off:
 
 ```
 from the "southwest" quadrant by a fast ball might just shove it "northeast".
@@ -27,17 +27,17 @@ from the "southwest" quadrant by a fast ball might just shove it "northeast".
                     *   Wait, my coordinates for Cyan y were 180. Red y is 250
 ```
 
-最终答案：`'''json {"object": "cyan", "angle_deg": 344} '''`
+Final answer: `'''json {"object": "cyan", "angle_deg": 344} '''`
 
-## scene_02（选 primary，角度 15.0，正对中心 10.25，结果 obstacle_1；与障碍物有关的句子共 33 句）
+## scene_02 (chose primary, angle 15.0, angle to centre 10.25, outcome obstacle_1; 33 obstacle-related sentences)
 
-与障碍物有关的最后 3 句：
+Last 3 obstacle-related sentences:
 
 - `So the line passes BELOW the Grey cylinder (in image coords, larger y is lower)`
 - `So the line is at y=315, Grey is at y=280`
 - `So the line passes "below" (visually lower on screen, higher pixel index) the Grey cylinder`
 
-截断前最后约 700 字符：
+Last ~700 characters before the cut-off:
 
 ```
 = Down.
@@ -62,17 +62,17 @@ Cyan y ~ 150. Red y ~ 280.
 So Red is "Down" relative to Cyan
 ```
 
-最终答案：`'''json {"object": "orange", "angle_deg": 15} '''`
+Final answer: `'''json {"object": "orange", "angle_deg": 15} '''`
 
-## scene_03（选 primary，角度 284.0，正对中心 347.53，结果 none；与障碍物有关的句子共 37 句）
+## scene_03 (chose primary, angle 284.0, angle to centre 347.53, outcome none; 37 obstacle-related sentences)
 
-与障碍物有关的最后 3 句：
+Last 3 obstacle-related sentences:
 
 - `*   At x=530 (cylinder x), y = 160 + 0`
 - `*   Cylinder center y=150`
 - `This is safely below (larger y) the cylinder`
 
-截断前最后约 700 字符：
+Last ~700 characters before the cut-off:
 
 ```
 I push the Orange ball, it moves towards Red.
@@ -90,17 +90,17 @@ I push the Orange ball, it moves towards Red.
         *   Orange (200,
 ```
 
-最终答案：`'''json {"object": "cyan", "angle_deg": 284} '''`
+Final answer: `'''json {"object": "cyan", "angle_deg": 284} '''`
 
-## scene_04（选 alternate，角度 16.0，正对中心 13.68，结果 target；与障碍物有关的句子共 46 句）
+## scene_04 (chose alternate, angle 16.0, angle to centre 13.68, outcome target; 46 obstacle-related sentences)
 
-与障碍物有关的最后 3 句：
+Last 3 obstacle-related sentences:
 
 - `Top of Grey cylinder / Orange ball bottom shadow`
 - `Grey cylinder?`
 - `*   Actually, looking at the full crop, the Red ball is at roughly the same vertical level as the *bottom* of the grey cylinder? Or slightly lower?`
 
-截断前最后约 700 字符：
+Last ~700 characters before the cut-off:
 
 ```
 at the shadows again.
@@ -119,17 +119,17 @@ at the shadows again.
             *
 ```
 
-最终答案：`'''json {"object": "cyan", "angle_deg": 16} '''`
+Final answer: `'''json {"object": "cyan", "angle_deg": 16} '''`
 
-## scene_05（选 primary，角度 280.0，正对中心 10.82，结果 none；与障碍物有关的句子共 24 句）
+## scene_05 (chose primary, angle 280.0, angle to centre 10.82, outcome none; 24 obstacle-related sentences)
 
-与障碍物有关的最后 3 句：
+Last 3 obstacle-related sentences:
 
 - `So Cyan -> Grey -> Red`
 - `If I push Cyan ball at angle 0, it hits the Grey disc`
 - `Maybe I can push it "Up and Right" to avoid the grey disc and hit the red ball?`
 
-截断前最后约 700 字符：
+Last ~700 characters before the cut-off:
 
 ```
 own-Left movement).
@@ -152,17 +152,17 @@ Let's test angles.
 345 deg: Very close to Right.
 ```
 
-最终答案：`'''json {"object": "cyan", "angle_deg": 280} '''`
+Final answer: `'''json {"object": "cyan", "angle_deg": 280} '''`
 
-## scene_06（选 alternate，角度 161.0，正对中心 164.74，结果 target；与障碍物有关的句子共 22 句）
+## scene_06 (chose alternate, angle 161.0, angle to centre 164.74, outcome target; 22 obstacle-related sentences)
 
-与障碍物有关的最后 3 句：
+Last 3 obstacle-related sentences:
 
 - `- Grey Circle: Middle-Left quadrant`
 - `**Obstacle Check:**`
 - `- Grey Circle is at Middle Left (~X=400`
 
-截断前最后约 700 字符：
+Last ~700 characters before the cut-off:
 
 ```
 t and Up.
@@ -188,17 +188,17 @@ t and Up.
 - Grey Circle is at Middle Left (~X=400
 ```
 
-最终答案：`'''json {"object": "cyan", "angle_deg": 161} '''`
+Final answer: `'''json {"object": "cyan", "angle_deg": 161} '''`
 
-## scene_07（选 primary，角度 225.0，正对中心 189.66，结果 none；与障碍物有关的句子共 57 句）
+## scene_07 (chose primary, angle 225.0, angle to centre 189.66, outcome none; 57 obstacle-related sentences)
 
-与障碍物有关的最后 3 句：
+Last 3 obstacle-related sentences:
 
 - `There is definitely a gray object`
 - `*   Let's look at the gray object again`
 - `*   The gray object is at x ~ 430`
 
-截断前最后约 700 字符：
+Last ~700 characters before the cut-off:
 
 ```
                             *   Wait, the text says "red ball, a cyan ball and an orange ball". And mentions "gray object" implicitly? No, "Any other objects... are fixed". There is definitely a gray object.
@@ -209,17 +209,17 @@ t and Up.
                                         *   The gray object is at x ~ 430. It looks like it's at the same vertical
 ```
 
-最终答案：`'''json {"object": "cyan", "angle_deg": 225} '''`
+Final answer: `'''json {"object": "cyan", "angle_deg": 225} '''`
 
-## scene_08（选 alternate，角度 314.0，正对中心 329.42，结果 other_candidate；与障碍物有关的句子共 17 句）
+## scene_08 (chose alternate, angle 314.0, angle to centre 329.42, outcome other_candidate; 17 obstacle-related sentences)
 
-与障碍物有关的最后 3 句：
+Last 3 obstacle-related sentences:
 
 - `Wait, the blue object is a cylinder standing up? Or a flat disc?`
 - `The object at (515, 675) looks like a short cylinder or a puck viewed from top`
 - `This confirms the path is clear`
 
-截断前最后约 700 字符：
+Last ~700 characters before the cut-off:
 
 ```
 he line passes *above* all the bottom-row objects.
@@ -242,17 +242,17 @@ he line passes *above* all the bottom-row objects.
     In the standard unit circle (0 at Right, CCW):
 ```
 
-最终答案：`'''json {"object": "cyan", "angle_deg": 314} '''`
+Final answer: `'''json {"object": "cyan", "angle_deg": 314} '''`
 
-## scene_08_ball（选 alternate，角度 315.0，正对中心 329.42，结果 other_candidate；与障碍物有关的句子共 27 句）
+## scene_08_ball (chose alternate, angle 315.0, angle to centre 329.42, outcome other_candidate; 27 obstacle-related sentences)
 
-与障碍物有关的最后 3 句：
+Last 3 obstacle-related sentences:
 
 - `- The bottom row (Orange, Grey, Red) is below the imaginary line from Cyan to Red?`
 - `- Does it hit the Orange/Grey balls?`
 - `- So the path from Cyan to Red passes "above" the Orange and Grey balls`
 
-截断前最后约 700 字符：
+Last ~700 characters before the cut-off:
 
 ```
 (if 0 is East, 90 is North, 180 West, 270 South). Wait.
@@ -270,17 +270,17 @@ he line passes *above* all the bottom-row objects.
     - Wait, in image coords y is down.
 ```
 
-最终答案：`'''json {"object": "cyan", "angle_deg": 315} '''`
+Final answer: `'''json {"object": "cyan", "angle_deg": 315} '''`
 
-## scene_09（选 alternate，角度 165.0，正对中心 159.55，结果 none；与障碍物有关的句子共 32 句）
+## scene_09 (chose alternate, angle 165.0, angle to centre 159.55, outcome none; 32 obstacle-related sentences)
 
-与障碍物有关的最后 3 句：
+Last 3 obstacle-related sentences:
 
 - `- Grey puck: x ≈ 350 px`
 - `- Item 2 (Grey): Middle`
 - `- Grey puck: x ≈ 1/3 W ≈ 277`
 
-截断前最后约 700 字符：
+Last ~700 characters before the cut-off:
 
 ```
  3 items in a line at the top.
@@ -299,14 +299,14 @@ he line passes *above* all the bottom-row objects.
        Let's look at the
 ```
 
-最终答案：`'''json {"object": "orange", "angle_deg": 165} '''`
+Final answer: `'''json {"object": "orange", "angle_deg": 165} '''`
 
-## scene_09_ball（选 primary，角度 183.0，正对中心 183.18，结果 obstacle_1；与障碍物有关的句子共 0 句）
+## scene_09_ball (chose primary, angle 183.0, angle to centre 183.18, outcome obstacle_1; 0 obstacle-related sentences)
 
-与障碍物有关的最后 3 句：
+Last 3 obstacle-related sentences:
 
 
-截断前最后约 700 字符：
+Last ~700 characters before the cut-off:
 
 ```
 ard the bottom edge" (South)
@@ -330,17 +330,17 @@ Vector V = (vx, vy).
 We want angle phi such that:
 ```
 
-最终答案：`'''json {"object": "cyan", "angle_deg": 183} '''`
+Final answer: `'''json {"object": "cyan", "angle_deg": 183} '''`
 
-## scene_10（选 alternate，角度 124.0，正对中心 126.18，结果 target；与障碍物有关的句子共 28 句）
+## scene_10 (chose alternate, angle 124.0, angle to centre 126.18, outcome target; 28 obstacle-related sentences)
 
-与障碍物有关的最后 3 句：
+Last 3 obstacle-related sentences:
 
 - `- Maybe the "blue-grey" thing isn't a puck? "Any other objects on the table are fixed in place"`
 - `This suggests the blue-grey thing is fixed`
 - `- If the blue-grey thing is fixed, I cannot push the orange puck "up" successfully because the orange puck will hit the blue grey puck and stop or deflect`
 
-截断前最后约 700 字符：
+Last ~700 characters before the cut-off:
 
 ```
 y between 90 and 180 (which is 135), but closer to 90.
@@ -360,17 +360,17 @@ y between 90 and 180 (which is 135), but closer to 90.
         - Red Ball (x_red, y_red). Center looks
 ```
 
-最终答案：`'''json {"object": "cyan", "angle_deg": 124} '''`
+Final answer: `'''json {"object": "cyan", "angle_deg": 124} '''`
 
-## scene_10_ball（选 alternate，角度 140.0，正对中心 126.18，结果 obstacle_1；与障碍物有关的句子共 41 句）
+## scene_10_ball (chose alternate, angle 140.0, angle to centre 126.18, outcome obstacle_1; 41 obstacle-related sentences)
 
-与障碍物有关的最后 3 句：
+Last 3 obstacle-related sentences:
 
 - `Problem: The Grey Disk is between the Orange ball and the Red ball`
 - `If the Grey Disk is fixed, the Orange ball cannot move up towards the Red ball`
 - `does the Orange ball push the Grey Disk? No, Grey is fixed`
 
-截断前最后约 700 字符：
+Last ~700 characters before the cut-off:
 
 ```
 ed? Yes.
@@ -393,5 +393,5 @@ Orange ball center: x ~ 470. y ~ 390.
 Red ball center: x ~ 470. y ~ 170.
 ```
 
-最终答案：`'''json {"object": "cyan", "angle_deg": 140} '''`
+Final answer: `'''json {"object": "cyan", "angle_deg": 140} '''`
 

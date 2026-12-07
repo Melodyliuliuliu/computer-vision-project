@@ -330,7 +330,7 @@ s13,scene_04,blocked,obstacle_1,obstacle,gray,other
 s13,scene_05,blocked,target,target,red,red
 s13,scene_05,blocked,primary,primary,cyan,cyan
 s13,scene_05,blocked,alternate,alternate,orange,orange
-s13,scene_05,blocked,obstacle_1,obstacle,gray,(没框出)
+s13,scene_05,blocked,obstacle_1,obstacle,gray,(not boxed)
 s13,scene_06,blocked,target,target,red,red
 s13,scene_06,blocked,primary,primary,orange,orange
 s13,scene_06,blocked,alternate,alternate,cyan,cyan
@@ -346,7 +346,7 @@ s13,scene_08,blocked,obstacle_1,obstacle,gray,orange
 s13,scene_08_ball,blocked,target,target,red,red
 s13,scene_08_ball,blocked,primary,primary,orange,orange
 s13,scene_08_ball,blocked,alternate,alternate,cyan,cyan
-s13,scene_08_ball,blocked,obstacle_1,obstacle,gray,(没框出)
+s13,scene_08_ball,blocked,obstacle_1,obstacle,gray,(not boxed)
 s13,scene_09,blocked,target,target,red,red
 s13,scene_09,blocked,primary,primary,cyan,cyan
 s13,scene_09,blocked,alternate,alternate,orange,orange

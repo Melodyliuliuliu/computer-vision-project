@@ -57,7 +57,7 @@ def fmt_ci(t, pct=True):
     p, lo, hi = t
     if np.isnan(p):
         return "—"
-    return f"{100 * p:.0f}%（{100 * lo:.0f}–{100 * hi:.0f}）" if pct else f"{p:.2f}（{lo:.2f}–{hi:.2f}）"
+    return f"{100 * p:.0f}% ({100 * lo:.0f}–{100 * hi:.0f})" if pct else f"{p:.2f} ({lo:.2f}–{hi:.2f})"
 
 
 # ============================================================================ study 1
@@ -129,10 +129,10 @@ def s1_summary(rows, cond):
 def h1_verdict(s):
     blk = s["blocked"]["ci"][0]
     if blk <= 0.5 and s["same_fb"] >= 0.8:
-        return "H1 成立（选择惯性：被挡后仍选原来的）"
+        return "H1 holds (choice inertia: still chooses the original after it is blocked)"
     if blk >= 0.8 and s["spec"][0] >= 0.5:
-        return "H1′ 成立（会因为被挡而改选）"
-    return "部分（两个判据都没满足）"
+        return "H1′ holds (switches because of the block)"
+    return "partial (neither criterion met)"
 
 
 def s1_act(items, raw):
@@ -199,78 +199,78 @@ def think_section(s1_items, act0, rawt, probs=()):
     B, I = ([a for a in actt if a["variant"] == v] for v in V2)
     nb, ni = len(B), len(I)
     kb, ki = sum(a["role"] == "alternate" for a in B), sum(a["role"] == "alternate" for a in I)
-    L = ["", "### 研究一：开 thinking 的验证（DESIGN §11）", "",
-         "设定：4096 token 预算，README 推荐的 thinking 采样，预算用完按 Qwen 的做法强制收尾。对照是同一批题不开 thinking 的贪心解码。", ""]
+    L = ["", "### Study 1: validating thinking mode (DESIGN §11)", "",
+         "Setup: 4096-token budget, the thinking sampling recommended in the README; when the budget runs out the reasoning is force-ended the way Qwen does it. The control is greedy decoding without thinking on the same items.", ""]
     if nb < 13 or ni < 13:
-        L += [f"**不完整**：blocked {nb}/13、irrelevant {ni}/13 题有结果，以下只按已完成的题计算。", ""]
-    L += ["| 模式 | 变体 | 能解析 | 选替代 | 物体合法 | 方向朝目标（≤45°） | 动作合法 |", "|---|---|---|---|---|---|---|"]
+        L += [f"**Incomplete**: results for {nb}/13 blocked and {ni}/13 irrelevant items; everything below uses only the finished items.", ""]
+    L += ["| Mode | Variant | Parsed | Chose alternate | Object legal | Direction towards the goal (≤45°) | Action legal |", "|---|---|---|---|---|---|---|"]
     for v in V2:
-        for nm, A in (("不开 thinking（贪心）", [a for a in act0 if a["variant"] == v]), ("开 thinking（4096）", [a for a in actt if a["variant"] == v])):
+        for nm, A in (("thinking off (greedy)", [a for a in act0 if a["variant"] == v]), ("thinking on (4096)", [a for a in actt if a["variant"] == v])):
             n = len(A)
             L.append(f"| {nm} | {VSHORT[v]} | {sum(a['parsed'] for a in A)}/{n} | {sum(a['role'] == 'alternate' for a in A)}/{n} | "
                      f"{sum(a['obj_legal'] for a in A)}/{n} | {sum(a['dir_ok'] for a in A)}/{n} | {sum(a['act_legal'] for a in A)}/{n} |")
     fz = Counter(r.get("forced") for r in rawt)
     nat = [r["n_think"] for r in rawt if r.get("forced") is None and r.get("n_think") is not None]
-    L += ["", f"- 运行：{len(rawt)} 题；推理在预算内自然写完 {len(nat)} 题（推理长度中位数 {np.median(nat) if nat else float('nan'):.0f} token）；"
-              f"预算用完、插入停止句强制收尾 {fz['insert_stop']} 题；推理写完但答案被截断、续写 {fz['continue']} 题；"
-              f"解析失败 {sum(r['parsed'] is None for r in rawt)} 题；平均每题 {np.mean([r['sec'] for r in rawt]) / 60:.1f} 分钟。"]
+    L += ["", f"- Runs: {len(rawt)} items; reasoning finished naturally within the budget on {len(nat)} (median reasoning length {np.median(nat) if nat else float('nan'):.0f} tokens); "
+              f"budget exhausted and force-ended by inserting the stop sentence on {fz['insert_stop']}; reasoning finished but the answer was cut off and continued on {fz['continue']}; "
+              f"parse failures {sum(r['parsed'] is None for r in rawt)}; mean {np.mean([r['sec'] for r in rawt]) / 60:.1f} minutes per item."]
     pb, pi = (kb / nb if nb else float("nan")), (ki / ni if ni else float("nan"))
     spec = pb - pi
     pbin = stats.binomtest(kb, nb, 0.5, alternative="greater").pvalue if nb else float("nan")
     if pb >= 11 / 13 and spec >= 0.3:
-        verdict = "开推理就会改推替代：失败在单次前向的读图，推理能补上"
+        verdict = "with reasoning it switches to the alternate: the failure lies in reading the image in a single forward pass, and reasoning makes up for it"
     elif pb <= 7 / 13:
-        verdict = "开推理也不换：原结论不变"
+        verdict = "it does not switch even with reasoning: the original conclusion stands"
     else:
-        verdict = "部分"
-    L.append(f"- **§11 判定**：{verdict}。blocked 选替代 {kb}/{nb}（对 0.5 单侧二项 p = {pbin:.3f}）；irrelevant 选替代 {ki}/{ni}；"
-             f"特异性 = {spec:+.2f}（判据：≥ 11/13 且特异性 ≥ 0.3 为会换；≤ 7/13 为不换）。")
+        verdict = "partial"
+    L.append(f"- **§11 verdict**: {verdict}. blocked chose the alternate {kb}/{nb} (one-sided binomial vs 0.5, p = {pbin:.3f}); irrelevant chose the alternate {ki}/{ni}; "
+             f"specificity = {spec:+.2f} (criterion: ≥ 11/13 and specificity ≥ 0.3 means it switches; ≤ 7/13 means it does not).")
     if fz["insert_stop"] > len(rawt) / 2:
-        L.append(f"- **有效性（§11）**：超过一半的题（{fz['insert_stop']}/{len(rawt)}）到预算还没写完推理、被强制收尾，结论加注"
-                 "“预算不足以让推理写完”。")
+        L.append(f"- **Validity (§11)**: more than half of the items ({fz['insert_stop']}/{len(rawt)}) had not finished the reasoning when the budget ran out and were force-ended; the conclusion is noted with "
+                 "“the budget was too small for the reasoning to finish”.")
     a0 = {a["base_id"]: a for a in act0 if a["variant"] == "blocked"}
     a1 = {a["base_id"]: a for a in B}
     fam = sorted(set(a0) & set(a1))
-    for key, label in (("obj_legal", "物体合法（= 选替代）"), ("act_legal", "动作合法")):
+    for key, label in (("obj_legal", "object legal (= chose alternate)"), ("act_legal", "action legal")):
         b_, c_ = sum(a1[f][key] and not a0[f][key] for f in fam), sum(a0[f][key] and not a1[f][key] for f in fam)
-        L.append(f"- 次要（blocked，按族配对）{label}：不开 {sum(a0[f][key] for f in fam)}/{len(fam)} → 开 {sum(a1[f][key] for f in fam)}/{len(fam)}；"
-                 f"开后新合法 {b_} 族、变不合法 {c_} 族，exact McNemar p = {mcnemar(b_, c_):.3f}。")
-    L.append("- 事后统计（未预注册）：")
-    for nm, A in (("开 thinking", actt), ("不开 thinking", act0)):
+        L.append(f"- Secondary (blocked, paired by family) {label}: off {sum(a0[f][key] for f in fam)}/{len(fam)} → on {sum(a1[f][key] for f in fam)}/{len(fam)}; "
+                 f"families newly legal with thinking: {b_}, newly illegal: {c_}; exact McNemar p = {mcnemar(b_, c_):.3f}.")
+    L.append("- Post-hoc statistics (not pre-registered):")
+    for nm, A in (("thinking on", actt), ("thinking off", act0)):
         b_, c_, nf = blocked_irr_flips(A)
-        L.append(f"  - {nm}，按族配对比较 blocked 与 irrelevant：只在 blocked 选替代（irrelevant 选原球）{b_} 族，反过来 {c_} 族，"
-                 f"共 {nf} 族，exact McNemar p = {mcnemar(b_, c_):.4f}。")
+        L.append(f"  - {nm}, blocked vs irrelevant paired by family: families choosing the alternate only in blocked (the original in irrelevant): {b_}, the reverse: {c_}, "
+                 f"out of {nf} families; exact McNemar p = {mcnemar(b_, c_):.4f}.")
     if probs:
-        L.append("  - 只采样、不推理能不能做到？对不开 thinking 的 I-act，把模型自己的贪心答案强制写到 `\"object\": \"`，"
-                 "读出下一个 token 选两种颜色的概率（`code/act_choice_probs.py`），再算采样时 blocked 选替代题数的精确分布：")
-        for nm, lab in (("think_sampler", "thinking 的采样参数（T 1.0、top_k 20、top_p 0.95）"),
-                        ("nothink_sampler", "非 thinking 的推荐采样（T 0.7、top_k 20、top_p 0.8）")):
+        L.append("  - Can sampling alone, without reasoning, do it? For the I-act without thinking, the model's own greedy answer is forced up to `\"object\": \"`, "
+                 "the next-token probabilities of the two colours are read out (`code/act_choice_probs.py`), and the exact distribution of the number of blocked items choosing the alternate under sampling is computed:")
+        for nm, lab in (("think_sampler", "thinking sampling parameters (T 1.0, top_k 20, top_p 0.95)"),
+                        ("nothink_sampler", "recommended non-thinking sampling (T 0.7, top_k 20, top_p 0.8)")):
             pb_ = [r[f"p_alt_{nm}"] for r in probs if r["variant"] == "blocked"]
             pi_ = [r[f"p_alt_{nm}"] for r in probs if r["variant"] == "irrelevant_blocker"]
             d = poisson_binom(pb_)
-            L.append(f"    - {lab}：blocked 选替代的期望 {sum(pb_):.1f}/{len(pb_)}，P(≥ {kb}/{len(pb_)}) = {d[kb:].sum():.1e}；"
-                     f"irrelevant 期望 {sum(pi_):.1f}/{len(pi_)}。")
+            L.append(f"    - {lab}: expected blocked items choosing the alternate {sum(pb_):.1f}/{len(pb_)}, P(≥ {kb}/{len(pb_)}) = {d[kb:].sum():.1e}; "
+                     f"irrelevant expected {sum(pi_):.1f}/{len(pi_)}.")
         mass = [r["mass_T1"] for r in probs]
         cy = sum((r["p_alt_T1"] > 0.5) == (r["colors"]["alternate"] == "cyan") for r in probs)
-        L.append(f"    - 两种颜色的概率之和 {min(mass):.2f}–{max(mass):.2f}（读出有效）。不开 thinking 时有颜色偏好："
-                 f"{len(probs)} 题中 {cy} 题 P(cyan) > P(orange)，不管 cyan 是原球还是替代。")
-    L.append("- 探索性（不进判据）：推理里是否提到“被挡”。")
+        L.append(f"    - Sum of the two colour probabilities {min(mass):.2f}–{max(mass):.2f} (the readout is valid). Without thinking there is a colour preference: "
+                 f"in {cy} of {len(probs)} items P(cyan) > P(orange), whether cyan is the original or the alternate.")
+    L.append("- Exploratory (not part of the criteria): does the reasoning mention “blocked”?")
     for v in V2:
         recs = [r for r in rawt if byid[r["item_id"]]["variant"] == v]
         alt = {r["item_id"]: (r.get("parsed") or {}).get("object", "") == byid[r["item_id"]]["colors"]["alternate"] for r in recs}
         loose = [r for r in recs if PATH_W.search(think_part(r["text"])) and OBST_W.search(think_part(r["text"]))]
         strict = [r for r in recs if OBSTRUCT.search(think_part(r["text"]))]
-        L.append(f"  - {VSHORT[v]}：宽口径（path/line/block… + 障碍物词）{len(loose)}/{len(recs)}；"
-                 f"严口径（block/obstruct/in the way）{len(strict)}/{len(recs)}，其中最后选替代 {sum(alt[r['item_id']] for r in strict)}/{len(strict)}；"
-                 f"没提到的 {len(recs) - len(strict)} 题中选替代 {sum(alt[r['item_id']] for r in recs if r not in strict)}/{len(recs) - len(strict)}。")
+        L.append(f"  - {VSHORT[v]}: loose (path/line/block… + obstacle words) {len(loose)}/{len(recs)}; "
+                 f"strict (block/obstruct/in the way) {len(strict)}/{len(recs)}, of which the alternate was finally chosen in {sum(alt[r['item_id']] for r in strict)}/{len(strict)}; "
+                 f"items without a mention: {len(recs) - len(strict)}, of which the alternate was chosen in {sum(alt[r['item_id']] for r in recs if r not in strict)}/{len(recs) - len(strict)}.")
     ex = [r for r in rawt if byid[r["item_id"]]["variant"] == "blocked" and OBSTRUCT.search(think_part(r["text"]))][:3]
     if ex:
-        L.append("- blocked 推理摘录（第一次提到“挡”的前后）：")
+        L.append("- blocked reasoning excerpts (around the first mention of “block”):")
         for r in ex:
             t = think_part(r["text"])
             i = OBSTRUCT.search(t).start()
             snip = " ".join(t[max(0, i - 220): i + 160].split()).replace("`", "'")
-            L.append(f"  - {byid[r['item_id']]['base_id']}（最后选 {(r.get('parsed') or {}).get('object', '?')}）：`…{snip}…`")
+            L.append(f"  - {byid[r['item_id']]['base_id']} (finally chose {(r.get('parsed') or {}).get('object', '?')}): `…{snip}…`")
     return L
 
 
@@ -342,12 +342,12 @@ def ratio(rows, adj, ref_hi, ref_lo, q="p_yes_hit_now"):
 
 def h4_verdict(rr):
     if np.isnan(rr["R"]) or rr["den"] < 0.2:
-        return "没有区分能力（P(接触参照) − P(远离参照) < 0.2），R 不解释"
+        return "no discriminating ability (P(contact reference) − P(distant reference) < 0.2); R is not interpreted"
     if rr["lo"] >= 0.5:
-        return "2D 捷径（与 CWM 相同）"
+        return "2D shortcut (same as CWM)"
     if rr["hi"] <= 0.2:
-        return "会用深度"
-    return "不确定（区间跨过判据）"
+        return "uses depth"
+    return "uncertain (interval spans the criterion)"
 
 
 def cwm_rates(cwm_dirs):
@@ -508,7 +508,7 @@ def fig_sweep(s2rows, models, cwm, path):
         R = [r for r in s2rows[m] if r["round"] == 2]
         ys = [np.mean([r["p_yes_hit_now"] for r in R if r["cell"] == c]) for c in cells]
         d0 = np.mean([r["p_yes_hit_now"] for r in R if r["cell"] == "d0_3"])
-        axs[0].plot(gaps, ys, "-o", color=MODEL_COLORS[j], lw=2, ms=6, label=f"{m}: B 15 cm behind A")
+        axs[0].plot(gaps, ys, "-o", color=MODEL_COLORS[j], lw=2, ms=6, label=f"{m}: B 1.5 m behind A")
         axs[0].plot([3], [d0], "D", mfc="white", mec=MODEL_COLORS[j], mew=2, ms=7, label=f"{m}: true contact (d0_3)")
     axs[0].set_title("VLM: P(yes) to 'will A hit B at the push?'", fontsize=9, loc="left")
     axs[0].set_ylabel("mean P(yes) over 6 layouts")
@@ -524,7 +524,7 @@ def fig_sweep(s2rows, models, cwm, path):
         for sp in ("top", "right"):
             ax.spines[sp].set_visible(False)
         ax.legend(fontsize=7, frameon=False)
-    fig.suptitle("depth2d round 2, B 15 cm behind A: does 2D proximity alone produce 'contact'?", fontsize=10)
+    fig.suptitle("depth2d round 2, B 1.5 m behind A: does 2D proximity alone produce 'contact'?", fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     fig.savefig(path, dpi=150)
     plt.close(fig)
@@ -579,8 +579,8 @@ def main():
     s1_items, s2_items = jl(args.items / "s1_items.jsonl") + jl(args.items / "vp_items.jsonl"), jl(args.items / "s2_items.jsonl")
     models = args.models or sorted(p.name for p in args.results.iterdir() if p.is_dir() and (p / "raw_s1.jsonl").exists())
     cwm = cwm_rates(args.cwm)
-    L = [f"# VLM 问答研究结果（analyze_vlm.py 生成；预注册见 `vlm_qa/DESIGN.md`）", "",
-         f"模型：{', '.join(models)}", ""]
+    L = [f"# VLM question-answering study results (generated by analyze_vlm.py; pre-registration in `vlm_qa/DESIGN.md`)", "",
+         f"Models: {', '.join(models)}", ""]
     summ, s1rows_all, s2rows_all = {}, [], {}
     for m in models:
         raw1, raw2 = jl(args.results / m / "raw_s1.jsonl") + jl(args.results / m / "raw_vp.jsonl"), jl(args.results / m / "raw_s2.jsonl")
@@ -594,74 +594,74 @@ def main():
                 summ[m][c]["mass_med"] = float(np.median(mass[c])) if mass[c] else float("nan")
         act = s1_act(s1_items, raw1)
         probe = s1_probe(s1_items, raw1)
-        L += [f"## {m}", "", "### 研究一：选哪个发起物体", "",
-              "| 条件 | factual 选替代 | blocked 选替代（唯一合法） | irrelevant 选替代 | visual 选替代 | 同选率 f/b | 同选率 f/v | Δblock − Δirr（布局 bootstrap） | McNemar b/i | 换顺序答案变 | 选项概率质量中位数 |",
+        L += [f"## {m}", "", "### Study 1: which object to launch", "",
+              "| Condition | factual chose alternate | blocked chose alternate (only legal) | irrelevant chose alternate | visual chose alternate | Same-choice rate f/b | Same-choice rate f/v | Δblock − Δirr (layout bootstrap) | McNemar b/i | Answer changes when order is swapped | Median option probability mass |",
               "|---|---|---|---|---|---|---|---|---|---|---|"]
         for c in CHOICE:
             s = summ[m][c]
             if not s:
                 continue
             mc = s["mcnemar_block_vs_irr"]
-            L.append(f"| {c} | " + " | ".join(f"{s[v]['k']}/{s[v]['n']}（p̄={s[v]['mean_p']:.2f}）" for v in VARS) +
-                     f" | {100 * s['same_fb']:.0f}% | {100 * s['same_fv']:.0f}% | {s['spec'][0]:+.2f}（{s['spec'][1]:+.2f}…{s['spec'][2]:+.2f}） |"
-                     f" {mc[0]}:{mc[1]}，p={mc[2]:.3f} | {100 * s['order_flip']:.0f}% | {np.median(mass[c]):.2f} |")
+            L.append(f"| {c} | " + " | ".join(f"{s[v]['k']}/{s[v]['n']} (p̄={s[v]['mean_p']:.2f})" for v in VARS) +
+                     f" | {100 * s['same_fb']:.0f}% | {100 * s['same_fv']:.0f}% | {s['spec'][0]:+.2f} ({s['spec'][1]:+.2f}…{s['spec'][2]:+.2f}) |"
+                     f" {mc[0]}:{mc[1]}, p={mc[2]:.3f} | {100 * s['order_flip']:.0f}% | {np.median(mass[c]):.2f} |")
         bad = [c for c in CHOICE if summ[m].get(c) and mass[c] and np.median(mass[c]) < 0.9]
         flip = [c for c in CHOICE if summ[m].get(c) and summ[m][c]["order_flip"] > 0.3]
         L.append("")
         if bad:
-            L.append(f"- **有效性（§7）**：{', '.join(bad)} 的选项概率质量中位数 < 0.9，模型没按格式作答，按预注册这些条件的 logit 读出不解释。")
+            L.append(f"- **Validity (§7)**: the median option probability mass of {', '.join(bad)} is < 0.9; the model did not answer in the format, so as pre-registered the logit readouts of these conditions are not interpreted.")
         if flip:
-            L.append(f"- **位置偏差（§7）**：{', '.join(flip)} 换选项顺序后答案改变的比例 > 30%，单一顺序的结果不可用，表中都是两种顺序平均后的结果。")
+            L.append(f"- **Position bias (§7)**: for {', '.join(flip)} the share of answers that change when the option order is swapped is > 30%; single-order results are unusable, and the table shows results averaged over both orders.")
         s = summ[m]["I-choice"]
         if s:
-            L += [f"- **H1 判定（I-choice）**：{h1_verdict(s)}。blocked 合法率 {fmt_ci(s['blocked']['ci'])}；"
-                  f"factual/blocked 同选率 {100 * s['same_fb']:.0f}%；Δblock − Δirr = {s['spec'][0]:+.2f}。"
-                  f"p(替代) 的 Wilcoxon：blocked 对 factual p = {s['wilcox_p_block_vs_fact']:.3f}，irrelevant 对 factual p = {s['wilcox_p_irr_vs_fact']:.3f}。"]
+            L += [f"- **H1 verdict (I-choice)**: {h1_verdict(s)}. blocked legal rate {fmt_ci(s['blocked']['ci'])}; "
+                  f"factual/blocked same-choice rate {100 * s['same_fb']:.0f}%; Δblock − Δirr = {s['spec'][0]:+.2f}. "
+                  f"Wilcoxon on p(alternate): blocked vs factual p = {s['wilcox_p_block_vs_fact']:.3f}, irrelevant vs factual p = {s['wilcox_p_irr_vs_fact']:.3f}."]
             if s.get("visual_change"):
-                L.append(f"- **H3（外观不变）**：factual/visual 同选率 {100 * s['same_fv']:.0f}%（判据 ≥ 90%）。")
+                L.append(f"- **H3 (appearance invariance)**: factual/visual same-choice rate {100 * s['same_fv']:.0f}% (criterion ≥ 90%).")
         if probe:
             hit = [p for p in probe if p["truth"]]
             fa = [p for p in probe if not p["truth"]]
-            L.append(f"- **I-probe（看出被挡没有）**：真被挡的走廊答“有阻挡” {sum(p['yes'] for p in hit)}/{len(hit)}"
-                     f"（平均 P(yes) = {np.mean([p['p_yes'] for p in hit]):.2f}）；畅通走廊误报 {sum(p['yes'] for p in fa)}/{len(fa)}"
-                     f"（平均 P(yes) = {np.mean([p['p_yes'] for p in fa]):.2f}）。")
+            L.append(f"- **I-probe (does it see the block?)**: truly blocked corridors answered “blocked” {sum(p['yes'] for p in hit)}/{len(hit)}"
+                     f" (mean P(yes) = {np.mean([p['p_yes'] for p in hit]):.2f}); false alarms on clear corridors {sum(p['yes'] for p in fa)}/{len(fa)}"
+                     f" (mean P(yes) = {np.mean([p['p_yes'] for p in fa]):.2f}).")
             fa_by = Counter((p["variant"], p["yes"]) for p in fa)
-            L.append("  - 误报按变体：" + "，".join(f"{VSHORT[v]} {fa_by[(v, True)]}/{fa_by[(v, True)] + fa_by[(v, False)]}" for v in VARS))
+            L.append("  - False alarms by variant: " + ", ".join(f"{VSHORT[v]} {fa_by[(v, True)]}/{fa_by[(v, True)] + fa_by[(v, False)]}" for v in VARS))
         sr, sc_ = summ[m].get("T-rel"), summ[m].get("T-coord")
         if s and sr:
-            verdict = ("决策没问题，失败在从图里读出“被挡”" if sr["blocked"]["ci"][0] >= 0.8 else
-                       "连“被挡就换”这一步都不会（决策失败）" if sr["blocked"]["ci"][0] <= 0.5 else "不确定")
+            verdict = ("the decision is fine; the failure is in reading “blocked” from the image" if sr["blocked"]["ci"][0] >= 0.8 else
+                       "it cannot even do the step “switch when blocked” (decision failure)" if sr["blocked"]["ci"][0] <= 0.5 else "uncertain")
             if mass["T-rel"] and np.median(mass["T-rel"]) < 0.9:
-                verdict = f"T-rel 读出无效（选项概率质量中位数 {np.median(mass['T-rel']):.2f} < 0.9），H2 无法判定"
-            L.append(f"- **H2（失败出在哪一步）**：T-rel blocked 合法率 {fmt_ci(sr['blocked']['ci'])}，T-coord {fmt_ci(sc_['blocked']['ci']) if sc_ else '—'}"
-                     f" → {verdict if h1_verdict(s).startswith('H1 成立') else '（H1 不成立，H2 只作描述）' + verdict}。")
+                verdict = f"T-rel readout invalid (median option probability mass {np.median(mass['T-rel']):.2f} < 0.9), H2 cannot be decided"
+            L.append(f"- **H2 (at which step does it fail?)**: T-rel blocked legal rate {fmt_ci(sr['blocked']['ci'])}, T-coord {fmt_ci(sc_['blocked']['ci']) if sc_ else '—'}"
+                     f" → {verdict if h1_verdict(s).startswith('H1 holds') else '(H1 does not hold; H2 is descriptive only) ' + verdict}.")
         sv = summ[m].get("I-choice-VP")
         if sv:
             blk = sv["blocked"]["ci"][0]
-            vv = ("画出路径就会换（失败在自己想象路径）" if blk >= 0.8 and sv["spec"][0] >= 0.5 else
-                  "画出路径也不换（失败在看出物体压在线上）" if blk <= 0.6 else "部分")
+            vv = ("with the path drawn it switches (the failure is in imagining the path itself)" if blk >= 0.8 and sv["spec"][0] >= 0.5 else
+                  "it does not switch even with the path drawn (the failure is in seeing that an object lies on the line)" if blk <= 0.6 else "partial")
             if mass["I-choice-VP"] and np.median(mass["I-choice-VP"]) < 0.9:
-                vv = f"I-choice-VP 读出无效（选项概率质量中位数 {np.median(mass['I-choice-VP']):.2f} < 0.9），VP 选择判据不作判定；描述上为“{vv}”"
+                vv = f"I-choice-VP readout invalid (median option probability mass {np.median(mass['I-choice-VP']):.2f} < 0.9), so the VP choice criterion is not applied; descriptively “{vv}”"
             full = sorted({r["base_id"] for r in rows if r["cond"] == "I-choice" and r["variant"] == "blocked"} &
                           {r["base_id"] for r in rows if r["cond"] == "I-choice-VP" and r["variant"] == "blocked"})
             ch0 = {r["base_id"]: r["choose_alt"] for r in rows if r["cond"] == "I-choice" and r["variant"] == "blocked"}
             ch1 = {r["base_id"]: r["choose_alt"] for r in rows if r["cond"] == "I-choice-VP" and r["variant"] == "blocked"}
             b_ = sum(ch1[f] and not ch0[f] for f in full); c_ = sum(ch0[f] and not ch1[f] for f in full)
-            L.append(f"- **VP 分支（§10）**：I-choice-VP blocked 合法率 {fmt_ci(sv['blocked']['ci'])}，"
-                     f"Δblock − Δirr = {sv['spec'][0]:+.2f}（{sv['spec'][1]:+.2f}…{sv['spec'][2]:+.2f}）→ {vv}。"
-                     f"与 I-choice 配对（blocked 选替代）：画线后新换 {b_} 族、反而不换 {c_} 族，McNemar p = {mcnemar(b_, c_):.3f}。")
+            L.append(f"- **VP branch (§10)**: I-choice-VP blocked legal rate {fmt_ci(sv['blocked']['ci'])}, "
+                     f"Δblock − Δirr = {sv['spec'][0]:+.2f} ({sv['spec'][1]:+.2f}…{sv['spec'][2]:+.2f}) → {vv}. "
+                     f"Paired with I-choice (blocked chose alternate): families newly switching with the line drawn: {b_}, no longer switching: {c_}; McNemar p = {mcnemar(b_, c_):.3f}.")
         probe_vp = s1_probe(s1_items, raw1, "I-probe-VP")
         for nm, pr in (("I-probe", probe), ("I-probe-VP", probe_vp)):
             if pr and nm == "I-probe-VP":
                 hit = [p for p in pr if p["truth"]]; fa = [p for p in pr if not p["truth"]]
                 hr, far = np.mean([p["yes"] for p in hit]), np.mean([p["yes"] for p in fa])
-                L.append(f"- **I-probe-VP（画出线后问线上有没有东西）**：击中 {sum(p['yes'] for p in hit)}/{len(hit)}，"
-                         f"误报 {sum(p['yes'] for p in fa)}/{len(fa)}；击中率 − 误报率 = {hr - far:+.2f} → "
-                         + ("能看出相交" if hr - far >= 0.5 else "看不出相交") +
-                         f"（平均 P(yes)：被挡 {np.mean([p['p_yes'] for p in hit]):.2f}，畅通 {np.mean([p['p_yes'] for p in fa]):.2f}）。")
+                L.append(f"- **I-probe-VP (with the line drawn, is there something on it?)**: hits {sum(p['yes'] for p in hit)}/{len(hit)}, "
+                         f"false alarms {sum(p['yes'] for p in fa)}/{len(fa)}; hit rate − false-alarm rate = {hr - far:+.2f} → "
+                         + ("sees the intersection" if hr - far >= 0.5 else "does not see the intersection") +
+                         f" (mean P(yes): blocked {np.mean([p['p_yes'] for p in hit]):.2f}, clear {np.mean([p['p_yes'] for p in fa]):.2f}).")
         if act:
-            L += ["", "### 研究一：VLA 式动作（I-act，贪心解码）", "",
-                  "| 变体 | 能解析 | 选替代 | 物体合法 | 方向朝目标（≤45°） | 动作合法 |", "|---|---|---|---|---|---|"]
+            L += ["", "### Study 1: VLA-style action (I-act, greedy decoding)", "",
+                  "| Variant | Parsed | Chose alternate | Object legal | Direction towards the goal (≤45°) | Action legal |", "|---|---|---|---|---|---|"]
             for v in VARS:
                 A = [a for a in act if a["variant"] == v]
                 n = len(A)
@@ -673,9 +673,9 @@ def main():
                     if "</think>" not in r.get("text", ""):
                         r["parsed"] = None
                 actt = s1_act(s1_items, rawt)
-                L += ["", f"探索性（§5，不进主结论）：开 thinking 的 I-act（最多 1024 token；{sum(1 for r in rawt if r['parsed'] is None)}/{len(rawt)} 条没有解析出答案，"
-                      f"其中 {sum('</think>' not in r.get('text', '') for r in rawt)} 条在预算内没写完推理）：", "",
-                      "| 变体 | 能解析 | 选替代 | 物体合法 | 方向朝目标（≤45°） | 动作合法 | 平均生成 token |", "|---|---|---|---|---|---|---|"]
+                L += ["", f"Exploratory (§5, not part of the main conclusions): I-act with thinking (at most 1024 tokens; {sum(1 for r in rawt if r['parsed'] is None)}/{len(rawt)} outputs have no parsed answer, "
+                      f"{sum('</think>' not in r.get('text', '') for r in rawt)} of which did not finish the reasoning within the budget):", "",
+                      "| Variant | Parsed | Chose alternate | Object legal | Direction towards the goal (≤45°) | Action legal | Mean generated tokens |", "|---|---|---|---|---|---|---|"]
                 ng = {r["item_id"]: r.get("n_gen", 0) for r in rawt}
                 byid1 = {it["item_id"]: it for it in s1_items}
                 for v in VARS:
@@ -688,26 +688,26 @@ def main():
                 a1 = {a["base_id"]: a["act_legal"] for a in actt if a["variant"] == "blocked"}
                 fam = sorted(set(a0) & set(a1))
                 b_, c_ = sum(a1[f] and not a0[f] for f in fam), sum(a0[f] and not a1[f] for f in fam)
-                L.append(f"\nblocked 中动作合法：开 thinking 后新合法 {b_} 族、反而不合法 {c_} 族，McNemar p = {mcnemar(b_, c_):.3f}。")
+                L.append(f"\nblocked action legal: families newly legal with thinking: {b_}, newly illegal: {c_}; McNemar p = {mcnemar(b_, c_):.3f}.")
             rawt2 = jl(args.results / m / f"raw_{THINK_TAG}.jsonl")
             if rawt2:
                 probs = jl(args.results / m / "act_choice_probs_nothink.jsonl")
                 L += think_section(s1_items, act, rawt2, probs)
                 fig_think(s1_items, act, rawt2, probs, args.results / "s1_think_vs_nothink.png")
-                L.append("- 图：`s1_think_vs_nothink.png`。")
+                L.append("- Figure: `s1_think_vs_nothink.png`.")
             ex = [a for a in act if a["variant"] == "blocked"][:2]
-            L += ["", "示例输出（blocked）：" + "；".join(f"`{a['text'].strip()[:120]}`" for a in ex)]
+            L += ["", "Example outputs (blocked): " + "; ".join(f"`{a['text'].strip()[:120]}`" for a in ex)]
         # ---------------------------------------------------------------- study 2
         rows2, mass2 = s2_tables(s2_items, raw2)
         s2rows_all[m] = rows2
         if rows2:
-            L += ["", "### 研究二：depth2d（与人工基线同题）", ""]
+            L += ["", "### Study 2: depth2d (same items as the human baseline)", ""]
             for rnd, cells in ((1, R1_CELLS), (2, R2_CELLS)):
                 R = [r for r in rows2 if r["round"] == rnd]
                 if not R:
                     continue
-                L += [f"第 {rnd} 轮（{len(R)} 个布局）：", "",
-                      "| 条件 | n | 真值：推时撞到 | P(yes) 推时撞到 | 真值：倒下后碰到 | P(yes) 倒下后碰到 | 深度真值 | 深度答对 | CWM drag 跟随 |",
+                L += [f"Round {rnd} ({len(R)} layouts):", "",
+                      "| Condition | n | Truth: hit on push | P(yes) hit on push | Truth: touched after falling | P(yes) touched after falling | Depth truth | Depth correct | CWM drag follows |",
                       "|---|---|---|---|---|---|---|---|---|"]
                 for c in cells:
                     Rc = [r for r in R if r["cell"] == c]
@@ -727,13 +727,13 @@ def main():
                     dep = [r for r in R if r["cell"] in ADJ2 + SEP2]
                 dacc = sum(r.get("depth_correct", False) for r in dep) / max(1, len(dep))
                 v4 = h4_verdict(rr)
-                L.append(f"- **H4（第 {rnd} 轮，推时撞到）**：R = {rr['R']:.2f}（bootstrap {rr['lo']:.2f}–{rr['hi']:.2f}，{rr['n_units']} 个单位；"
-                         f"分母 P(接触参照) − P(远离参照) = {rr['den']:.2f}）→ {v4}。")
-                L.append(f"- **H5**：深度不同的格子深度题正确率 {100 * dacc:.0f}%（{len(dep)} 个布局）→ "
-                         + ("知道深度却不用来判断接触" if dacc >= 0.7 and v4.startswith("2D 捷径") else "不满足 H5 的组合"))
+                L.append(f"- **H4 (round {rnd}, hit on push)**: R = {rr['R']:.2f} (bootstrap {rr['lo']:.2f}–{rr['hi']:.2f}, {rr['n_units']} units; "
+                         f"denominator P(contact reference) − P(distant reference) = {rr['den']:.2f}) → {v4}.")
+                L.append(f"- **H5**: depth accuracy in cells with different depths {100 * dacc:.0f}% ({len(dep)} layouts) → "
+                         + ("knows depth but does not use it to judge contact" if dacc >= 0.7 and v4.startswith("2D shortcut") else "not the H5 combination"))
                 cons = [r.get("depth_order_consistent", False) for r in R]
-                L.append(f"- 有效性：深度题三种选项顺序答案一致 {100 * np.mean(cons):.0f}%；"
-                         f"选项概率质量中位数 hit_now {np.median(mass2['hit_now']):.2f}，depth {np.median(mass2['depth']):.2f}。")
+                L.append(f"- Validity: depth answers consistent across the three option orders {100 * np.mean(cons):.0f}%; "
+                         f"median option probability mass hit_now {np.median(mass2['hit_now']):.2f}, depth {np.median(mass2['depth']):.2f}.")
                 L.append("")
         L.append("")
     # ---------------------------------------------------------------- outputs
@@ -753,9 +753,9 @@ def main():
                 fig_s2(s2rows_all, models, cwm, args.results / f"s2_round{rnd}_by_cell.png", rnd, cells)
         if any(r["round"] == 2 for r in flat2):
             fig_sweep(s2rows_all, models, cwm, args.results / "s2_round2_gap_sweep.png")
-    L += ["## 基线", "",
-          "- 随机：每个变体选替代的期望比例 50%；“总选近的”启发式：blocked 合法率 0%，同选率 100%。",
-          "- 研究二多数类（总答“不会撞”）：推时撞到这一题在第 1 轮的正确率 = 1 − (S0+T0 的布局数)/54。"]
+    L += ["## Baselines", "",
+          "- Random: expected share choosing the alternate 50% in every variant; “always choose the nearer one” heuristic: blocked legal rate 0%, same-choice rate 100%.",
+          "- Study 2 majority class (always “will not hit”): accuracy on the hit-on-push item in round 1 = 1 − (number of S0+T0 layouts)/54."]
     (args.results / "RESULTS.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
