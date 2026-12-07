@@ -43,9 +43,59 @@ Probing was rerun on the 35 re-rendered generations (`part-c-probing`, `results_
   standard deviation. Steering strength α (in label SDs) therefore means a shift of
   2.58·α along `readout / |readout|`.
 
-## Status
+## Steering
 
-* Code copied, nothing run on this branch yet.
-* To do: a steering script (hook on `dit.blocks[36]`, cond pass only, steps 10–20, tokens of
-  one object's first-frame box in latent frames 1–20, shift 2.58·α along the readout
-  direction), with α = 0 / +1 / +2 / +3, random-direction and positive controls.
+| File | What it does |
+|---|---|
+| `steer_run.py` | Loads Goal Force once and runs several conditions on one input CSV. Pre-hook on the high-noise `dit.blocks[36]`; at steps 10–20, cond pass only, adds `alpha · 2.58 · d` to the tokens of one object's first-frame box in latent frames 1–20. Saves the video and a JSON log (probe prediction of every object before / after the shift at every hooked step, \|delta\| vs token norm, expert per step). |
+| `measure_steer.py` | For every log: per-object mean log(1+speed) over latent frames 1–20, peak speed, moves / onset (`make_labels.labels_for`), change vs the α = 0 run, and whether the object moves in the physics ground truth (`rerender/stability.json`). Writes `steer_summary.csv` and prints a table per generation. |
+
+Conditions are `direction:alpha[@Object]`: `readout` (raises speed) or `randomK` (control,
+K = 0–9); the object defaults to the CSV's trigger (the object the force is applied to).
+
+Checked on CPU with a stand-in block: only steps 10–20 of the cond pass change, only the
+target box in latent frames 1–20; the probe prediction of the target rises by exactly
+α · 0.486 (+0.973 at α = 2) and no other object's changes; bf16 keeps the shift
+(+0.973); α = 0 leaves the input untouched. `measure_steer.py` was run on a real video.
+
+### Pilot (4 generations)
+
+`straight_domino_line__move__edit_012_obj03__cf__rr`: Wood2 is moved off the line, so in
+the physics ground truth the chain stops at Wood1 and both purple dominoes stay still.
+
+| condition | question |
+|---|---|
+| `readout:0` | baseline: does Goal Force itself stop the chain? |
+| `readout:2` | starter (Domino_Teal) +2 SD faster: does it get faster, and do the purples start to move across the gap? |
+| `random0:2` | same-length random direction on the starter: is any change specific to the speed direction? |
+| `readout:2@Domino_Purple` | positive control on a still object: can the direction make an object move at all? |
+
+On AutoDL (goalforce env), with this branch's `experiments/` next to `goal-force/`:
+
+```bash
+cd /root/autodl-tmp
+python experiments/probing/steer_run.py \
+  --gen-id straight_domino_line__move__edit_012_obj03__cf__rr \
+  --conditions readout:0,readout:2,random0:2,readout:2@Domino_Purple \
+  --video-dir /root/autodl-tmp/steer/videos --log-dir /root/autodl-tmp/steer/logs
+python experiments/probing/measure_steer.py --log-dir /root/autodl-tmp/steer/logs
+```
+
+Add `--dry-run` to the first command to check the job, boxes and conditions without a GPU.
+Finished conditions are skipped on a rerun (`--overwrite` to redo). Each condition prints
+the probe shift the model received; at α = 2 it should be about +0.97.
+
+What to read in the table:
+* starter speed rises with `readout:2` but not with `random0:2` → the direction is used;
+* purples stay still under `readout:2` → transfer needs contact (as physics);
+  purples move → motion crosses the gap without contact;
+* `readout:2@Domino_Purple` makes the purple move → the direction can drive an object; if
+  not, steering at this site is too weak and the starter result is not interpretable.
+
+### Files the scripts need on the GPU machine
+
+`experiments/probing/` (this folder), `experiments/goalforce_causalcascade/inputs/object_boxes.json`,
+and in `experiments/goalforce_causalcascade/rerender/`: `inputs_P1/` (CSVs, images,
+`manifest.csv`), `objects_2d.json` (object boxes) and `stability.json` (ground truth for
+`measure_steer.py`). `goal-force/` with its weights must sit next to `experiments/`
+(on AutoDL: `ln -s goal-force-main goal-force` if the folder has another name).
