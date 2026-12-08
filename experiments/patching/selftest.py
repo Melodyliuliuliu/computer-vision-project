@@ -15,7 +15,13 @@ Checks
   3. head + region all: the model's prediction equals the source's prediction
   4. trajectory source = the recorded latents of another seed
   5. X0Probe recovers z_gt exactly when the model is a perfect denoiser toward z_gt
-  6. regions: disjoint, frame 0 empty, shuffled same size as upstream and outside end
+  6. subspace patch (mode speed / rand): along U the region takes the source's value,
+     the orthogonal complement and every token outside the region stay the generation's
+     (the identities of probing/check_patch.py)
+  7. probe readout: equals probing/check_patch.readout on the object-pooled stream; the
+     capture pass is tagged `source`; a patch along the probe's own readout direction
+     makes the patched objects read like the source (frames 1-20)
+  8. regions: disjoint, frame 0 empty
 
 Run:  python experiments/patching/selftest.py
 """
@@ -32,10 +38,11 @@ from torch import nn
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "probing"))
-from common import GF_EXP, TOK_H, TOK_W, load_jobs  # noqa: E402
-from patcher import (GTPathSource, Patcher, SelfSource, StopSampling, TrajectoryRecorder,  # noqa: E402
-                     TrajectorySource, X0Probe, install_wrapper)
-from regions import build_regions, flat_index  # noqa: E402
+from check_patch import identity_errors, readout as cp_readout  # noqa: E402
+from common import GF_EXP, TOK_H, TOK_W, box_to_tokens, load_jobs  # noqa: E402
+from patcher import (GTPathSource, Patcher, ProbeReader, SelfSource, StopSampling,  # noqa: E402
+                     TrajectoryRecorder, TrajectorySource, X0Probe, install_wrapper)
+from regions import build_regions, chain_order, flat_index  # noqa: E402
 
 spec = importlib.util.spec_from_file_location(
     "flow_match", HERE.parents[1] / "goal-force" / "diffsynth" / "schedulers" / "flow_match.py")
@@ -148,10 +155,10 @@ def main():
     z_gt = torch.randn(1, C, F, TOK_H, TOK_W) * 0.5
     ok = True
 
-    def check(name, cond):
+    def check(name, cond, detail=""):
         nonlocal ok
         ok &= bool(cond)
-        print(f"[{'ok' if cond else 'FAIL'}] {name}")
+        print(f"[{'ok' if cond else 'FAIL'}] {name} {detail}")
 
     base = run(pipe, 5)
 
@@ -251,13 +258,86 @@ def main():
     check("X0Probe: x0_hat == z_gt for a perfect denoiser",
           all(torch.allclose(probe.x0[s]["x0_hat"], z_gt, atol=1e-5) for s in (2, 5)))
 
-    # 6. regions
+    # 6. subspace patch
+    U = torch.randn(D, 1)
+    U = U / U.norm()
+    L6, W6 = 2, [3, 4]
+    rec_b = TrajectoryRecorder(dit2=pipe.dit2)
+    run(pipe, 5, rec_b.wrap)
+    p = Patcher(torch, experts(pipe), [L6], W6, up, GTPathSource(torch, z_gt, pipe.scheduler), basis=U, dit2=pipe.dit2)
+    seen6 = []
+
+    def spy6(m, args):
+        if p.mode == "patch" and p.counter.step == W6[0] and p.counter.call == 0:
+            seen6.append(args[0][0].clone())
+    hs = [pipe.dit.blocks[L6].register_forward_pre_hook(spy6), pipe.dit2.blocks[L6].register_forward_pre_hook(spy6)]
+    run(pipe, 5, p.wrap)
+    p.remove()
+    for h in hs:
+        h.remove()
+    t6_ = pipe.scheduler.timesteps[W6[0]].unsqueeze(0)
+    dit6_ = pipe.dit if t6_.item() >= 875 else pipe.dit2
+    sig6 = float(pipe.scheduler.sigmas[W6[0]])
+    x_gt6 = (1 - sig6) * z_gt + sig6 * noise
+    ref6 = {}
+    for name, lat in (("gt", x_gt6), ("gen", rec_b.traj[W6[0]])):
+        sp = Spy(pipe, L6, W6[0])
+        model_fn(dit=dit6_, latents=lat, timestep=t6_, cond=1.0)
+        sp.remove()
+        ref6[name] = sp.seen[0]
+    pat = seen6[0]
+    err = identity_errors(ref6["gen"][mask].numpy(), ref6["gt"][mask].numpy(), pat[mask].numpy(), U.numpy())
+    check("subspace patch: component along U = source's, complement = generation's",
+          err["subspace_matches_cf"] < 1e-5 and err["complement_matches_orig"] < 1e-5,
+          f"({err['subspace_matches_cf']:.1e}, {err['complement_matches_orig']:.1e})")
+    check("subspace patch: tokens outside the region untouched", torch.allclose(pat[~mask], ref6["gen"][~mask], atol=1e-6))
+
+    # 7. probe readout
+    K = 4
+    zprobe = {"mean": np.random.default_rng(1).normal(size=D), "std": np.random.default_rng(2).uniform(0.5, 2, D),
+              "pca": np.linalg.qr(np.random.default_rng(3).normal(size=(D, K)))[0].T,
+              "coef": np.random.default_rng(4).normal(size=(1, K)), "intercept": np.array([0.3])}
+    chain = chain_order(job["boxes"])
+    obj_tok = {o: box_to_tokens(job["boxes"][o]) for o in chain}
+    LR, SR = 4, 3
+
+    def pooled_readout(h):
+        hg = h.reshape(F, TOK_H, TOK_W, D).double().numpy()
+        return {o: cp_readout(hg[:, r0:r1, c0:c1].mean((1, 2)), zprobe).reshape(-1) for o, (r0, r1, c0, c1) in obj_tok.items()}
+
+    rd = ProbeReader(torch, experts(pipe), LR, SR, zprobe, obj_tok, (F, TOK_H, TOK_W), dit2=pipe.dit2)
+    rec7 = TrajectoryRecorder(dit2=pipe.dit2)
+    run(pipe, 5, lambda fn: rd.wrap(rec7.wrap(fn)))
+    rd.remove()
+    tR = pipe.scheduler.timesteps[SR].unsqueeze(0)
+    ditR = pipe.dit if tR.item() >= 875 else pipe.dit2
+    sp = Spy(pipe, LR, SR)
+    model_fn(dit=ditR, latents=rec7.traj[SR], timestep=tR, cond=1.0)
+    sp.remove()
+    exp_gen = pooled_readout(sp.seen[0])
+    got = rd.summary()["gen"]
+    check("probe readout == check_patch.readout on object-pooled stream",
+          len(rd.records) == 1 and all(np.allclose(got[o], exp_gen[o], atol=1e-4) for o in chain))
+    # patch along the probe's own readout direction at its site: patched objects read like the source
+    w = (zprobe["pca"].T @ zprobe["coef"].T) / zprobe["std"][:, None]
+    Uw = torch.as_tensor(w / np.linalg.norm(w), dtype=torch.float32)
+    p = Patcher(torch, experts(pipe), [LR], [SR], up, GTPathSource(torch, z_gt, pipe.scheduler), basis=Uw, dit2=pipe.dit2)
+    rd = ProbeReader(torch, experts(pipe), LR, SR, zprobe, obj_tok, (F, TOK_H, TOK_W), dit2=pipe.dit2)
+    p.reader = rd
+    run(pipe, 5, lambda fn: rd.wrap(p.wrap(fn)))
+    p.remove()
+    rd.remove()
+    sm = rd.summary()
+    check("probe readout: tags gen and source recorded", set(sm) == {"gen", "source"})
+    ups = [o for o in chain[:-1]]
+    check("patch along the readout direction: upstream dominoes read like the source (frames 1-20)",
+          all(np.allclose(sm["gen"][o][1:], sm["source"][o][1:], atol=1e-3) for o in ups))
+    check("... and the end domino does not", not np.allclose(sm["gen"][chain[-1]][1:], sm["source"][chain[-1]][1:], atol=1e-3))
+
+    # 8. regions
     r = regions
-    check("regions disjoint (upstream / end / background)",
-          not (r["upstream"] & r["end"]).any() and not (r["background"] & (r["upstream"] | r["end"])).any())
+    check("regions disjoint (upstream / end)", not (r["upstream"] & r["end"]).any())
     check("frame 0 is in no region", not any(v[0].any() for v in r.values()))
-    check("shuffled: same size as upstream, outside end",
-          r["shuffled"].sum() == r["upstream"].sum() and not (r["shuffled"] & r["end"]).any())
     print(info["n_tokens"])
     print("ALL OK" if ok else "SOME CHECKS FAILED")
     sys.exit(0 if ok else 1)

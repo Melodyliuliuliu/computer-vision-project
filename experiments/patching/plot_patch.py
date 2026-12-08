@@ -1,17 +1,20 @@
 """
-Figures from patch_summary.csv (measure_patch.py). Each figure is drawn only if the
-summary has the runs for it; values are means over seeds, error bars SD over seeds.
+Figures from patch_summary.csv (measure_patch.py) for the probe-linked patching.
+Values are means over seeds; error bars SD over seeds (when there is more than one).
 
-  step_sweep.png    R vs step window: gt|all|W|upstream (upstream forced to GT) and
-                    gt|head|W|all (the whole prediction from GT, upper bound)
-  layer_step.png    heat map of R for gt|<single layer>|<window>|upstream
-  regions_*.png     R per region (and the failure->failure control) at each layer/window
-                    that has more than one region
---metric picks the column (default R_speed); validity and specificity columns work too,
-e.g. --metric O_e or --metric prec.
+  probe_patch_<metric>.png  one panel per patch site (layers / steps): bars for region
+                            (upstream, end) x mode (full = whole token, speed = only the
+                            probe's speed direction, rand = random directions, averaged),
+                            plus the failure -> failure control if run
+  probe_vs_video.png        change of the end domino vs its baseline, per run: probe
+                            readout at hi.L36@s15 (x) against the video (y); colour = mode,
+                            marker = region. Points up and to the right: the representation
+                            and the generated motion change together; points along the x axis:
+                            the representation changes but the video does not.
 
 Usage:
-    python experiments/patching/plot_patch.py --out-dir /root/autodl-tmp/patch [--metric R_pix]
+    python experiments/patching/plot_patch.py --out-dir $OUT [--metric R_speed]
+--metric: any column of patch_summary.csv, e.g. R_speed, R_tilt, R_pix, R_probe, O_e, prec, valid.
 """
 from __future__ import annotations
 
@@ -24,91 +27,84 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
+MODE_COLOR = {"full": "#4c72b0", "speed": "#dd8452", "rand": "#999999", "control": "#55a868"}
+REGION_MARKER = {"upstream": "o", "end": "s", "all": "^"}
 
-def win_key(w):
-    return int(str(w).split("-")[0].split(",")[0])
+
+def mode_group(row):
+    if row["source"].startswith("seed"):
+        return "control"
+    return "rand" if str(row["mode"]).startswith("rand") else row["mode"]
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", type=Path, required=True)
-    ap.add_argument("--metric", default="R_speed",
-                    choices=["R_speed", "R_tilt", "R_pix", "R_COA", "COA", "O_e", "IoU_eff", "prec", "IoU_pres", "valid"])
+    ap.add_argument("--metric", default="R_speed")
     a = ap.parse_args()
     df = pd.read_csv(a.out_dir / "patch_summary.csv")
+    if "mode" not in df:
+        df["mode"] = "full"
     m = a.metric
     if m not in df:
-        raise SystemExit(f"{m} missing: measure_patch.py needs the baseline runs and the GT video")
+        raise SystemExit(f"{m} not in patch_summary.csv (columns: {', '.join(df.columns)})")
     fig_dir = a.out_dir / "figures"
     fig_dir.mkdir(exist_ok=True)
-    gt = df[df.source == "gt"]
+    df = df[df.source != "self"].copy()
+    df["group"] = df.apply(mode_group, axis=1)
 
-    # 1. step sweep
-    ss = gt[((gt.layers == "all") & (gt.region == "upstream")) | ((gt.layers == "head") & (gt.region == "all"))]
-    ss = ss[ss.steps != "0-49"]
-    if ss.steps.nunique() > 1:
-        fig, ax = plt.subplots(figsize=(6.5, 3.6))
-        for (lay, reg), sub in ss.groupby(["layers", "region"]):
-            g = sub.groupby("steps")[m].agg(["mean", "std"]).reset_index()
-            g = g.sort_values("steps", key=lambda s: s.map(win_key))
-            label = "upstream forced to GT (all blocks)" if reg == "upstream" else "whole prediction from GT"
-            ax.errorbar(range(len(g)), g["mean"], yerr=g["std"].fillna(0), marker="o", capsize=3, label=label)
-            ax.set_xticks(range(len(g)), g.steps)
-        ax.axhline(0, color="0.6", lw=0.8)
-        ax.axhline(1, color="0.6", lw=0.8, ls="--")
-        ax.set_xlabel("patched denoising steps")
-        ax.set_ylabel(f"{m} (0 = baseline, 1 = GT)" if m.startswith("R_") else m)
-        ax.set_title("When is the last domino's fate decided?")
-        ax.legend(frameon=False, fontsize=8)
+    # 1. region x mode per site
+    sites = df[df.region.isin(["upstream", "end"])].groupby(["layers", "steps"])
+    sites = [(k, s) for k, s in sites if s.group.nunique() > 1]
+    if sites:
+        fig, axes = plt.subplots(1, len(sites), figsize=(5.2 * len(sites), 3.8), squeeze=False)
+        order = ["full", "speed", "rand", "control"]
+        for ax, ((lay, st), sub) in zip(axes[0], sites):
+            regions = [r for r in ("upstream", "end") if r in set(sub.region)]
+            groups = [g for g in order if g in set(sub.group)]
+            w = 0.8 / len(groups)
+            for j, g in enumerate(groups):
+                for i, r in enumerate(regions):
+                    v = sub[(sub.region == r) & (sub.group == g)][m].dropna()
+                    if not len(v):
+                        continue
+                    sd = v.std() if len(v) > 1 else 0.0
+                    ax.bar(i + (j - (len(groups) - 1) / 2) * w, v.mean(), w, yerr=sd, capsize=3,
+                           color=MODE_COLOR[g], label=g if i == 0 or g == "control" else None)
+            ax.set_xticks(range(len(regions)), regions)
+            if m.startswith("R_"):
+                ax.axhline(0, color="0.6", lw=0.8)
+                ax.axhline(1, color="0.6", lw=0.8, ls="--")
+                ax.set_ylabel(f"{m} (0 = baseline, 1 = GT)")
+            else:
+                ax.set_ylabel(m)
+            ax.set_title(f"patched at L{lay}, steps {st}")
+            h, l = ax.get_legend_handles_labels()
+            ax.legend(dict(zip(l, h)).values(), dict(zip(l, h)).keys(), frameon=False, fontsize=8)
+        fig.suptitle("GT activations into the failing generation: whole token vs speed direction", fontsize=10)
         fig.tight_layout()
-        fig.savefig(fig_dir / "step_sweep.png", dpi=150)
-        print("wrote", fig_dir / "step_sweep.png")
+        out = fig_dir / f"probe_patch_{m}.png"
+        fig.savefig(out, dpi=150)
+        print("wrote", out)
 
-    # 2. layer x window
-    single = gt[(gt.region == "upstream") & gt.layers.astype(str).str.fullmatch(r"\d+")]
-    if single.layers.nunique() > 1:
-        piv = single.pivot_table(index="layers", columns="steps", values=m, aggfunc="mean")
-        piv.index = piv.index.astype(int)
-        piv = piv.sort_index()
-        piv = piv[sorted(piv.columns, key=win_key)]
-        fig, ax = plt.subplots(figsize=(1.2 + 0.9 * piv.shape[1], 1.0 + 0.32 * piv.shape[0]))
-        lim = max(1.0, float(np.nanmax(np.abs(piv.values))))
-        im = ax.imshow(piv.values, cmap="RdBu_r", vmin=-lim, vmax=lim, aspect="auto")
-        ax.set_xticks(range(piv.shape[1]), piv.columns)
-        ax.set_yticks(range(piv.shape[0]), piv.index)
-        for i in range(piv.shape[0]):
-            for j in range(piv.shape[1]):
-                v = piv.values[i, j]
-                if np.isfinite(v):
-                    ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=7)
-        ax.set_xlabel("patched denoising steps")
-        ax.set_ylabel("block (pre-hook)")
-        ax.set_title(f"upstream patched from GT, one block: {m}")
-        fig.colorbar(im, ax=ax, shrink=0.8)
-        fig.tight_layout()
-        fig.savefig(fig_dir / "layer_step.png", dpi=150)
-        print("wrote", fig_dir / "layer_step.png")
-
-    # 3. regions (incl. failure -> failure) at each (layers, steps) with several regions
-    order = ["upstream", "end", "background", "shuffled", "all"]
-    sites = df.groupby(["layers", "steps"]).filter(lambda s: s.region.nunique() > 2)
-    for (lay, st), sub in sites.groupby(["layers", "steps"]):
-        sub = sub.assign(cond=np.where(sub.source == "gt", "gt:" + sub.region, sub.source + ":" + sub.region))
-        g = sub.groupby("cond")[m].agg(["mean", "std"])
-        keys = [f"gt:{r}" for r in order if f"gt:{r}" in g.index] + [k for k in g.index if not k.startswith("gt:")]
-        g = g.loc[keys]
-        fig, ax = plt.subplots(figsize=(1.5 + 0.8 * len(g), 3.4))
-        ax.bar(range(len(g)), g["mean"], yerr=g["std"].fillna(0), capsize=3,
-               color=["#4c72b0" if k.startswith("gt:") else "#999999" for k in g.index])
-        ax.set_xticks(range(len(g)), g.index, rotation=30, ha="right")
-        ax.axhline(0, color="0.6", lw=0.8)
-        ax.axhline(1, color="0.6", lw=0.8, ls="--")
-        ax.set_ylabel(m)
-        ax.set_title(f"layers {lay}, steps {st}")
-        fig.tight_layout()
-        name = f"regions_L{str(lay).replace(',', '_')}_s{st}.png"
-        fig.savefig(fig_dir / name, dpi=150)
-        print("wrote", fig_dir / name)
+    # 2. probe vs video
+    if {"d_probe_end", "d_video_end_box"} <= set(df.columns):
+        sub = df.dropna(subset=["d_probe_end", "d_video_end_box"])
+        if len(sub):
+            fig, ax = plt.subplots(figsize=(5.2, 4.4))
+            for (g, r), s in sub.groupby(["group", "region"]):
+                ax.scatter(s.d_probe_end, s.d_video_end_box, c=MODE_COLOR.get(g, "k"),
+                           marker=REGION_MARKER.get(r, "o"), s=40, alpha=0.85, label=f"{g}, {r}")
+            ax.axhline(0, color="0.7", lw=0.8)
+            ax.axvline(0, color="0.7", lw=0.8)
+            ax.set_xlabel("probe: change of end domino's predicted log speed")
+            ax.set_ylabel("video: change of end domino's log speed (box)")
+            ax.set_title("representation (hi.L36@s15) vs generated motion", fontsize=10)
+            ax.legend(frameon=False, fontsize=7)
+            fig.tight_layout()
+            out = fig_dir / "probe_vs_video.png"
+            fig.savefig(out, dpi=150)
+            print("wrote", out)
 
 
 if __name__ == "__main__":

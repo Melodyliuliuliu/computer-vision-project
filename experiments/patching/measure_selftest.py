@@ -14,7 +14,8 @@ boxes, each pivoting about its bottom-right corner (falling to the right). Scene
 
 Checks: GT in causal order; failure not counted as an end fall in the landing zone (but
 counted in the end box, which is why the zone is the default); recovery near 1 for good,
-order violated for copy, specificity lower for noisy; the validity flag.
+order violated for copy, specificity lower for noisy; the validity flag; probe readout
+columns (synthetic readouts in the logs: baseline end 0.1, GT path 0.6, good 0.5 -> R_probe 0.8).
 
 Run:  python experiments/patching/measure_selftest.py
 """
@@ -95,18 +96,25 @@ def main():
         "copy": ({**gt_on, end: 3}, {**final_fail, end: 88.0}, False),
         "noisy": ({**gt_on, end: gt_on[end] + 2}, final_gt, True),
     }
+    def ro(tag, end_val):
+        return {"site": "hi.L36@s15", "by_tag": {tag: {o: [0.0] + [end_val if o == end else 0.4] * 20 for o in chain}}}
+
+    (tmp / "logs" / "check_gt.json").write_text(json.dumps({"probe_readout": ro("gt", 0.6)}))
+    probe_end = {"failure": 0.1, "good": 0.5, "copy": 0.5, "noisy": 0.5}
+    mode = {"failure": "rand0", "good": "speed", "copy": "full", "noisy": "full"}
     for seed in (5, 6):
         v = tmp / "videos" / f"base{seed}.mp4"
         write(v, boxes, chain, gt_on, final_fail)
         (tmp / "logs" / f"baseline__seed{seed}.json").write_text(json.dumps(
-            {"kind": "baseline", "gen_id": GEN, "seed": seed, "video": str(v)}))
+            {"kind": "baseline", "gen_id": GEN, "seed": seed, "video": str(v), "probe_readout": ro("gen", 0.1)}))
         for name, (on, fin, fl) in scenes.items():
             v = tmp / "videos" / f"{name}{seed}.mp4"
             write(v, boxes, chain, on, fin, flicker=fl)
             (tmp / "logs" / f"{name}{seed}.json").write_text(json.dumps(
                 {"kind": "patch", "gen_id": GEN, "stem": f"{name}{seed}", "seed": seed, "video": str(v),
-                 "regions": {"end": end},
-                 "condition": {"spec": name, "source": "gt", "layers_spec": "all", "steps_spec": "5-9", "region": "upstream"}}))
+                 "regions": {"end": end}, "probe_readout": ro("gen", probe_end[name]),
+                 "condition": {"spec": name, "source": "gt", "layers_spec": "36", "steps_spec": "10-20",
+                               "region": "upstream", "mode": mode[name]}}))
 
     mp.main(["--out-dir", str(tmp), "--gt-video", str(gt)])
     df = pd.read_csv(tmp / "patch_summary.csv").groupby("spec").mean(numeric_only=True)
@@ -141,6 +149,13 @@ def main():
     n = df.loc["noisy"]
     check("noisy: lower precision and preserve IoU than good", n.prec < g.prec and n.IoU_pres < g.IoU_pres,
           f"(prec {n.prec:.2f} vs {g.prec:.2f}, IoU_pres {n.IoU_pres:.3f} vs {g.IoU_pres:.3f})")
+    check("probe columns: R_probe = 0.8 for good, 0 for failure", abs(g.R_probe - 0.8) < 1e-6 and abs(df.loc["failure"].R_probe) < 1e-6,
+          f"({g.R_probe:.3f})")
+    import subprocess
+    r = subprocess.run([sys.executable, str(HERE / "plot_patch.py"), "--out-dir", str(tmp)], capture_output=True, text=True)
+    figs = sorted(p.name for p in (tmp / "figures").glob("*.png")) if (tmp / "figures").exists() else []
+    check("plot_patch.py draws probe_patch and probe_vs_video", r.returncode == 0 and
+          {"probe_patch_R_speed.png", "probe_vs_video.png"} <= set(figs), f"({figs}{' ' + r.stderr[-300:] if r.returncode else ''})")
     print("ALL OK" if ok else "SOME CHECKS FAILED")
     sys.exit(0 if ok else 1)
 

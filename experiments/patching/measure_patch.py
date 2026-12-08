@@ -15,6 +15,13 @@ Measure what patching did. Three groups of metrics (formulas: README.md, "Metric
                   Delta* = D(GT, baseline) > th, P = outside dilate(Delta*)
                   IoU_eff, prec, rec (Delta_p vs Delta*) ; IoU_pres ((not Delta_p) vs P)
                   at --theta-delta, plus the mean over --theta-sweep (AUC-like)
+  4. Probe vs video  (link to probing) the probe's readout recorded by patch_run.py at
+                  hi.L36@s15 - predicted log(1+speed) per domino, mean over latent frames
+                  1-20 - next to the same quantity measured from the video in the domino's
+                  box (the probe's training label):
+                  probe_end / video_end_box, probe_upstream / video_upstream_box,
+                  R_probe = recovery of probe_end (baseline 0, probe on the GT path 1;
+                  the GT-path readout comes from check-gt)
 
 The end domino is measured in its LANDING ZONE Z_e = [x1, x1 + h] x [y0, y1] (right of its
 first-frame box, one domino height wide), not in its box B_e: in a failure the upstream
@@ -155,7 +162,12 @@ def measure(st, job, chain, end, a, gt=None):
         on[o] = onset(st["changed"], r)
         rec[f"{o}__onset"] = on[o]
     rec["end_speed"] = speed_metric(st["flow"], meas_e)
-    rec["upstream_speed"] = float(np.mean([speed_metric(st["flow"], px_rect(*job["boxes"][o])) for o in chain if o != end]))
+    box_speed = {o: speed_metric(st["flow"], px_rect(*job["boxes"][o])) for o in chain}
+    for o in chain:
+        rec[f"{o}__speed_box"] = box_speed[o]
+    rec["upstream_speed"] = float(np.mean([box_speed[o] for o in chain if o != end]))
+    rec["video_end_box"] = box_speed[end]
+    rec["video_upstream_box"] = rec["upstream_speed"]
     ang, ref = tilt_series(st["rgb"], job["boxes"][end], tilt_e, a.color_tol, a.min_pixels)
     a0 = ang[0] if np.isfinite(ang[0]) else 0.0
     rec["end_tilt"] = float(np.nanmean(np.abs(ang[tail] - a0))) if np.isfinite(ang[tail]).any() else np.nan
@@ -195,6 +207,21 @@ def iou_block(D_p, D_star, th, r):
         "IoU_pres": float((npres & keep).sum() / (npres | keep).sum()),
         "changed_px": int(dp.sum()), "expected_px": int(ds.sum()),
     }
+
+
+# ---------------------------------------------------------------- probe readout
+
+def probe_cols(readout, tag, chain, end):
+    """Columns from a log's probe_readout: mean predicted log speed over latent frames 1-20."""
+    if not readout or tag not in readout.get("by_tag", {}):
+        return {}
+    pr = readout["by_tag"][tag]
+    m = {o: float(np.mean(v[1:])) for o, v in pr.items()}
+    out = {f"{o}__probe": m[o] for o in chain if o in m}
+    out["probe_end"] = m.get(end, np.nan)
+    ups = [m[o] for o in chain if o != end and o in m]
+    out["probe_upstream"] = float(np.mean(ups)) if ups else np.nan
+    return out
 
 
 # ---------------------------------------------------------------- main
@@ -240,11 +267,17 @@ def main(argv=None):
         v = Path(l["video"])
         return v if v.exists() else a.out_dir / "videos" / v.name
 
+    gt_probe = {}
+    cg = a.out_dir / "logs" / "check_gt.json"
+    if cg.exists():
+        gt_probe = probe_cols(json.loads(cg.read_text()).get("probe_readout"), "gt", chain, end)
+
     gt_path = a.gt_video or GT_DIR / f"{gen_id.removesuffix('__rr')}.mp4"
     gt, gtm = None, None
     if Path(gt_path).exists():
         gt = analyze(gt_path)
         gtm = measure(gt, job, chain, end, a, gt)
+        gtm.update(gt_probe)
         print(f"GT {Path(gt_path).name}: onsets " + ", ".join(f"{o.removeprefix('Domino_')} {gtm[f'{o}__onset']:g}" for o in chain)
               + f" | COA {gtm['COA']:.2f}, O_e {gtm['O_e']}, end speed {gtm['end_speed']:.3f}, tilt {gtm['end_tilt']:.1f} deg")
         if gtm["COA"] < 1 or not gtm["O_e"]:
@@ -257,6 +290,7 @@ def main(argv=None):
         if l["kind"] == "baseline" and video_of(l).exists():
             base_st[l["seed"]] = analyze(video_of(l))
             base[l["seed"]] = measure(base_st[l["seed"]], job, chain, end, a, gt)
+            base[l["seed"]].update(probe_cols(l.get("probe_readout"), "gen", chain, end))
     if base:
         bdf = pd.DataFrame([{"seed": s, **r} for s, r in sorted(base.items())])
         bdf.to_csv(a.out_dir / "baseline_summary.csv", index=False)
@@ -265,6 +299,21 @@ def main(argv=None):
         print(bdf[cols].round(3).to_string(index=False))
         if gtm is not None:
             print(f"GT for comparison: end_speed {gtm['end_speed']:.3f}, end_tilt {gtm['end_tilt']:.1f}, upstream_speed {gtm['upstream_speed']:.3f}")
+        if "probe_end" in bdf:
+            print("\nprobe (hi.L36@s15) vs video, mean log(1+speed) over latent frames 1-20, in each domino's box:")
+            rows_pv = []
+            for o in chain:
+                r_ = {"object": o.removeprefix("Domino_")}
+                for s_, b_ in sorted(base.items()):
+                    r_[f"seed{s_} probe"] = b_.get(f"{o}__probe", np.nan)
+                    r_[f"seed{s_} video"] = b_[f"{o}__speed_box"]
+                if gtm is not None:
+                    r_["GT probe"] = gtm.get(f"{o}__probe", np.nan)
+                    r_["GT video"] = gtm[f"{o}__speed_box"]
+                rows_pv.append(r_)
+            print(pd.DataFrame(rows_pv).round(3).to_string(index=False))
+            if not gt_probe:
+                print("(GT probe readout: run the check-gt stage)")
         print(f"failing seeds (end does not move): {bdf[~bdf.end_moves].seed.tolist()}")
     if a.baseline:
         return
@@ -279,12 +328,19 @@ def main(argv=None):
             continue
         st = analyze(v)
         r = measure(st, job, chain, end, a, gt)
+        r.update(probe_cols(l.get("probe_readout"), "gen", chain, end))
         c = l["condition"]
         row = {"stem": l["stem"], "seed": l["seed"], "spec": c["spec"], "source": c["source"],
-               "layers": c["layers_spec"], "steps": c["steps_spec"], "region": c["region"], **r}
+               "layers": c["layers_spec"], "steps": c["steps_spec"], "region": c["region"],
+               "mode": c.get("mode", "full"), **r}
         b, bs = base.get(l["seed"]), base_st.get(l["seed"])
         if b is not None:
             row["d_upstream_speed"] = r["upstream_speed"] - b["upstream_speed"]
+            if "probe_end" in r and "probe_end" in b:
+                row["d_probe_end"] = r["probe_end"] - b["probe_end"]
+                row["d_video_end_box"] = r["video_end_box"] - b["video_end_box"]
+                if "probe_end" in gt_probe:
+                    row["R_probe"] = recovery(r["probe_end"], b["probe_end"], gt_probe["probe_end"], 1e-3)
         if b is not None and gtm is not None:
             row["R_speed"] = recovery(r["end_speed"], b["end_speed"], gtm["end_speed"], a.eps)
             row["R_tilt"] = recovery(r["end_tilt"], b["end_tilt"], gtm["end_tilt"], 1.0)
@@ -306,7 +362,7 @@ def main(argv=None):
     df.to_csv(out, index=False)
 
     show = [c for c in ["seed", "spec", "end_onset", "R_speed", "R_tilt", "R_pix", "COA", "O_e", "lag_err",
-                        "IoU_eff", "prec", "rec", "IoU_pres", "valid"] if c in df]
+                        "IoU_eff", "prec", "IoU_pres", "valid", "R_probe", "d_probe_end", "d_video_end_box"] if c in df]
     print("\nper run:")
     print(df[show].round(3).to_string(index=False))
     if "R_speed" in df:
@@ -314,7 +370,9 @@ def main(argv=None):
             n=("seed", "size"), R_speed=("R_speed", "mean"), R_speed_sd=("R_speed", "std"),
             R_tilt=("R_tilt", "mean"), R_pix=("R_pix", "mean"), COA=("COA", "mean"), O_e=("O_e", "mean"),
             IoU_eff=("IoU_eff", "mean"), prec=("prec", "mean"), IoU_pres=("IoU_pres", "mean"),
-            valid=("valid", "mean"))
+            valid=("valid", "mean"),
+            **({"R_probe": ("R_probe", "mean")} if "R_probe" in df else {}),
+            **({"d_probe_end": ("d_probe_end", "mean")} if "d_probe_end" in df else {}))
         print(f"\nmean over seeds (IoU at theta {a.theta_delta}; valid = R_speed, R_pix >= {a.r_min}, O_e = 1, prec >= {a.prec_min}):")
         print(agg.round(3).to_string())
         ctl = df[df.source.str.startswith("seed")]
