@@ -1,0 +1,2 @@
+image,projectile_force_angle,projectile_force_magnitude,projectile_coordx,projectile_coordy,projectile_mass,target_indirect_force_angle,target_indirect_force_magnitude,target_coordx,target_coordy,target_mass,width,height,caption
+scene_01__irrelevant_blocker.png,-1.0,-1.0,-1,-1,-1,0.0,350.0,622,242,-1,832,480,"A ball rolls forward, colliding with another ball. The cyan ball rolls and hits the red ball."
