@@ -167,6 +167,24 @@ python experiments/patching/measure_patch.py --out-dir $OUT
 python experiments/patching/plot_patch.py --out-dir $OUT                  # --metric R_tilt / R_probe / O_e ...
 ```
 
+**Two GPUs.** Run two processes on the same `--out-dir`, one per GPU; `--shard k/n` gives
+each every n-th run (each process keeps its own model copy in CPU RAM, so check `free -g`):
+
+```bash
+# round 1 (independent): baseline on GPU 0, check-gt on GPU 1
+CUDA_VISIBLE_DEVICES=0 python experiments/patching/patch_run.py baseline --seeds 5 --out-dir $OUT &
+CUDA_VISIBLE_DEVICES=1 python experiments/patching/patch_run.py check-gt --seeds 5 --out-dir $OUT &
+wait
+# round 2: sanity + probe, split in two
+CUDA_VISIBLE_DEVICES=0 python experiments/patching/patch_run.py patch --seeds 5 --preset sanity probe --shard 0/2 --out-dir $OUT &
+CUDA_VISIBLE_DEVICES=1 python experiments/patching/patch_run.py patch --seeds 5 --preset sanity probe --shard 1/2 --out-dir $OUT &
+wait
+python experiments/patching/measure_patch.py --out-dir $OUT
+```
+
+`--vram-limit` (GB of each expert kept on the GPU, default 16, the rest streamed from CPU
+every forward) is the other speed knob: on a 48 GB card try 36–40, on 80 GB 60–70.
+
 Optional failure → failure control (needs a second failing seed K):
 `patch_run.py baseline --seeds K`, then `patch_run.py patch --seeds 5 --preset probe --control-seed K`
 (only the missing run is added). `--steps 15` patches the probe's own step only.

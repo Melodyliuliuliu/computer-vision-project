@@ -40,6 +40,9 @@ Usage (goalforce env; experiments/ next to goal-force/):
     python experiments/patching/patch_run.py patch --seeds 5 --preset sanity --out-dir $OUT
     python experiments/patching/patch_run.py patch --seeds 5 --preset probe --out-dir $OUT
 Add --dry-run to resolve inputs, regions and conditions without a GPU.
+Two GPUs: run two processes, CUDA_VISIBLE_DEVICES=0 ... --shard 0/2 and
+CUDA_VISIBLE_DEVICES=1 ... --shard 1/2 (same conditions, same --out-dir); each takes half
+of the runs. Each process holds its own copy of the model in CPU RAM.
 """
 from __future__ import annotations
 
@@ -211,7 +214,9 @@ def encode_gt(pipe, frames, cache_path):
     z = pipe.vae.encode(video, device=pipe.device, tiled=True, tile_size=(30, 52), tile_stride=(15, 26))
     z = z.to(dtype=torch.float32).cpu()
     cache_path.parent.mkdir(parents=True, exist_ok=True)
-    torch.save(z, cache_path)
+    tmp = cache_path.with_name(f"{cache_path.name}.{os.getpid()}.tmp")   # atomic: parallel shards may race
+    torch.save(z, tmp)
+    os.replace(tmp, cache_path)
     return z
 
 
@@ -369,7 +374,13 @@ def stage_patch(a, job, dirs, gt_path, regions, rinfo, z, sinfo):
         check_subspace_site(c, sinfo, a.allow_any_site)
         c["n_tokens"] = int(regions[c["region"]].sum())
     runs = [(seed, c) for seed in a.seeds for c in conds if c["source"] != f"seed{seed}"]
-    print(f"{len(runs)} runs ({len(a.seeds)} seeds x {len(conds)} conditions)")
+    n_all = len(runs)
+    if a.shard:
+        k, n = a.shard
+        runs = runs[k::n]
+        print(f"shard {k}/{n}: {len(runs)} of {n_all} runs")
+    else:
+        print(f"{len(runs)} runs ({len(a.seeds)} seeds x {len(conds)} conditions)")
     for seed, c in runs:
         est = len(c["layers"]) * c["n_tokens"] * HIDDEN * 2 / 1e9
         print(f"  seed {seed}: {c['spec']:34s} {c['n_tokens']:6d} tokens, {len(c['layers'])} layers, buffer {est:.2f} GB")
@@ -463,10 +474,17 @@ def parse_args():
     ap.add_argument("--ckpt", default="checkpoints/goal_force/step-3000.safetensors", help="relative to goal-force/")
     ap.add_argument("--num-steps", type=int, default=50)
     ap.add_argument("--vram-limit", type=float, default=16.0)
+    ap.add_argument("--shard", default=None,
+                    help="k/n: run only every n-th run starting at k (patch stage), e.g. 0/2 and 1/2 on two GPUs")
     ap.add_argument("--overwrite", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     a.seeds = parse_range(a.seeds)
+    if a.shard:
+        k, n = (int(v) for v in a.shard.split("/"))
+        if not 0 <= k < n:
+            raise SystemExit(f"--shard {a.shard}: need 0 <= k < n")
+        a.shard = (k, n)
     return a
 
 
