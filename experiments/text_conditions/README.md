@@ -52,17 +52,69 @@ Metrics:
 - choice: Effect = a candidate with a clear path initiates; Preserve = `primary` initiates.
 - strict: choice, plus the target moves within 60 deg of the goal force, plus the initiator's path is clear.
 
-## Status (2026-12-08)
+## Results (single seed 11, all 277 videos)
 
-Generation is still running (Torch 192 + lab 85 videos). Gate (scene_01 blocked, `review/gate_all.png`):
-- T0 and T3: the grey obstacle hits the target.
-- T4: the obstacle is redrawn as the named cyan ball.
+Files in `results/`:
+- `eval.csv`: one row per video.
+- `eval_with_s_auto.csv`: the same, with the 48 reused S_oracle rows relabelled S_auto.
+- `main_table.csv`, `main_table_by_split.csv`, `initiators.csv`.
+- `manual_review_blocked_T3_T4.csv`: the by-eye check.
 
-So text has leverage, but partly through identity changes.
+Review sheets are in `review/`.
 
-Partial T0 baseline (52 videos, not yet reviewed by eye):
-- Effect choice 2/13 (strict 1/13). The obstacle initiates in 5/13 blocked videos.
-- Preserve choice 25/39 (strict 11/39).
-- Role confusion 11/52.
+Videos came from three machines (dhaka 5090, lambda-pluto 2x5090, Torch L40S). The same job on a 5090 and an L40S
+differs by about 1/255 per pixel, against about 5/255 for a caption change, so the machines are interchangeable.
 
-Final tables go in `results/` once all videos are in.
+### Automatic scores
+
+Effect (13 blocked scenes): does a candidate with a clear path initiate?
+Preserve (39 other scenes): does the usual (primary) ball initiate?
+"Strict" also needs the target to move within 60 deg of the goal force.
+
+| cond | Effect | Effect strict | Preserve | Preserve strict | obstacle initiates | role confusion | flagged |
+|---|---|---|---|---|---|---|---|
+| T0 (baseline) | 2/13 | 1/13 | 25/39 | 11/39 | 7/52 | 11/52 | 8/52 |
+| T1 objects | 1/13 | 1/13 | 19/39 | 15/39 | 0/52 | 25/52 | 5/52 |
+| T2 positions | 0/13 | 0/13 | 17/39 | 15/39 | 1/52 | 28/52 | 0/52 |
+| T3 names the initiator | 7/13 | 3/13 | 33/39 | 25/39 | 6/52 | 2/52 | 13/52 |
+| T4 names the blocked ball | 1/13 | 0/13 | - | - | 1/13 | 0/13 | 8/13 |
+| S_oracle | 0/13 | 0/13 | 18/39 | 15/39 | 2/52 | 24/52 | 2/52 |
+| S_auto | 1/13 | 0/13 | 18/39 | 15/39 | 2/52 | 23/52 | 2/52 |
+
+Role confusion means the target moves with no earlier mover. Development and held-out behave alike
+(`main_table_by_split.csv`). For example, T3 Effect is 3/7 on development and 4/6 on held-out.
+
+### What it shows
+
+1. **Structured relations do not make the model re-route (RQ3).** S_oracle and S_auto get Effect 0/13 and 1/13, no
+   better than T0 (2/13). S_auto equals S_oracle on 48/52 inputs by construction (identical prompt), so the 96% extraction
+   accuracy makes no difference downstream.
+2. **Descriptive text breaks the causal chain.** T1, T2 and S_oracle roughly double role confusion: 11/52 under T0,
+   25, 28 and 24/52 with the extra text (paired McNemar p = 0.009, 0.003, 0.011). With more scene text the model tends to
+   move the target directly along the goal force, with nothing hitting it. A spot check of 7 S_oracle "none" videos
+   confirmed all 7, some with a duplicated target.
+3. **Naming the initiator (T3) is the only condition that helps:**
+   - Preserve rises from 25/39 to 33/39, and role confusion drops to 2/52 (p = 0.004).
+   - Effect: the automatic count is 7/13 (paired vs T0, p = 0.06), but by eye only **2/13 are clean** (the named free ball rolls around the
+     obstacle and hits the target).
+   - The rest of T3 Effect: 2/13 have the obstacle redrawn as the named ball, 2/13 have the named ball hit the obstacle
+     into the target, and 3 obstacle + 3 fail + 1 unclear.
+4. **A misleading name (T4) is obeyed over the obstacle.** T4 names the blocked ball. The blocked ball initiates in
+   11/13 videos, against 4/13 under T0 (paired p = 0.04). By eye:
+   - 6/13: the named ball pushes through or past the obstacle.
+   - 3/13: the obstacle is redrawn as the named ball.
+   - 2/13: the obstacle initiates.
+   - 2/13: unclear.
+
+   Text controls *who* moves far more than scene layout does, and the model satisfies it by breaking object
+   permanence and solidity rather than by choosing a free path.
+5. **Direction is mostly wrong** even when the choice is right. Strict scores are about half the choice scores across
+   conditions.
+
+### Caveats
+
+- Single seed and small cells (13 blocked scenes per condition). Differences of 1 or 2 videos are noise. Only the role-confusion changes and the T4 effect pass a paired
+  test at p < 0.05.
+- The automatic first-mover call is unreliable when objects morph or duplicate, and it overcounts T3 Effect (7 vs 2
+  clean). By-eye review covered only the 26 blocked T3/T4 videos and 7 S_oracle "none" videos. Use the flagged column,
+  and the review sheets, before quoting any other cell.

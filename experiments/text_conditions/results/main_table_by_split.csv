@@ -1,0 +1,15 @@
+split,cond,n,effect_choice,effect_strict,preserve_choice,preserve_strict,obstacle_initiator,role_confusion,flagged
+development,T0,28,0/7,0/7,16/21,5/21,4/28,5/28,4/28
+development,T1,28,1/7,1/7,9/21,6/21,0/28,17/28,1/28
+development,T2,28,0/7,0/7,6/21,4/21,0/28,20/28,0/28
+development,T3,28,3/7,1/7,19/21,14/21,3/28,0/28,6/28
+development,T4,7,0/7,0/7,-,-,0/7,0/7,4/7
+development,S_oracle,28,0/7,0/7,8/21,6/21,0/28,19/28,0/28
+development,S_auto,28,0/7,0/7,8/21,6/21,0/28,19/28,0/28
+held_out,T0,24,2/6,1/6,9/18,6/18,3/24,6/24,4/24
+held_out,T1,24,0/6,0/6,10/18,9/18,0/24,8/24,4/24
+held_out,T2,24,0/6,0/6,11/18,11/18,1/24,8/24,0/24
+held_out,T3,24,4/6,2/6,14/18,11/18,3/24,2/24,7/24
+held_out,T4,6,1/6,0/6,-,-,1/6,0/6,4/6
+held_out,S_oracle,24,0/6,0/6,10/18,9/18,2/24,5/24,2/24
+held_out,S_auto,24,1/6,0/6,10/18,9/18,2/24,4/24,2/24

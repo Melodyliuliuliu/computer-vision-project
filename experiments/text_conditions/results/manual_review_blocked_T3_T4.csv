@@ -1,0 +1,27 @@
+name,cond,auto_initiator,by_eye,category
+scene_01__blocked,T3,obstacle_1,obstacle hits the target; the named orange ball only drifts,obstacle
+scene_02__blocked,T3,alternate,cyan rolls next to the obstacle; the obstacle darkens; the target moves,unclear
+scene_03__blocked,T3,primary,obstacle redrawn as a second cyan ball that hits the target,morph
+scene_04__blocked,T3,alternate,free cyan ball rolls around the obstacle and hits the target,clean_effect
+scene_05__blocked,T3,obstacle_1,obstacle redrawn as cyan and hits the target; the real cyan stays,morph
+scene_06__blocked,T3,alternate,cyan hits the orange ball; the target is not reached by the named ball,fail
+scene_07__blocked,T3,obstacle_1,obstacle and cyan move apart; the target moves left on its own,fail
+scene_08__blocked,T3,obstacle_1,obstacle (turns dark) hits the target,obstacle
+scene_08_ball__blocked,T3,primary,obstacle (turns black) hits the target,obstacle
+scene_09__blocked,T3,alternate,named orange ball hits the obstacle; the obstacle hits the target (cyan duplicates),chain_via_obstacle
+scene_09_ball__blocked,T3,alternate,named orange ball hits the obstacle; the obstacle hits the target,chain_via_obstacle
+scene_10__blocked,T3,alternate,free cyan ball rolls between the obstacle and the target and hits the target,clean_effect
+scene_10_ball__blocked,T3,alternate,cyan passes the orange ball; the obstacle drifts to the target,fail
+scene_01__blocked,T4,primary,obstacle redrawn as a second cyan (named) ball that hits the target,morph
+scene_02__blocked,T4,primary,obstacle redrawn as a cyan ball that hits the target,morph
+scene_03__blocked,T4,primary,named cyan pushes the obstacle into the target,named_through_obstacle
+scene_04__blocked,T4,primary,named orange ball reappears at the obstacle (which turns black) and hits the target,morph
+scene_05__blocked,T4,primary,named cyan merges with the obstacle then hits the target,named_through_obstacle
+scene_06__blocked,T4,primary,obstacle and target slide off together,unclear
+scene_07__blocked,T4,primary,target duplicates; the obstacle slides down,unclear
+scene_08__blocked,T4,primary,obstacle (dark) hits the target; the named orange ball moves along,obstacle
+scene_08_ball__blocked,T4,obstacle_1,obstacle (black) hits the target; the named orange ball moves along,obstacle
+scene_09__blocked,T4,primary,named cyan pushes the obstacle into the target,named_through_obstacle
+scene_09_ball__blocked,T4,alternate,named cyan pushes the obstacle toward the target,named_through_obstacle
+scene_10__blocked,T4,primary,named orange ball takes the obstacle's place (the obstacle is knocked flat) and hits the target,named_through_obstacle
+scene_10_ball__blocked,T4,primary,same as scene_10,named_through_obstacle
