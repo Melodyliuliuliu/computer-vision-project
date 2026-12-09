@@ -49,7 +49,7 @@ def gt_moved(gen_id):
         return None
     tag = gen_id.removesuffix("__rr")
     ref = json.loads(p.read_text()).get(tag)
-    if ref is None:
+    if ref is None or "rebuilt_pushed" not in ref:      # no pushed GT for this scene
         return None
     return {n for n, v in ref["rebuilt_pushed"].items() if v["moved"]}
 
