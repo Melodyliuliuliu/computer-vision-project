@@ -10,8 +10,8 @@ the tables below and the `*_clean.png` figures come from `../analyze_pair_result
 
 At hi.L36, steps 10-20, object speed is linearly readable (probe R² 0.80) and both
 interventions write the probe's value exactly, yet the generated motion barely follows.
-Writing the **whole object token** at the same site does move the motion, and in the
-straight chain the change reaches the next, unpatched domino.
+Writing the **whole object token** at the same site does move the motion; in the
+straight chain the model then fabricates a non-physical cause for it (section 2).
 
 **Speed is decodable along U but not causally used through U; the site does carry
 motion-relevant state, in directions other than U.**
@@ -24,6 +24,7 @@ motion-relevant state, in directions other than U.**
 | steering along U, alpha = 4 SD, 4 scenes | probe shift = 4.00 SD | 0.00-0.18 SD (at most 4.5% of intended) |
 
 Figures: `figures/pair_patch_probe_vs_video_clean.png` (main figure),
+`figures/straight_cf_full_patch_frames26-41.png` (the fabricated cause, section 2),
 `figures/pair_patch_transfer_clean.png`, `../../probing/results_steer_dose/steer_dose_shared_axis.png`.
 The uncleaned outputs of the measure scripts are kept next to them.
 
@@ -58,14 +59,29 @@ generation.
 - **Straight is the cleanest case** (reproducible generations, largest contrast, a
   moves / does-not-move difference): U alone 0.00, full token 0.74.
 
-**Propagation inside the model (straight, full patch on Purple only).** Making Purple move
-in the counterfactual also makes the next domino, Purple.001, move (0.008 → 0.073, T 0.83),
-while the upstream Wood2 across the gap stays as it was (T 0.09). The model carries the
-patched object's motion forward to its downstream neighbour, not backward. With the speed
-patch neither happens (T -0.003 and -0.016). In the reverse direction (making Purple stop
-in the factual), Wood2 also slows to its counterfactual value (T 1.04): a downstream object
-held still changes the object that hits it, which needs a check against the video before it
-is reported.
+**What the full patch does in the video (straight, factual → cf; frames 26-41 in
+`figures/straight_cf_full_patch_frames26-41.png`).** In the counterfactual, Wood2 is moved
+off the line, so nothing can reach Purple. With Purple's whole token taken from the factual,
+the model does not make Purple start on its own: Wood1 deforms as it falls (f26-30), a piece
+of wood that does not exist in the scene splits off it and flies across the gap (f31-33),
+hits Purple, which bends like a soft object (f34-35) and falls back toward the side it was
+hit from (f36-40), opposite to the chain direction. Purple.001 stays standing throughout.
+
+The model writes in the outcome taken from the factual (Purple falls) and then fabricates
+a contact event to produce it: object splitting, a flying fragment, a non-rigid domino, a
+fall in the wrong direction. The outcome comes first and the causal process is invented to
+fit it, the pattern CausalCascade (arXiv:2610.15562) calls a causal shortcut, here produced
+by an internal intervention rather than observed in ordinary generations.
+
+**Correction (measurement artifact).** `patch_objects.csv` gives Purple.001 T_video 0.83 in
+this run, which an earlier version of this file read as motion carried to the next domino.
+The video shows Purple.001 never moves: the label is mean optical flow inside an object's
+first-frame box, and the fallen Purple lies across Purple.001's box. Box-based speed labels
+count a neighbour falling into the box as the object's own motion; per-object values of
+objects other than the patched one (others_T) need a look at the video before they are read
+as propagation. The reverse direction (making Purple stop in the factual), where Wood2's
+label falls to its counterfactual value (T 1.04), is open to the same artifact and has not
+been checked against the video.
 
 ## 3. Steering (factual of each scene, trigger object)
 
@@ -99,12 +115,15 @@ present at this site in a form a single pooled direction does not capture.
 - Sufficiency only: writing a cached source into the target, not removing information.
 - The full patch also carries appearance and position, so it shows that the site matters,
   not which variable inside the token matters.
+- Speed labels are optical flow in first-frame boxes: a neighbour moving into a box counts
+  as that object's motion (section 2), so values for unpatched objects need the video.
 
 ## Next steps
 
 1. Multi-dimensional subspaces (top-k directions of the probe's PCA, or per-token
    directions) on the straight pair: how T_video grows with dimension, between U (0.00) and
    the full token (0.74).
-2. Check the straight full-patch videos frame by frame: whether Purple.001 moves only after
-   Purple reaches it, and whether Wood2's slowing in the reverse direction is real.
+2. Look at the other full-patch videos (l_turn, ball_drop, the reverse straight direction)
+   for the same fabricated-cause pattern, and count how often the patched outcome comes with
+   a non-physical process.
 3. One self-check run (about 22 minutes).
