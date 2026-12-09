@@ -59,3 +59,22 @@ gf_inputs/                         和原包相同的格式（52 个 CSV + image
 3. **T2 prompt 里的方位词**（比如 "to the upper left of"）是从像素坐标算的，要用新的 oracle 重新生成。
 4. `center_px` 是物体 3D 中心的投影。物体落在桌面上的那个点另存为 `ground_contact_px`。
 5. 建议先做小规模 pilot（比如 scene_01–03 的 factual + blocked，T0），确认 Goal Force 在斜俯视下是否还把圆柱当成撞击者，再决定是否全部改用这个版本。
+
+## 在 HPC 上跑 pilot（Goal Force 的 goal-force 模式）
+
+默认跑 **scene_01 的 4 个变体，seed 11**。它的 caption 和 seed 都和 Part C 在俯视首帧上跑的 T0 一样，所以结果可以和 Part C 的 T0 一对一比较。
+
+```bash
+git clone -b rq4-paired-scenes-oblique-rerender https://github.com/Melodyliuliuliu/computer-vision-project
+cd computer-vision-project/goal-force
+# 第一次：按 goal-force/README.md 建 conda 环境，然后下载权重
+python scripts/download_files/download_checkpoints.py      # -> checkpoints/goal_force/step-3000.safetensors
+# 交互式跑：
+bash ../experiments/rq4_paired_scenes_oblique/scripts/run_goalforce.sh
+# 或者用 Slurm（先填好 pilot.sbatch 里标了 FILL 的几行）：
+sbatch ../experiments/rq4_paired_scenes_oblique/scripts/pilot.sbatch
+```
+
+- 想换成冰球场景：`LIST=../experiments/rq4_paired_scenes_oblique/gf_inputs/pilot_scene_09_csvs.txt`
+- 输出在 `goal-force/checkpoints/goal_force/step-3000-videos/`。每个 CSV 会生成一个 `.mp4`，外加一个画了 goal-force 箭头的 `-with-prompt.mp4`。**先看箭头是不是落在红球上、方向对不对**，这是检查重投影坐标最直接的办法。
+- 一定要用 `git clone`，不要下载 zip 包。`gf_inputs/images/` 里是符号链接，zip 会把链接弄坏，脚本会提示 `Missing image`。
