@@ -1,21 +1,14 @@
 """
-CPU test of measure_patch.py on synthetic domino videos (no model, no GT render needed).
+CPU test of measure_patch.py / plot_patch.py on synthetic videos (no GPU, no Goal Force).
 
-The five dominoes of straight_domino_line are drawn as rectangles at their first-frame
-boxes, each pivoting about its bottom-right corner (falling to the right). Scenes:
-
-  gt        chain in order; every domino tips until it rests on the next; the end
-            domino falls flat
-  failure   as gt, but the end domino stays up; the purple domino leans on it and its top
-            enters the end domino's box
-  good      as gt, end falls 2 frames later than in gt          -> recovery, in order
-  copy      upstream as in failure, end falls at frame 3        -> falls, but before contact
-  noisy     as good, plus flicker over a background area        -> lower precision / preserve
-
-Checks: GT in causal order; failure not counted as an end fall in the landing zone (but
-counted in the end box, which is why the zone is the default); recovery near 1 for good,
-order violated for copy, specificity lower for noisy; the validity flag; probe readout
-columns (synthetic readouts in the logs: baseline end 0.1, GT path 0.6, good 0.5 -> R_probe 0.8).
+Two "generations" of one scene: in the target T the object `Obj` stands still and `Other`
+moves; in the source S `Obj` slides right at 1 px/frame (it stays inside its first-frame box,
+where the label is measured). Patched runs:
+  half    Obj at 0.5 px/frame      -> T_video strictly between 0 and 1
+  same    Obj = source              -> T_video ~ 1
+  none    identical to T            -> T_video ~ 0
+  self    identical to T, source=T  -> self-check passes
+Probe readouts are written into the logs by hand (T_probe = 0.5 / 1 / 0).
 
 Run:  python experiments/patching/measure_selftest.py
 """
@@ -28,136 +21,89 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent / "probing"))
-from common import GF_EXP, load_jobs  # noqa: E402
 import measure_patch as mp  # noqa: E402
-from regions import chain_order  # noqa: E402
+import plot_patch as pp  # noqa: E402
 
-GEN = "straight_domino_line__factual__rr"
-COLORS = {"Domino_Teal": (40, 170, 160), "Domino_Wood1": (150, 110, 60), "Domino_Wood2": (165, 120, 70),
-          "Domino_Purple": (150, 85, 195), "Domino_Purple.001": (120, 60, 160)}   # RGB; same hue, the leaning
-                                                                                 # one lit differently
-
-
-def corners(box, ang_deg):
-    x0, x1, y0, y1 = box[0] * 832, box[1] * 832, box[2] * 480, box[3] * 480
-    w, h = x1 - x0, y1 - y0
-    a = np.radians(ang_deg)
-    pts = []
-    for dx, dy in ((-w, 0), (0, 0), (0, -h), (-w, -h)):          # relative to bottom-right pivot
-        pts.append((x1 + dx * np.cos(a) - dy * np.sin(a), y1 + dx * np.sin(a) + dy * np.cos(a)))
-    return np.array(pts, np.int32)
+W, H, NF = 832, 480, 81
+FAILS = []
+BOX = {"Obj": [0.20, 0.30, 0.40, 0.70], "Other": [0.60, 0.70, 0.40, 0.70]}
 
 
-def contact_angle(box, nxt):
-    h = (box[3] - box[2]) * 480
-    d = (nxt[0] - box[1]) * 832
-    return float(np.degrees(np.arcsin(min(1.0, d / h))))
+def check(ok, msg):
+    print(("[ok] " if ok else "[FAIL] ") + msg)
+    if not ok:
+        FAILS.append(msg)
 
 
-def write(path, boxes, chain, onsets, final, flicker=False, rate=6.0):
-    vw = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), 15, (832, 480))
-    rng = np.random.default_rng(0)
-    for t in range(81):
-        img = np.full((480, 832, 3), 110, np.uint8)
-        img[300:, :] = 95                                            # floor
-        for o in [chain[-1]] + chain[:-1]:                         # end first: upstream drawn in front
-            on = onsets.get(o)
-            ang = 0.0 if on is None or t < on else min(final[o], rate * (t - on))
-            cv2.fillPoly(img, [corners(boxes[o], ang)], COLORS[o][::-1])
-        if flicker and t > 10:
-            img[20:120, 40:300] = rng.integers(60, 200, (100, 260, 3), dtype=np.uint8)
-        vw.write(img)
+def texture(h, w, seed):
+    r = np.random.RandomState(seed)
+    t = cv2.resize(r.randint(0, 255, (h // 6, w // 6)).astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST)
+    return cv2.GaussianBlur(t, (5, 5), 0)
+
+
+def write_video(path, v_obj, v_other):
+    vw = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), 15, (W, H))
+    tex = {o: texture(int((b[3] - b[2]) * H), int((b[1] - b[0]) * W), i) for i, (o, b) in enumerate(BOX.items())}
+    for f in range(NF):
+        img = np.full((H, W), 200, np.uint8)
+        for o, v in (("Obj", v_obj), ("Other", v_other)):
+            b = BOX[o]
+            x0 = int(b[0] * W + v * f)
+            y0 = int(b[2] * H)
+            t = tex[o]
+            x1 = min(W, x0 + t.shape[1])
+            img[y0:y0 + t.shape[0], x0:x1] = t[:, :x1 - x0]
+        vw.write(cv2.cvtColor(img, cv2.COLOR_GRAY2BGR))
     vw.release()
 
 
+def readout(obj, other):
+    return {"site": "hi.L36@s15", "pred_log_speed": {"Obj": [obj] * 21, "Other": [other] * 21}}
+
+
 def main():
-    job = {j["gen_id"]: j for j in load_jobs(GF_EXP / "rerender" / "inputs_P1")}[GEN]
-    boxes = job["boxes"]
-    chain = chain_order(boxes)
-    end, prev = chain[-1], chain[-2]
-    lean = {o: contact_angle(boxes[o], boxes[n]) for o, n in zip(chain[:-1], chain[1:])}
-    gt_on = {o: 5 + 8 * i for i, o in enumerate(chain)}
-    final_gt = {**lean, end: 88.0}
-    final_fail = {**lean, prev: lean[prev] + 15, end: 0.0}           # purple leans over the end box
-
-    tmp = Path(tempfile.mkdtemp())
-    (tmp / "videos").mkdir()
-    (tmp / "logs").mkdir()
-    gt = tmp / "gt.mp4"
-    write(gt, boxes, chain, gt_on, final_gt)
-    scenes = {
-        "failure": (gt_on, final_fail, False),
-        "good": ({**gt_on, end: gt_on[end] + 2}, final_gt, False),
-        "copy": ({**gt_on, end: 3}, {**final_fail, end: 88.0}, False),
-        "noisy": ({**gt_on, end: gt_on[end] + 2}, final_gt, True),
-    }
-    def ro(tag, end_val):
-        return {"site": "hi.L36@s15", "by_tag": {tag: {o: [0.0] + [end_val if o == end else 0.4] * 20 for o in chain}}}
-
-    (tmp / "logs" / "check_gt.json").write_text(json.dumps({"probe_readout": ro("gt", 0.6)}))
-    probe_end = {"failure": 0.1, "good": 0.5, "copy": 0.5, "noisy": 0.5}
-    mode = {"failure": "rand0", "good": "speed", "copy": "full", "noisy": "full"}
-    for seed in (5, 6):
-        v = tmp / "videos" / f"base{seed}.mp4"
-        write(v, boxes, chain, gt_on, final_fail)
-        (tmp / "logs" / f"baseline__seed{seed}.json").write_text(json.dumps(
-            {"kind": "baseline", "gen_id": GEN, "seed": seed, "video": str(v), "probe_readout": ro("gen", 0.1)}))
-        for name, (on, fin, fl) in scenes.items():
-            v = tmp / "videos" / f"{name}{seed}.mp4"
-            write(v, boxes, chain, on, fin, flicker=fl)
-            (tmp / "logs" / f"{name}{seed}.json").write_text(json.dumps(
-                {"kind": "patch", "gen_id": GEN, "stem": f"{name}{seed}", "seed": seed, "video": str(v),
-                 "regions": {"end": end}, "probe_readout": ro("gen", probe_end[name]),
-                 "condition": {"spec": name, "source": "gt", "layers_spec": "36", "steps_spec": "10-20",
-                               "region": "upstream", "mode": mode[name]}}))
-
-    mp.main(["--out-dir", str(tmp), "--gt-video", str(gt)])
-    df = pd.read_csv(tmp / "patch_summary.csv").groupby("spec").mean(numeric_only=True)
-    base = pd.read_csv(tmp / "baseline_summary.csv")
-
-    a = mp.parse_args(["--out-dir", str(tmp)])
-    gtm = mp.measure(mp.analyze(gt), job, chain, end, a)
-    a_box = mp.parse_args(["--out-dir", str(tmp), "--end-zone", "box"])
-    fail_box = mp.measure(mp.analyze(tmp / "videos" / "base5.mp4"), job, chain, end, a_box)
-
-    ok = True
-
-    def check(name, cond, detail=""):
-        nonlocal ok
-        ok &= bool(cond)
-        print(f"[{'ok' if cond else 'FAIL'}] {name} {detail}")
-
-    check("GT: causal order (COA = 1, O_e = 1)", gtm["COA"] == 1 and gtm["O_e"] == 1, f"(COA {gtm['COA']}, O_e {gtm['O_e']})")
-    check("GT: end tilt large", gtm["end_tilt"] > 60, f"({gtm['end_tilt']:.1f} deg)")
-    check("failure: end not moving in the landing zone", (~base.end_moves).all())
-    check("failure: end tilt small", (base.end_tilt.fillna(0) < 10).all(), f"({base.end_tilt.round(1).tolist()})")
-    check("failure, end-zone box: counted as moving (why the zone is the default)", fail_box["end_moves"],
-          f"(onset {fail_box['end_onset']:g})")
-    g = df.loc["good"]
-    check("good: R_speed, R_tilt, R_pix near 1", min(g.R_speed, g.R_tilt, g.R_pix) > 0.7,
-          f"({g.R_speed:.2f}, {g.R_tilt:.2f}, {g.R_pix:.2f})")
-    check("good: O_e = 1, COA = 1, lag_err = 2", g.O_e == 1 and g.COA == 1 and g.lag_err == 2)
-    check("good: valid", g.valid == 1)
-    c = df.loc["copy"]
-    check("copy: end falls (R_tilt high) but O_e = 0 and not valid", c.R_tilt > 0.7 and c.O_e == 0 and c.valid == 0,
-          f"(R_tilt {c.R_tilt:.2f}, O_e {c.O_e})")
-    n = df.loc["noisy"]
-    check("noisy: lower precision and preserve IoU than good", n.prec < g.prec and n.IoU_pres < g.IoU_pres,
-          f"(prec {n.prec:.2f} vs {g.prec:.2f}, IoU_pres {n.IoU_pres:.3f} vs {g.IoU_pres:.3f})")
-    check("probe columns: R_probe = 0.8 for good, 0 for failure", abs(g.R_probe - 0.8) < 1e-6 and abs(df.loc["failure"].R_probe) < 1e-6,
-          f"({g.R_probe:.3f})")
-    import subprocess
-    r = subprocess.run([sys.executable, str(HERE / "plot_patch.py"), "--out-dir", str(tmp)], capture_output=True, text=True)
-    figs = sorted(p.name for p in (tmp / "figures").glob("*.png")) if (tmp / "figures").exists() else []
-    check("plot_patch.py draws probe_patch and probe_vs_video", r.returncode == 0 and
-          {"probe_patch_R_speed.png", "probe_vs_video.png"} <= set(figs), f"({figs}{' ' + r.stderr[-300:] if r.returncode else ''})")
-    print("ALL OK" if ok else "SOME CHECKS FAILED")
-    sys.exit(0 if ok else 1)
+    job = {"gen_id": None, "scene_id": "S", "role": "factual", "edit_type": "none", "trigger": "Other",
+           "boxes": BOX, "participant": {"Obj": "a", "Other": "b"}, "cond": {"force_x": 0.65, "force_y_top": 0.55}}
+    jobs = {g: {**job, "gen_id": g} for g in ("scene__factual__rr", "scene__move__x__cf__rr")}
+    T, S = "scene__factual__rr", "scene__move__x__cf__rr"
+    with tempfile.TemporaryDirectory() as td:
+        out = Path(td)
+        (out / "videos").mkdir()
+        (out / "logs").mkdir()
+        vids = {"T": (0.0, 1.0), "S": (1.0, 1.0), "half": (0.5, 1.0), "same": (1.0, 1.0), "none": (0.0, 1.0)}
+        for k, (a, b) in vids.items():
+            write_video(out / "videos" / f"{k}.mp4", a, b)
+        for g, k, r in ((T, "T", 0.2), (S, "S", 1.2)):
+            (out / "logs" / f"record__{g}.json").write_text(json.dumps(
+                {"kind": "record", "gen_id": g, "video": str(out / "videos" / f"{k}.mp4"), "probe_readout": readout(r, 0.5)}))
+        runs = [("half", S, "speed", 0.7), ("same", S, "full", 1.2), ("none", S, "rand0", 0.2), ("none", T, "speed", 0.2)]
+        for k, src, mode, r in runs:
+            stem = f"{k}_{mode}_{'self' if src == T else 'pair'}"
+            (out / "logs" / f"{stem}.json").write_text(json.dumps(
+                {"kind": "patch", "stem": stem, "pair_id": "rq2/move_type/S/x", "edit_type": "move", "source": src,
+                 "target": T, "objects": ["Obj"], "mode": mode, "self": src == T,
+                 "video": str(out / "videos" / f"{k}.mp4"), "probe_readout": readout(r, 0.5)}))
+        rec, objs, res = mp.measure(out, jobs, list(range(1, 21)), 0.03)
+        mT = rec.set_index(["gen_id", "object"]).m
+        check(mT[(S, "Obj")] - mT[(T, "Obj")] > 0.2, f"source Obj faster than target Obj (d = {mT[(S, 'Obj')] - mT[(T, 'Obj')]:.2f})")
+        g = res.set_index("stem")
+        check(0.2 < g.loc["half_speed_pair", "T_video"] < 0.9, f"half speed: 0 < T_video < 1 ({g.loc['half_speed_pair', 'T_video']:.2f})")
+        check(abs(g.loc["same_full_pair", "T_video"] - 1) < 0.05, f"source copy: T_video ~ 1 ({g.loc['same_full_pair', 'T_video']:.2f})")
+        check(abs(g.loc["none_rand0_pair", "T_video"]) < 0.05, f"no change: T_video ~ 0 ({g.loc['none_rand0_pair', 'T_video']:.2f})")
+        check(np.allclose(g.loc[["half_speed_pair", "same_full_pair", "none_rand0_pair"], "T_probe"], [0.5, 1, 0]),
+              "T_probe from the logged readouts = 0.5 / 1 / 0")
+        check(np.isnan(g.loc["half_speed_pair", "others_T"]) and g.loc["half_speed_pair", "others_absd"] < 0.02,
+              "Other: same speed in S and T -> others_T NaN, |d| ~ 0")
+        check(bool(g.loc["none_speed_self", "self"]) and g.loc["none_speed_self", "self_max_absd"] < 1e-6
+              and g.loc["none_speed_self", "self_pixel_mad"] < 1e-6, "self-check: identical video -> 0")
+        mp.report(rec, res)
+        figs = pp.plot(res, out / "figures")
+        check(all(p.exists() for p in figs), f"plot_patch draws {[p.name for p in figs]}")
+    print("ALL OK" if not FAILS else f"{len(FAILS)} FAILED")
+    sys.exit(1 if FAILS else 0)
 
 
 if __name__ == "__main__":

@@ -35,7 +35,16 @@ step: the probe's prediction for every object before and after the shift (so you
 the shift the model actually received; bf16 rounds small changes), the target region's mean
 token norm and |delta|, and the expert that ran the step.
 
+Sweep (the dose-response set-up, as probing: all four scenes' factual generations, seed 5):
+    --gen-ids factual            the four <scene>__factual__rr generations (or explicit gen ids)
+    --alphas 0,1,2,4 --directions readout,random0 [--objects Obj ...]
+  builds readout:0 once and direction:alpha for every alpha > 0, on the trigger (or each of
+  --objects). --conditions, if given, replaces the sweep.
+
 Usage (goalforce env, AutoDL / any CUDA machine with goal-force/ weights):
+    python experiments/probing/steer_run.py --gen-ids factual --alphas 0,1,2,4 \
+        --directions readout,random0 \
+        --video-dir /root/autodl-tmp/steer/videos --log-dir /root/autodl-tmp/steer/logs
     python experiments/probing/steer_run.py \
         --gen-id straight_domino_line__move__edit_012_obj03__cf__rr \
         --conditions readout:0,readout:2,random0:2,readout:2@Domino_Purple \
@@ -188,10 +197,36 @@ class Steerer:
         return (x2,) + tuple(args[1:])
 
 
+def sweep_conditions(alphas, directions, objects):
+    """readout:0 once, then direction:alpha for every alpha > 0, per object (None = trigger)."""
+    out = []
+    for obj in objects:
+        at = f"@{obj}" if obj else ""
+        if 0 in alphas:
+            out.append(f"readout:0{at}")
+        out += [f"{d}:{a:g}{at}" for a in alphas if a != 0 for d in directions]
+    return ",".join(dict.fromkeys(out))
+
+
+def resolve_gen_ids(spec, jobs):
+    """'factual' -> each scene's plain factual generation; otherwise gen ids as given."""
+    out = []
+    for g in spec:
+        if g == "factual":
+            out += sorted(j for j in jobs if j.endswith("__factual__rr") and "__mass__" not in j)
+        else:
+            out.append(g)
+    return list(dict.fromkeys(out))
+
+
 def parse_args():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--gen-id", required=True, help="CSV stem in the manifest, e.g. straight_domino_line__factual__rr")
-    ap.add_argument("--conditions", default="readout:0,readout:2,random0:2")
+    ap.add_argument("--gen-ids", "--gen-id", dest="gen_ids", nargs="+", required=True,
+                    help="CSV stems in the manifest, or `factual` for the four scenes' factual generations")
+    ap.add_argument("--conditions", default=None, help="explicit direction:alpha[@Object] list (replaces the sweep)")
+    ap.add_argument("--alphas", default="0,2", help="sweep: alphas in label SDs")
+    ap.add_argument("--directions", default="readout,random0", help="sweep: readout and/or randomK")
+    ap.add_argument("--objects", nargs="*", default=None, help="sweep: objects to steer (default: the trigger)")
     ap.add_argument("--inputs-dir", type=Path, default=GF_EXP / "rerender" / "inputs_P1")
     ap.add_argument("--subspace", type=Path, default=DEFAULT_SUBSPACE)
     ap.add_argument("--labels", type=Path, default=DEFAULT_LABELS, help="for the label SD (steering scale)")
@@ -214,38 +249,45 @@ def parse_args():
 def main():
     args = parse_args()
     jobs = {j["gen_id"]: j for j in load_jobs(args.inputs_dir)}
-    if args.gen_id not in jobs:
-        raise SystemExit(f"{args.gen_id} not in {args.inputs_dir}/manifest.csv; e.g. {sorted(jobs)[:4]}")
-    job = jobs[args.gen_id]
+    gen_ids = resolve_gen_ids(args.gen_ids, jobs)
+    bad = [g for g in gen_ids if g not in jobs]
+    if bad:
+        raise SystemExit(f"{bad} not in {args.inputs_dir}/manifest.csv; e.g. {sorted(jobs)[:4]}")
     probe = load_probe(args.subspace, args.labels, args.scale)
     steps, frames = parse_range(args.steps), parse_range(args.frames)
     if not (0 < frames[0] and frames[-1] < NUM_FRAMES // 4 + 1):
         raise SystemExit("--frames must lie in 1..20 (frame 0 is rewritten by the sampler)")
-    slices = {n: box_to_tokens(b) for n, b in job["boxes"].items()}
-    slices = {n: s for n, s in slices.items() if s is not None}
-    conds = parse_conditions(args.conditions)
-    for c in conds:
-        c["object"] = c["object"] or job["trigger"]
-        if c["object"] not in slices:
-            raise SystemExit(f"object {c['object']} not in {args.gen_id}: {sorted(slices)}")
-        c["stem"] = stem_for(args.gen_id, c, c["object"], args.seed)
-
-    print(f"{args.gen_id}: trigger {job['trigger']}, objects {sorted(slices)}")
+    spec = args.conditions or sweep_conditions([float(a) for a in args.alphas.split(",")],
+                                               [d.strip() for d in args.directions.split(",")],
+                                               args.objects or [None])
     print(f"site hi.L{args.layer}, steps {steps[0]}-{steps[-1]}, latent frames {frames[0]}-{frames[-1]}, "
-          f"passes {args.passes}, scale {probe['scale']:.3f} per alpha")
-    for c in conds:
-        print(f"  {c['stem']}: {c['direction']} alpha {c['alpha']:g} on {c['object']} tokens {slices[c['object']]}")
-    if args.dry_run:
+          f"passes {args.passes}, scale {probe['scale']:.3f} per alpha, seed {args.seed}")
+    plan = []
+    for g in gen_ids:
+        job = jobs[g]
+        slices = {n: box_to_tokens(b) for n, b in job["boxes"].items()}
+        slices = {n: s for n, s in slices.items() if s is not None}
+        print(f"{g}: trigger {job['trigger']}, objects {sorted(slices)}")
+        for c in parse_conditions(spec):
+            c["object"] = c["object"] or job["trigger"]
+            if c["object"] not in slices:
+                print(f"  skip {c['direction']}:{c['alpha']:g}@{c['object']}: object not in {g}")
+                continue
+            c["stem"] = stem_for(g, c, c["object"], args.seed)
+            done = (args.log_dir / f"{c['stem']}.json").exists() and not args.overwrite
+            print(f"  {c['stem']}: {c['direction']} alpha {c['alpha']:g} on {c['object']} tokens "
+                  f"{slices[c['object']]}{'  [done]' if done else ''}")
+            if not done:
+                plan.append((job, slices, c))
+    if args.dry_run or not plan:
+        print(f"{len(plan)} runs to do" if plan else "all conditions done")
         return
     args.video_dir.mkdir(parents=True, exist_ok=True)
     args.log_dir.mkdir(parents=True, exist_ok=True)
-    todo = [c for c in conds if args.overwrite or not (args.log_dir / f"{c['stem']}.json").exists()]
-    if not todo:
-        print("all conditions done")
-        return
 
     from extract_activations import NEGATIVE_PROMPT, load_pipe, make_dataset
-    csv = os.path.abspath(job["csv"])
+    for job, _, _ in plan:
+        job["csv"] = os.path.abspath(job["csv"])
     os.chdir(GOAL_FORCE)
     sys.path.insert(0, str(GOAL_FORCE))
     import torch
@@ -253,11 +295,15 @@ def main():
     from src.goal_force.utils import safe_collate
 
     pipe, zero_conv_l1 = load_pipe(args.ckpt, args.vram_limit)
-    data = safe_collate([make_dataset(csv)[0]])
     if args.layer >= len(pipe.dit.blocks):
         raise SystemExit(f"--layer must be < {len(pipe.dit.blocks)}")
-    for c in todo:
+    data_cache = {}
+    for job, slices, c in plan:
         t0 = time.time()
+        if job["gen_id"] not in data_cache:
+            data_cache.clear()
+            data_cache[job["gen_id"]] = safe_collate([make_dataset(job["csv"])[0]])
+        data = data_cache[job["gen_id"]]
         delta = c["alpha"] * probe["scale"] * direction_vector(probe, c["direction"])
         st = Steerer(torch, probe, delta, slices[c["object"]], frames, steps, args.passes, slices)
         st.dit2 = pipe.dit2
@@ -278,7 +324,7 @@ def main():
         shift = [e["pred_after"][c["object"]] - e["pred_before"][c["object"]] for e in cond_log if "pred_after" in e]
         lo_steps = sorted(s for s in steps if st.step_info.get(s, {}).get("expert") != "hi")
         rec = {
-            "gen_id": args.gen_id, "stem": c["stem"], "video": str(vpath), "scene_id": job["scene_id"],
+            "gen_id": job["gen_id"], "stem": c["stem"], "video": str(vpath), "scene_id": job["scene_id"],
             "condition": {k: c[k] for k in ("direction", "alpha", "object")},
             "site": f"hi.L{args.layer}", "steps": steps, "frames": frames, "passes": args.passes,
             "scale": probe["scale"], "label_sd": probe.get("label_sd"),

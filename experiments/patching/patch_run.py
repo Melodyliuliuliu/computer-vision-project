@@ -1,48 +1,43 @@
 """
-Activation patching of Goal Force on straight_domino_line, tied to the probing result:
-is the speed direction that probing found at hi.L36@s15 the variable through which the
-collision reaches the last domino?
+Pair activation patching of Goal Force, set up exactly as probing: the speed direction U
+that probing found at hi.L36@s15, Goal Force's own generations (seed 5) of the 21
+factual / counterfactual pairs, object-pooled first-frame boxes, the optical-flow speed
+label of make_labels.py. Probing showed that U reads speed and, simulated on pooled
+features, that swapping the U component between the two generations of a pair moves the
+readout with the label (pair check r 0.88). This runs that swap inside the generation:
 
-A failing generation (the last domino stays up although it falls in the physics ground
-truth) gets, at the probe's site and steps, the ground-truth video's residual stream -
-either the whole token (`full`) or only its component along the probe's speed direction
-(`speed`), or along a random direction (`rand<i>`, control) - on the upstream dominoes or
-on the end domino. Every run also records the probe's readout (predicted log speed of
-each domino) at hi.L36@s15, so the representation can be compared with the video.
-Architecture and reasoning: README.md in this folder.
+    does the patched object's speed in the VIDEO move toward the source generation's?
+    (and do objects that were not patched follow?)
 
-Stages (one model load each):
-  baseline   generate the unpatched video for each seed, record its latent trajectory
-             (for the failure -> failure control) and the probe readout
-  check-gt   check the GT video against the generation (frame count, size, first frame,
-             the model's clean-video prediction x0_hat on the GT path) and record the
-             probe readout on the GT path
-  patch      run patching conditions
+Stages (one model load each; --dry-run on any of them needs no GPU):
+  plan     CPU. For every pair and direction (factual -> cf, cf -> factual), the shared
+           participant objects (same token box in both generations) and their label
+           difference d = m_src - m_tgt, m = mean log(1+speed) over latent frames 1-20,
+           from probing's labels (results_rr/labels/object_frames.csv, the same seed-5
+           videos). Keeps objects with |d| >= --min-diff, the --max-pairs pairs with the
+           largest |d|, --max-objects objects per direction. Writes <out>/plan.csv (edit it
+           freely; patch reads it).
+  record   Generate every generation in plan.csv once (= probing's generation; the
+           baseline for measure_patch.py) and cache, at hi.L36, steps --steps, passes
+           --passes: the projection of every token on [U, random_U] and the full activation
+           on the tokens of the objects it is a source for. Also the probe readout of every
+           object at s15.
+  patch    For each plan row and mode: target generation with the source's cached value
+           written on the object's tokens (latent frames 1-20) at hi.L36, steps --steps.
+             speed     only the component along U      (h + ((h_src - h) U) U^T)
+             rand<i>   only the component along random_U[i]  (control)
+             full      the whole token                  (upper reference)
+           --self-check adds, on the first target, the source = the target itself (must
+           reproduce the record-stage video). --union adds one run per direction with all
+           of its plan objects patched together.
 
-Condition: source|layers|steps|region[|mode]
-  source   gt | seed<K> (another seed's trajectory, from the baseline stage) | self
-  layers   block indices (pre-hook on blocks[L]), `all` (every block) or `head`
-  steps    denoising steps, e.g. 10-20 (0-20 = high-noise expert with 50 steps)
-  region   upstream | end | all   (regions.py)
-  mode     full (default) | speed | rand<i>   (subspace modes: probe site only)
-e.g.  gt|36|10-20|upstream|speed   gt|36|10-20|end|full   gt|36|10-20|upstream|rand0
-
-Presets:
-  sanity   self|all|0-49|upstream, self|head|0-49|all (both must reproduce the baseline
-           exactly), gt|head|0-49|all (should reproduce the GT video)
-  probe    at the probe's layer (36) and --steps (default 10-20, where the probe reads
-           speed at R2 0.75-0.80): for region upstream and end, modes full, speed and
-           rand0..rand<--n-rand - 1>; with --control-seed K also seedK|36|<steps>|upstream|speed
-
-Usage (goalforce env; experiments/ next to goal-force/):
-    python experiments/patching/patch_run.py baseline --seeds 5 --out-dir $OUT
-    python experiments/patching/patch_run.py check-gt --seeds 5 --out-dir $OUT
-    python experiments/patching/patch_run.py patch --seeds 5 --preset sanity --out-dir $OUT
-    python experiments/patching/patch_run.py patch --seeds 5 --preset probe --out-dir $OUT
-Add --dry-run to resolve inputs, regions and conditions without a GPU.
-Two GPUs: run two processes, CUDA_VISIBLE_DEVICES=0 ... --shard 0/2 and
-CUDA_VISIBLE_DEVICES=1 ... --shard 1/2 (same conditions, same --out-dir); each takes half
-of the runs. Each process holds its own copy of the model in CPU RAM.
+Usage (goalforce env; run from the folder that holds experiments/ and goal-force/):
+    python experiments/patching/patch_run.py plan   --out-dir $OUT
+    python experiments/patching/patch_run.py record --out-dir $OUT
+    python experiments/patching/patch_run.py patch  --out-dir $OUT --self-check
+    python experiments/patching/measure_patch.py --out-dir $OUT
+Two GPUs: the same command twice with CUDA_VISIBLE_DEVICES=0 ... --shard 0/2 and
+CUDA_VISIBLE_DEVICES=1 ... --shard 1/2.
 """
 from __future__ import annotations
 
@@ -54,186 +49,145 @@ import time
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 HERE = Path(__file__).resolve().parent
+PROBING = HERE.parent / "probing"
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent / "probing"))
-from common import GF_EXP, GOAL_FORCE, HEIGHT, NUM_FRAMES, TOK_H, TOK_W, WIDTH, box_to_tokens, load_jobs  # noqa: E402
-from patcher import (GTPathSource, Patcher, ProbeReader, SelfSource, StopSampling,  # noqa: E402
-                     TrajectoryRecorder, TrajectorySource, X0Probe, install_wrapper, parse_range)
-from regions import LAT_F, REGION_NAMES, build_regions, chain_order, flat_index  # noqa: E402
+sys.path.insert(0, str(PROBING))
+from common import GF_EXP, GOAL_FORCE, NUM_FRAMES, TOK_H, TOK_W, load_jobs  # noqa: E402
+from patcher import ActivationRecorder, CachedPatcher, ProbeReader, basis_from_npz, install_wrapper, parse_range  # noqa: E402
+from regions import LAT_F, flat_index, object_mask, object_slices, shared_objects, union_mask  # noqa: E402
 
-DEFAULT_GEN = "straight_domino_line__factual__rr"
-GT_DIR = HERE / "gt_videos"
-SUBSPACE = HERE.parent / "probing" / "results_rr" / "subspaces_speed_L36" / "speed.npz"
-N_BLOCKS = 40                       # Wan2.2 A14B; checked against the loaded model
+SUBSPACE = PROBING / "results_rr" / "subspaces_speed_L36" / "speed.npz"
+LABELS = PROBING / "results_rr" / "labels" / "object_frames.csv"
 HIDDEN = 5120
 
 
-# ---------------------------------------------------------------- probe subspace
+# ---------------------------------------------------------------- helpers
+
+def short(gen_id):
+    """straight_domino_line__move__edit_012_obj03__cf__rr -> move__edit_012_obj03__cf"""
+    return gen_id.split("__", 1)[1].removesuffix("__rr")
+
 
 def load_subspace(path):
     z = np.load(path)
     info = json.loads(Path(path).with_suffix(".json").read_text())
     if info.get("expert") != "hi":
-        raise SystemExit(f"{path}: probe trained on expert {info.get('expert')}; this script assumes hi")
+        raise SystemExit(f"{path}: probe from expert {info.get('expert')}; this script assumes hi")
     return z, info
 
 
-def basis_for(mode, z):
-    """mode -> (D, 1) float32 numpy basis, or None for full."""
-    if mode == "full":
-        return None
-    if mode == "speed":
-        U = z["U"]
-    elif mode.startswith("rand"):
-        i = int(mode[4:])
-        if i >= len(z["random_U"]):
-            raise SystemExit(f"{mode}: speed.npz has {len(z['random_U'])} random directions")
-        U = z["random_U"][i]
-    else:
-        raise SystemExit(f"unknown mode {mode}")
-    U = np.asarray(U, np.float32).reshape(-1, 1)
-    return U / np.linalg.norm(U)
+def participants(job):
+    sl = object_slices(job["boxes"])
+    return {n: s for n, s in sl.items() if job["participant"].get(n, "bystander") != "bystander"}
 
 
-# ---------------------------------------------------------------- conditions
-
-def parse_condition(spec, n_blocks=N_BLOCKS):
-    parts = [p.strip() for p in spec.split("|")]
-    if len(parts) == 4:
-        parts.append("full")
-    if len(parts) != 5:
-        raise SystemExit(f"bad condition '{spec}': use source|layers|steps|region[|mode]")
-    source, layers, steps, region, mode = parts
-    if not (source in ("gt", "self") or (source.startswith("seed") and source[4:].isdigit())):
-        raise SystemExit(f"bad source '{source}' in '{spec}': gt, self or seed<K>")
-    if region not in REGION_NAMES:
-        raise SystemExit(f"bad region '{region}' in '{spec}': one of {REGION_NAMES}")
-    if not (mode in ("full", "speed") or (mode.startswith("rand") and mode[4:].isdigit())):
-        raise SystemExit(f"bad mode '{mode}' in '{spec}': full, speed or rand<i>")
-    if layers == "all":
-        lay = list(range(n_blocks))
-    elif layers == "head":
-        lay = [n_blocks]
-    else:
-        lay = parse_range(layers)
-    return {"spec": "|".join(parts), "source": source, "layers_spec": layers, "layers": lay,
-            "steps_spec": steps, "steps": parse_range(steps), "region": region, "mode": mode}
+def mean_log_speed(df, frames):
+    d = df[df.k.isin(frames)]
+    return d.assign(ls=np.log1p(d.speed)).groupby(["gen_id", "object"]).ls.mean()
 
 
-def check_subspace_site(c, sinfo, allow_any):
-    """Subspace modes only where the direction was found: probe layer, high-noise steps."""
-    if c["mode"] == "full" or allow_any:
-        return
-    if c["layers"] != [sinfo["layer"]]:
-        raise SystemExit(f"{c['spec']}: the speed direction was found at L{sinfo['layer']} only "
-                         f"(use that layer, or --allow-any-site)")
-    if max(c["steps"]) > 20:
-        raise SystemExit(f"{c['spec']}: steps > 20 run on the low-noise expert; the direction is from the "
-                         f"high-noise one (or --allow-any-site)")
+def pairs_from_manifest(inputs_dir):
+    man = pd.read_csv(Path(inputs_dir) / "manifest.csv")
+    return [(r.pair_id, Path(r.factual_csv).stem, Path(r.counterfactual_csv).stem, r.edit_type)
+            for r in man.itertuples()]
 
 
-def preset_conditions(a, sinfo):
-    out = []
-    L = sinfo["layer"]
-    for p in a.preset or []:
-        if p == "sanity":
-            out += ["self|all|0-49|upstream|full", "self|head|0-49|all|full", "gt|head|0-49|all|full"]
-        elif p == "probe":
-            modes = ["full", "speed"] + [f"rand{i}" for i in range(a.n_rand)]
-            for region in ("upstream", "end"):
-                out += [f"gt|{L}|{a.steps}|{region}|{m}" for m in modes]
-            if a.control_seed is not None:
-                out.append(f"seed{a.control_seed}|{L}|{a.steps}|upstream|speed")
-        else:
-            raise SystemExit(f"unknown preset {p}")
-    return out
+def cache_path(dirs, gen_id, seed):
+    return dirs["cache"] / f"acts__{gen_id}__seed{seed}.pt"
 
 
-def stem_for(gen_id, seed, c):
-    lay = c["layers_spec"].replace(",", "_")
-    st = c["steps_spec"].replace(",", "_")
-    return f"{gen_id}__seed{seed}__{c['source']}_L{lay}_s{st}_{c['region']}_{c['mode']}"
+def stem_for(row, mode, seed):
+    obj = row["object"].replace("+", "-")
+    src = "self" if row["source"] == row["target"] else short(row["source"])
+    return f"{row['target']}__src-{src}__{obj}__{mode}__seed{seed}"
 
 
-# ---------------------------------------------------------------- GT video
+# ---------------------------------------------------------------- plan
 
-def read_gt_video(path, warn):
-    import cv2
-    from PIL import Image
-    cap = cv2.VideoCapture(str(path))
-    fps = cap.get(cv2.CAP_PROP_FPS)
-    frames = []
-    while True:
-        ok, f = cap.read()
-        if not ok:
-            break
-        frames.append(f)
-    cap.release()
-    if not frames:
-        raise SystemExit(f"no frames in {path}")
-    h, w = frames[0].shape[:2]
-    info = {"path": str(path), "fps": fps, "n_frames": len(frames), "size": [w, h]}
-    if len(frames) < NUM_FRAMES:
-        raise SystemExit(f"GT video has {len(frames)} frames, Goal Force generates {NUM_FRAMES}")
-    if len(frames) > NUM_FRAMES:
-        warn(f"GT video has {len(frames)} frames; using the first {NUM_FRAMES}")
-        frames = frames[:NUM_FRAMES]
-    if (w, h) != (WIDTH, HEIGHT):
-        warn(f"GT video is {w}x{h}; resizing to {WIDTH}x{HEIGHT}")
-        frames = [cv2.resize(f, (WIDTH, HEIGHT), interpolation=cv2.INTER_AREA) for f in frames]
-    pil = [Image.fromarray(cv2.cvtColor(f, cv2.COLOR_BGR2RGB)) for f in frames]
-    return pil, info
+def stage_plan(a, jobs):
+    lab = pd.read_csv(a.labels)
+    frames = parse_range(a.frames)
+    m = mean_log_speed(lab, frames)
+    have = set(m.index.get_level_values(0))
+    rows = []
+    for pair_id, f, cf, et in pairs_from_manifest(a.inputs_dir):
+        if a.edit_types and et not in a.edit_types:
+            continue
+        if f not in jobs or cf not in jobs:
+            continue
+        if f not in have or cf not in have:
+            print(f"skip {pair_id}: no labels for {f if f not in have else cf}")
+            continue
+        shared = [o for o in shared_objects(jobs[f]["boxes"], jobs[cf]["boxes"]) if o in participants(jobs[f])]
+        for src, tgt in ((cf, f), (f, cf)):
+            for o in shared:
+                ms, mt = float(m.get((src, o), np.nan)), float(m.get((tgt, o), np.nan))
+                rows.append({"pair_id": pair_id, "edit_type": et, "source": src, "target": tgt, "object": o,
+                             "participant": jobs[tgt]["participant"].get(o), "is_trigger": o == jobs[tgt]["trigger"],
+                             "m_src": round(ms, 4), "m_tgt": round(mt, 4), "d": round(ms - mt, 4)})
+    allp = pd.DataFrame(rows)
+    if allp.empty:
+        raise SystemExit("no pairs with labels")
+    allp["abs_d"] = allp.d.abs()
+    allp.sort_values("abs_d", ascending=False).to_csv(a.out_dir / "plan_all.csv", index=False)
+    keep = allp[allp.abs_d >= a.min_diff]
+    if a.pairs:
+        keep = keep[keep.pair_id.apply(lambda p: any(s in p for s in a.pairs))]
+    # mirrored pairs (e.g. mass 1->4 and 4->1 on the same scene) are the same two videos: keep one
+    sig = {}
+    for pid, g in allp.groupby("pair_id"):
+        sig[pid] = (jobs[g.target.iloc[0]]["scene_id"],
+                    tuple(sorted((o, tuple(sorted((round(x.m_src, 3), round(x.m_tgt, 3)))))
+                                 for o, x in g.drop_duplicates("object").set_index("object").iterrows())))
+    order = keep.groupby("pair_id").abs_d.max().sort_values(ascending=False).index
+    top_pairs, seen, per_scene = [], set(), {}
+    for pid in order:
+        scene = sig[pid][0]
+        if sig[pid] in seen or per_scene.get(scene, 0) >= a.max_per_scene:
+            continue
+        seen.add(sig[pid])
+        per_scene[scene] = per_scene.get(scene, 0) + 1
+        top_pairs.append(pid)
+    top_pairs = top_pairs[:a.max_pairs]
+    keep = keep[keep.pair_id.isin(top_pairs)]
+    keep = (keep.sort_values("abs_d", ascending=False).groupby(["pair_id", "source"]).head(a.max_objects)
+            .sort_values(["pair_id", "source", "abs_d"], ascending=[True, True, False]))
+    keep.drop(columns="abs_d").to_csv(a.out_dir / "plan.csv", index=False)
+    pd.set_option("display.width", 220)
+    print(f"label differences (frames {frames[0]}-{frames[-1]}, shared participants, both directions): "
+          f"{len(allp)} rows, {int((allp.abs_d >= a.min_diff).sum())} with |d| >= {a.min_diff} "
+          f"(label SD 0.486) -> {a.out_dir / 'plan_all.csv'}")
+    print(f"\nplan: {len(keep)} rows, {keep.pair_id.nunique()} pairs -> {a.out_dir / 'plan.csv'}")
+    print(keep[["pair_id", "source", "target", "object", "m_src", "m_tgt", "d"]]
+          .assign(pair_id=keep.pair_id.str.replace("rq2/", ""), source=keep.source.map(short),
+                  target=keep.target.map(short)).to_string(index=False))
 
 
-def first_frame_diff(gt_frame, csv_path):
-    import pandas as pd
-    from PIL import Image
-    img = pd.read_csv(csv_path).iloc[0]["image"]
-    cands = [Path(csv_path).parent / "images" / img, Path(csv_path).parent / img]
-    path = next((c for c in cands if c.exists()), None)
-    if path is None:
-        raise SystemExit(f"conditioning image {img} not found in {[str(c.parent) for c in cands]}")
-    ref = Image.open(path).convert("RGB").resize((WIDTH, HEIGHT))
-    return float(np.abs(np.asarray(gt_frame, np.float32) - np.asarray(ref, np.float32)).mean())
-
-
-def gt_cache_path(dirs, gt_path):
-    """z_gt cache, keyed by the GT file's name, size and mtime (a new render -> new cache)."""
-    st = gt_path.stat()
-    return dirs["cache"] / f"z_gt__{gt_path.stem}__{st.st_size}_{int(st.st_mtime)}.pt"
-
-
-def encode_gt(pipe, frames, cache_path):
-    import torch
-    if cache_path.exists():
-        return torch.load(cache_path)
-    pipe.load_models_to_device(["vae"])
-    video = pipe.preprocess_video(frames)
-    z = pipe.vae.encode(video, device=pipe.device, tiled=True, tile_size=(30, 52), tile_stride=(15, 26))
-    z = z.to(dtype=torch.float32).cpu()
-    cache_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = cache_path.with_name(f"{cache_path.name}.{os.getpid()}.tmp")   # atomic: parallel shards may race
-    torch.save(z, tmp)
-    os.replace(tmp, cache_path)
-    return z
+def read_plan(a):
+    p = a.out_dir / "plan.csv"
+    if not p.exists():
+        raise SystemExit(f"{p} missing: run the plan stage first")
+    return pd.read_csv(p).to_dict("records")
 
 
 # ---------------------------------------------------------------- pipeline
 
-def setup_pipe(job, ckpt, vram_limit):
-    from extract_activations import load_pipe, make_dataset
-    csv = os.path.abspath(job["csv"])
+def load_pipeline(a):
+    from extract_activations import load_pipe
     os.chdir(GOAL_FORCE)
     sys.path.insert(0, str(GOAL_FORCE))
+    return load_pipe(a.ckpt, a.vram_limit)
+
+
+def job_data(job, cache={}):
+    from extract_activations import make_dataset
     from src.goal_force.utils import safe_collate
-    pipe, zc = load_pipe(ckpt, vram_limit)
-    data = safe_collate([make_dataset(csv)[0]])
-    nb = len(pipe.dit.blocks)
-    if nb != N_BLOCKS:
-        print(f"note: model has {nb} blocks (expected {N_BLOCKS})")
-    return pipe, data, zc
+    if job["gen_id"] not in cache:
+        cache[job["gen_id"]] = safe_collate([make_dataset(job["csv"])[0]])
+    return cache[job["gen_id"]]
 
 
 def run_pipe(pipe, data, seed, num_steps):
@@ -244,202 +198,161 @@ def run_pipe(pipe, data, seed, num_steps):
                 control_signal_video=data["control_video"].to("cuda:0"))
 
 
-def experts_of(pipe):
-    ex = [(pipe.dit.blocks, getattr(pipe.dit, "head", None))]
-    if getattr(pipe, "dit2", None) is not None:
-        ex.append((pipe.dit2.blocks, getattr(pipe.dit2, "head", None)))
-    return ex
-
-
-def make_reader(a, pipe, job, z, sinfo):
-    """ProbeReader at the probe's site, on the chain dominoes; None with --no-readout."""
-    if a.no_readout:
-        return None
-    import torch
-    chain = chain_order(job["boxes"])
-    obj_tokens = {o: box_to_tokens(job["boxes"][o]) for o in chain}
-    return ProbeReader(torch, experts_of(pipe), sinfo["layer"], sinfo["step"], z, obj_tokens,
-                       (LAT_F, TOK_H, TOK_W), expert="hi", dit2=pipe.dit2)
-
-
-def reader_log(reader, sinfo):
-    if reader is None:
-        return None
-    return {"site": sinfo["key"], "layer": sinfo["layer"], "step": sinfo["step"],
-            "label": "log(1+speed), object-pooled over the first-frame box", "by_tag": reader.summary()}
-
-
-def run_with(pipe, data, seed, num_steps, wrappers):
-    """Install model_fn wrappers innermost first (the last one is outermost) and run."""
-    undos = [install_wrapper(pipe, w) for w in wrappers]
+def run_with(pipe, data, seed, num_steps, hooks):
+    """hooks: objects with .wrap and .remove, registered in the order given."""
+    undos = [install_wrapper(pipe, h.wrap) for h in hooks]
     try:
         return run_pipe(pipe, data, seed, num_steps)
     finally:
         for u in reversed(undos):
             u()
+        for h in hooks:
+            h.remove()
 
 
-# ---------------------------------------------------------------- stages
+def check_site(pipe, sinfo):
+    if sinfo["layer"] >= len(pipe.dit.blocks):
+        raise SystemExit(f"probe layer {sinfo['layer']} >= {len(pipe.dit.blocks)} blocks")
 
-def stage_baseline(a, job, dirs, z, sinfo):
-    import torch
-    todo = [s for s in a.seeds if a.overwrite or not (dirs["logs"] / f"baseline__seed{s}.json").exists()]
-    print(f"baseline: seeds {a.seeds}, to run {todo}")
+
+def shard(items, a):
+    if not a.shard:
+        return items
+    k, n = a.shard
+    print(f"shard {k}/{n}: {len(items[k::n])} of {len(items)}")
+    return items[k::n]
+
+
+# ---------------------------------------------------------------- record
+
+def stage_record(a, jobs, z, sinfo, dirs):
+    plan = read_plan(a)
+    steps, frames = parse_range(a.steps), parse_range(a.frames)
+    names, B = basis_from_npz(z)
+    full_objs = {}                                     # generation -> objects it is a source for
+    for r in plan:
+        full_objs.setdefault(r["source"], set()).update(r["object"].split("+"))
+        full_objs.setdefault(r["target"], set())
+    if a.self_check:
+        t = plan[0]["target"]
+        full_objs[t].update(plan[0]["object"].split("+"))
+    gens = sorted(full_objs)
+    todo = [g for g in gens if a.overwrite or not (dirs["logs"] / f"record__{g}__seed{a.seed}.json").exists()]
+    todo = shard(todo, a)
+    n_pass = 1 if a.passes == "cond" else 2
+    for g in gens:
+        sl = object_slices(jobs[g]["boxes"])
+        n_full = len(flat_index(union_mask([sl[o] for o in full_objs[g]], frames))) if full_objs[g] else 0
+        gb = (n_full * HIDDEN * 2 + TOK_H * TOK_W * LAT_F * len(names) * 4) * len(steps) * n_pass / 1e9
+        print(f"  {g}: full cache for {sorted(full_objs[g]) or '-'} ({n_full} tokens), ~{gb:.2f} GB"
+              f"{'' if g in todo else '  [done]'}")
     if a.dry_run or not todo:
         return
+    import torch
     from diffsynth import save_video
-    pipe, data, zc = setup_pipe(job, a.ckpt, a.vram_limit)
-    for seed in todo:
+    pipe, zc = load_pipeline(a)
+    check_site(pipe, sinfo)
+    blocks = pipe.dit.blocks
+    for g in todo:
         t0 = time.time()
-        rec = TrajectoryRecorder(dit2=pipe.dit2)
-        reader = make_reader(a, pipe, job, z, sinfo)
-        try:
-            video = run_with(pipe, data, seed, a.num_steps, [rec.wrap] + ([reader.wrap] if reader else []))
-        finally:
-            if reader:
-                reader.remove()
-        vpath = dirs["videos"] / f"{job['gen_id']}__seed{seed}__baseline.mp4"
+        job = jobs[g]
+        sl = object_slices(job["boxes"])
+        full_idx = flat_index(union_mask([sl[o] for o in full_objs[g]], frames)) if full_objs[g] else None
+        rec = ActivationRecorder(torch, blocks, sinfo["layer"], steps, B, full_idx, a.passes, pipe.dit2)
+        reader = ProbeReader(torch, blocks, sinfo["layer"], sinfo["step"], z, participants(job),
+                             (LAT_F, TOK_H, TOK_W), pipe.dit2)
+        video = run_with(pipe, job_data(job), a.seed, a.num_steps, [rec, reader])
+        vpath = dirs["videos"] / f"{g}__seed{a.seed}__record.mp4"
         save_video(video, str(vpath), fps=15, quality=5)
-        tpath = dirs["cache"] / f"traj_seed{seed}.pt"
-        torch.save({k: v.to(torch.bfloat16) for k, v in rec.traj.items()}, tpath)
-        log = {"kind": "baseline", "gen_id": job["gen_id"], "seed": seed, "video": str(vpath),
-               "trajectory": str(tpath), "num_steps": a.num_steps, "step_info": rec.counter.step_info,
-               "probe_readout": reader_log(reader, sinfo), "zero_conv_l1": zc, "seconds": round(time.time() - t0)}
-        (dirs["logs"] / f"baseline__seed{seed}.json").write_text(json.dumps(log, indent=1))
-        print(f"[baseline seed {seed}] {time.time() - t0:.0f}s -> {vpath.name}")
+        meta = {"gen_id": g, "seed": a.seed, "layer": sinfo["layer"], "steps": steps, "passes": a.passes,
+                "frames": frames, "basis_names": names, "full_objects": sorted(full_objs[g])}
+        cp = cache_path(dirs, g, a.seed)
+        tmp = cp.with_name(f"{cp.name}.{os.getpid()}.tmp")
+        torch.save(rec.cache(meta), tmp)
+        os.replace(tmp, cp)
+        log = {"kind": "record", **meta, "video": str(vpath), "cache": str(cp),
+               "probe_readout": {"site": sinfo["key"], "pred_log_speed": reader.pred},
+               "step_info": rec.counter.step_info, "zero_conv_l1": zc, "seconds": round(time.time() - t0)}
+        (dirs["logs"] / f"record__{g}__seed{a.seed}.json").write_text(json.dumps(log, indent=1))
+        print(f"[record {g}] {time.time() - t0:.0f}s -> {vpath.name}")
 
 
-def stage_check_gt(a, job, dirs, gt_path, z, sinfo):
-    if a.dry_run and not gt_path.exists():
-        print("check-gt: GT video missing, nothing to check in a dry run")
+# ---------------------------------------------------------------- patch
+
+def patch_runs(a, plan):
+    modes = [m.strip() for m in a.modes.split(",") if m.strip()]
+    rows = [dict(r) for r in plan]
+    if a.union:
+        for (pid, s, t), grp in pd.DataFrame(plan).groupby(["pair_id", "source", "target"], sort=False):
+            if len(grp) > 1:
+                rows.append({**grp.iloc[0].to_dict(), "object": "+".join(grp.object)})
+    runs = [(r, m) for r in rows for m in modes]
+    if a.self_check:
+        r0 = {**plan[0], "source": plan[0]["target"]}
+        runs = [(r0, "speed"), (r0, "full")] + runs
+    return runs
+
+
+def stage_patch(a, jobs, z, sinfo, dirs):
+    plan = read_plan(a)
+    steps, frames = parse_range(a.steps), parse_range(a.frames)
+    names, _ = basis_from_npz(z)
+    runs = patch_runs(a, plan)
+    for r, m in runs:
+        if m != "full" and m not in names:
+            raise SystemExit(f"mode {m}: use full or one of {names}")
+    todo = [(r, m) for r, m in runs
+            if a.overwrite or not (dirs["logs"] / f"{stem_for(r, m, a.seed)}.json").exists()]
+    print(f"{len(runs)} runs, {len(todo)} to do (plan rows x modes {a.modes}"
+          f"{', + self-check' if a.self_check else ''}{', + union' if a.union else ''})")
+    todo = shard(todo, a)
+    for r, m in todo:
+        sl = object_slices(jobs[r["target"]]["boxes"])
+        n = len(flat_index(union_mask([sl[o] for o in r["object"].split("+")], frames)))
+        print(f"  {stem_for(r, m, a.seed)}  ({n} tokens)")
+    if a.dry_run or not todo:
         return
+    missing = sorted({r["source"] for r, _ in todo if not cache_path(dirs, r["source"], a.seed).exists()})
+    if missing:
+        raise SystemExit(f"no record cache for {missing}: run the record stage first")
     import torch
-    warns = []
-    frames, info = read_gt_video(gt_path, warns.append)
-    info["first_frame_mean_abs_diff_vs_csv_image"] = first_frame_diff(frames[0], job["csv"])
-    for w in warns:
-        print("WARNING:", w)
-    print(f"GT video: {info}")
-    if info["first_frame_mean_abs_diff_vs_csv_image"] > 3.0:
-        print("WARNING: GT frame 0 differs from the conditioning image by "
-              f"{info['first_frame_mean_abs_diff_vs_csv_image']:.1f}/255 on average; check render settings")
-    steps = sorted(set(parse_range(a.check_steps)) | {sinfo["step"]})
-    if a.dry_run:
-        return
     from diffsynth import save_video
-    pipe, data, zc = setup_pipe(job, a.ckpt, a.vram_limit)
-    z_gt = encode_gt(pipe, frames, gt_cache_path(dirs, gt_path))
-    seed = a.seeds[0]
-    reader = make_reader(a, pipe, job, z, sinfo)
-    probe = X0Probe(torch, GTPathSource(torch, z_gt, pipe.scheduler), steps, pipe.scheduler, reader=reader)
-    try:
-        run_with(pipe, data, seed, a.num_steps, [probe.wrap] + ([reader.wrap] if reader else []))
-    except StopSampling:
-        pass
-    finally:
-        if reader:
-            reader.remove()
-    out = {"gt_video": info, "seed": seed, "warnings": warns, "steps": {},
-           "probe_readout": reader_log(reader, sinfo)}
-    pipe.load_models_to_device(["vae"])
-    for s, r in sorted(probe.x0.items()):
-        x0 = r["x0_hat"]
-        rel = float((x0 - z_gt).norm() / z_gt.norm())
-        per_frame = [float((x0[:, :, f] - z_gt[:, :, f]).norm() / z_gt[:, :, f].norm()) for f in range(z_gt.shape[2])]
-        vid = pipe.vae.decode(x0.to(device=pipe.device, dtype=pipe.torch_dtype), device=pipe.device,
-                              tiled=True, tile_size=(30, 52), tile_stride=(15, 26))
-        vid = pipe.vae_output_to_video(vid)
-        vpath = dirs["videos"] / f"check_gt__x0hat_step{s}.mp4"
-        save_video(vid, str(vpath), fps=15, quality=5)
-        out["steps"][s] = {"sigma": r["sigma"], "latent_rel_err": rel, "latent_rel_err_per_frame": per_frame,
-                           "video": str(vpath)}
-        print(f"step {s:2d} sigma {r['sigma']:.3f}: |x0_hat - z_gt| / |z_gt| = {rel:.3f} -> {vpath.name}")
-    pipe.load_models_to_device([])
-    (dirs["logs"] / "check_gt.json").write_text(json.dumps(out, indent=1))
-    if reader:
-        gt_ro = reader.summary().get("gt", {})
-        for o, v in gt_ro.items():
-            print(f"probe on the GT path, {o}: mean predicted log speed (frames 1-20) {np.mean(v[1:]):.3f}")
-    print("Look at the x0_hat videos: from mid sigma on they should show the GT motion "
-          "(last domino falling). Error should fall as sigma falls.")
-
-
-def stage_patch(a, job, dirs, gt_path, regions, rinfo, z, sinfo):
-    import torch
-    specs = preset_conditions(a, sinfo) + ([c for c in a.conditions.split(",") if c.strip()] if a.conditions else [])
-    if not specs:
-        raise SystemExit("no conditions: give --conditions and/or --preset")
-    conds = [parse_condition(s) for s in dict.fromkeys(specs)]
-    for c in conds:
-        check_subspace_site(c, sinfo, a.allow_any_site)
-        c["n_tokens"] = int(regions[c["region"]].sum())
-    runs = [(seed, c) for seed in a.seeds for c in conds if c["source"] != f"seed{seed}"]
-    n_all = len(runs)
-    if a.shard:
-        k, n = a.shard
-        runs = runs[k::n]
-        print(f"shard {k}/{n}: {len(runs)} of {n_all} runs")
-    else:
-        print(f"{len(runs)} runs ({len(a.seeds)} seeds x {len(conds)} conditions)")
-    for seed, c in runs:
-        est = len(c["layers"]) * c["n_tokens"] * HIDDEN * 2 / 1e9
-        print(f"  seed {seed}: {c['spec']:34s} {c['n_tokens']:6d} tokens, {len(c['layers'])} layers, buffer {est:.2f} GB")
-    if a.dry_run:
-        return
-    todo = [(s, c) for s, c in runs if a.overwrite or not (dirs["logs"] / f"{stem_for(job['gen_id'], s, c)}.json").exists()]
-    if not todo:
-        print("all runs done")
-        return
-    from diffsynth import save_video
-    pipe, data, zc = setup_pipe(job, a.ckpt, a.vram_limit)
-    z_gt = None
-    if any(c["source"] == "gt" for _, c in todo):
-        warns = []
-        frames, _ = read_gt_video(gt_path, warns.append)
-        for w in warns:
-            print("WARNING:", w)
-        z_gt = encode_gt(pipe, frames, gt_cache_path(dirs, gt_path))
-    trajs = {}
-    for seed, c in todo:
+    pipe, zc = load_pipeline(a)
+    check_site(pipe, sinfo)
+    blocks = pipe.dit.blocks
+    caches = {}
+    for r, m in todo:
         t0 = time.time()
-        if c["source"] == "gt":
-            src = GTPathSource(torch, z_gt, pipe.scheduler)
-        elif c["source"] == "self":
-            src = SelfSource()
-        else:
-            k = int(c["source"][4:])
-            if k not in trajs:
-                tp = dirs["cache"] / f"traj_seed{k}.pt"
-                if not tp.exists():
-                    raise SystemExit(f"{c['spec']}: no trajectory for seed {k}; run `baseline --seeds {k}` first")
-                trajs[k] = torch.load(tp)
-            src = TrajectorySource(c["source"], trajs[k])
-        est = len(c["layers"]) * c["n_tokens"] * HIDDEN * 2 / 1e9
-        buf_dev = "cpu" if (a.buffer == "cpu" or (a.buffer == "auto" and est > a.gpu_buffer_gb)) else None
-        B = basis_for(c["mode"], z)
-        basis = None if B is None else torch.as_tensor(B)
-        p = Patcher(torch, experts_of(pipe), c["layers"], c["steps"], flat_index(regions[c["region"]]), src,
-                    passes=a.passes, basis=basis, buffer_device=buf_dev, dit2=pipe.dit2)
-        reader = make_reader(a, pipe, job, z, sinfo)          # hook after the Patcher's: sees the patched stream
-        p.reader = reader
-        try:
-            video = run_with(pipe, data, seed, a.num_steps, [p.wrap] + ([reader.wrap] if reader else []))
-        finally:
-            p.remove()
-            if reader:
-                reader.remove()
-        stem = stem_for(job["gen_id"], seed, c)
+        tgt, src = jobs[r["target"]], r["source"]
+        if src not in caches:
+            caches.clear()                                 # one source in memory at a time
+            caches[src] = torch.load(cache_path(dirs, src, a.seed), weights_only=False)
+        cache = caches[src]
+        cm = cache["meta"]
+        if cm["layer"] != sinfo["layer"] or not set(steps) <= set(cm["steps"]):
+            raise SystemExit(f"cache of {src}: layer {cm['layer']} steps {cm['steps']} do not cover L{sinfo['layer']} {steps}")
+        if a.passes == "both" and cm["passes"] != "both":
+            raise SystemExit(f"cache of {src} has the cond pass only; re-record with --passes both")
+        objs = r["object"].split("+")
+        sl = object_slices(tgt["boxes"])
+        src_sl = object_slices(jobs[src]["boxes"])
+        if any(src_sl.get(o) != sl.get(o) for o in objs):
+            raise SystemExit(f"{stem_for(r, m, a.seed)}: token box differs between source and target")
+        idx = flat_index(union_mask([sl[o] for o in objs], frames))
+        p = CachedPatcher(torch, blocks, sinfo["layer"], steps, idx, cache, m, names, a.passes, pipe.dit2)
+        reader = ProbeReader(torch, blocks, sinfo["layer"], sinfo["step"], z, participants(tgt),
+                             (LAT_F, TOK_H, TOK_W), pipe.dit2)
+        video = run_with(pipe, job_data(tgt), a.seed, a.num_steps, [p, reader])   # reader after patcher
+        stem = stem_for(r, m, a.seed)
         vpath = dirs["videos"] / f"{stem}.mp4"
         save_video(video, str(vpath), fps=15, quality=5)
-        diff = {}
-        for e in p.diff_log:
-            diff.setdefault(e["step"], {})[e["layer"]] = {"rel_diff": round(e["rel_diff"], 4), "rel_change": round(e["rel_change"], 4)}
-        log = {"kind": "patch", "gen_id": job["gen_id"], "stem": stem, "seed": seed, "video": str(vpath),
-               "condition": {k: c[k] for k in ("spec", "source", "layers_spec", "layers", "steps_spec", "steps", "region", "mode", "n_tokens")},
-               "regions": rinfo, "passes": a.passes, "num_steps": a.num_steps, "buffer_device": buf_dev or "gpu",
-               "subspace": str(a.subspace) if c["mode"] != "full" else None,
-               "step_info": p.counter.step_info, "src_vs_tgt": diff, "probe_readout": reader_log(reader, sinfo),
-               "zero_conv_l1": zc, "gt_video": str(gt_path) if c["source"] == "gt" else None,
+        log = {"kind": "patch", "stem": stem, "pair_id": r["pair_id"], "edit_type": r["edit_type"],
+               "source": src, "target": r["target"], "objects": objs, "mode": m,
+               "self": src == r["target"], "seed": a.seed, "site": sinfo["key"], "layer": sinfo["layer"],
+               "steps": steps, "frames": frames, "passes": a.passes, "n_tokens": int(len(idx)),
+               "plan_d": r.get("d"), "video": str(vpath),
+               "probe_readout": {"site": sinfo["key"], "pred_log_speed": reader.pred},
+               "change_per_step": p.diff_log, "step_info": p.counter.step_info, "zero_conv_l1": zc,
                "seconds": round(time.time() - t0)}
         (dirs["logs"] / f"{stem}.json").write_text(json.dumps(log, indent=1))
         print(f"[{stem}] {time.time() - t0:.0f}s")
@@ -447,73 +360,69 @@ def stage_patch(a, job, dirs, gt_path, regions, rinfo, z, sinfo):
 
 # ---------------------------------------------------------------- main
 
-def parse_args():
+def parse_args(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("stage", choices=["baseline", "check-gt", "patch"])
-    ap.add_argument("--gen-id", default=DEFAULT_GEN)
-    ap.add_argument("--inputs-dir", type=Path, default=GF_EXP / "rerender" / "inputs_P1")
-    ap.add_argument("--gt-video", type=Path, default=None,
-                    help=f"default: {GT_DIR.relative_to(HERE.parents[1])}/<gen-id without __rr>.mp4")
+    ap.add_argument("stage", choices=["plan", "record", "patch"])
     ap.add_argument("--out-dir", type=Path, required=True)
-    ap.add_argument("--seeds", default="5", help="e.g. 5,6,7 or 5-9")
-    ap.add_argument("--conditions", default=None, help="comma list of source|layers|steps|region[|mode]")
-    ap.add_argument("--preset", nargs="*", default=None, choices=["sanity", "probe"])
-    ap.add_argument("--steps", default="10-20", help="patch window for --preset probe")
-    ap.add_argument("--n-rand", type=int, default=2, help="random-direction controls in --preset probe")
-    ap.add_argument("--control-seed", type=int, default=None, help="failing seed used as the failure->failure source")
+    ap.add_argument("--inputs-dir", type=Path, default=GF_EXP / "rerender" / "inputs_P1")
     ap.add_argument("--subspace", type=Path, default=SUBSPACE, help="probing's speed.npz (+ speed.json next to it)")
-    ap.add_argument("--allow-any-site", action="store_true", help="allow speed/rand modes away from the probe's site")
-    ap.add_argument("--no-readout", action="store_true", help="do not record the probe readout")
-    ap.add_argument("--check-steps", default="2,5,10,15,20,30,40")
-    ap.add_argument("--frames", default="1-20", help="latent frames the regions cover (0-20)")
-    ap.add_argument("--pad", type=int, default=1)
-    ap.add_argument("--end-object", default=None)
-    ap.add_argument("--passes", choices=["both", "cond"], default="both")
-    ap.add_argument("--buffer", choices=["auto", "gpu", "cpu"], default="auto")
-    ap.add_argument("--gpu-buffer-gb", type=float, default=4.0)
+    ap.add_argument("--labels", type=Path, default=LABELS, help="probing's object_frames.csv (plan stage)")
+    ap.add_argument("--seed", type=int, default=5, help="5 = the seed of probing's generations")
+    ap.add_argument("--steps", default="10-20", help="denoising steps patched / cached (high-noise expert)")
+    ap.add_argument("--frames", default="1-20", help="latent frames of the object regions and of the label mean")
+    ap.add_argument("--passes", choices=["cond", "both"], default="cond",
+                    help="CFG passes recorded and patched; cond = the pass probing read (as steering)")
+    # plan
+    ap.add_argument("--min-diff", type=float, default=0.10, help="min |d| in log(1+speed) (label SD 0.486)")
+    ap.add_argument("--max-pairs", type=int, default=4)
+    ap.add_argument("--max-per-scene", type=int, default=2, help="pairs per scene")
+    ap.add_argument("--max-objects", type=int, default=1, help="objects per pair and direction")
+    ap.add_argument("--pairs", nargs="*", default=None, help="substrings of pair ids to keep")
+    ap.add_argument("--edit-types", nargs="*", default=None, help="e.g. move delete scale")
+    # patch
+    ap.add_argument("--modes", default="speed,rand0,rand1,full")
+    ap.add_argument("--self-check", action="store_true", help="add source = target runs (must equal the record video)")
+    ap.add_argument("--union", action="store_true", help="add one run per direction with all its plan objects")
+    # run
     ap.add_argument("--ckpt", default="checkpoints/goal_force/step-3000.safetensors", help="relative to goal-force/")
     ap.add_argument("--num-steps", type=int, default=50)
     ap.add_argument("--vram-limit", type=float, default=16.0)
-    ap.add_argument("--shard", default=None,
-                    help="k/n: run only every n-th run starting at k (patch stage), e.g. 0/2 and 1/2 on two GPUs")
+    ap.add_argument("--shard", default=None, help="k/n: every n-th item from k (record and patch)")
     ap.add_argument("--overwrite", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
-    a = ap.parse_args()
-    a.seeds = parse_range(a.seeds)
+    a = ap.parse_args(argv)
     if a.shard:
         k, n = (int(v) for v in a.shard.split("/"))
         if not 0 <= k < n:
             raise SystemExit(f"--shard {a.shard}: need 0 <= k < n")
         a.shard = (k, n)
+    a.out_dir = a.out_dir.resolve()
+    a.inputs_dir = a.inputs_dir.resolve()
+    a.labels = a.labels.resolve()
     return a
 
 
-def main():
-    a = parse_args()
-    jobs = {j["gen_id"]: j for j in load_jobs(a.inputs_dir)}
-    if a.gen_id not in jobs:
-        raise SystemExit(f"{a.gen_id} not in {a.inputs_dir}/manifest.csv")
-    job = jobs[a.gen_id]
-    z, sinfo = load_subspace(a.subspace)
-    print(f"probe: {sinfo['key']} ({sinfo['var']}, held-out R2 {sinfo['pooled_r2']:.2f}); "
-          f"speed direction U {z['U'].shape}, {len(z['random_U'])} random directions")
-    gt_path = (a.gt_video or GT_DIR / f"{a.gen_id.removesuffix('__rr')}.mp4").resolve()
-    a.out_dir = a.out_dir.resolve()
+def main(argv=None):
+    a = parse_args(argv)
     dirs = {k: a.out_dir / k for k in ("videos", "logs", "cache")}
     for d in dirs.values():
         d.mkdir(parents=True, exist_ok=True)
-    regions, rinfo = build_regions(job["boxes"], frames=parse_range(a.frames), pad=a.pad, end_object=a.end_object)
-    print(f"{a.gen_id}: chain {rinfo['chain']}, end {rinfo['end']}; region tokens {rinfo['n_tokens']}")
-    if a.stage != "baseline":
-        print(f"GT video: {gt_path} ({'found' if gt_path.exists() else 'MISSING'})")
-        if not gt_path.exists() and not a.dry_run:
-            raise SystemExit(f"GT video not found: {gt_path} (see {GT_DIR}/README.md)")
-    if a.stage == "baseline":
-        stage_baseline(a, job, dirs, z, sinfo)
-    elif a.stage == "check-gt":
-        stage_check_gt(a, job, dirs, gt_path, z, sinfo)
+    jobs = {j["gen_id"]: j for j in load_jobs(a.inputs_dir)}
+    for j in jobs.values():
+        j["csv"] = os.path.abspath(j["csv"])
+    z, sinfo = load_subspace(a.subspace)
+    steps = parse_range(a.steps)
+    if max(steps) > 20 or sinfo["step"] not in steps:
+        print(f"WARNING: steps {a.steps}: the direction is from the high-noise expert (steps 0-20) "
+              f"and the probe reads at step {sinfo['step']}")
+    print(f"probe {sinfo['key']} (held-out R2 {sinfo['pooled_r2']:.2f}), steps {steps[0]}-{steps[-1]}, "
+          f"passes {a.passes}, seed {a.seed}")
+    if a.stage == "plan":
+        stage_plan(a, jobs)
+    elif a.stage == "record":
+        stage_record(a, jobs, z, sinfo, dirs)
     else:
-        stage_patch(a, job, dirs, gt_path, regions, rinfo, z, sinfo)
+        stage_patch(a, jobs, z, sinfo, dirs)
 
 
 if __name__ == "__main__":

@@ -1,20 +1,15 @@
 """
-Figures from patch_summary.csv (measure_patch.py) for the probe-linked patching.
-Values are means over seeds; error bars SD over seeds (when there is more than one).
+Figures from patch_summary.csv (measure_patch.py).
 
-  probe_patch_<metric>.png  one panel per patch site (layers / steps): bars for region
-                            (upstream, end) x mode (full = whole token, speed = only the
-                            probe's speed direction, rand = random directions, averaged),
-                            plus the failure -> failure control if run
-  probe_vs_video.png        change of the end domino vs its baseline, per run: probe
-                            readout at hi.L36@s15 (x) against the video (y); colour = mode,
-                            marker = region. Points up and to the right: the representation
-                            and the generated motion change together; points along the x axis:
-                            the representation changes but the video does not.
+  pair_patch_transfer.png  transfer to the patched object by mode (speed = probe's U,
+                           rand = random directions, full = whole token): video (filled)
+                           and probe readout (hatched), mean +- SD over runs, one dot per run.
+                           Dashed lines: 0 = target, 1 = source.
+  pair_patch_probe_vs_video.png  per run, T_probe (x) against T_video (y), colour = mode.
+                           On the diagonal: representation and motion move together;
+                           along the x axis: readout moved, motion did not.
 
-Usage:
-    python experiments/patching/plot_patch.py --out-dir $OUT [--metric R_speed]
---metric: any column of patch_summary.csv, e.g. R_speed, R_tilt, R_pix, R_probe, O_e, prec, valid.
+Usage:  python experiments/patching/plot_patch.py --out-dir $OUT
 """
 from __future__ import annotations
 
@@ -27,84 +22,74 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-MODE_COLOR = {"full": "#4c72b0", "speed": "#dd8452", "rand": "#999999", "control": "#55a868"}
-REGION_MARKER = {"upstream": "o", "end": "s", "all": "^"}
+ORDER = ["speed", "rand", "full"]
+COLOR = {"speed": "#dd8452", "rand": "#9a9a9a", "full": "#4c72b0"}
 
 
-def mode_group(row):
-    if row["source"].startswith("seed"):
-        return "control"
-    return "rand" if str(row["mode"]).startswith("rand") else row["mode"]
+def group(m):
+    return "rand" if str(m).startswith("rand") else str(m)
+
+
+def plot(runs, fig_dir):
+    fig_dir.mkdir(parents=True, exist_ok=True)
+    r = runs[~runs["self"].astype(bool)].copy()
+    r["group"] = r["mode"].map(group)
+    groups = [g for g in ORDER if g in set(r.group)] + sorted(set(r.group) - set(ORDER))
+    out = []
+
+    fig, ax = plt.subplots(figsize=(1.9 * len(groups) + 1.5, 3.6))
+    x = np.arange(len(groups))
+    for i, (col, hatch, lab) in enumerate((("T_video", None, "video"), ("T_probe", "//", "probe readout"))):
+        mu = [r[r.group == g][col].mean() for g in groups]
+        sd = [r[r.group == g][col].std() for g in groups]
+        xs = x + (i - 0.5) * 0.36
+        ax.bar(xs, mu, 0.34, yerr=np.nan_to_num(sd), capsize=3, color=[COLOR.get(g, "#55a868") for g in groups],
+               alpha=0.9 if hatch is None else 0.45, hatch=hatch, edgecolor="black", linewidth=0.6, label=lab)
+        for xi, g in zip(xs, groups):
+            v = r[r.group == g][col].dropna()
+            ax.scatter(np.full(len(v), xi) + np.linspace(-0.08, 0.08, len(v)), v, s=9, color="black", zorder=3)
+    ax.axhline(0, color="black", lw=0.8)
+    ax.axhline(1, color="black", lw=0.8, ls="--")
+    ax.set_xticks(x)
+    ax.set_xticklabels(groups)
+    ax.set_ylabel("transfer (0 = target, 1 = source)")
+    ax.set_title("pair patching at hi.L36, steps 10-20: patched object")
+    ax.legend(frameon=False, fontsize=8)
+    fig.tight_layout()
+    p = fig_dir / "pair_patch_transfer.png"
+    fig.savefig(p, dpi=160)
+    plt.close(fig)
+    out.append(p)
+
+    fig, ax = plt.subplots(figsize=(4.2, 4.0))
+    for g in groups:
+        s = r[r.group == g]
+        ax.scatter(s.T_probe, s.T_video, s=28, color=COLOR.get(g, "#55a868"), label=g, edgecolor="black", linewidth=0.4)
+    lim = [min(-0.2, np.nanmin(r[["T_probe", "T_video"]].values) - 0.1),
+           max(1.2, np.nanmax(r[["T_probe", "T_video"]].values) + 0.1)]
+    ax.plot(lim, lim, color="black", lw=0.7, ls=":")
+    ax.axhline(0, color="black", lw=0.5)
+    ax.axvline(0, color="black", lw=0.5)
+    ax.set_xlim(lim)
+    ax.set_ylim(lim)
+    ax.set_xlabel("T_probe (readout at hi.L36@s15)")
+    ax.set_ylabel("T_video (optical-flow speed)")
+    ax.legend(frameon=False, fontsize=8)
+    fig.tight_layout()
+    p = fig_dir / "pair_patch_probe_vs_video.png"
+    fig.savefig(p, dpi=160)
+    plt.close(fig)
+    out.append(p)
+    return out
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", type=Path, required=True)
-    ap.add_argument("--metric", default="R_speed")
     a = ap.parse_args()
-    df = pd.read_csv(a.out_dir / "patch_summary.csv")
-    if "mode" not in df:
-        df["mode"] = "full"
-    m = a.metric
-    if m not in df:
-        raise SystemExit(f"{m} not in patch_summary.csv (columns: {', '.join(df.columns)})")
-    fig_dir = a.out_dir / "figures"
-    fig_dir.mkdir(exist_ok=True)
-    df = df[df.source != "self"].copy()
-    df["group"] = df.apply(mode_group, axis=1)
-
-    # 1. region x mode per site
-    sites = df[df.region.isin(["upstream", "end"])].groupby(["layers", "steps"])
-    sites = [(k, s) for k, s in sites if s.group.nunique() > 1]
-    if sites:
-        fig, axes = plt.subplots(1, len(sites), figsize=(5.2 * len(sites), 3.8), squeeze=False)
-        order = ["full", "speed", "rand", "control"]
-        for ax, ((lay, st), sub) in zip(axes[0], sites):
-            regions = [r for r in ("upstream", "end") if r in set(sub.region)]
-            groups = [g for g in order if g in set(sub.group)]
-            w = 0.8 / len(groups)
-            for j, g in enumerate(groups):
-                for i, r in enumerate(regions):
-                    v = sub[(sub.region == r) & (sub.group == g)][m].dropna()
-                    if not len(v):
-                        continue
-                    sd = v.std() if len(v) > 1 else 0.0
-                    ax.bar(i + (j - (len(groups) - 1) / 2) * w, v.mean(), w, yerr=sd, capsize=3,
-                           color=MODE_COLOR[g], label=g if i == 0 or g == "control" else None)
-            ax.set_xticks(range(len(regions)), regions)
-            if m.startswith("R_"):
-                ax.axhline(0, color="0.6", lw=0.8)
-                ax.axhline(1, color="0.6", lw=0.8, ls="--")
-                ax.set_ylabel(f"{m} (0 = baseline, 1 = GT)")
-            else:
-                ax.set_ylabel(m)
-            ax.set_title(f"patched at L{lay}, steps {st}")
-            h, l = ax.get_legend_handles_labels()
-            ax.legend(dict(zip(l, h)).values(), dict(zip(l, h)).keys(), frameon=False, fontsize=8)
-        fig.suptitle("GT activations into the failing generation: whole token vs speed direction", fontsize=10)
-        fig.tight_layout()
-        out = fig_dir / f"probe_patch_{m}.png"
-        fig.savefig(out, dpi=150)
-        print("wrote", out)
-
-    # 2. probe vs video
-    if {"d_probe_end", "d_video_end_box"} <= set(df.columns):
-        sub = df.dropna(subset=["d_probe_end", "d_video_end_box"])
-        if len(sub):
-            fig, ax = plt.subplots(figsize=(5.2, 4.4))
-            for (g, r), s in sub.groupby(["group", "region"]):
-                ax.scatter(s.d_probe_end, s.d_video_end_box, c=MODE_COLOR.get(g, "k"),
-                           marker=REGION_MARKER.get(r, "o"), s=40, alpha=0.85, label=f"{g}, {r}")
-            ax.axhline(0, color="0.7", lw=0.8)
-            ax.axvline(0, color="0.7", lw=0.8)
-            ax.set_xlabel("probe: change of end domino's predicted log speed")
-            ax.set_ylabel("video: change of end domino's log speed (box)")
-            ax.set_title("representation (hi.L36@s15) vs generated motion", fontsize=10)
-            ax.legend(frameon=False, fontsize=7)
-            fig.tight_layout()
-            out = fig_dir / "probe_vs_video.png"
-            fig.savefig(out, dpi=150)
-            print("wrote", out)
+    runs = pd.read_csv(a.out_dir / "patch_summary.csv")
+    for p in plot(runs, a.out_dir / "figures"):
+        print("wrote", p)
 
 
 if __name__ == "__main__":
