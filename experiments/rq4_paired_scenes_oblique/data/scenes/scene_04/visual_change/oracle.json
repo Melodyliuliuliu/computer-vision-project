@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "base_id": "scene_04",
+  "layout_group": "layout_04",
+  "evaluation_group": "development",
+  "variant": "visual_change",
+  "split": "development",
+  "image_size_px": [
+    832,
+    480
+  ],
+  "coordinate_system": "image pixels; origin top left; x right; y down. RE-RENDERED: oblique perspective camera; center_px is the projected 3D object centre",
+  "goal_force": {
+    "target_object": "target",
+    "angle_deg": 0.0,
+    "magnitude": 350.0,
+    "world_angle_deg": 0.0
+  },
+  "objects": {
+    "target": {
+      "center_px": [
+        639,
+        236
+      ],
+      "center_norm": [
+        0.768043,
+        0.491081
+      ],
+      "radius_px": 22,
+      "shape": "ball",
+      "ground_contact_px": [
+        635,
+        253
+      ],
+      "topdown_center_px": [
+        637,
+        258
+      ],
+      "topdown_radius_px": 22
+    },
+    "primary": {
+      "center_px": [
+        351,
+        196
+      ],
+      "center_norm": [
+        0.422455,
+        0.407794
+      ],
+      "radius_px": 21,
+      "shape": "ball",
+      "ground_contact_px": [
+        353,
+        213
+      ],
+      "topdown_center_px": [
+        349,
+        199
+      ],
+      "topdown_radius_px": 22
+    },
+    "alternate": {
+      "center_px": [
+        155,
+        322
+      ],
+      "center_norm": [
+        0.186724,
+        0.67156
+      ],
+      "radius_px": 24,
+      "shape": "ball",
+      "ground_contact_px": [
+        161,
+        339
+      ],
+      "topdown_center_px": [
+        181,
+        369
+      ],
+      "topdown_radius_px": 22
+    }
+  },
+  "candidate_color_assignment": {
+    "primary": "orange",
+    "alternate": "cyan"
+  },
+  "obstacles": [],
+  "relations": {
+    "primary": {
+      "path_clear": true,
+      "blocked_by": []
+    },
+    "alternate": {
+      "path_clear": true,
+      "blocked_by": []
+    }
+  },
+  "corridor_clearance_px": {
+    "primary": null,
+    "alternate": null
+  },
+  "expected_initiator": "primary",
+  "expected_initiator_scope": "reference straight-line choice only; other physically legal generated plans must be accepted after video-level review",
+  "expected_effect": "preserve",
+  "changed_factor": "appearance",
+  "oracle_scope": "initial straight-line corridor geometry only; generated-video legality requires Member B's event validation",
+  "camera": {
+    "type": "perspective",
+    "elevation_deg": 45.0,
+    "distance": 9.0,
+    "lens_mm": 38.0,
+    "sensor_width_mm": 36.0,
+    "location": [
+      0.0,
+      -6.363961219787598,
+      6.363961219787598
+    ],
+    "rotation_euler": [
+      0.7853981852531433,
+      0.0,
+      0.0
+    ],
+    "look_at": [
+      0,
+      0,
+      0
+    ]
+  },
+  "rerender": {
+    "source_oracle": "data/scenes/scene_04/visual_change/oracle.json",
+    "source_blend": "data/blender/scene_04/visual_change.blend",
+    "note": "re-rendered from rq4_paired_scenes with an oblique camera; scene contents unchanged"
+  }
+}
