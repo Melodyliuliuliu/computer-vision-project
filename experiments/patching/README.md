@@ -18,6 +18,14 @@ first-frame boxes (the probe's pooling boxes), and the label of `make_labels.py`
 > The earlier design (GT video patched into the failing `straight_domino_line` factual
 > generation to make the last domino fall) is in `archive_gt_end/`, unchanged and runnable.
 
+## Results (seed 5, Dec 9, 2026)
+
+`results_pair_seed5/ANALYSIS.md`: writing the probe's direction U moves the readout fully
+(T_probe 1.00) but not the motion (T_video 0.09, the same as random directions 0.08); the
+whole object token at the same site moves it (0.57) and, in the straight chain, makes the
+next domino move too. Steering results: `../probing/results_steer_dose/`. The ball_drop mass
+pair is excluded (generations not reproducible; contrast changed sign).
+
 ## Question and conditions
 
 For a pair (generation S = source, T = target, same seed) and an object o whose token box
@@ -92,6 +100,7 @@ videos, once), one object per direction. With the defaults (4 pairs, 8 rows):
 | `measure_patch.py` | Metrics above → `record_summary.csv`, `patch_objects.csv`, `patch_summary.csv`, tables. |
 | `plot_patch.py` | `figures/pair_patch_transfer.png` (transfer by mode, video and probe), `figures/pair_patch_probe_vs_video.png`. |
 | `selftest.py` | CPU test with a stand-in two-expert model and the real `FlowMatchScheduler`: 21 checks (recording is inert; self patch exact; subspace / random / full writes; cond-only; probe readout; regions; plan). |
+| `analyze_pair_results.py` | Tables and cleaned figures for `results_pair_seed5/` (record check, excluded pairs, steering in label SDs). |
 | `measure_selftest.py` | CPU test of the metrics and plots on synthetic videos: 8 checks. |
 | `archive_gt_end/` | The earlier GT / last-domino design. |
 
