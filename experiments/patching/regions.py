@@ -58,6 +58,40 @@ def shared_objects(boxes_a: dict, boxes_b: dict):
     return sorted(n for n in sa if n in sb and sa[n] == sb[n])
 
 
+def rect_mask(rect, frames=range(1, LAT_F)):
+    """rect (r0, r1, c0, c1) on the token grid, in the given latent frames -> (F, H, W) mask."""
+    return object_mask(rect, frames)
+
+
+def _overlap(a, b):
+    return a[0] < b[1] and b[0] < a[1] and a[2] < b[3] and b[2] < a[3]
+
+
+def contact_rect(up, down):
+    """Token rectangle from the upstream object's box up to (not into) the downstream one's:
+    the upstream object plus the gap it crosses to reach the downstream object."""
+    r0, r1 = min(up[0], down[0]), max(up[1], down[1])
+    if up[2] < down[2]:                                  # upstream on the left
+        c0, c1 = up[2], down[2]
+    else:                                                # upstream on the right
+        c0, c1 = down[3], up[3]
+    if c1 <= c0:
+        raise ValueError(f"no gap between upstream {up} and downstream {down}")
+    return (r0, r1, c0, c1)
+
+
+def free_rect(shape_rect, boxes):
+    """A rectangle with the rows and width of shape_rect that overlaps none of boxes,
+    as far right as possible (else left): a control region of the same size."""
+    r0, r1, c0, c1 = shape_rect
+    w = c1 - c0
+    for start in list(range(TOK_W - w, -1, -1)):
+        cand = (r0, r1, start, start + w)
+        if not any(_overlap(cand, b) for b in boxes):
+            return cand
+    raise ValueError("no free region of that size")
+
+
 def ascii_map(slices, frame_mask=None):
     """Text picture of the token grid: one letter per object (A, B, ...), '*' overlap."""
     grid = [["."] * TOK_W for _ in range(TOK_H)]

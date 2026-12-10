@@ -157,6 +157,39 @@ mode, objects, token count, per-step relative change and the probe readout); `ca
 (`acts__<gen>__seed5.pt`); `record_summary.csv`, `patch_objects.csv`, `patch_summary.csv`;
 `figures/`.
 
+## Contact-region patching: swap the cause (`contact_run.py`)
+
+Pair patching wrote Purple's own tokens; Purple followed them and the scene was rewritten
+around it. This swaps the cause instead and leaves Purple's tokens alone: the token
+rectangle from Wood2's box (factual) up to Purple's box, same site (hi.L36, steps 10-20,
+cond pass), whole tokens, seed 5, straight_domino_line factual / move edit_012 cf.
+
+| region | tokens | latent frames |
+|---|---|---|
+| contact | Wood2 + the gap to Purple (rows 13-24, cols 26-33) | 7-10 (Wood2 onset .. Purple onset + 1) |
+| cause | same rectangle | 1-20 |
+| control | same size, no object (cols 45-52) | 1-20 |
+
+Both directions: factual -> cf (insert the collision: does Purple fall?) and cf -> factual
+(remove it: does Purple still fall?), plus a self-check. 2 record + 7 patch generations.
+
+```bash
+OUT=/root/autodl-tmp/contact_seed5
+python experiments/patching/contact_run.py plan   --out-dir $OUT --self-check
+CUDA_VISIBLE_DEVICES=0 python experiments/patching/contact_run.py record --out-dir $OUT --shard 0/2 &
+CUDA_VISIBLE_DEVICES=1 python experiments/patching/contact_run.py record --out-dir $OUT --shard 1/2 &
+wait
+CUDA_VISIBLE_DEVICES=0 python experiments/patching/contact_run.py patch --out-dir $OUT --self-check --shard 0/2 &
+CUDA_VISIBLE_DEVICES=1 python experiments/patching/contact_run.py patch --out-dir $OUT --self-check --shard 1/2 &
+wait
+python experiments/patching/measure_contact.py --out-dir $OUT
+```
+
+`measure_contact.py` prints, for Wood1, Wood2, Purple and Purple.001, the box-flow speed
+(T_video), the onset frame, and writes `strips/<run>.png` (video frames 20-52). Box flow
+counts a neighbour falling into the box, so read every Purple number against its strip.
+Self-test (CPU): `python experiments/patching/contact_selftest.py`.
+
 ## Limits
 
 * Interchange patching from a cached clean source: tests whether the site is **sufficient**
