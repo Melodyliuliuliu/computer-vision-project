@@ -28,6 +28,7 @@ motion-relevant state, in directions other than U.**
 Figures: `figures/pair_patch_probe_vs_video_clean.png` (main figure),
 `figures/straight_cf_full_patch_frames26-41.png` (the fabricated cause, section 2),
 `figures/straight_factual_full_patch_frames14-44.png` (the duplicate, section 2),
+`figures/straight_*_full_patch_sheet.png` (whole videos, every 5 frames) and `videos/`,
 `figures/pair_patch_transfer_clean.png`, `../../probing/results_steer_dose/steer_dose_shared_axis.png`.
 The uncleaned outputs of the measure scripts are kept next to them.
 

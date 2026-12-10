@@ -18,6 +18,9 @@ first-frame boxes (the probe's pooling boxes), and the label of `make_labels.py`
 > The earlier design (GT video patched into the failing `straight_domino_line` factual
 > generation to make the last domino fall) is in `archive_gt_end/`, unchanged and runnable.
 
+
+**Summary of all results: [`FINDINGS.md`](FINDINGS.md).**
+
 ## Results (seed 5, Dec 9, 2026)
 
 `results_pair_seed5/ANALYSIS.md`: writing the probe's direction U moves the readout fully
