@@ -11,7 +11,7 @@ Checks
      only on window steps and the cond pass
   3. measure_contact on synthetic videos: a downstream object that copies the source's
      motion gets T_video ~ 1 and the source's onset; one that stays gets T ~ 0, onset NaN;
-     self run: pixel MAD 0
+     self run: pixel MAD 0; probe-readout transfer from the logs (T_probe, T_probe_win)
 
 Run:  python experiments/patching/contact_selftest.py
 """
@@ -116,13 +116,17 @@ def test_measure():
         vids = {"rec_F": (1.0, 1.0), "rec_C": (0.0, 1.0), "ins": (1.0, 1.0), "none": (0.0, 1.0)}
         for k, (a_, b_) in vids.items():
             ms.write_video(out / "videos" / f"{k}.mp4", a_, b_)
-        for g, k in ((F, "rec_F"), (C, "rec_C")):
+        def ro(obj):                                   # probe readout: Obj's level, flat over frames
+            return {"pred_log_speed": {"Obj": [obj] * 21, "Other": [0.3] * 21}}
+        for g, k, r in ((F, "rec_F", 0.8), (C, "rec_C", 0.0)):
             (out / "logs" / f"record__{g}.json").write_text(json.dumps(
-                {"kind": "record", "gen_id": g, "video": str(out / "videos" / f"{k}.mp4")}))
-        for stem, src, tgt, vid in (("ins", F, C, "ins"), ("none", F, C, "none"), ("self", C, C, "rec_C")):
+                {"kind": "record", "gen_id": g, "video": str(out / "videos" / f"{k}.mp4"), "probe_readout": ro(r)}))
+        for stem, src, tgt, vid, r in (("ins", F, C, "ins", 0.4), ("none", F, C, "none", 0.0),
+                                       ("self", C, C, "rec_C", 0.0)):
             (out / "logs" / f"{stem}.json").write_text(json.dumps(
                 {"kind": "patch", "stem": stem, "source": src, "target": tgt, "self": src == tgt,
-                 "region": "contact", "region_frames": [7, 10], "video": str(out / "videos" / f"{vid}.mp4")}))
+                 "region": "contact", "region_frames": [7, 10], "video": str(out / "videos" / f"{vid}.mp4"),
+                 "probe_readout": ro(r)}))
         df = mc.measure(out, jobs, list(range(1, 21)), 0.03, strips=True)
         g = df.set_index(["stem", "object"])
         check(abs(g.loc[("ins", "Obj"), "T_video"] - 1) < 0.1, f"3a copied motion: T {g.loc[('ins', 'Obj'), 'T_video']:.2f} ~ 1")
@@ -132,6 +136,9 @@ def test_measure():
         check(g.loc[("self", "Obj"), "self_pixel_mad"] == 0, "3d self run: pixel MAD 0")
         check(g.loc[("ins", "Obj"), "direction"] == "factual -> cf", "3e direction label")
         check((out / "strips" / "ins.png").exists(), "3f strip written")
+        check(abs(g.loc[("ins", "Obj"), "T_probe"] - 0.5) < 1e-6 and abs(g.loc[("ins", "Obj"), "T_probe_win"] - 0.5) < 1e-6,
+              "3g probe readout transfer: 0.5 for a readout halfway between target and source")
+        check(abs(g.loc[("none", "Obj"), "T_probe"]) < 1e-6, "3h unchanged readout: T_probe 0")
         mc.report(df)
 
 

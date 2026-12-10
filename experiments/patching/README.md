@@ -186,7 +186,11 @@ python experiments/patching/measure_contact.py --out-dir $OUT
 ```
 
 `measure_contact.py` prints, for Wood1, Wood2, Purple and Purple.001, the box-flow speed
-(T_video), the onset frame, and writes `strips/<run>.png` (video frames 20-52). Box flow
+(T_video), the onset frame, the probe readout at hi.L36@s15 (T_probe over frames 1-20,
+T_probe_win over latent 8-11 around Purple's onset), and writes `strips/<run>.png` (video
+frames 20-52). Purple's tokens are never patched, so its readout shows whether the
+inserted or removed collision reaches Purple's speed representation inside the model;
+set it next to whether Purple falls in the video. Box flow
 counts a neighbour falling into the box, so read every Purple number against its strip.
 Self-test (CPU): `python experiments/patching/contact_selftest.py`.
 
