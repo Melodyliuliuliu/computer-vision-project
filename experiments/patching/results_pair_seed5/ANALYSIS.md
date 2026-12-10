@@ -12,6 +12,8 @@ At hi.L36, steps 10-20, object speed is linearly readable (probe R² 0.80) and b
 interventions write the probe's value exactly, yet the generated motion barely follows.
 Writing the **whole object token** at the same site does move the motion; in the
 straight chain the model then fabricates a non-physical cause for it (section 2).
+Swapping the **cause** instead (Wood2 and the contact region, Purple untouched) leaves
+Purple's outcome unchanged in both directions (`../results_contact_seed5/ANALYSIS.md`).
 
 **Speed is decodable along U but not causally used through U; the site does carry
 motion-relevant state, in directions other than U.**
@@ -25,6 +27,7 @@ motion-relevant state, in directions other than U.**
 
 Figures: `figures/pair_patch_probe_vs_video_clean.png` (main figure),
 `figures/straight_cf_full_patch_frames26-41.png` (the fabricated cause, section 2),
+`figures/straight_factual_full_patch_frames14-44.png` (the duplicate, section 2),
 `figures/pair_patch_transfer_clean.png`, `../../probing/results_steer_dose/steer_dose_shared_axis.png`.
 The uncleaned outputs of the measure scripts are kept next to them.
 
@@ -73,15 +76,24 @@ fall in the wrong direction. The outcome comes first and the causal process is i
 fit it, the pattern CausalCascade (arXiv:2610.15562) calls a causal shortcut, here produced
 by an internal intervention rather than observed in ordinary generations.
 
+**The reverse direction (straight, cf → factual; frames 14-44 in
+`figures/straight_factual_full_patch_frames14-44.png`).** The chain is intact and Purple's
+whole token is taken from the cf, where Purple stands. The chain runs normally and Wood2
+falls against Purple. Purple stays standing, as its token says, and a purple piece splits
+off it and ends lying flat on the floor, forming a U with the two standing purples; the vase
+between them disappears. The model keeps both: Purple standing (its token) and something
+purple falling (the scene around it). The two directions are symmetric: the patched object
+follows its own token, and the scene is made to fit by inventing a cause or a duplicate.
+
 **Correction (measurement artifact).** `patch_objects.csv` gives Purple.001 T_video 0.83 in
 this run, which an earlier version of this file read as motion carried to the next domino.
 The video shows Purple.001 never moves: the label is mean optical flow inside an object's
 first-frame box, and the fallen Purple lies across Purple.001's box. Box-based speed labels
 count a neighbour falling into the box as the object's own motion; per-object values of
 objects other than the patched one (others_T) need a look at the video before they are read
-as propagation. The reverse direction (making Purple stop in the factual), where Wood2's
-label falls to its counterfactual value (T 1.04), is open to the same artifact and has not
-been checked against the video.
+as propagation. The same holds for the reverse direction: Wood2's T 1.04 there read as
+"Wood2 slowed", but the video shows Wood2 falling normally, and Purple's own T 0.28
+understates the effect, since Purple stands and the fallen duplicate lies in its box.
 
 ## 3. Steering (factual of each scene, trigger object)
 
@@ -123,7 +135,8 @@ present at this site in a form a single pooled direction does not capture.
 1. Multi-dimensional subspaces (top-k directions of the probe's PCA, or per-token
    directions) on the straight pair: how T_video grows with dimension, between U (0.00) and
    the full token (0.74).
-2. Look at the other full-patch videos (l_turn, ball_drop, the reverse straight direction)
-   for the same fabricated-cause pattern, and count how often the patched outcome comes with
-   a non-physical process.
+2. Look at the other full-patch videos (l_turn, ball_drop) for the same fabricated-cause
+   and duplicate pattern, and count how often the patched outcome comes with a
+   non-physical process. (Both straight directions are done; contact-region patching is in
+   `../results_contact_seed5/`.)
 3. One self-check run (about 22 minutes).

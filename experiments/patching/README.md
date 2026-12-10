@@ -192,7 +192,13 @@ frames 20-52). Purple's tokens are never patched, so its readout shows whether t
 inserted or removed collision reaches Purple's speed representation inside the model;
 set it next to whether Purple falls in the video. Box flow
 counts a neighbour falling into the box, so read every Purple number against its strip.
-Self-test (CPU): `python experiments/patching/contact_selftest.py`.
+Self-test (CPU): `python experiments/patching/contact_selftest.py`. Figures:
+`python experiments/patching/plot_contact.py --out-dir $OUT`.
+
+Result (seed 5, `results_contact_seed5/ANALYSIS.md`): swapping the cause leaves Purple's
+outcome unchanged in both directions. Inserted, the collision does not knock Purple over
+(the falling domino cracks or lands at its foot; Purple's probe readout rises to about 30%
+of the factual's); removed, Purple still falls on time with nothing touching it.
 
 ## Limits
 
