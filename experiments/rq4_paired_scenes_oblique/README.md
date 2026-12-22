@@ -37,9 +37,9 @@ data/topdown_vs_oblique_scene_01.png      original vs re-rendered
 gf_inputs/                         same format as the original package (52 CSVs + images/ + manifest.csv + all_csvs.txt)
 ```
 
-To regenerate (run from the repo root; requires `bpy`, tested with bpy 5.3.1; the original package used Blender 5.2.3):
+To regenerate (run from the repo root; requires `bpy` and `pillow`, tested with bpy 5.3.1; the original package used Blender 5.2.3):
 
-    pip install bpy
+    pip install bpy pillow
     python experiments/rq4_paired_scenes_oblique/scripts/rerender_oblique.py
     python experiments/rq4_paired_scenes_oblique/scripts/make_goalforce_inputs.py
     python experiments/rq4_paired_scenes_oblique/scripts/validate_oblique.py
@@ -65,7 +65,7 @@ To regenerate (run from the repo root; requires `bpy`, tested with bpy 5.3.1; th
 By default this runs **the 4 variants of scene_01 with seed 11**. The caption and seed are the same as in Part C's T0 runs on the top-down first frames, so the results can be compared one-to-one with Part C's T0.
 
 ```bash
-git clone -b rq4-paired-scenes-oblique-rerender https://github.com/Melodyliuliuliu/computer-vision-project
+git clone -b paired-scenes-oblique-rerender https://github.com/Melodyliuliuliu/computer-vision-project
 cd computer-vision-project/goal-force
 # First time only: create the conda environment following goal-force/README.md, then download the weights
 python scripts/download_files/download_checkpoints.py      # -> checkpoints/goal_force/step-3000.safetensors
