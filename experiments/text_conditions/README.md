@@ -81,20 +81,24 @@ Preserve (39 other scenes): does the usual (primary) ball initiate?
 | S_oracle | 0/13 | 0/13 | 18/39 | 15/39 | 2/52 | 24/52 | 2/52 |
 | S_auto | 1/13 | 0/13 | 18/39 | 15/39 | 2/52 | 23/52 | 2/52 |
 
-Role confusion means the target moves with no earlier mover. Development and held-out behave alike
-(`main_table_by_split.csv`). For example, T3 Effect is 3/7 on development and 4/6 on held-out.
+Role confusion means the target moves with no earlier mover. Development and held-out differ here
+(`main_table_by_split.csv`): T0/T1/T2/S_oracle give 5/17/20/19 of 28 on development, but 6/8/8/5 of 24 on held-out.
+T3 Effect is 3/7 on development and 4/6 on held-out.
 
 ### What it shows
 
 1. **Structured relations do not make the model re-route (RQ3).** S_oracle and S_auto get Effect 0/13 and 1/13, no
    better than T0 (2/13). S_auto equals S_oracle on 48/52 inputs by construction (identical prompt), so the 96% extraction
    accuracy makes no difference downstream.
-2. **Descriptive text breaks the causal chain.** T1, T2 and S_oracle roughly double role confusion: 11/52 under T0,
-   25, 28 and 24/52 with the extra text (paired McNemar p = 0.009, 0.003, 0.011). With more scene text the model tends to
+2. **Descriptive text may break the causal chain (a trend, mostly in development scenes).** T1, T2 and S_oracle raise role
+   confusion from 11/52 under T0 to 25, 28 and 24/52, but almost all of the increase is in the development scenes. The 4 variants of a
+   scene are not independent; an exact sign-flip test over the 13 scene families gives p = 0.16, 0.11 and 0.17. (An earlier
+   version quoted per-video McNemar p = 0.009, 0.003 and 0.011, which overstates it.) In those videos the model tends to
    move the target directly along the goal force, with nothing hitting it. A spot check of 7 S_oracle "none" videos
    confirmed all 7, some with a duplicated target.
 3. **Naming the initiator (T3) is the only condition that helps:**
-   - Preserve rises from 25/39 to 33/39, and role confusion drops to 2/52 (p = 0.004).
+   - Preserve rises from 25/39 to 33/39, and role confusion drops to 2/52 (scene-family
+     test: p = 0.03 and p = 0.125).
    - Effect: the automatic count is 7/13 (paired vs T0, p = 0.06), but by eye only **2/13 are clean** (the named free ball rolls around the
      obstacle and hits the target).
    - The rest of T3 Effect: 2/13 have the obstacle redrawn as the named ball, 2/13 have the named ball hit the obstacle
@@ -108,13 +112,13 @@ Role confusion means the target moves with no earlier mover. Development and hel
 
    Text controls *who* moves far more than scene layout does, and the model satisfies it by breaking object
    permanence and solidity rather than by choosing a free path.
-5. **Direction is mostly wrong** even when the choice is right. Strict scores are about half the choice scores across
-   conditions.
+5. **Direction is the weak part of the baseline.** Under T0 only 11 of the 25 correct Preserve choices also send the target
+   within 60 deg of the goal force. With added text it is 15/19 (T1), 15/17 (T2), 25/33 (T3) and 15/18 (S_oracle).
 
 ### Caveats
 
-- Single seed and small cells (13 blocked scenes per condition). Differences of 1 or 2 videos are noise. Only the role-confusion changes and the T4 effect pass a paired
-  test at p < 0.05.
+- Single seed and small cells (13 blocked scenes per condition). Differences of 1 or 2 videos are noise. Only the T4 effect
+  and the T3 Preserve gain pass a test at p < 0.05 with scene families as the unit, uncorrected for multiple tests.
 - The automatic first-mover call is unreliable when objects morph or duplicate, and it overcounts T3 Effect (7 vs 2
   clean). By-eye review covered only the 26 blocked T3/T4 videos and 7 S_oracle "none" videos. Use the flagged column,
   and the review sheets, before quoting any other cell.
