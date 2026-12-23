@@ -12,7 +12,7 @@ physics rollouts of the P1 scenes. These are the numbers in the report's behavio
 | File | What it is |
 |---|---|
 | `cc_behaviour.py` | Computes every measure below from the per-object labels; `--sim` adds the simulator column. |
-| `sim_outcomes.csv` | Simulator outcome per object and P1 variant (moved, displacement, rotation, onset), 81 frames at 15 fps. <!-- TODO: name the script and command that wrote it --> |
+| `sim_outcomes.csv` | Simulator outcome per object and P1 variant (moved, displacement, rotation, onset), 81 frames at 15 fps. |
 | `results/cc_behaviour_P0.csv`, `results/cc_behaviour_P0_pairs.csv` | P0: the measures, and one row per pair (outcome changed, curve difference). |
 | `results/cc_behaviour_P1.csv`, `results/cc_behaviour_P1_pairs.csv` | The same for P1. |
 
