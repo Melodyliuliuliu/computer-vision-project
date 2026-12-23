@@ -19,10 +19,10 @@ physics rollouts of the P1 scenes. These are the numbers in the report's behavio
 ## Inputs
 
 The labels are C's, from `experiments/probing/make_labels.py` on the `part-c-probing`
-branch (not copied here; that branch is read only for us):
+branch (that branch is read only for us):
 
-- P0: `experiments/probing/results/labels/object_frames.csv`
-- P1: `experiments/probing/results_rr/labels/object_frames.csv`
+- P0: `experiments/probing/results/labels/object_frames.csv` on `part-c-probing` (not on this branch)
+- P1: `experiments/probing/results_rr/labels/object_frames.csv`, also copied onto this branch
 
 Force angles come from the Goal Force CSVs: `../../inputs/` (P0) and `../inputs_P1/` (P1).
 
