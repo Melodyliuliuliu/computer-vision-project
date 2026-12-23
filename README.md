@@ -23,8 +23,8 @@ merged into `main`, so check out the branch listed here to find the code for a s
 | `part-a-paired-scenes` | §3.2 | 52 blocked-path inputs (13 families × 4 variants) and the path oracle | `experiments/rq4_paired_scenes/` |
 | `part-c-text-conditions` | §4.2 | Seven caption conditions, 277 videos, first-mover evaluation, by-eye review | `experiments/text_conditions/` |
 | `part-c-probing` | §5 (labels also used in §4.1) | Activation extraction, motion labels, linear probes and controls on P0 and P1 | `experiments/probing/` |
-| `part-b-steering-activation-patching` | §6 | Activation patching, steering, cause swaps | `experiments/patching/`, `experiments/probing/` |
-| `part-d-cwm` | §7.1 (re-encoding check also used in §4.1) | CWM on the CausalCascade inputs, 2D adjacency vs. 3D contact | `experiments/member_d/cwm_d/` |
+| `part-b-steering-activation-patching` | §4.1, §6 | Behaviour counts for P0, P1 and the simulator; activation patching, steering, cause swaps | `experiments/goalforce_causalcascade/rerender/cc_behaviour/`, `experiments/patching/`, `experiments/probing/` |
+| `part-d-cwm` | §7.1 (crop version of the behaviour table also used in §4.1) | CWM on the CausalCascade inputs, 2D adjacency vs. 3D contact | `experiments/member_d/cwm_d/` |
 | `part-d-vlm` | §7.2 | Vision-language planners, aiming windows, Bullet re-scoring | `experiments/member_d/vlm_qa/` |
 
 ### How the branches relate
@@ -48,6 +48,7 @@ main
 | From | To | What is used | Already on the receiving branch? |
 |---|---|---|---|
 | `part-c-probing` | `part-b-steering-activation-patching` | Speed direction (block 36, step 15), P1 motion labels, probing code | yes, as copies |
+| `part-c-probing` | `part-b-steering-activation-patching` | P0 motion labels, for the behaviour table | no, copy it in ([§4.1](#41-do-edits-change-outcomes)) |
 | `part-a-paired-scenes` | `part-c-text-conditions` | 52 first frames, Goal Force CSVs, path oracle | no, copy it in ([§4.2](#42-does-the-caption-pick-the-cause)) |
 | `part-a-paired-scenes` | `part-d-vlm` | The same 52 scenes and oracle | no, copy it in ([§7.2](#72-can-a-planner-see-the-blocked-path)) |
 | `part-c-probing` | `part-d-cwm` | P0 motion labels of the 35 Goal Force videos | no, copy it in ([§4.1](#41-do-edits-change-outcomes)) |
@@ -59,18 +60,23 @@ runs `part-a-paired-scenes` → `part-c-text-conditions`, with `part-d-vlm` as t
 <details>
 <summary>Commits used for the report</summary>
 
-Two branches were renamed after the report's Table 21 was written, and two have newer commits.
+The commits listed in the report's Table 22. Some branches have newer commits.
 
-| Branch | Name in the report | Commit in the report |
+| Branch | Commit in the report | Used for |
 |---|---|---|
-| `main` | same | `d6a4156` |
-| `goalforce-rerender` | same | `c280923` |
-| `part-a-paired-scenes` | `rq4-paired-scenes` | `c5dc294` |
-| `part-b-steering-activation-patching` | `steering-activation-patching` | `c4059c7` (branch has newer commits) |
-| `part-c-probing` | same | `62d982d` |
-| `part-c-text-conditions` | same | `2a6835e` (branch has newer commits) |
-| `part-d-cwm` | same | `348e06e` |
-| `part-d-vlm` | same | `899fa21` |
+| `main` | `d6a4156` | Goal Force on the CausalCascade subset, P0/P1 inputs |
+| `goalforce-rerender` | `c280923` | re-rendered first frames, Bullet checks |
+| `part-a-paired-scenes` | `c5dc294` | blocked-path inputs, oracle |
+| `part-b-steering-activation-patching` | `f12f6fc` | behaviour table (`cc_behaviour/`) |
+| `part-b-steering-activation-patching` | `c4059c7` | patching, steering, cause swaps |
+| `part-c-probing` | `62d982d` | probes, controls, P0 and P1 labels |
+| `part-c-text-conditions` | `2a6835e` (branch has newer commits) | caption conditions, evaluation |
+| `part-d-cwm` | `348e06e` | CWM, crop version of the behaviour table |
+| `part-d-vlm` | `899fa21` | planners |
+
+Two branches were renamed after an earlier draft: `part-a-paired-scenes` was `rq4-paired-scenes`, and
+`part-b-steering-activation-patching` was `steering-activation-patching`. The Agent Log (Appendix A) still uses the
+old names.
 
 </details>
 
@@ -204,7 +210,20 @@ Videos go to `goal-force/checkpoints/goal_force/step-3000-videos/`. With several
 with `DEVICE_ID=k WORLD_SIZE=n CUDA_VISIBLE_DEVICES=k`. If you also want §5, skip this step: its extraction run
 saves the same videos.
 
-The report's outcome counts use the per-object labels from `part-c-probing`, analysed on `part-d-cwm`:
+The behaviour table (Table 1: P0, P1 and the simulator) comes from `cc_behaviour.py` on
+`part-b-steering-activation-patching`. It reads the per-object labels from `part-c-probing` (the P1 labels are
+already copied onto `part-b`; the P0 labels are read from `cv-probing`) and needs no GPU:
+
+```bash
+cd cv-patching/experiments/goalforce_causalcascade/rerender/cc_behaviour
+python cc_behaviour.py --labels ../../../../../cv-probing/experiments/probing/results/labels/object_frames.csv \
+  --inputs-dir ../../inputs --out /tmp/cc_behaviour_P0.csv
+python cc_behaviour.py --labels ../../../probing/results_rr/labels/object_frames.csv \
+  --inputs-dir ../inputs_P1 --out /tmp/cc_behaviour_P1.csv --sim sim_outcomes.csv
+```
+
+The committed results are in the same folder; its README defines every measure. The crop version of the table
+(Appendix Table 13), Fig. 13 and Tables 14 and 15 count only objects inside CWM's crop and come from `part-d-cwm`:
 
 ```bash
 cd cv-cwm/experiments/member_d/cwm_d
@@ -214,10 +233,10 @@ mkdir -p $D/csv $D/images
 cp ../../../../cv-probing/experiments/probing/results/labels/object_frames.csv $D/object_frames_c.csv
 cp $P0/*__*.csv $D/csv/
 cp -L $P0/images/*.png $D/images/
-python -I code/cross_model_nuisance.py --out /tmp/nuisance      # mass edits vs. re-encoding (Table 13)
+python -I code/cross_model_nuisance.py --out /tmp/nuisance      # mass edits vs. re-encoding (Tables 13 and 14)
 ```
 
-The other counts in Table 1 are in `results/1203/cross_model/`. To score your own videos with the benchmark's
+The other crop-version counts are in `results/1203/cross_model/`. To score your own videos with the benchmark's
 metric and our timing analysis:
 
 ```bash
@@ -340,7 +359,7 @@ bash depth2d/code/run_r2.sh              # Cycles rendering on CPU, then CWM
 python -I depth2d/code/analyze_r2.py --cwm $R2/cwm --renders $R2/renders
 ```
 
-Round 1 (54 layouts, Table 19) is in `depth2d/DESIGN.md`, §13.
+Round 1 (54 layouts, Table 20) is in `depth2d/DESIGN.md`, §13.
 
 ### §7.2 Can a planner see the blocked path?
 
@@ -354,7 +373,7 @@ git -C ../.. archive origin/part-a-paired-scenes experiments/rq4_paired_scenes \
   | tar -x --strip-components=2 -C A_scene_handoff_named
 pip install torch==2.7.1 torchvision==0.22.1 transformers==5.8.1 pillow numpy scipy pandas matplotlib huggingface_hub
 
-# CPU: re-score our committed model outputs (Table 20)
+# CPU: re-score our committed model outputs (Table 21)
 python -I vlm_qa/code/think_rep.py                # reasoning, 8 directions, two seeds
 python -I vlm_qa/code/analyze_angle.py --a-package A_scene_handoff_named --items vlm_qa/items \
   --results vlm_qa/results/1204/qwen3.5-4b --out /tmp/angle      # reasoning, numeric angle
@@ -383,12 +402,13 @@ The commands for every other planner, including the Bullet re-scoring, are in `v
 
 | Report | Branch | File or folder |
 |---|---|---|
-| Table 1, Table 13 | `part-d-cwm` | `experiments/member_d/cwm_d/results/1203/cross_model/`, `results/1206/cross_model_nuisance/` |
-| Table 2, Tables 15 and 16 | `part-c-text-conditions` | `experiments/text_conditions/results/` |
+| Table 1 | `part-b-steering-activation-patching` | `experiments/goalforce_causalcascade/rerender/cc_behaviour/` |
+| Tables 13–15, Fig. 13, Table 19 | `part-d-cwm` | `experiments/member_d/cwm_d/results/1203/cross_model/`, `results/1206/cross_model_nuisance/` |
+| Table 2, Tables 16 and 17 | `part-c-text-conditions` | `experiments/text_conditions/results/` |
 | Table 3, Table 12, Fig. 4 | `part-c-probing` | `experiments/probing/results/` (P0), `results_rr/` (P1) |
-| Table 4, Table 17, Fig. 5 | `part-b-steering-activation-patching` | `experiments/patching/results_pair_seed5/`, `results_contact_seed5/`, `experiments/probing/results_steer_dose/` |
-| Fig. 6, Table 19 | `part-d-cwm` | `experiments/member_d/cwm_d/depth2d/results/1203/` |
-| Table 20, Figs. 21 and 22 | `part-d-vlm` | `experiments/member_d/vlm_qa/results/` |
+| Table 4, Table 18, Fig. 5 | `part-b-steering-activation-patching` | `experiments/patching/results_pair_seed5/`, `results_contact_seed5/`, `experiments/probing/results_steer_dose/` |
+| Fig. 6, Table 20 | `part-d-cwm` | `experiments/member_d/cwm_d/depth2d/results/1203/` |
+| Table 21, Figs. 21 and 22 | `part-d-vlm` | `experiments/member_d/vlm_qa/results/` |
 | Appendix A (Agent Log) | `part-a-…`, `part-b-…`, `part-d-…` | `experiments/rq4_paired_scenes/docs/agent_log.md`, `experiments/patching/AGENT_LOG.md`, `experiments/member_d/D_AGENT_LOG.md` |
 
 ## Notes
@@ -400,6 +420,13 @@ The commands for every other planner, including the Bullet re-scoring, are in `v
 - **Motion labels are box-based.** They count anything that enters an object's first-frame box, so check any outcome
   against the frames.
 - **Reproducibility.** Generations are not always identical across machines, and each result is one seed per input.
+
+## Acknowledgments and licenses
+
+`goal-force/` is an unmodified copy of [Goal Force](https://github.com/brown-palm/goal-force), and `CausalCascade/` is an
+unmodified subset of [CausalCascade](https://github.com/SJTU-DeepDeltaLab/CausalCascade). Each keeps its own license file.
+We also use [Wan2.2](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B) and
+[CWM](https://github.com/neuroailab/cwm_dynamics).
 
 ## Acknowledgments and licenses
 
