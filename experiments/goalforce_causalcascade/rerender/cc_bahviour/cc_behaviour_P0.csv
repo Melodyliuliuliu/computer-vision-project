@@ -1,6 +1,0 @@
-measure,count,detail
-Pushed object moves,32/35,median cos 0.93
-Next-stage objects that eventually move,17/58,"6/6, 8/10, 0/6, 3/36"
-Geometry edits that change the outcome,1/11,median curve diff 0.066
-Mass edits that change the outcome,8/10,median curve diff 0.098
-Identical pairs that change the outcome,11/19,median curve diff 0.099
