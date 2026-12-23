@@ -1,6 +1,6 @@
 # Simulator or Storyteller? Outcome-First Generation in a Force-Conditioned Video Model
 
-Code, inputs and results for our CSCI-GA 2271 Computer Vision project (Fall 2026).
+Code, inputs, and results for our CSCI-GA 2271 Computer Vision project (Fall 2026).
 
 Force-conditioned video models let a user say which object to push. Do they then *propagate* the push
 through contacts, as a simulator would? We study [Goal Force](https://goal-force.github.io/), a force
